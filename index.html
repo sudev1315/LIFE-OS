@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Life OS — Personal Life Management</title><meta name="theme-color" content="#0891b2"><meta name="description" content="Private, offline-first personal life management app."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><style>:root{--accent:#5b5bd6;--accent-ink:#fff;--bg:#f5f6fa;--surface:#fff;--surface2:#f0f1f6;--text:#101828;--muted:#667085;--border:#e4e7ec;--ok:#12805c;--warn:#b45309;--bad:#d92d20;--info:#2563eb;--r:16px;--sw:1.9;--sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);--fs:15.5px;--font:Inter,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Tamil","Noto Sans Malayalam","Noto Sans Devanagari",sans-serif}
-[data-theme=dark]{--bg:#0c0e14;--surface:#14171f;--surface2:#1b1f29;--text:#eceff4;--muted:#98a2b3;--border:#262b37;--ok:#3ddc97;--warn:#fbbf24;--bad:#f97066;--info:#6ea8fe;--sh:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.25)}
+[data-theme=dark]{--bg:#0b0b0f;--surface:#14161d;--surface2:#1c1f28;--text:#eef1f6;--muted:#9aa3b2;--border:#272b36;--ok:#3ddc97;--warn:#fbbf24;--bad:#f97066;--info:#6ea8fe;--sh:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.25)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.55 var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.003em;transition:background .2s}
 body.noscroll{overflow:hidden}h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:800;letter-spacing:-.015em}h1{font-size:1.75rem;font-weight:800}h3{font-size:1.05rem;font-weight:700}h4{margin:14px 0 6px}p{margin:.4em 0}
@@ -300,15 +300,126 @@ html[data-cards=outline] .card,html[data-cards=outline] .stat{box-shadow:none!im
 html[data-anim=off] *,html[data-anim=off] *::before,html[data-anim=off] *::after{animation:none!important;transition:none!important}
 html[data-width=narrow] main{max-width:820px}html[data-width=wide] main{max-width:1500px}
 @media(min-width:900px){html[data-width=wide] .grid.dash{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}.keys .key{height:60px}}
+
+/* ===== Charts: donut, stacked bars, heatmap ===== */
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.donut-c{position:relative;width:132px;height:132px;flex:none}.donut-c svg{width:100%;height:100%}.donut-c circle{transition:stroke-dasharray .6s}
+.donut-t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.donut-t b{font-size:1.5rem;font-weight:900;line-height:1}.donut-t small{color:var(--muted);font-weight:700;font-size:.72rem}
+.donut-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;flex:1;min-width:130px}.donut-l li{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600}.donut-l li i{width:11px;height:11px;border-radius:4px;flex:none}.donut-l li span{flex:1;color:var(--muted)}
+.chart .axt.val{fill:var(--text);font-weight:800;font-size:11px}
+.chart rect,.chart circle[data-tip],.donut circle{cursor:pointer}.chart rect:hover{filter:brightness(1.12)}
+.hm-wrap{display:flex;gap:8px;align-items:flex-start;overflow-x:auto;padding-bottom:4px}.hm-days{display:grid;grid-template-rows:repeat(7,18px);gap:4px;font-size:.66rem;color:var(--muted);font-weight:700;padding-top:0}
+.hm-grid{display:flex;gap:4px}.hm-c{display:grid;grid-template-rows:repeat(7,18px);gap:4px}.hm{display:block;width:18px;height:18px;border-radius:5px;border:1px solid color-mix(in srgb,var(--border) 60%,transparent)}.hm.now{outline:2px solid var(--accent);outline-offset:1px}
+.hm-leg{display:flex;gap:4px;align-items:center;justify-content:flex-end;margin-top:8px;font-size:.72rem;color:var(--muted);font-weight:700}.hm-leg .hm{width:14px;height:14px}
+.chart-empty{display:flex;gap:8px;align-items:center;justify-content:center;padding:26px 8px;background:var(--surface2);border-radius:14px}
+.tab .ic{margin-right:2px}.tab{display:inline-flex;align-items:center;gap:6px}
+.stat .sl{display:flex;align-items:center;gap:6px}
+@media(max-width:560px){.hm,.hm-c,.hm-days{--s:15px}.hm{width:15px;height:15px}.hm-c,.hm-days{grid-template-rows:repeat(7,15px)}.donut{justify-content:center}}
+@media(max-width:560px){.chart .axt{font-size:19px}.chart .axt.val{font-size:20px}.chart{min-height:190px}}
+
+/* ===== Typography: bold, CAPITAL black titles ===== */
+:root{--title:#000;--fw:600}
+[data-theme=dark]{--title:#fff}
+body{font-weight:600}
+h1,h2,h3,h4,.abt b,.sec,.phead h1,.hero h1{color:var(--title);text-transform:uppercase;letter-spacing:.035em;font-weight:900}
+h1,.hero h1{font-size:1.7rem;letter-spacing:.02em}
+h3{font-size:.98rem}h4{font-size:.86rem;color:var(--title)}
+.abt b{font-size:1.25rem;letter-spacing:.03em}
+.lbl,.stat .sl,.mini-stats span,.plabel,.chead span,.daygroup .dg,.hm-days,.th{text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.lbl{font-size:.72rem;color:var(--title);opacity:.85}.stat .sl{font-size:.72rem;color:var(--title);opacity:.75}
+.tab{text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;font-weight:800}
+.badge{text-transform:uppercase;letter-spacing:.04em;font-weight:800;font-size:.7rem}
+.stat .sv,.big,.sumline b,.donut-t b,.calc-e,.tm-c b{color:var(--title);font-weight:900}
+.stat.ok .sv{color:var(--ok)}.stat.bad .sv{color:var(--bad)}.stat.warn .sv{color:var(--warn)}.stat.acc .sv{color:var(--accent)}
+.rmain b,.btn,.chip,.seg button,.nl{font-weight:800}
+.nl span{letter-spacing:.01em}.bottomnav .nl{text-transform:uppercase;font-size:.62rem;letter-spacing:.03em}
+.mot-q,.mot-tag,.mot-foot b,h3 .ic{color:inherit}.card.mot h3,.card.mot .mot-tag{color:#fff}
+.donut-l li,.legend span{font-weight:700}
+.gauge{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.gauge b{font-size:2.6rem;font-weight:900;line-height:1}
+.trends{margin-bottom:14px}.trends>.ch{margin-bottom:10px}.trends .card{margin-bottom:0}
+.setlink b{text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:899px){.tab{font-size:.74rem;padding:12px 12px}.abt b{font-size:1.15rem}.bottomnav .nl{font-size:.58rem}}
+.donut-t b{font-size:1.1rem;max-width:84px;margin:0 auto;word-break:break-all}
+
+/* ===== Creator Studio, hub, menu ===== */
+.pfi{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:color-mix(in srgb,var(--pc,var(--accent)) 16%,var(--surface));color:var(--pc,var(--accent));vertical-align:middle}.pfi.sm{width:30px;height:30px;flex:none}
+.pfcard{border-top:4px solid var(--pc)}
+.pf-big{font-size:2.6rem;font-weight:900;color:var(--title);line-height:1.05;margin:6px 0 10px;letter-spacing:-.02em}.pf-big small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin-top:2px}
+.gtable{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.gtable>div{background:var(--surface2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:.95rem}.gtable span:first-child{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.sm-in{width:70px;padding:5px 8px;border-radius:10px}
+.spark{min-height:84px;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface2));border-radius:16px;padding:16px;margin:10px 0;font-size:1.05rem}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:14px}
+.hubcard{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-decoration:none;color:var(--text);box-shadow:var(--sh);transition:transform .18s,box-shadow .2s,border-color .2s;animation:rise .4s both}
+.hubcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 28px rgba(20,24,60,.12)}
+.hc-h{display:flex;align-items:center;gap:10px;color:var(--muted)}.hc-h b{flex:1;color:var(--title);text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;font-weight:900}
+.hc-v{font-size:1.9rem;font-weight:900;color:var(--title);letter-spacing:-.02em;margin-top:6px;word-break:break-word}.hc-s{font-size:.82rem;color:var(--muted);font-weight:700}
+.hubcard.feat{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#ec4899));color:#fff;border:0}.hubcard.feat .hc-h,.hubcard.feat .hc-h b,.hubcard.feat .hc-v,.hubcard.feat .hc-s{color:#fff}.hubcard.feat .dci{background:rgba(255,255,255,.22);color:#fff}
+.studio-tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;cursor:pointer;color:#fff;border-radius:20px;padding:16px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#ec4899));box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .15s}.studio-tile:active{transform:scale(.98)}
+.st-ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}.st-t{flex:1;min-width:0}.st-t b{display:block;font-size:1.1rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em}.st-t small{opacity:.9;font-weight:600}
+.menu-btn{display:grid;width:46px;height:46px;flex:none;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);place-items:center;cursor:pointer;box-shadow:var(--sh)}
+@media(max-width:899px){.menu-btn{display:none}}
+@media(max-width:560px){.gtable{grid-template-columns:1fr 1fr 1fr;gap:6px}.gtable>div{padding:8px 8px;font-size:.85rem}.pf-big{font-size:2.2rem}}
+
+/* ===== BEGIN look: sentence-case, tight bold type, pill controls, dark cyan ===== */
+:root{--title:#0b0b0f;--r:20px}
+[data-theme=dark]{--title:#fff}
+h1,h2,h3,h4,.abt b,.sec,.phead h1,.hero h1,.st-t b,.hc-h b,.setlink b{text-transform:none!important;letter-spacing:-.03em!important;font-weight:800!important}
+h1,.hero h1{font-size:2rem;line-height:1.12;font-weight:800}
+h3{font-size:1.15rem}h4{font-size:1rem}
+.abt b{font-size:1.3rem}.abt small{text-transform:none;letter-spacing:0;font-size:.8rem}
+.tab,.badge,.bottomnav .nl,.pf-big small,.gtable span:first-child,.stat .sl{text-transform:none!important;letter-spacing:0!important}
+.tab{font-size:.92rem;font-weight:700}.badge{font-size:.76rem}.stat .sl{font-size:.8rem;font-weight:700}
+.lbl,.mot-tag,.th,.hm-days{letter-spacing:.08em}.lbl{color:var(--accent);opacity:1}
+.stat .sv,.big,.sumline b,.donut-t b,.hc-v,.pf-big{letter-spacing:-.035em;font-weight:800}
+.btn{border-radius:99px;padding:11px 20px;font-weight:700}.btn.sm{padding:7px 14px}
+.btn.primary{box-shadow:none;font-weight:800}.btn.primary:hover{box-shadow:0 6px 22px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.block{border-radius:99px}
+.chip,.pill,.seg,.seg button{border-radius:99px}.chip{padding:9px 18px;background:var(--surface);font-weight:700}
+.chip.on,.seg button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.card{border-radius:var(--r);box-shadow:none;border-color:var(--border);padding:18px}
+[data-theme=dark] .card{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 88%,#000))}
+input,select,textarea{border-radius:16px}
+.bottomnav{background:var(--surface);border-top:1px solid var(--border);box-shadow:none;border-radius:0}
+.bottomnav .nl{font-size:.72rem;font-weight:600;color:var(--muted)}.bottomnav .nl.on{color:var(--accent)}
+.bottomnav .nl.on::after{display:none}
+.appbar{border-bottom:1px solid var(--border)}
+.hero{border-radius:24px}
+.ls-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ls-main{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ls-grid{flex:1;min-width:220px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ls-i{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:18px;padding:12px 6px;cursor:pointer;color:var(--title);font:inherit}.ls-i b{font-size:.82rem;font-weight:700}
+/* ===== Medicines redesign ===== */
+.med-hero{display:flex;align-items:center;gap:20px;padding:22px;border-radius:26px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);position:relative;overflow:hidden;animation:rise .5s both}
+.med-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.14);animation:floaty 6s ease-in-out infinite}
+.mh-ring{position:relative;flex:none}.mh-ring .ring circle:first-child{stroke:rgba(255,255,255,.25)}.mh-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.mh-c b{font-size:1.6rem;font-weight:800;letter-spacing:-.03em}.mh-c small{font-size:.68rem;opacity:.85;font-weight:600}
+.mh-t{display:flex;flex-direction:column;gap:4px;position:relative;z-index:1}.mh-k{font-size:.8rem;font-weight:700;opacity:.85;letter-spacing:.06em;text-transform:uppercase}.mh-t b{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}.mh-s{font-weight:700;opacity:.95}
+@keyframes floaty{50%{transform:translate(-14px,12px) scale(1.08)}}
+.pgroup{margin-top:12px}.pg-h{display:flex;align-items:center;gap:8px;color:var(--pc);margin-bottom:8px}.pg-h b{color:var(--title);font-weight:800}.pg-h span{margin-left:auto;font-size:.8rem;font-weight:800;background:color-mix(in srgb,var(--pc) 16%,transparent);color:var(--pc);padding:2px 10px;border-radius:99px}
+.dose{display:flex;align-items:center;gap:12px;position:relative;padding:12px 12px 12px 18px;border-radius:20px;background:color-mix(in srgb,var(--mc) 8%,var(--surface2));border:1px solid color-mix(in srgb,var(--mc) 22%,var(--border));margin-bottom:8px;overflow:hidden;animation:rise .45s both;transition:transform .15s}
+.dose:hover{transform:translateY(-2px)}.dose-bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--mc)}
+.dose-ic{font-size:1.5rem;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--mc) 20%,transparent);flex:none}
+.dose-main{flex:1;min-width:0;display:flex;flex-direction:column}.dose-main b{font-weight:800;color:var(--title);letter-spacing:-.02em}.dose-main em{font-style:normal;font-weight:700;color:var(--mc);font-size:.85rem}.dose-main small{color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dose-btn{width:46px;height:46px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mc) 60%,transparent);background:transparent;color:transparent;cursor:pointer;display:grid;place-items:center;flex:none;transition:all .2s}
+.dose-btn:hover{background:color-mix(in srgb,var(--mc) 18%,transparent)}.dose-btn.on{background:var(--mc);border-color:var(--mc);color:#fff;animation:tick .4s ease}
+.dose.taken{opacity:.8}.dose.taken .dose-main b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
+.dose.missed{border-color:color-mix(in srgb,var(--bad) 45%,var(--border))}.dose.due{animation:rise .45s both,glow 1.8s ease-in-out infinite .5s}
+@keyframes glow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--mc) 22%,transparent)}}
+.pulse-dot{width:10px;height:10px;border-radius:50%;background:var(--warn);animation:glow 1.4s infinite;flex:none}
+.med2{border-top:4px solid var(--mc);animation:rise .5s both}.m2-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.m2-ic{font-size:1.5rem;width:46px;height:46px;display:grid;place-items:center;border-radius:16px;background:color-mix(in srgb,var(--mc) 18%,transparent);flex:none}.m2-t{flex:1;min-width:0;display:flex;flex-direction:column}.m2-t b{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;color:var(--title)}.m2-t small{color:var(--muted);font-weight:600}
+.m2-bar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-bottom:6px}.m2-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mc),color-mix(in srgb,var(--mc) 55%,#fff));animation:grow 1s ease both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.m2-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tchip{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--pc,var(--accent)) 15%,transparent);color:var(--pc,var(--accent))}.tchip.warnc{--pc:var(--warn);animation:glow 1.6s infinite}
+@media(max-width:520px){.med-hero{padding:18px;gap:14px}.mh-t b{font-size:1.25rem}}
+@keyframes tick{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.mh-ring .ring text,.mh-ring .ring-t{display:none}.mh-ring .ring{display:block}
+.exgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.exbtn{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:18px;border:1px solid var(--border);background:var(--surface2);color:var(--title);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s}.exbtn:hover{transform:translateY(-2px);border-color:var(--accent)}.exbtn svg{color:var(--accent);flex:none}.exbtn span{display:flex;flex-direction:column;min-width:0}.exbtn b{font-weight:800;font-size:.88rem;letter-spacing:-.01em}.exbtn small{color:var(--muted);font-weight:600;font-size:.74rem}.exbtn.main{grid-column:1/-1;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.exbtn.main svg,.exbtn.main small{color:inherit;opacity:.9}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION = '1.0.0', SCHEMA_VERSION = 2, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION = '1.0.0', SCHEMA_VERSION = 3, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
-  'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'notes', 'tombstones'];
+  'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -422,8 +533,8 @@ const DB = {
 /* ---------- Settings (stored in IndexedDB too) ---------- */
 const DEFAULT_S = {
   id: 'main', name: '', lang: 'en', fmt: 'native',
-  theme: { mode: 'system', preset: 'indigo', accent: '#5b5bd6', bg: '', surface: '' }, dash: { order: [], hidden: [] }, iconW: 'regular',
-  ui: { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal' }, mot: { img: '', blend: 60, mode: 'quote', week: {} }, myThemes: [], water: {}, waterGoal: 8, avatar: '',
+  theme: { mode: 'dark', preset: 'begin', accent: '#12d8ea', bg: '', surface: '' }, dash: { order: [], hidden: [] }, iconW: 'regular',
+  ui: { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal' }, mot: { img: '', blend: 60, mode: 'quote', week: {} }, weekGoal: 3, audGoal: { youtube: 0, instagram: 0 }, hashSets: [], ckl: {}, myThemes: [], startPage: 'home', time24: false, habitAt: '20:00', water: {}, waterGoal: 8, avatar: '',
   sound: { on: true, vol: 0.5 },
   music: { on: false, vol: 0.3, map: {} },
   font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', medGrace: 60,
@@ -439,7 +550,7 @@ function mergeSettings(base, stored) {
   }
   return o;
 }
-function loadSettings() { S = mergeSettings(DEFAULT_S, DB.get('settings', 'main')); if (S.theme.preset === 'cyan' && S.theme.accent === '#0891b2') S.theme = { ...S.theme, preset: 'indigo', accent: '#5b5bd6' }; }
+function loadSettings() { S = mergeSettings(DEFAULT_S, DB.get('settings', 'main')); if (S.theme.preset === 'cyan' && S.theme.accent === '#0891b2') S.theme = { ...S.theme, preset: 'indigo', accent: '#5b5bd6' }; if (!S.beginDone) { if (S.theme.preset === 'indigo' && S.theme.accent === '#5b5bd6' && !S.theme.bg && !S.theme.surface) S.theme = { ...S.theme, mode: 'dark', preset: 'begin', accent: '#12d8ea' }; S.beginDone = 1; } if (S.avatar && typeof OLD_DEFAULT_SIG !== 'undefined' && S.avatar.slice(23, 623) === OLD_DEFAULT_SIG) { S.avatar = ''; setTimeout(() => saveS({}), 0); } }
 async function saveS(patch) {
   S = { ...S, ...patch, id: 'main', updatedAt: Date.now() };
   await DB._w('settings', 'put', S); DB.m.settings.set('main', S);
@@ -536,7 +647,7 @@ const fmtDate = (s, o = { day: 'numeric', month: 'short' }) => pd(s).toLocaleDat
 const fmtDateLong = s => fmtDate(s, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const monthLabel = s => fmtDate(s, { month: 'long', year: 'numeric' });
 const dowShort = d => t('d' + d);  // 0 = Sunday
-const fmtTime = tm => { const [hh, mm] = tm.split(':').map(Number); const ap = hh >= 12 ? 'PM' : 'AM'; return `${hh % 12 || 12}:${pad(mm)} ${ap}`; };
+const fmtTime = tm => { const [hh, mm] = tm.split(':').map(Number); if (typeof S !== 'undefined' && S.time24) return `${pad(hh)}:${pad(mm)}`; const ap = hh >= 12 ? 'PM' : 'AM'; return `${hh % 12 || 12}:${pad(mm)} ${ap}`; };
 
 /* 02b-dict.js */
 /* key|English|Tamil|Malayalam|Hindi   ({x} = placeholders) */
@@ -1148,6 +1259,183 @@ theme_berry|Berry|பெர்ரி|ബെറി|बेरी
 theme_sky|Sky|வானம்|ആകാശം|आसमान
 theme_forest|Forest|காடு|വനം|जंगल
 theme_coffee|Coffee|காபி|കാപ്പി|कॉफ़ी
+doses_today|Doses today|இன்றைய டோஸ்|ഇന്നത്തെ ഡോസുകൾ|आज की खुराक
+care_today|Care routines today|இன்றைய பராமரிப்பு|ഇന്നത്തെ പരിചരണം|आज की देखभाल
+next_dose|Next dose: {n} at {t}|அடுத்த டோஸ்: {n} {t} மணிக்கு|അടുത്ത ഡോസ്: {n} {t} ന്|अगली खुराक: {n} {t} पर
+all_doses_done|All of today's doses are done.|இன்றைய அனைத்து டோஸும் முடிந்தன.|ഇന്നത്തെ എല്ലാ ഡോസുകളും കഴിഞ്ഞു.|आज की सभी खुराक पूरी।
+no_doses_sched|No doses scheduled today.|இன்று டோஸ் இல்லை.|ഇന്ന് ഡോസുകളില്ല.|आज कोई खुराक नहीं।
+adh_14|Medicine doses, last 14 days|கடந்த 14 நாள் மருந்து டோஸ்|കഴിഞ്ഞ 14 ദിവസത്തെ ഡോസുകൾ|पिछले 14 दिन की खुराक
+adh_by_med|Adherence by medicine|மருந்து வாரியான கடைப்பிடிப்பு|മരുന്ന് തിരിച്ചുള്ള പാലനം|दवा के अनुसार पालन
+care_consistency|Care routine consistency|பராமரிப்பு தொடர்ச்சி|പരിചരണ സ്ഥിരത|देखभाल की निरंतरता
+last_12_weeks|Last 12 weeks|கடந்த 12 வாரம்|കഴിഞ്ഞ 12 ആഴ്ച|पिछले 12 सप्ताह
+less|Less|குறைவு|കുറവ്|कम
+more|More|அதிகம்|കൂടുതൽ|ज्यादा
+taken_week|Taken this week|இந்த வாரம் எடுத்தது|ഈ ആഴ്ച കഴിച്ചത്|इस सप्ताह ली
+adherence_30|30-day adherence|30 நாள் கடைப்பிடிப்பு|30 ദിവസ പാലനം|30 दिन का पालन
+best_streak|Best care streak|சிறந்த தொடர்ச்சி|മികച്ച സ്ട്രീക്ക്|सर्वश्रेष्ठ स्ट्रीक
+active_meds|Active medicines|செயலில் உள்ள மருந்துகள்|സജീവ മരുന്നുകൾ|सक्रिय दवाइयां
+weight_trend|Weight trend (30 days)|எடை போக்கு (30 நாள்)|ഭാരം ട്രെൻഡ് (30 ദിവസം)|वजन रुझान (30 दिन)
+workout_trend|Workout minutes, last 8 weeks|கடந்த 8 வார உடற்பயிற்சி நிமிடம்|കഴിഞ്ഞ 8 ആഴ്ചത്തെ വർക്കൗട്ട് മിനിറ്റ്|पिछले 8 सप्ताह के वर्कआउट मिनट
+workout_split|Completed vs missed|முடிந்தவை vs தவறியவை|പൂർത്തിയായത് vs നഷ്ടം|पूरे बनाम छूटे
+no_data_chart|Not enough data yet|போதுமான தரவு இல்லை|ആവശ്യത്തിന് ഡാറ്റ ഇല്ല|अभी पर्याप्त डेटा नहीं
+other|Other|மற்றவை|മറ്റുള്ളവ|अन्य
+spend_donut|Where your money went|பணம் எங்கே சென்றது|പണം എവിടേക്ക് പോയി|पैसा कहां गया
+savings_rate|Savings rate|சேமிப்பு விகிதம்|സമ്പാദ്യ നിരക്ക്|बचत दर
+savings_rate_hint|Share of income left after expenses|செலவுக்குப் பின் மீதமுள்ள வருமான பங்கு|ചെലവിന് ശേഷം ബാക്കിയുള്ള വരുമാന ഭാഗം|खर्च के बाद बची आय का हिस्सा
+net_trend|Net balance by month|மாதவாரி நிகர இருப்பு|മാസം തിരിച്ചുള്ള അറ്റ ബാലൻസ്|मासिक शुद्ध शेष
+weekday_spend|Spending by weekday|கிழமை வாரி செலவு|ആഴ്ച ദിവസം തിരിച്ചുള്ള ചെലവ്|दिन के अनुसार खर्च
+pay_methods|Payment methods|பணம் செலுத்தும் முறைகள்|പേയ്‌മെന്റ് രീതികൾ|भुगतान के तरीके
+jar_split|Savings by jar|ஜாடி வாரி சேமிப்பு|ജാർ തിരിച്ചുള്ള സമ്പാദ്യം|जार के अनुसार बचत
+home_trends|This week at a glance|இந்த வாரம் ஒரு பார்வையில்|ഈ ആഴ്ച ഒറ്റ നോട്ടത്തിൽ|इस सप्ताह एक नज़र में
+spend7|Spending, last 7 days|கடந்த 7 நாள் செலவு|കഴിഞ്ഞ 7 ദിവസത്തെ ചെലവ്|पिछले 7 दिन का खर्च
+habits7|Habits, last 7 days|கடந்த 7 நாள் பழக்கங்கள்|കഴിഞ്ഞ 7 ദിവസത്തെ ശീലങ്ങൾ|पिछले 7 दिन की आदतें
+workouts7|Workouts, last 7 days|கடந்த 7 நாள் உடற்பயிற்சி|കഴിഞ്ഞ 7 ദിവസത്തെ വർക്കൗട്ട്|पिछले 7 दिन के वर्कआउट
+water7|Water, last 7 days|கடந்த 7 நாள் தண்ணீர்|കഴിഞ്ഞ 7 ദിവസത്തെ വെള്ളം|पिछले 7 दिन का पानी
+wk_avg|Weekly average weight|வாராந்திர சராசரி எடை|പ്രതിവാര ശരാശരി ഭാരം|साप्ताहिक औसत वजन
+wk_change|Change per week|வாரந்திர மாற்றம்|ആഴ്ചതോറുമുള്ള മാറ്റം|साप्ताहिक बदलाव
+wk_change_hint|Bar height shows how much your average moved vs the previous week.|பட்டை உயரம் முந்தைய வாரத்தை விட சராசரி எவ்வளவு மாறியது என்பதைக் காட்டும்.|ബാർ ഉയരം മുൻ ആഴ്ചയേക്കാൾ ശരാശരി എത്ര മാറിയെന്ന് കാണിക്കുന്നു.|बार की ऊंचाई पिछले सप्ताह की तुलना में औसत का बदलाव दिखाती है।
+wo_weekday|Workout days|உடற்பயிற்சி நாட்கள்|വർക്കൗട്ട് ദിവസങ്ങൾ|वर्कआउट के दिन
+wo_cat|Workout types|உடற்பயிற்சி வகைகள்|വർക്കൗട്ട് തരങ്ങൾ|वर्कआउट के प्रकार
+more_options|More options|கூடுதல் விருப்பங்கள்|കൂടുതൽ ഓപ്ഷനുകൾ|और विकल्प
+start_page|Start page|தொடக்கப் பக்கம்|ആരംഭ പേജ്|शुरुआती पेज
+habit_remind_at|Habit reminder time|பழக்க நினைவூட்டல் நேரம்|ശീല ഓർമ്മപ്പെടുത്തൽ സമയം|आदत अनुस्मारक समय
+currency_pick|Currency|நாணயம்|കറൻസി|मुद्रा
+time24|Use 24-hour time|24 மணி நேர முறை|24 മണിക്കൂർ സമയം|24 घंटे का समय
+log_followers|Log followers|ஃபாலோயர்களைப் பதிவு செய்|ഫോളോവേഴ്സ് രേഖപ്പെടുത്തുക|फॉलोअर्स दर्ज करें
+log_followers_help|Enter today's counts. Leave a platform empty to skip it. Logging again for the same day updates it.|இன்றைய எண்ணிக்கையை உள்ளிடுங்கள். தேவையில்லாததை காலியாக விடவும். அதே நாளில் மீண்டும் பதிவு செய்தால் புதுப்பிக்கப்படும்.|ഇന്നത്തെ എണ്ണം നൽകുക. വേണ്ടാത്തത് ഒഴിച്ചിടുക. അതേ ദിവസം വീണ്ടും നൽകിയാൽ അപ്ഡേറ്റ് ആകും.|आज की संख्या दर्ज करें। जो न चाहिए उसे खाली छोड़ें। उसी दिन दोबारा दर्ज करने पर अपडेट होगा।
+subscribers|Subscribers|சந்தாதாரர்கள்|സബ്സ്ക്രൈബർമാർ|सब्सक्राइबर
+followers|Followers|ஃபாலோயர்கள்|ഫോളോവേഴ്സ്|फॉलोअर्स
+err_future_date|Date cannot be in the future|தேதி எதிர்காலத்தில் இருக்கக்கூடாது|തീയതി ഭാവിയിലാകരുത്|तारीख भविष्य की नहीं हो सकती
+err_enter_one|Enter at least one value|குறைந்தது ஒரு மதிப்பை உள்ளிடவும்|കുറഞ്ഞത് ഒരു മൂല്യം നൽകുക|कम से कम एक मान दर्ज करें
+no_followers_yet|No follower counts logged yet.|இன்னும் எந்த எண்ணிக்கையும் பதிவு செய்யவில்லை.|ഇതുവരെ എണ്ണമൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.|अभी कोई संख्या दर्ज नहीं।
+last_7|Last 7 days|கடந்த 7 நாள்|കഴിഞ്ഞ 7 ദിവസം|पिछले 7 दिन
+last_30|Last 30 days|கடந்த 30 நாள்|കഴിഞ്ഞ 30 ദിവസം|पिछले 30 दिन
+next_milestone|Next milestone|அடுத்த மைல்கல்|അടുത്ത നാഴികക്കല്ല്|अगला मील का पत्थर
+total_followers|Total audience|மொத்த பார்வையாளர்|ആകെ പ്രേക്ഷകർ|कुल ऑडियंस
+published_month|Published this month|இந்த மாதம் வெளியிட்டது|ഈ മാസം പ്രസിദ്ധീകരിച്ചത്|इस महीने प्रकाशित
+open_analytics|Open analytics|பகுப்பாய்வைத் திற|അനലിറ്റിക്സ് തുറക്കുക|एनालिटिक्स खोलें
+all_dashboards|All dashboards|அனைத்து டாஷ்போர்டுகள்|എല്ലാ ഡാഷ്ബോർഡുകളും|सभी डैशबोर्ड
+followers_growth|Followers growth|ஃபாலோயர் வளர்ச்சி|ഫോളോവേഴ്സ് വളർച്ച|फॉलोअर्स वृद्धि
+daily_gain|Daily gain|தினசரி அதிகரிப்பு|ദിവസേനയുള്ള വർധന|दैनिक बढ़त
+last_14_days|Last 14 days|கடந்த 14 நாள்|കഴിഞ്ഞ 14 ദിവസം|पिछले 14 दिन
+week_goal|Weekly publish goal|வாராந்திர வெளியீட்டு இலக்கு|പ്രതിവാര പ്രസിദ്ധീകരണ ലക്ഷ്യം|साप्ताहिक प्रकाशन लक्ष्य
+per_week|per week|வாரத்திற்கு|ആഴ്ചയിൽ|प्रति सप्ताह
+goal_hit|Goal reached this week!|இந்த வாரம் இலக்கு எட்டியது!|ഈ ആഴ്ച ലക്ഷ്യം നേടി!|इस सप्ताह लक्ष्य पूरा!
+videos_to_go|{n} more to hit your goal|இலக்கை எட்ட இன்னும் {n}|ലക്ഷ്യത്തിലെത്താൻ ഇനി {n}|लक्ष्य के लिए {n} और
+published_this_week|Published this week|இந்த வாரம் வெளியிட்டது|ഈ ആഴ്ച പ്രസിദ്ധീകരിച്ചത്|इस सप्ताह प्रकाशित
+published_per_week|Published per week|வாரந்தோறும் வெளியீடு|ആഴ്ചതോറും പ്രസിദ്ധീകരണം|प्रति सप्ताह प्रकाशन
+gain_per_daily|Gain per day|நாள்தோறும் அதிகரிப்பு|ദിവസേനയുള്ള വർധന|प्रतिदिन बढ़त
+gain_per_weekly|Gain per week|வாரந்தோறும் அதிகரிப்பு|ആഴ്ചതോറുമുള്ള വർധന|प्रति सप्ताह बढ़त
+gain_per_monthly|Gain per month|மாதந்தோறும் அதிகரிப்பு|മാസംതോറുമുള്ള വർധന|प्रति माह बढ़त
+current|Current|தற்போது|നിലവിൽ|वर्तमान
+avg_per_day|Average per day|சராசரி / நாள்|ശരാശരി / ദിവസം|औसत / दिन
+projected_30|Projected in 30 days|30 நாளில் கணிப்பு|30 ദിവസത്തിൽ പ്രതീക്ഷ|30 दिन में अनुमान
+best_day|Best day|சிறந்த நாள்|മികച്ച ദിവസം|सर्वश्रेष्ठ दिन
+follower_goal|Follower goal|ஃபாலோயர் இலக்கு|ഫോളോവേഴ്സ് ലക്ഷ്യം|फॉलोअर्स लक्ष्य
+goal_eta|At this pace you reach it around {d}.|இந்த வேகத்தில் {d} அளவில் எட்டலாம்.|ഈ വേഗത്തിൽ {d} ഓടെ നേടാം.|इस गति से आप {d} तक पहुंचेंगे।
+goal_need_growth|Log more days of growth to see a forecast.|கணிப்புக்கு இன்னும் சில நாள் பதிவு செய்யுங்கள்.|പ്രവചനത്തിന് കൂടുതൽ ദിവസം രേഖപ്പെടുത്തൂ.|पूर्वानुमान के लिए और दिन दर्ज करें।
+entries|Entries|பதிவுகள்|എൻട്രികൾ|प्रविष्टियां
+hook_gen|Hook & title generator|ஹூக் & தலைப்பு உருவாக்கி|ഹുക്ക് & ടൈറ്റിൽ ജനറേറ്റർ|हुक और टाइटल जेनरेटर
+hook_gen_help|Type your topic and get ready-made hooks for Shorts, Reels and videos.|உங்கள் தலைப்பை உள்ளிட்டு ஷார்ட்ஸ், ரீல்ஸுக்கு ஹூக்குகளைப் பெறுங்கள்.|വിഷയം നൽകൂ, ഷോർട്സ്/റീൽസിനുള്ള ഹുക്കുകൾ നേടൂ.|अपना विषय लिखें और Shorts, Reels के लिए तैयार हुक पाएं।
+your_topic|Your topic (e.g. CapCut)|உங்கள் தலைப்பு (எ.கா. CapCut)|നിങ്ങളുടെ വിഷയം (ഉദാ. CapCut)|आपका विषय (जैसे CapCut)
+generate|Generate|உருவாக்கு|ജനറേറ്റ് ചെയ്യുക|बनाएं
+save_as_idea|Save as idea|யோசனையாகச் சேமி|ആശയമായി സേവ് ചെയ്യുക|आइडिया के रूप में सहेजें
+idea_spark|Idea spark|யோசனைப் பொறி|ആശയ സ്പാർക്ക്|आइडिया स्पार्क
+idea_spark_help|Stuck? Get a random content prompt.|சிக்கிக்கொண்டீர்களா? ஒரு சீரற்ற உள்ளடக்க யோசனையைப் பெறுங்கள்.|കുടുങ്ങിയോ? ഒരു റാൻഡം ഐഡിയ നേടൂ.|अटक गए? एक रैंडम कंटेंट आइडिया पाएं।
+tap_spark|Tap the button for an idea.|யோசனைக்கு பொத்தானை அழுத்தவும்.|ആശയത്തിന് ബട്ടൺ അമർത്തുക.|आइडिया के लिए बटन दबाएं।
+surprise_me|Surprise me|ஆச்சரியப்படுத்து|അത്ഭുതപ്പെടുത്തൂ|चौंकाइए
+hashtag_sets|Hashtag sets|ஹேஷ்டேக் தொகுப்புகள்|ഹാഷ്ടാഗ് സെറ്റുകൾ|हैशटैग सेट
+copy|Copy|நகலெடு|പകർത്തുക|कॉपी
+copied|Copied|நகலெடுக்கப்பட்டது|പകർത്തി|कॉपी हो गया
+no_hashtag_sets|Save your favourite hashtag groups and copy them in one tap.|பிடித்த ஹேஷ்டேக் குழுக்களைச் சேமித்து ஒரே தட்டலில் நகலெடுக்கவும்.|ഇഷ്ട ഹാഷ്ടാഗ് ഗ്രൂപ്പുകൾ സേവ് ചെയ്ത് ഒറ്റ ടാപ്പിൽ പകർത്തൂ.|पसंदीदा हैशटैग समूह सहेजें और एक टैप में कॉपी करें।
+new_hashtag_set|New hashtag set|புதிய ஹேஷ்டேக் தொகுப்பு|പുതിയ ഹാഷ്ടാഗ് സെറ്റ്|नया हैशटैग सेट
+name|Name|பெயர்|പേര്|नाम
+hashtags|Hashtags|ஹேஷ்டேக்குகள்|ഹാഷ്ടാഗുകൾ|हैशटैग
+post_checklist|Before you post|பதிவிடும் முன்|പോസ്റ്റ് ചെയ്യും മുമ്പ്|पोस्ट करने से पहले
+ck_hook|Strong hook in the first 3 seconds|முதல் 3 வினாடியில் வலுவான ஹூக்|ആദ്യ 3 സെക്കൻഡിൽ ശക്തമായ ഹുക്ക്|पहले 3 सेकंड में दमदार हुक
+ck_captions|Captions / subtitles added|கேப்ஷன்கள் சேர்க்கப்பட்டன|ക്യാപ്ഷനുകൾ ചേർത്തു|कैप्शन जोड़े
+ck_thumb|Thumbnail or cover ready|தம்ப்நெயில் தயார்|തംബ്നെയിൽ തയ്യാർ|थंबनेल तैयार
+ck_title|Title with the main keyword|முக்கிய சொல்லுடன் தலைப்பு|പ്രധാന കീവേഡോടെ ടൈറ്റിൽ|मुख्य कीवर्ड के साथ टाइटल
+ck_tags|Hashtags / tags added|ஹேஷ்டேக்குகள் சேர்க்கப்பட்டன|ഹാഷ്ടാഗുകൾ ചേർത്തു|हैशटैग जोड़े
+ck_cta|Clear call to action (follow / subscribe)|தெளிவான அழைப்பு (follow / subscribe)|വ്യക്തമായ കോൾ ടു ആക്ഷൻ|साफ कॉल टू एक्शन (फॉलो / सब्सक्राइब)
+ck_time|Posted at your best time|சிறந்த நேரத்தில் பதிவு|മികച്ച സമയത്ത് പോസ്റ്റ്|सबसे अच्छे समय पर पोस्ट
+ck_reply|Reply to comments in the first hour|முதல் மணிநேரத்தில் கருத்துகளுக்கு பதில்|ആദ്യ മണിക്കൂറിൽ കമന്റുകൾക്ക് മറുപടി|पहले घंटे में कमेंट्स का जवाब
+hub_help|Everything in one place: tap any card to open that dashboard.|எல்லாம் ஒரே இடத்தில்: எந்த அட்டையையும் தட்டி திறக்கவும்.|എല്ലാം ഒരിടത്ത്: ഏത് കാർഡും തൊട്ട് തുറക്കൂ.|सब कुछ एक जगह: किसी भी कार्ड को खोलने के लिए टैप करें।
+habits_today|Habits done today|இன்று முடித்த பழக்கங்கள்|ഇന്ന് പൂർത്തിയാക്കിയ ശീലങ്ങൾ|आज पूरी आदतें
+this_week|This week|இந்த வாரம்|ഈ ആഴ്ച|इस सप्ताह
+shortcuts|Shortcuts|குறுக்குவழிகள்|ഷോർട്ട്കട്ടുകൾ|शॉर्टकट
+studio_tile_sub|Followers, analytics, videos and ideas|ஃபாலோயர்கள், பகுப்பாய்வு, வீடியோ, யோசனைகள்|ഫോളോവേഴ്സ്, അനലിറ്റിക്സ്, വീഡിയോ, ആശയങ്ങൾ|फॉलोअर्स, एनालिटिक्स, वीडियो और आइडिया
+analytics|Analytics|பகுப்பாய்வு|അനലിറ്റിക്സ്|एनालिटिक्स
+dashboard|Dashboard|டாஷ்போர்டு|ഡാഷ്ബോർഡ്|डैशबोर्ड
+audience|Audience|பார்வையாளர்|പ്രേക്ഷകർ|ऑडियंस
+toolkit|Toolkit|கருவிப்பெட்டி|ടൂൾകിറ്റ്|टूलकिट
+pf_instagram|Instagram|இன்ஸ்டாகிராம்|ഇൻസ്റ്റാഗ്രാം|इंस्टाग्राम
+store_audience|Audience stats|பார்வையாளர் புள்ளிவிவரம்|പ്രേക്ഷക കണക്കുകൾ|ऑडियंस आंकड़े
+views|Views|பார்வைகள்|കാഴ്ചകൾ|व्यूज़
+likes|Likes|லைக்குகள்|ലൈക്കുകൾ|लाइक्स
+top_videos|Top videos by views|அதிக பார்வை வீடியோக்கள்|കൂടുതൽ കാഴ്ചയുള്ള വീഡിയോകൾ|सबसे ज़्यादा व्यूज़ वाले वीडियो
+insights|Insights|இன்சைட்ஸ்|ഇൻസൈറ്റ്സ്|इनसाइट्स
+life_score|Life score|வாழ்க்கை மதிப்பெண்|ലൈഫ് സ്കോർ|लाइफ स्कोर
+ls_sub|Today and this week|இன்று மற்றும் இந்த வாரம்|ഇന്നും ഈ ആഴ്ചയും|आज और इस सप्ताह
+hab_30|30-day completion|30 நாள் நிறைவு|30 ദിവസത്തെ പൂർത്തീകരണം|30 दिन की पूर्णता
+hab_heat|Consistency map|தொடர்ச்சி வரைபடம்|സ്ഥിരത മാപ്പ്|निरंतरता मैप
+wk_pattern|Best days of the week|வாரத்தின் சிறந்த நாட்கள்|ആഴ്ചയിലെ മികച്ച ദിവസങ്ങൾ|सप्ताह के सबसे अच्छे दिन
+hab_rank|Habit ranking|பழக்க தரவரிசை|ശീല റാങ്കിംഗ്|आदत रैंकिंग
+pur_saved|Saved by waiting|காத்திருந்து சேமித்தது|കാത്തിരുന്ന് ലാഭിച്ചത്|इंतज़ार से बचाया
+skip_rate|Skipped rate|தவிர்த்த விகிதம்|ഒഴിവാക്കിയ നിരക്ക്|छोड़ने की दर
+pur_status|Wishlist status|விருப்பப்பட்டியல் நிலை|വിഷ്‌ലിസ്റ്റ് നില|विशलिस्ट स्थिति
+pur_nec|By necessity|தேவையின் படி|ആവശ്യകത അനുസരിച്ച്|ज़रूरत के अनुसार
+pur_month|Spent vs saved by month|மாதாந்திர செலவு vs சேமிப்பு|മാസാനുസരണം ചെലവ് vs ലാഭം|मासिक खर्च बनाम बचत
+pur_cat|Purchases by category|வகை வாரியாக வாங்கியவை|വിഭാഗം അനുസരിച്ച് വാങ്ങിയവ|श्रेणी के अनुसार खरीद
+spent|Spent|செலவு|ചെലവ്|खर्च
+items|items|பொருட்கள்|ഇനങ്ങൾ|आइटम
+n_items|{n} items|{n} பொருட்கள்|{n} ഇനങ്ങൾ|{n} आइटम
+med_kind|Type|வகை|തരം|प्रकार
+mtype_tablet|Tablet|மாத்திரை|ഗുളിക|गोली
+mtype_capsule|Capsule|காப்ஸ்யூல்|ക്യാപ്സൂൾ|कैप्सूल
+mtype_syrup|Syrup|சிரப்|സിറപ്പ്|सिरप
+mtype_injection|Injection|ஊசி|ഇൻജക്ഷൻ|इंजेक्शन
+mtype_drops|Drops|சொட்டு|തുള്ളികൾ|ड्रॉप्स
+mtype_other|Other|மற்றவை|മറ്റുള്ളവ|अन्य
+dosage|Dosage|அளவு|ഡോസേജ്|खुराक
+dosage_ph|e.g. 500 mg|எ.கா. 500 mg|ഉദാ. 500 mg|जैसे 500 mg
+food_rel|Food timing|உணவு நேரம்|ഭക്ഷണ സമയം|भोजन का समय
+food_any|Any time|எப்போதும்|ഏത് സമയവും|कभी भी
+food_before|Before food|உணவுக்கு முன்|ഭക്ഷണത്തിന് മുമ്പ്|खाने से पहले
+food_after|After food|உணவுக்கு பின்|ഭക്ഷണത്തിന് ശേഷം|खाने के बाद
+food_with|With food|உணவுடன்|ഭക്ഷണത്തോടൊപ്പം|खाने के साथ
+med_color|Colour tag|நிறக் குறி|നിറം|रंग टैग
+med_stock|Pills in stock|கையிருப்பு|സ്റ്റോക്ക്|स्टॉक में
+stock_hint|Optional. Used for refill alerts.|விருப்பம். மீண்டும் வாங்க நினைவூட்டும்.|ഓപ്ഷണൽ. റീഫിൽ അലേർട്ടിന്.|वैकल्पिक। रीफिल अलर्ट के लिए।
+refill_soon|Refill soon|விரைவில் வாங்கவும்|ഉടൻ വാങ്ങുക|जल्द रीफिल करें
+refill_alerts|Refill alerts|ரீஃபில் எச்சரிக்கை|റീഫിൽ അലേർട്ട്|रीफिल अलर्ट
+n_left|{n} left|{n} மீதம்|{n} ബാക്കി|{n} बाकी
+pt_morning|Morning|காலை|രാവിലെ|सुबह
+pt_afternoon|Afternoon|மதியம்|ഉച്ച|दोपहर
+pt_evening|Evening|மாலை|വൈകുന്നേരം|शाम
+pt_night|Night|இரவு|രാത്രി|रात
+next_dose|Next dose|அடுத்த டோஸ்|അടുത്ത ഡോസ്|अगली खुराक
+in_time|in {x}|{x} இல்|{x} കഴിഞ്ഞ്|{x} में
+all_done|All doses done|அனைத்தும் முடிந்தது|എല്ലാം കഴിഞ്ഞു|सब पूरा
+nice_work|Nice work today|இன்று சிறப்பு|ഇന്ന് നന്നായി|आज बढ़िया रहा
+week_adh|7-day adherence|7 நாள் பின்பற்றல்|7 ദിവസത്തെ പാലനം|7 दिन का पालन
+perfect_days|Perfect days|சரியான நாட்கள்|പെർഫെക്റ്റ് ദിവസങ്ങൾ|परफेक्ट दिन
+by_period|Doses by time of day|நேரம் வாரியாக டோஸ்|സമയം അനുസരിച്ച് ഡോസ്|समय के अनुसार खुराक
+exp_all|Complete backup|முழு காப்புப்பிரதி|പൂർണ്ണ ബാക്കപ്പ്|पूर्ण बैकअप
+exp_finance|Financial backup|நிதி காப்புப்பிரதி|ധനകാര്യ ബാക്കപ്പ്|वित्त बैकअप
+exp_health|Health & medicine backup|ஆரோக்கியம் & மருந்து காப்பு|ആരോഗ്യം & മരുന്ന് ബാക്കപ്പ്|स्वास्थ्य और दवा बैकअप
+exp_fitness|Fitness & habits backup|உடற்பயிற்சி & பழக்க காப்பு|ഫിറ്റ്നസ് & ശീല ബാക്കപ്പ്|फिटनेस और आदत बैकअप
+exp_creator|Creator Studio backup|கிரியேட்டர் ஸ்டூடியோ காப்பு|ക്രിയേറ്റർ സ്റ്റുഡിയോ ബാക്കപ്പ്|क्रिएटर स्टूडियो बैकअप
+exp_notes|Notes & purchases backup|குறிப்புகள் & வாங்கல் காப்பு|കുറിപ്പുകൾ & വാങ്ങൽ ബാക്കപ്പ്|नोट्स और खरीद बैकअप
+exp_settings|Settings & themes backup|அமைப்புகள் & தீம் காப்பு|ക്രമീകരണങ്ങൾ & തീം ബാക്കപ്പ്|सेटिंग्स और थीम बैकअप
+exp_settings_s|Themes, colours, layouts, language|தீம், நிறம், லேஅவுட், மொழி|തീം, നിറം, ലേഔട്ട്, ഭാഷ|थीम, रंग, लेआउट, भाषा
+export_manual|Backup ready|காப்புப்பிரதி தயார்|ബാക്കപ്പ് തയ്യാർ|बैकअप तैयार
+copy_backup|Copy backup text|காப்பு உரையை நகலெடு|ബാക്കപ്പ് ടെക്സ്റ്റ് പകർത്തുക|बैकअप टेक्स्ट कॉपी करें
+paste_json|Paste backup text|காப்பு உரையை ஒட்டு|ബാക്കപ്പ് ടെക്സ്റ്റ് ഒട്ടിക്കുക|बैकअप टेक्स्ट पेस्ट करें
+paste_help|Paste the contents of a backup .json file here.|காப்பு .json கோப்பின் உள்ளடக்கத்தை இங்கே ஒட்டவும்.|ബാക്കപ്പ് .json ഫയലിലെ ഉള്ളടക്കം ഇവിടെ ഒട്ടിക്കുക.|बैकअप .json फ़ाइल की सामग्री यहाँ पेस्ट करें।
+pasted|Pasted text|ஒட்டிய உரை|ഒട്ടിച്ച ടെക്സ്റ്റ്|पेस्ट किया टेक्स्ट
+restore_deleted|Also restore {n} records I deleted earlier|முன்பு நீக்கிய {n} பதிவுகளையும் மீட்டெடு|മുമ്പ് ഇല്ലാതാക്കിയ {n} രേഖകളും തിരികെ കൊണ്ടുവരിക|पहले हटाए {n} रिकॉर्ड भी वापस लाएँ
+import_settings_safe|Also merge themes and settings (keeps yours, adds new)|தீம்/அமைப்புகளையும் இணை (உங்களுடையவை இருக்கும்)|തീമും ക്രമീകരണങ്ങളും ലയിപ്പിക്കുക (നിങ്ങളുടേത് നിലനിൽക്കും)|थीम और सेटिंग्स भी मर्ज करें (आपके रहेंगे)
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -1164,6 +1452,7 @@ icon_light|Light|மெல்லிய|നേർത്തത്|हल्का
 icon_regular|Regular|சாதாரண|സാധാരണ|सामान्य
 icon_bold|Bold|தடித்த|കട്ടിയുള്ളത്|मोटा
 icon_help|Category, habit and jar icons can be changed where you edit them.|வகை, பழக்கம், ஜாடி ஐகான்களை அவற்றைத் திருத்தும் இடத்தில் மாற்றலாம்.|വിഭാഗം, ശീലം, ജാർ ഐക്കണുകൾ എഡിറ്റ് ചെയ്യുന്നിടത്ത് മാറ്റാം.|श्रेणी, आदत और जार के आइकन संपादन में बदलें।
+theme_begin|Begin Cyan|பிகின் சியான்|ബിഗിൻ സിയാൻ|बिगिन सियान
 theme_indigo|Indigo|இண்டிகோ|ഇൻഡിഗോ|इंडिगो
 theme_graphite|Graphite|கிராஃபைட்|ഗ്രാഫൈറ്റ്|ग्रेफ़ाइट
 autosave_title|Saved automatically on this device|இந்த சாதனத்தில் தானாகச் சேமிக்கப்படுகிறது|ഈ ഉപകരണത്തിൽ സ്വയം സേവ് ചെയ്യുന്നു|इस डिवाइस पर अपने आप सहेजा जाता है
@@ -1361,6 +1650,32 @@ const TR = Object.fromEntries(RAW.trim().split('\n').map(l => { const p = l.spli
    tooltip, SVG charts. No external libraries.
    ============================================================ */
 const IC = {
+  dots: '<circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>',
+  youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/>',
+  users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .8 3 2.7 3 6"/>',
+  hash: '<path d="M5 9h15M4 15h15M10 4L8 20M16 4l-2 16"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  piggy: '<path d="M5 11a7 6 0 0 1 12-3l3-1v4l-1.5 1v3l-2 1v2h-3v-2h-4v2H6v-3C4 15 3 13 5 11z"/><circle cx="15" cy="10" r=".6"/>',
+  card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+  bed: '<path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="1.5"/>',
+  run: '<circle cx="14" cy="5" r="2"/><path d="M8 21l3-6-3-3 3-4 4 3 3 1M11 15l3 2v4"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+  activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  trendup: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  trenddown: '<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4"/>',
+  flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  heartpulse: '<path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.6l8.8-8.6a5.2 5.2 0 0 0 0-7.4z"/><path d="M4 12h4l2-3 3 6 2-3h5"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
   minus: '<path d="M5 12h14"/>',
   calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
@@ -2042,6 +2357,131 @@ function timerTab() {
   ${sw && TM.laps.length ? h`<div class="list compact" style="margin-top:12px">${TM.laps.map((l, i) => h`<div class="row-item static"><span class="rmain"><small>${t('tm_lap')} ${TM.laps.length - i}</small></span><b>${tmFmt(l, true)}</b></div>`)}</div>` : ''}</section>`;
 }
 
+/* 08-charts.js */
+/* ================= EXTRA CHART COMPONENTS (easy-to-read) ================= */
+const CHART_COL = { ok: 'var(--ok)', bad: 'var(--bad)', warn: 'var(--warn)', acc: 'var(--accent)', mute: 'var(--border)', info: 'var(--info)' };
+
+/* donut with centre label and a legend that shows counts */
+function donut(parts, centre, sub) {
+  const total = parts.reduce((s, p) => s + p.v, 0), R = 52, C = 2 * Math.PI * R; let off = 0, g = '';
+  if (!total) g = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="16"/>`;
+  parts.filter(p => p.v > 0).forEach(p => { const len = p.v / total * C; g += `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${p.color}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-tip="${esc(p.label + ': ' + p.v)}"/>`; off += len; });
+  return h`<div class="donut"><div class="donut-c"><svg viewBox="0 0 140 140" role="img" aria-label="${esc(centre || '')}"><g transform="rotate(-90 70 70)">${raw(g)}</g></svg><div class="donut-t"><b>${centre}</b>${sub ? h`<small>${sub}</small>` : ''}</div></div>
+  <ul class="donut-l">${parts.map(p => h`<li><i style="background:${p.color}"></i><span>${p.label}</span><b>${p.v}</b></li>`)}</ul></div>`;
+}
+
+/* stacked bars with value labels on top of each bar */
+function stackChart({ labels, series, height = 220 }) {
+  const W = 680, H = height, pl = 34, pr = 8, pt = 22, pb = 28, n = labels.length;
+  const totals = labels.map((_, i) => series.reduce((s, x) => s + (x.vals[i] || 0), 0)), hi = Math.max(1, ...totals);
+  const Y = v => pt + (H - pt - pb) * (1 - v / hi), gw = (W - pl - pr) / n, bw = Math.min(30, gw * .66);
+  let g = '';
+  for (let i = 0; i <= 3; i++) { const v = Math.round(hi * i / 3), y = Y(v); g += `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" class="grid"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end" class="axt">${v}</text>`; }
+  const step = Math.ceil(n / 10);
+  labels.forEach((l, i) => {
+    const cx = pl + gw * i + gw / 2; let base = 0;
+    if (i % step === 0) g += `<text x="${cx}" y="${H - 8}" text-anchor="middle" class="axt">${esc(l)}</text>`;
+    series.forEach((s, k) => { const v = s.vals[i] || 0; if (!v) return; const y1 = Y(base + v), y0 = Y(base); g += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y0 - y1).toFixed(1)}" rx="${k === series.length - 1 ? 4 : 1}" fill="${s.color}" data-tip="${esc(s.name + ' · ' + l + ': ' + v)}"/>`; base += v; });
+    if (totals[i] && n <= 16) g += `<text x="${cx}" y="${Y(totals[i]) - 5}" text-anchor="middle" class="axt val">${totals[i]}</text>`;
+  });
+  return raw(`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="chart">${g}</svg>`);
+}
+
+/* calendar-style intensity strip (weeks as columns, Mon→Sun rows) */
+function heatmap(days, pctOf, weeks = 12) {
+  const end = todayStr(), start = addDays(weekStart(end), -7 * (weeks - 1)), cols = [];
+  for (let w = 0; w < weeks; w++) {
+    const col = []; for (let k = 0; k < 7; k++) {
+      const d = addDays(start, w * 7 + k), p = d > end ? null : pctOf(d);
+      const bg = p == null ? 'transparent' : p < 0 ? 'var(--surface2)' : `color-mix(in srgb,var(--accent) ${Math.round(18 + p * 82)}%,var(--surface2))`;
+      col.push(`<i class="hm ${d === end ? 'now' : ''}" style="background:${bg}" data-tip="${esc(fmtDate(d) + (p == null || p < 0 ? '' : ': ' + Math.round(p * 100) + '%'))}"></i>`);
+    } cols.push(`<div class="hm-c">${col.join('')}</div>`);
+  }
+  return h`<div class="hm-wrap"><div class="hm-days">${[1, 2, 3, 4, 5, 6, 0].map(d => h`<span>${dowShort(d)}</span>`)}</div><div class="hm-grid">${raw(cols.join(''))}</div></div><div class="hm-leg"><span>${t('less')}</span>${[.1, .35, .6, .85, 1].map(p => raw(`<i class="hm" style="background:color-mix(in srgb,var(--accent) ${Math.round(18 + p * 82)}%,var(--surface2))"></i>`))}<span>${t('more')}</span></div>`;
+}
+const pctColor = p => p >= 80 ? CHART_COL.ok : p >= 50 ? CHART_COL.warn : CHART_COL.bad;
+const chartEmpty = () => h`<p class="muted small chart-empty">${ic('chart', 16)} ${t('no_data_chart')}</p>`;
+
+/* 09-insights.js */
+/* ================= INSIGHT GRAPHS: finance, home, fitness ================= */
+const WD_LONG = [1, 2, 3, 4, 5, 6, 0];
+
+/* ---- Finance extras (appended to the overview) ---- */
+function finInsights(exps, cats, inc, exp, months, mI, mE) {
+  if (!exps.length && !inc) return '';
+  const top = cats.slice(0, 5), rest = cats.slice(5).reduce((s, c) => s + c.value, 0);
+  const parts = [...top.map(c => ({ label: c.label, v: c.value, color: c.color })), ...(rest > 0 ? [{ label: t('other'), v: round2(rest), color: CHART_COL.mute }] : [])];
+  const dn = parts.length ? h`<div class="donut"><div class="donut-c"><svg viewBox="0 0 140 140" role="img" aria-label="${t('spend_donut')}"><g transform="rotate(-90 70 70)">${raw((() => { const tot = parts.reduce((s, p) => s + p.v, 0), R = 52, C = 2 * Math.PI * R; let off = 0, g = ''; parts.forEach(p => { const len = p.v / tot * C; g += `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${p.color}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-tip="${esc(p.label + ': ' + money(p.v))}"/>`; off += len; }); return g; })())}</g></svg><div class="donut-t"><b>${money(exp)}</b><small>${t('expenses')}</small></div></div>
+    <ul class="donut-l">${parts.map(p => h`<li><i style="background:${p.color}"></i><span>${p.label}</span><b>${exp ? Math.round(p.v / exp * 100) : 0}%</b></li>`)}</ul></div>` : chartEmpty();
+  const net = months.map((_, i) => round2(mI[i] - mE[i]));
+  const rate = inc ? Math.round((inc - exp) / inc * 100) : null;
+  const wd = [0, 0, 0, 0, 0, 0, 0], wn = [0, 0, 0, 0, 0, 0, 0];
+  exps.forEach(e => { wd[dow(e.date)] += e.amount; });
+  const pay = {}; exps.forEach(e => pay[e.payment || 'other'] = (pay[e.payment || 'other'] || 0) + e.amount);
+  const pays = Object.entries(pay).map(([k, v]) => ({ label: payName(k), value: round2(v), color: colorFor(k) })).sort(byDesc(x => x.value));
+  const jars = DB.all('jars').map(j => ({ label: (j.icon || '') + ' ' + j.name, v: round2(jarBalance(j)), color: colorFor(j.id) })).filter(j => j.v > 0);
+  return h`<div class="grid two">
+    <section class="card"><div class="ch"><h3>${ic('target', 18)} ${t('spend_donut')}</h3></div>${dn}</section>
+    <section class="card"><div class="ch"><h3>${ic('piggy', 18)} ${t('savings_rate')}</h3></div>${rate == null ? chartEmpty() : h`<div class="gauge"><b class="${rate >= 20 ? 'ok' : rate >= 0 ? 'warn' : 'bad'}">${rate}%</b><span class="muted">${t('savings_rate_hint')}</span></div>${prog(clamp(rate, 0, 100))}<div class="mini-stats two"><span><b>${money(inc)}</b>${t('income')}</span><span class="${exp > inc ? 'bad' : ''}"><b>${money(exp)}</b>${t('expenses')}</span></div>`}</section>
+    <section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${t('net_trend')}</h3></div>${lineChart({ labels: months.map(m => fmtDate(m, { month: 'short' })), series: [{ name: t('net_balance'), color: 'var(--accent)', vals: net, area: true }], fmt: v => niceNum(v), tipFmt: money })}</section>
+    <section class="card"><div class="ch"><h3>${ic('clock', 18)} ${t('weekday_spend')}</h3></div>${exp ? barChart({ labels: WD_LONG.map(dowShort), series: [{ name: t('expenses'), color: 'var(--bad)', vals: WD_LONG.map(d => round2(wd[d])) }], tipFmt: money }) : chartEmpty()}</section>
+    ${pays.length > 1 ? h`<section class="card"><div class="ch"><h3>${ic('card', 18)} ${t('pay_methods')}</h3></div>${hbars(pays)}</section>` : ''}
+    ${jars.length ? h`<section class="card"><div class="ch"><h3>${ic('piggy', 18)} ${t('jar_split')}</h3></div>${donut(jars, money(totalSavings()), t('total_savings'))}</section>` : ''}</div>`;
+}
+
+/* ---- Home: this-week-at-a-glance ---- */
+function homeTrends() {
+  const td = todayStr(), days = eachDay(addDays(td, -6), td), lab = days.map(d => dowShort(dow(d)));
+  const spend = days.map(d => sum(expensesIn(d, d), 'amount')), hs = activeHabits();
+  const hp = days.map(d => { const sc = hs.filter(x => isScheduled(x, d) && d >= x.startDate); if (!sc.length) return 0; return Math.round(sc.filter(x => dayStatus(x, 'habitLogs', d) === 'done').length / sc.length * 100); });
+  const mins = days.map(d => DB.all('workouts').filter(w => w.date === d && w.status === 'completed').reduce((s, w) => s + (w.duration || 0), 0));
+  const water = days.map(d => (S.water || {})[d] || 0);
+  const card = (icon, title, body, sub) => h`<section class="card"><div class="ch"><h3>${ic(icon, 18)} ${title}</h3>${sub ? h`<span class="badge acc">${sub}</span>` : ''}</div>${body}</section>`;
+  const any = a => a.some(v => v > 0);
+  return h`<section class="span trends"><div class="ch"><h3>${ic('activity', 18)} ${t('home_trends')}</h3></div><div class="grid two">
+   ${card('wallet', t('spend7'), any(spend) ? barChart({ labels: lab, series: [{ name: t('expenses'), color: 'var(--bad)', vals: spend }], height: 170, tipFmt: money }) : chartEmpty(), money(sum(spend, x => x)))}
+   ${card('habits', t('habits7'), any(hp) ? barChart({ labels: lab, series: [{ name: t('completion'), color: 'var(--ok)', vals: hp }], height: 170, fmt: v => Math.round(v) + '%', tipFmt: v => v + '%' }) : chartEmpty(), any(hp) ? Math.round(hp.reduce((a, b) => a + b, 0) / 7) + '%' : '')}
+   ${card('fitness', t('workouts7'), any(mins) ? barChart({ labels: lab, series: [{ name: t('minutes'), color: 'var(--accent)', vals: mins }], height: 170 }) : chartEmpty(), mins.reduce((a, b) => a + b, 0) + ' ' + t('min'))}
+   ${card('drop', t('water7'), any(water) ? barChart({ labels: lab, series: [{ name: t('water'), color: 'var(--info)', vals: water }], height: 170 }) : chartEmpty(), water.reduce((a, b) => a + b, 0))}
+  </div></section>`;
+}
+
+/* ---- Fitness extras ---- */
+function weightExtra() {
+  const ws = weightsAsc(); if (ws.length < 2) return '';
+  const td = todayStr(), wks = Array.from({ length: 8 }, (_, i) => weekStart(addDays(td, -7 * (7 - i))));
+  const avg = wks.map(a => { const r = ws.filter(w => w.date >= a && w.date <= addDays(a, 6)); return r.length ? round2(r.reduce((s, w) => s + w.kg, 0) / r.length) : null; });
+  const chg = avg.map((v, i) => { if (v == null) return 0; const p = avg.slice(0, i).reverse().find(x => x != null); return p == null ? 0 : round2(v - p); });
+  const lab = wks.map(a => fmtDate(a, { day: 'numeric', month: 'short' }));
+  const lo = Math.min(...ws.map(w => w.kg)), hi = Math.max(...ws.map(w => w.kg));
+  return h`<div class="grid two"><section class="card"><div class="ch"><h3>${ic('scale', 18)} ${t('wk_avg')}</h3><span class="muted small">${lo} – ${hi} kg</span></div>${lineChart({ labels: lab, series: [{ name: t('weight'), color: 'var(--accent)', vals: avg, area: true }], tipFmt: v => v + ' kg' })}</section>
+  <section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${t('wk_change')}</h3></div>${barChart({ labels: lab, series: [{ name: 'kg', color: 'var(--warn)', vals: chg.map(Math.abs) }], tipFmt: v => v + ' kg' })}<p class="muted small">${t('wk_change_hint')}</p></section></div>`;
+}
+function workoutExtra() {
+  const done = DB.all('workouts').filter(w => w.status === 'completed'); if (!done.length) return '';
+  const wd = [0, 0, 0, 0, 0, 0, 0]; done.forEach(w => wd[dow(w.date)]++);
+  const byCat = {}; done.forEach(w => byCat[w.category] = (byCat[w.category] || 0) + 1);
+  const parts = Object.entries(byCat).map(([k, v]) => ({ label: t('wc_' + k), v, color: colorFor(k) })).sort(byDesc(x => x.v));
+  return h`<div class="grid two"><section class="card"><div class="ch"><h3>${ic('clock', 18)} ${t('wo_weekday')}</h3></div>${barChart({ labels: WD_LONG.map(dowShort), series: [{ name: t('workouts'), color: 'var(--accent)', vals: WD_LONG.map(d => wd[d]) }] })}</section>
+  <section class="card"><div class="ch"><h3>${ic('trophy', 18)} ${t('wo_cat')}</h3></div>${donut(parts, done.length, t('workouts'))}</section></div>`;
+}
+
+/* ---- Settings: preference handlers ---- */
+const START_PAGES = ['home', 'finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes'];
+CHG.setStart = async v => { await saveS({ startPage: v }); toast(t('saved')); };
+CHG.setT24 = async v => { await saveS({ time24: v }); refresh(); };
+CHG.setHabitAt = async v => { if (/^\d\d:\d\d$/.test(v)) await saveS({ habitAt: v }); toast(t('saved')); };
+CHG.setCurPick = async v => { if (v) { await saveS({ currency: v }); refresh(); } };
+CHG.setWaterGoal2 = async v => { await saveS({ waterGoal: clamp(Math.round(+v) || 8, 1, 30) }); toast(t('saved')); };
+function setPrefsMore() {
+  return h`<section class="card"><div class="ch"><h3>${ic('settings', 18)} ${t('more_options')}</h3></div><div class="fgrid">
+   <label class="field"><span class="lbl">${t('start_page')}</span><select data-change="setStart">${START_PAGES.map(k => h`<option value="${k}" ${(S.startPage || 'home') === k ? 'selected' : ''}>${t('nav_' + k)}</option>`)}</select></label>
+   <label class="field"><span class="lbl">${t('habit_remind_at')}</span><input class="inp" type="time" value="${S.habitAt || '20:00'}" data-change="setHabitAt"></label>
+   <label class="field"><span class="lbl">${t('currency_pick')}</span><select data-change="setCurPick"><option value="">—</option>${['₹', '$', '€', '£', '¥', 'AED ', 'SAR ', 'RM'].map(c => h`<option value="${c}" ${S.currency === c ? 'selected' : ''}>${c.trim()}</option>`)}</select></label>
+   <label class="field"><span class="lbl">${t('water_goal')}</span><input class="inp" type="number" min="1" max="30" value="${S.waterGoal || 8}" data-change="setWaterGoal2"></label></div>
+   ${switchRow(t('time24'), !!S.time24, 'setT24')}</section>`;
+}
+
 /* 10-finance.js */
 /* ================= FINANCE ================= */
 const FS = { tab: 'overview', period: 'month', ref: todayStr(), q: '', cat: '', pay: '', sort: 'new', jarHist: 'day' };
@@ -2174,7 +2614,7 @@ function finOverview() {
     <section class="card"><div class="ch"><h3>${t('income_vs_expenses')}</h3>${legend(ser)}</div>${barChart({ labels, series: ser })}</section>
     <section class="card"><div class="ch"><h3>${t('spend_by_category')}</h3></div>${cats.length ? h`${top ? h`<p class="insight">${ic('sparkle', 16)} ${t('most_spent', { c: cats[0].label, p: cats[0].pct })}</p>` : ''}${hbars(cats.slice(0, 8))}` : h`<p class="muted">${t('no_expenses_period')}</p>`}</section>
     <section class="card wide"><div class="ch"><h3>${t('spending_trend')}</h3>${legend([{ name: t('expenses'), color: 'var(--bad)' }, { name: t('income'), color: 'var(--ok)' }])}</div>${lineChart({ labels: months.map(m => fmtDate(m, { month: 'short' })), series: [{ name: t('expenses'), color: 'var(--bad)', vals: mE, area: true }, { name: t('income'), color: 'var(--ok)', vals: mI }], tipFmt: money })}${tr != null ? h`<p class="muted small">${t('trend_vs_last', { p: (tr > 0 ? '+' : '') + tr })}</p>` : ''}${top ? h`<p class="muted small">${t('biggest_expense', { a: money(top.amount), p: top.purpose || catName(DB.get('categories', top.categoryId)) })}</p>` : ''}</section>
-  </div>`}`;
+  </div>${finInsights(exps, cats, inc, exp, months, mI, mE)}`}`;
 }
 function expRow(e) {
   const c = DB.get('categories', e.categoryId);
@@ -2247,7 +2687,7 @@ ACT.jarHist = d => { FS.jarHist = d.v; refresh(); };
 
 /* 11-health.js */
 /* ================= HEALTH: medicines + personal care ================= */
-const HS = { tab: 'meds', med: null, month: monthStart(todayStr()), day: todayStr(), care: null, careCat: 'all', cMonth: monthStart(todayStr()), cDay: todayStr() };
+const HS = { tab: 'overview', med: null, month: monthStart(todayStr()), day: todayStr(), care: null, careCat: 'all', cMonth: monthStart(todayStr()), cDay: todayStr() };
 const CARE_CATS = ['hair', 'skin', 'dental', 'other'];
 const stBadge = s => s === 'taken' ? badge('ok', '✓ ' + t('st_taken')) : s === 'missed' ? badge('bad', t('st_missed')) : s === 'due' ? badge('warn', t('st_due')) : badge('mute', t('st_upcoming'));
 
@@ -2255,10 +2695,15 @@ const stBadge = s => s === 'taken' ? badge('ok', '✓ ' + t('st_taken')) : s ===
 function openMedicine(rec) {
   const r = rec || {};
   openForm({
-    title: rec ? t('edit_medicine') : t('add_medicine'), wide: true, values: { startDate: todayStr(), remind: true, times: ['08:00'], ...r, endDate: r.endDate || (r.startDate && r.durationDays ? medEnd(r) : '') },
+    title: rec ? t('edit_medicine') : t('add_medicine'), wide: true, values: { startDate: todayStr(), remind: true, times: ['08:00'], kind: 'tablet', food: 'any', ...r, endDate: r.endDate || (r.startDate && r.durationDays ? medEnd(r) : '') },
     intro: t('med_disclaimer_short'),
     fields: [
       { name: 'name', label: t('medicine_name'), type: 'text', required: true, full: true },
+      { name: 'kind', label: t('med_kind'), type: 'select', options: MED_KINDS.map(k => [k, t('mtype_' + k)]) },
+      { name: 'dosage', label: t('dosage'), type: 'text', ph: t('dosage_ph') },
+      { name: 'food', label: t('food_rel'), type: 'select', options: ['any', 'before', 'after', 'with'].map(k => [k, t('food_' + k)]) },
+      { name: 'color', label: t('med_color'), type: 'select', options: [['', '—'], ['blue', '🔵'], ['cyan', '🩵'], ['green', '🟢'], ['amber', '🟡'], ['orange', '🟠'], ['red', '🔴'], ['pink', '🩷'], ['purple', '🟣']] },
+      { name: 'stock', label: t('med_stock'), type: 'number', min: 0, step: '1', hint: t('stock_hint') },
       { name: 'startDate', label: t('start_date'), type: 'date', required: true },
       { name: 'endDate', label: t('end_date'), type: 'date' },
       { name: 'durationDays', label: t('duration_days'), type: 'number', min: 1, max: 3650, step: '1', hint: t('duration_hint') },
@@ -2345,7 +2790,7 @@ function medDetail(m) {
       <section class="card"><div class="ch"><h3>${fmtDate(HS.day, { weekday: 'long', day: 'numeric', month: 'long' })}</h3></div>${slots.length ? h`<div class="list">${slots.map(x => slotRow({ ...x, med: m, d: HS.day }))}</div>` : h`<p class="muted">${t('no_doses_day')}</p>`}</section></div>
     <section class="card"><div class="ch"><h3>${t('treatment_history')}</h3></div>${days.length ? h`<div class="list compact">${days.map(d => { const sl = medDaySlots(m, d), tk = sl.filter(x => x.state === 'taken').length; const st = tk === sl.length ? 'taken' : sl.some(x => x.state === 'missed') ? 'missed' : 'upcoming'; return h`<div class="row-item static"><span class="rmain"><b>${fmtDate(d, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</b></span><span class="muted small">${tk}/${sl.length}</span>${stBadge(st)}</div>`; })}</div>` : h`<p class="muted">${t('not_started')}</p>`}</section>`;
 }
-function medsTab() {
+function medsTabOld() {
   if (HS.med) { const m = DB.get('medicines', HS.med); if (m) return medDetail(m); HS.med = null; }
   const ms = DB.all('medicines').slice().sort(byDesc(m => m.startDate)), td = todayStr(), slots = todaySlots();
   const active = ms.filter(m => medStats(m).status !== 'ended'), ended = ms.filter(m => medStats(m).status === 'ended');
@@ -2385,7 +2830,36 @@ function careTab() {
     <div class="row between wrap">${seg([['all', t('all')], ...CARE_CATS.map(c => [c, t('care_' + c)])], HS.careCat, 'careCat')}<button class="btn primary" data-act="careNew">${ic('plus', 16)} ${t('add_routine')}</button></div>
     ${rs.length ? h`<div class="grid two">${rs.map(routineCard)}</div>` : empty('health', t('empty_care_t'), t('empty_care_s'), btn('careNew', t('add_routine'), 'primary', {}, 'plus'))}`;
 }
-VIEWS.health = { render() { return h`${pageHead(t('nav_health'))}${tabs([['meds', t('medicines')], ['care', t('personal_care')]], HS.tab, 'hTab')}${HS.tab === 'meds' ? medsTab() : careTab()}`; } };
+function medDayTotals(d) { let taken = 0, missed = 0, up = 0; DB.all('medicines').forEach(m => medDaySlots(m, d).forEach(s => { if (s.state === 'taken') taken++; else if (s.state === 'missed') missed++; else up++; })); return { taken, missed, up }; }
+function healthOverview() {
+  const td = todayStr(), meds = DB.all('medicines'), routines = DB.all('careRoutines');
+  if (!meds.length && !routines.length) return empty('heartpulse', t('empty_med_t'), t('empty_med_s'), h`<div class="row center">${btn('medNew', t('add_medicine'), 'primary', {}, 'plus')}${btn('careNew', t('add_routine'), '', {}, 'plus')}</div>`);
+  const slots = todaySlots(), tk = slots.filter(s => s.state === 'taken').length, ms = slots.filter(s => s.state === 'missed').length, due = slots.filter(s => s.state === 'due').length, upc = slots.length - tk - ms - due;
+  const nxt = slots.find(s => s.state === 'due' || s.state === 'upcoming');
+  const today = routines.filter(r => isScheduled(r, td) && td >= r.startDate && (!r.endDate || td <= r.endDate)), cdone = today.filter(r => DB.get('careLogs', logKey(r.id, td))).length;
+  const d14 = eachDay(addDays(td, -13), td), tot14 = d14.map(medDayTotals), t30 = eachDay(addDays(td, -29), td).map(medDayTotals);
+  const s30 = t30.reduce((a, x) => ({ taken: a.taken + x.taken, missed: a.missed + x.missed }), { taken: 0, missed: 0 }), adh30 = (s30.taken + s30.missed) ? Math.round(s30.taken / (s30.taken + s30.missed) * 100) : null;
+  const wk = eachDay(weekStart(td), td).reduce((a, d) => a + medDayTotals(d).taken, 0);
+  const perMed = meds.map(m => ({ m, s: medStats(m) })).filter(x => x.s.adherence != null).map(x => ({ label: x.m.name, value: x.s.adherence, color: pctColor(x.s.adherence) }));
+  const r84 = routines.length ? rangeStats(routines, 'careLogs', addDays(td, -83), td).byDay : {};
+  const r14 = routines.length ? rangeStats(routines, 'careLogs', addDays(td, -13), td).byDay : {};
+  const bestStreak = Math.max(0, ...routines.map(r => schedStats(r, 'careLogs').best));
+  const wts = weightsAsc().filter(w => w.date >= addDays(td, -30));
+  const hasMedData = tot14.some(x => x.taken || x.missed);
+  return h`<div class="grid stats">${statCard(h`${ic('pill', 14)} ${t('taken_week')}`, wk, '', 'ok')}${statCard(h`${ic('target', 14)} ${t('adherence_30')}`, adh30 == null ? '—' : adh30 + '%', '', adh30 == null ? '' : adh30 >= 80 ? 'ok' : adh30 >= 50 ? 'warn' : 'bad')}${statCard(h`${ic('flame', 14)} ${t('best_streak')}`, bestStreak, t('daily'), 'acc')}${statCard(h`${ic('activity', 14)} ${t('active_meds')}`, meds.filter(m => medStats(m).status === 'active').length)}</div>
+  <div class="grid two"><section class="card"><div class="ch"><h3>${ic('clock', 18)} ${t('doses_today')}</h3><span class="muted small">${fmtDate(td, { weekday: 'long', day: 'numeric', month: 'short' })}</span></div>
+    ${slots.length ? h`${donut([{ label: t('st_taken'), v: tk, color: CHART_COL.ok }, { label: t('st_due'), v: due, color: CHART_COL.warn }, { label: t('st_missed'), v: ms, color: CHART_COL.bad }, { label: t('st_upcoming'), v: upc, color: CHART_COL.mute }], tk + '/' + slots.length, t('st_taken'))}
+    <p class="insight">${nxt ? t('next_dose', { n: nxt.med.name, t: fmtTime(nxt.tm) }) : t('all_doses_done')}</p><div class="list compact">${slots.map(slotRow)}</div>` : h`<p class="muted">${t('no_doses_sched')}</p>`}</section>
+  <section class="card"><div class="ch"><h3>${ic('heartpulse', 18)} ${t('care_today')}</h3><b>${cdone}/${today.length}</b></div>
+    ${today.length ? h`${prog(Math.round(cdone / today.length * 100))}<div class="list compact">${today.map(r => { const on = !!DB.get('careLogs', logKey(r.id, td)); return h`<div class="row-item static"><button class="chkbtn ${on ? 'on' : ''}" data-act="careToggle" data-id="${r.id}" data-d="${td}" aria-pressed="${on}" aria-label="${r.name}">${on ? ic('check', 16) : ''}</button><span class="rmain"><b>${r.name}</b><small>${t('care_' + r.category)}</small></span></div>`; })}</div>` : h`<p class="muted">${t('empty_care_s')}</p>`}</section></div>
+  <section class="card"><div class="ch"><h3>${ic('chart', 18)} ${t('adh_14')}</h3>${adh30 == null ? '' : badge(adh30 >= 80 ? 'ok' : adh30 >= 50 ? 'warn' : 'bad', t('adherence_30') + ': ' + adh30 + '%')}</div>
+    ${hasMedData ? h`${stackChart({ labels: d14.map(d => fmtDate(d, { day: 'numeric', month: 'short' })), series: [{ name: t('st_taken'), color: CHART_COL.ok, vals: tot14.map(x => x.taken) }, { name: t('st_missed'), color: CHART_COL.bad, vals: tot14.map(x => x.missed) }] })}${legend([{ name: t('st_taken'), color: CHART_COL.ok }, { name: t('st_missed'), color: CHART_COL.bad }])}` : chartEmpty()}</section>
+  <div class="grid two"><section class="card"><div class="ch"><h3>${ic('target', 18)} ${t('adh_by_med')}</h3></div>${perMed.length ? hbars(perMed, v => v + '%') : chartEmpty()}</section>
+  <section class="card"><div class="ch"><h3>${ic('scale', 18)} ${t('weight_trend')}</h3><a class="btn sm" href="#/fitness">${t('nav_fitness')} ${ic('right', 14)}</a></div>${wts.length > 1 ? lineChart({ labels: wts.map(w => fmtDate(w.date, { day: 'numeric', month: 'short' })), series: [{ name: t('weight'), color: 'var(--accent)', vals: wts.map(w => w.kg ?? w.weight), area: true }], tipFmt: v => v + ' kg' }) : chartEmpty()}</section></div>
+  ${routines.length ? h`<section class="card"><div class="ch"><h3>${ic('flame', 18)} ${t('care_consistency')}</h3><span class="muted small">${t('last_12_weeks')}</span></div>${heatmap(null, d => { const x = r84[d]; return x && x.sched ? x.done / x.sched : -1; })}
+    <h4>${t('daily_completion')}</h4>${lineChart({ labels: Object.keys(r14).map(d => fmtDate(d, { day: 'numeric', month: 'short' })), series: [{ name: t('completion'), color: 'var(--accent)', vals: Object.values(r14).map(x => x.sched ? Math.round(x.done / x.sched * 100) : null), area: true }], min: 0, max: 100, fmt: v => Math.round(v) + '%', tipFmt: v => v + '%' })}</section>` : ''}`;
+}
+VIEWS.health = { render() { return h`${pageHead(t('nav_health'))}${tabs([['overview', h`${ic('activity', 16)} ${t('overview')}`], ['meds', h`${ic('pill', 16)} ${t('medicines')}`], ['care', h`${ic('heartpulse', 16)} ${t('personal_care')}`]], HS.tab, 'hTab')}${HS.tab === 'overview' ? healthOverview() : HS.tab === 'meds' ? medsTabNew() : careTab()}`; } };
 ACT.hTab = d => { HS.tab = d.v; refresh(); };
 ACT.medNew = () => openMedicine(); ACT.medEdit = d => openMedicine(DB.get('medicines', d.id));
 ACT.medOpen = d => { HS.med = d.id; HS.month = monthStart(todayStr()); HS.day = todayStr(); refresh(); window.scrollTo(0, 0); };
@@ -2458,6 +2932,14 @@ function weightTab() {
     ${pts.length ? lineChart({ labels: pts.map(w => fmtDate(w.date, { day: 'numeric', month: 'short' })), series: [{ name: 'kg', color: 'var(--accent)', vals: pts.map(w => w.kg), area: true }], fmt: v => (Math.round(v * 10) / 10).toString(), tipFmt: v => v + ' kg' }) : h`<p class="muted">${t('no_data_range')}</p>`}</section>
   <section class="card"><div class="ch"><h3>${t('weight_history')}</h3></div><div class="list">${ws.slice().reverse().slice(0, 200).map((w, i, a) => { const p = ws[ws.length - 2 - i]; const d = p ? round2(w.kg - p.kg) : null; return h`<button class="row-item" data-act="wEdit" data-id="${w.id}"><span class="rmain"><b>${w.kg} kg</b><small>${fmtDate(w.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}${w.note ? ' · ' + w.note : ''}</small></span>${d != null ? h`<span class="amt ${d > 0 ? 'warn' : d < 0 ? 'ok' : ''}">${signed(d)}</span>` : ''}</button>`; })}</div></section>`;
 }
+function fitTrend() {
+  const all = DB.all('workouts'); if (!all.length) return '';
+  const td = todayStr(), wks = Array.from({ length: 8 }, (_, i) => weekStart(addDays(td, -7 * (7 - i))));
+  const mins = wks.map(a => DB.all('workouts').filter(w => w.status === 'completed' && w.date >= a && w.date <= addDays(a, 6)).reduce((s, w) => s + (w.duration || 0), 0));
+  const dn = all.filter(w => w.status === 'completed').length, ms = all.filter(w => w.status === 'missed').length, pl = all.length - dn - ms;
+  return h`<div class="grid two"><section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${t('workout_trend')}</h3></div>${barChart({ labels: wks.map(a => fmtDate(a, { day: 'numeric', month: 'short' })), series: [{ name: t('minutes'), color: 'var(--accent)', vals: mins }] })}</section>
+  <section class="card"><div class="ch"><h3>${ic('target', 18)} ${t('workout_split')}</h3></div>${donut([{ label: t('completed'), v: dn, color: CHART_COL.ok }, { label: t('missed'), v: ms, color: CHART_COL.bad }, ...(pl > 0 ? [{ label: t('pending'), v: pl, color: CHART_COL.mute }] : [])], all.length ? Math.round(dn / all.length * 100) + '%' : '—', t('completed'))}</section></div>`;
+}
 function workoutTab() {
   const [a, b] = periodRange('week', FIT.wkRef), wk = DB.all('workouts').filter(w => inRange(w, a, b)), done = wk.filter(w => w.status === 'completed'), miss = wk.filter(w => w.status === 'missed');
   const mins = done.reduce((s, w) => s + (w.duration || 0), 0), days = eachDay(a, b);
@@ -2467,10 +2949,11 @@ function workoutTab() {
   return h`<section class="card"><div class="ch"><h3>${t('weekly_summary')}</h3><div class="pnav"><button class="btn-ic" data-act="fitWk" data-v="-1" aria-label="${t('prev')}">${ic('left', 16)}</button><span class="plabel">${fmtDate(a)} – ${fmtDate(b)}</span><button class="btn-ic" data-act="fitWk" data-v="1" aria-label="${t('next')}">${ic('right', 16)}</button><button class="btn sm" data-act="fitWk" data-v="0">${t('today')}</button></div></div>
     <div class="grid stats">${statCard(t('completed'), done.length, '', 'ok')}${statCard(t('missed'), miss.length, '', miss.length ? 'bad' : '')}${statCard(t('total_minutes'), mins, t('minutes'))}</div>
     ${wk.length ? h`<div class="grid two"><div>${barChart({ labels: days.map(d => dowShort(dow(d))), series: [{ name: t('minutes'), color: 'var(--accent)', vals: days.map(d => done.filter(w => w.date === d).reduce((s, w) => s + (w.duration || 0), 0)) }], height: 190 })}</div><div>${cats.length ? hbars(cats, v => v + ' ' + t('min')) : ''}</div></div>` : h`<p class="muted">${t('no_workouts_week')}</p>`}</section>
+  ${fitTrend()}
   <div class="filters"><label class="search">${ic('search', 16)}<input id="fq" data-input="fitQ" value="${FIT.q}" placeholder="${t('search')}" aria-label="${t('search')}"></label><select data-change="fitSt" aria-label="${t('status')}"><option value="">${t('all')}</option><option value="completed" ${FIT.st === 'completed' ? 'selected' : ''}>${t('st_completed')}</option><option value="missed" ${FIT.st === 'missed' ? 'selected' : ''}>${t('st_missed')}</option></select></div>
   ${all.length ? h`<div class="list">${all.slice(0, 200).map(w => h`<div class="row-item static"><span class="dot" style="background:${colorFor(w.category)}"></span><button class="rmain linkish" data-act="woEdit" data-id="${w.id}"><b>${w.name}</b><small>${t('wc_' + w.category)} · ${w.duration ? w.duration + ' ' + t('min') + ' · ' : ''}${fmtDate(w.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</small></button>${w.status === 'completed' ? badge('ok', t('st_completed')) : badge('bad', t('st_missed'))}<button class="btn sm" data-act="woFlip" data-id="${w.id}">${w.status === 'completed' ? t('mark_missed') : t('mark_completed')}</button></div>`)}</div>` : empty('fitness', t('empty_workout_t'), t('empty_workout_s'), btn('addWorkout', t('add_workout'), 'primary', {}, 'plus'))}`;
 }
-VIEWS.fitness = { render() { return h`${pageHead(t('nav_fitness'), h`<button class="btn primary" data-act="addWeight">${ic('plus', 16)} ${t('weight')}</button><button class="btn" data-act="addWorkout">${ic('plus', 16)} ${t('workout')}</button>`)}${tabs([['weight', t('weight')], ['workouts', t('workouts')], ['timer', t('timer')]], FIT.tab, 'fitTab')}${FIT.tab === 'weight' ? weightTab() : FIT.tab === 'timer' ? timerTab() : workoutTab()}`; } };
+VIEWS.fitness = { render() { return h`${pageHead(t('nav_fitness'), h`<button class="btn primary" data-act="addWeight">${ic('plus', 16)} ${t('weight')}</button><button class="btn" data-act="addWorkout">${ic('plus', 16)} ${t('workout')}</button>`)}${tabs([['weight', t('weight')], ['workouts', t('workouts')], ['timer', t('timer')]], FIT.tab, 'fitTab')}${FIT.tab === 'weight' ? h`${weightTab()}${weightExtra()}` : FIT.tab === 'timer' ? timerTab() : h`${workoutTab()}${workoutExtra()}`}`; } };
 ACT.fitTab = d => { FIT.tab = d.v; refresh(); };
 ACT.fitRange = d => { FIT.range = +d.v; refresh(); };
 ACT.fitWk = d => { FIT.wkRef = d.v === '0' ? todayStr() : addDays(FIT.wkRef, 7 * +d.v); refresh(); };
@@ -2539,7 +3022,7 @@ function habitsReport() {
   <section class="card"><div class="ch"><h3>${t('daily_completion')}</h3></div>${barChart({ labels: days.map(d => HB.rep === 'week' ? dowShort(dow(d)) : String(+d.slice(8))), series: [{ name: t('completion') + ' %', color: 'var(--accent)', vals: days.map(d => rs.byDay[d].sched ? Math.round(rs.byDay[d].done / rs.byDay[d].sched * 100) : 0) }], fmt: v => Math.round(v) + '%', height: 200 })}</section>
   <section class="card"><div class="ch"><h3>${t('per_habit')}</h3></div><div class="list">${hs.map(x => { const r = rangeStats([x], 'habitLogs', a, b); return h`<button class="row-item" data-act="hbOpen" data-id="${x.id}"><span class="rmain"><b>${x.name}</b><small>${r.done}/${r.sched} ${t('completed')}</small>${prog(r.pct)}</span><span class="amt">${r.sched ? r.pct + '%' : '—'}</span></button>`; })}</div></section>` : empty('chart', t('empty_habit_t'), t('empty_habit_s'), btn('hbNew', t('add_habit'), 'primary', {}, 'plus'))}`;
 }
-VIEWS.habits = { render() { return h`${pageHead(t('nav_habits'), h`<button class="btn primary" data-act="hbNew">${ic('plus', 16)} ${t('habit')}</button>`)}${tabs([['today', t('today')], ['all', t('my_habits')], ['report', t('reports')]], HB.tab, 'hbTab')}${HB.tab === 'today' ? habitsToday() : HB.tab === 'all' ? habitsAll() : habitsReport()}`; } };
+VIEWS.habits = { render() { return h`${pageHead(t('nav_habits'), h`<button class="btn primary" data-act="hbNew">${ic('plus', 16)} ${t('habit')}</button>`)}${tabs([['today', t('today')], ['all', t('my_habits')], ['report', t('reports')], ['insights', t('insights')]], HB.tab, 'hbTab')}${HB.tab === 'today' ? habitsToday() : HB.tab === 'all' ? habitsAll() : HB.tab === 'insights' ? habitsInsights() : habitsReport()}`; } };
 ACT.hbTab = d => { HB.tab = d.v; HB.sel = null; refresh(); };
 ACT.hbDay = d => { HB.day = d.v === '0' ? todayStr() : addDays(HB.day, +d.v); refresh(); };
 ACT.hbNew = () => openHabit(); ACT.hbEdit = d => openHabit(DB.get('habits', d.id));
@@ -2636,9 +3119,9 @@ VIEWS.purchases = {
     const open = all.filter(wlIsOpen), ready = open.filter(wlReady), skipped = all.filter(w => w.status === 'not_needed');
     return h`${pageHead(t('nav_purchases'), btn('wlNew', t('add_wish'), 'primary', {}, 'plus'))}
     <div class="grid stats">${statCard(t('waiting_items'), open.length - ready.length, t('wait_rule_n', { n: S.waitDays }))}${statCard(t('ready_review'), ready.length, '', ready.length ? 'warn' : '')}${statCard(t('wishlist_value'), money(sum(open, 'price')), t('open_items'))}${statCard(t('money_saved'), money(sum(skipped, 'price')), t('by_not_buying'), 'ok')}</div>
-    ${tabs([['all', t('all')], ['waiting', t('waiting_items')], ['ready', t('ready_review')], ['decided', t('decided')]], PS.tab, 'psTab')}
-    <div class="filters"><label class="search">${ic('search', 16)}<input id="fq" data-input="psQ" value="${PS.q}" placeholder="${t('search')}" aria-label="${t('search')}"></label></div>
-    ${list.length ? h`<div class="grid two">${list.map(wishCard)}</div>` : empty('cart', t('empty_wish_t'), t('empty_wish_s', { n: S.waitDays }), btn('wlNew', t('add_wish'), 'primary', {}, 'plus'))}`;
+    ${tabs([['all', t('all')], ['waiting', t('waiting_items')], ['ready', t('ready_review')], ['decided', t('decided')], ['insights', t('insights')]], PS.tab, 'psTab')}
+    ${PS.tab === 'insights' ? purchaseInsights() : h`<div class="filters"><label class="search">${ic('search', 16)}<input id="fq" data-input="psQ" value="${PS.q}" placeholder="${t('search')}" aria-label="${t('search')}"></label></div>
+    ${list.length ? h`<div class="grid two">${list.map(wishCard)}</div>` : empty('cart', t('empty_wish_t'), t('empty_wish_s', { n: S.waitDays }), btn('wlNew', t('add_wish'), 'primary', {}, 'plus'))}`}`;
   },
 };
 ACT.psTab = d => { PS.tab = d.v; refresh(); }; INP.psQ = v => { PS.q = v; refresh(); };
@@ -2646,7 +3129,7 @@ ACT.wlNew = () => openWish(); ACT.wlEdit = d => openWish(DB.get('wishlist', d.id
 
 /* 15-creator.js */
 /* ================= CREATOR STUDIO ================= */
-const CR = { tab: 'pipeline', q: '', st: '', pf: '', month: monthStart(todayStr()), day: todayStr(), rep: 'week', ref: todayStr() };
+const CR = { tab: 'dashboard', q: '', st: '', pf: '', month: monthStart(todayStr()), day: todayStr(), rep: 'week', ref: todayStr() };
 const PLATFORMS = ['youtube', 'shorts', 'reels', 'facebook', 'other'];
 const PRIOR = ['low', 'medium', 'high'];
 const SUBST = ['todo', 'progress', 'done'];
@@ -2668,6 +3151,8 @@ function openVideo(rec, pre) {
       { name: 'editing', label: t('editing_status'), type: 'select', options: SUBST.map(s => [s, t('sub_' + s)]) },
       { name: 'thumbnail', label: t('thumbnail_status'), type: 'select', options: SUBST.map(s => [s, t('sub_' + s)]) },
       { name: 'script', label: t('script'), type: 'textarea', rows: 7 },
+      { name: 'views', label: t('views'), type: 'number', min: 0, step: '1', inputmode: 'numeric' },
+      { name: 'likes', label: t('likes'), type: 'number', min: 0, step: '1', inputmode: 'numeric' },
       { name: 'notes', label: t('notes'), type: 'textarea', rows: 2 },
     ],
     onSave: async v => { const n = { ...r, ...v }; if (v.status === 'published' && !n.publishedOn) n.publishedOn = todayStr(); if (v.status !== 'published') n.publishedOn = null; await DB.put('videos', n); },
@@ -2731,8 +3216,8 @@ function summaryTab() {
 VIEWS.creator = {
   render() {
     return h`${pageHead(t('nav_creator'), h`<button class="btn primary" data-act="vNew">${ic('plus', 16)} ${t('video')}</button><button class="btn" data-act="ideaNew">${ic('idea', 16)} ${t('idea')}</button>`)}
-    ${tabs([['pipeline', t('videos')], ['ideas', t('ideas')], ['calendar', t('calendar')], ['summary', t('summary')]], CR.tab, 'crTab')}
-    ${CR.tab === 'pipeline' ? pipelineTab() : CR.tab === 'ideas' ? ideasTab() : CR.tab === 'calendar' ? calendarTab() : summaryTab()}`;
+    ${tabs([['dashboard', h`${ic('grid', 16)} ${t('dashboard')}`], ['audience', h`${ic('users', 16)} ${t('audience')}`], ['pipeline', h`${ic('video', 16)} ${t('videos')}`], ['ideas', h`${ic('idea', 16)} ${t('ideas')}`], ['calendar', h`${ic('cal', 16)} ${t('calendar')}`], ['summary', h`${ic('chart', 16)} ${t('summary')}`], ['toolkit', h`${ic('sparkle', 16)} ${t('toolkit')}`]], CR.tab, 'crTab')}
+    ${CR.tab === 'dashboard' ? studioDash() : CR.tab === 'audience' ? audienceTab() : CR.tab === 'toolkit' ? toolkitTab() : CR.tab === 'pipeline' ? pipelineTab() : CR.tab === 'ideas' ? ideasTab() : CR.tab === 'calendar' ? calendarTab() : summaryTab()}`;
   },
 };
 ACT.crTab = d => { CR.tab = d.v; CR.q = ''; refresh(); };
@@ -2809,6 +3294,319 @@ ACT.nSave = async () => {
 };
 ACT.nDel = async d => { if (await confirmDialog({ title: t('delete_q'), msg: t('delete_msg'), ok: t('delete') })) { await DB.del('notes', d.id); NS.edit = null; NS.dirty = false; toast(t('deleted')); refresh(); } };
 
+/* 17-studio.js */
+/* ================= CREATOR STUDIO: audience analytics, dashboard, toolkit + all-dashboards hub ================= */
+const AUD_PF = ['youtube', 'instagram'];
+const AUD_COL = { youtube: '#ef4444', instagram: '#d946ef' };
+const AUD_MILES = [100, 500, 1000, 5000, 10000, 25000, 50000, 100000, 500000, 1000000];
+const AU = { pf: 'all', bucket: 'daily', n: 14 };
+const compactNum = n => n == null ? '—' : Math.abs(n) >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : Math.abs(n) >= 1e4 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : nfInt.format(n);
+const sgn = n => n == null ? '—' : (n > 0 ? '+' : n < 0 ? '−' : '') + compactNum(Math.abs(n));
+const audAll = pf => DB.all('audience').filter(r => r.platform === pf).sort(byAsc(r => r.date));
+function audVal(arr, d) { let v = null; for (const r of arr) { if (r.date <= d) v = r.followers; else break; } return v; }
+function audGain(arr, a, b) {
+  const end = audVal(arr, b); if (end == null) return null;
+  let start = audVal(arr, addDays(a, -1));
+  if (start == null) { const f = arr.find(r => r.date >= a && r.date <= b); if (!f) return null; start = f.followers; }
+  return end - start;
+}
+const audPct = (g, cur) => (g == null || cur == null || cur - g <= 0) ? null : Math.round(g / (cur - g) * 1000) / 10;
+function audBuckets(kind, n) {
+  const td = todayStr(), out = [];
+  for (let i = n - 1; i >= 0; i--) {
+    if (kind === 'daily') { const d = addDays(td, -i); out.push({ a: d, b: d, label: fmtDate(d, { day: 'numeric', month: 'short' }) }); }
+    else if (kind === 'weekly') { const a = weekStart(addDays(td, -7 * i)); out.push({ a, b: addDays(a, 6), label: fmtDate(a, { day: 'numeric', month: 'short' }) }); }
+    else { const a = addMonths(monthStart(td), -i); out.push({ a, b: monthEnd(a), label: fmtDate(a, { month: 'short', year: '2-digit' }) }); }
+  }
+  return out;
+}
+function audStats(pf) {
+  const arr = audAll(pf), td = todayStr(), cur = arr.length ? arr[arr.length - 1] : null;
+  const g1 = audGain(arr, td, td), g7 = audGain(arr, addDays(td, -6), td), g30 = audGain(arr, addDays(td, -29), td);
+  const c = cur ? cur.followers : null;
+  const span = arr.length > 1 ? clamp(diffDays(arr[0].date, td) + 1, 1, 30) : 1;
+  const avg = g30 != null ? g30 / span : null, goal = (S.audGoal || {})[pf] || 0;
+  const next = AUD_MILES.find(m => m > (c || 0)) || null;
+  let eta = null; if (goal && c != null && goal > c && avg > 0) eta = addDays(td, Math.ceil((goal - c) / avg));
+  let best = null; for (let i = 1; i < arr.length; i++) { const g = arr[i].followers - arr[i - 1].followers; if (!best || g > best.g) best = { g, d: arr[i].date }; }
+  return { arr, cur: c, last: cur && cur.date, g1, g7, g30, p1: audPct(g1, c), p7: audPct(g7, c), p30: audPct(g30, c), avg, proj: avg != null && c != null ? Math.round(c + avg * 30) : null, goal, eta, next, best, done: AUD_MILES.filter(m => m <= (c || 0)) };
+}
+function audSeries(pfs, days) {
+  const td = todayStr(), ds = eachDay(addDays(td, -(days - 1)), td);
+  return { labels: ds.map(d => fmtDate(d, { day: 'numeric', month: 'short' })), series: pfs.map(pf => { const a = audAll(pf); return { name: t('pf_' + pf), color: AUD_COL[pf], vals: ds.map(d => audVal(a, d)) }; }).filter(s => s.vals.some(v => v != null)) };
+}
+const trendBadge = (g, p) => g == null ? h`<span class="muted">—</span>` : h`<span class="${g > 0 ? 'ok' : g < 0 ? 'bad' : 'muted'}"><b>${sgn(g)}</b>${p != null ? h` <small>(${g > 0 ? '+' : ''}${p}%)</small>` : ''}</span>`;
+
+/* ---------- forms ---------- */
+ACT.audLog = () => {
+  const td = todayStr(), last = {}; AUD_PF.forEach(p => { const a = audAll(p); last[p] = a.length ? a[a.length - 1].followers : ''; });
+  openForm({
+    title: t('log_followers'), intro: t('log_followers_help'), values: { date: td, youtube: audVal(audAll('youtube'), td) ?? '', instagram: audVal(audAll('instagram'), td) ?? '' },
+    fields: [{ name: 'date', label: t('date'), type: 'date', required: true, full: true }, { name: 'youtube', label: t('pf_youtube') + ' · ' + t('subscribers'), type: 'number', min: 0, step: '1', inputmode: 'numeric' }, { name: 'instagram', label: t('pf_instagram') + ' · ' + t('followers'), type: 'number', min: 0, step: '1', inputmode: 'numeric' }],
+    onSave: async v => {
+      if (v.date > todayStr()) { $('#ferr').textContent = t('err_future_date'); return false; }
+      let n = 0; for (const p of AUD_PF) { if (v[p] == null || v[p] === '' || !isFinite(+v[p])) continue; await DB.put('audience', { id: p + '|' + v.date, platform: p, date: v.date, followers: Math.round(+v[p]) }); n++; }
+      if (!n) { $('#ferr').textContent = t('err_enter_one'); return false; }
+    },
+  });
+};
+ACT.audEdit = d => {
+  const r = DB.get('audience', d.id); if (!r) return;
+  openForm({ title: t('edit_entry'), values: r, fields: [{ name: 'followers', label: t('pf_' + r.platform), type: 'number', min: 0, step: '1', required: true, inputmode: 'numeric' }, { name: 'note', label: t('note'), type: 'text' }], onSave: async v => { await DB.put('audience', { ...r, followers: Math.round(+v.followers), note: v.note || '' }); }, onDelete: async () => DB.del('audience', r.id) });
+};
+ACT.audPf = d => { AU.pf = d.v; refresh(); }; ACT.audBucket = d => { AU.bucket = d.v; AU.n = d.v === 'daily' ? 14 : d.v === 'weekly' ? 8 : 6; refresh(); };
+CHG.audGoal = async (v, el) => { S.audGoal = { ...(S.audGoal || {}), [el.dataset.pf]: Math.max(0, Math.round(+v) || 0) }; await saveS({}); toast(t('saved')); refresh(); };
+CHG.weekGoal = async v => { await saveS({ weekGoal: clamp(Math.round(+v) || 1, 1, 50) }); refresh(); };
+
+/* ---------- growth table / platform cards ---------- */
+function platformCard(pf) {
+  const s = audStats(pf);
+  return h`<section class="card pfcard" style="--pc:${AUD_COL[pf]}"><div class="ch"><h3><span class="pfi">${ic(pf, 18)}</span> ${t('pf_' + pf)}</h3>${s.last ? h`<span class="muted small">${t('updated')}: ${fmtDate(s.last)}</span>` : ''}</div>
+  ${s.cur == null ? h`<p class="muted">${t('no_followers_yet')}</p><button class="btn sm primary" data-act="audLog">${ic('plus', 14)} ${t('log_followers')}</button>` : h`<div class="pf-big">${nfInt.format(s.cur)}<small>${pf === 'youtube' ? t('subscribers') : t('followers')}</small></div>
+  <div class="gtable"><div><span>${t('today')}</span>${trendBadge(s.g1, s.p1)}</div><div><span>${t('last_7')}</span>${trendBadge(s.g7, s.p7)}</div><div><span>${t('last_30')}</span>${trendBadge(s.g30, s.p30)}</div></div>
+  ${s.next ? h`<div class="muted small">${t('next_milestone')}: <b>${compactNum(s.next)}</b></div>${prog(s.cur / s.next * 100, AUD_COL[pf])}` : ''}`}</section>`;
+}
+
+/* ---------- Dashboard tab ---------- */
+function studioDash() {
+  const td = todayStr(), vs = DB.all('videos'), ys = audStats('youtube'), is = audStats('instagram');
+  const tot = (ys.cur || 0) + (is.cur || 0), tg7 = (ys.g7 || 0) + (is.g7 || 0), hasAud = DB.all('audience').length > 0;
+  const [wa, wb] = periodRange('week', td), pubWk = vs.filter(v => v.status === 'published' && (v.publishedOn || v.publishDate || '') >= wa && (v.publishedOn || v.publishDate || '') <= wb).length, goal = S.weekGoal || 3;
+  const pubM = vs.filter(v => v.status === 'published' && (v.publishedOn || '').slice(0, 7) === td.slice(0, 7)).length;
+  const pend = vs.filter(vPending), od = vs.filter(vOverdue);
+  const wks = Array.from({ length: 8 }, (_, i) => weekStart(addDays(td, -7 * (7 - i))));
+  const pubs = wks.map(a => vs.filter(v => v.status === 'published' && (v.publishedOn || '') >= a && (v.publishedOn || '') <= addDays(a, 6)).length);
+  const sr = audSeries(AUD_PF, 30), b7 = audBuckets('daily', 14);
+  const gains = AUD_PF.map(pf => { const a = audAll(pf); return { name: t('pf_' + pf), color: AUD_COL[pf], vals: b7.map(b => Math.max(0, audGain(a, b.a, b.b) || 0)) }; });
+  const upcoming = pend.filter(v => v.deadline).sort(byAsc(v => v.deadline)).slice(0, 4);
+  return h`<div class="grid stats">${statCard(h`${ic('users', 14)} ${t('total_followers')}`, hasAud ? compactNum(tot) : '—', hasAud ? sgn(tg7) + ' · ' + t('last_7') : '', 'acc')}${statCard(h`${ic('youtube', 14)} ${t('pf_youtube')}`, compactNum(ys.cur), ys.g7 != null ? sgn(ys.g7) + ' · ' + t('last_7') : '')}${statCard(h`${ic('instagram', 14)} ${t('pf_instagram')}`, compactNum(is.cur), is.g7 != null ? sgn(is.g7) + ' · ' + t('last_7') : '')}${statCard(h`${ic('video', 14)} ${t('published_month')}`, pubM, '', 'ok')}${statCard(h`${ic('clock', 14)} ${t('pending_videos')}`, pend.length, od.length ? od.length + ' ' + t('overdue') : '', od.length ? 'warn' : '')}</div>
+  <div class="row"><button class="btn primary" data-act="audLog">${ic('plus', 16)} ${t('log_followers')}</button><button class="btn" data-act="crGo" data-v="audience">${ic('chart', 16)} ${t('open_analytics')}</button><a class="btn" href="#/hub">${ic('grid', 16)} ${t('all_dashboards')}</a></div>
+  <div class="grid two">${AUD_PF.map(platformCard)}</div>
+  <section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${t('followers_growth')}</h3><span class="muted small">${t('last_30')}</span></div>${sr.series.length ? h`${lineChart({ labels: sr.labels, series: sr.series, fmt: v => compactNum(Math.round(v)), tipFmt: v => nfInt.format(v) })}${legend(sr.series)}` : h`${chartEmpty()}<div class="row center"><button class="btn primary" data-act="audLog">${t('log_followers')}</button></div>`}</section>
+  <div class="grid two"><section class="card"><div class="ch"><h3>${ic('activity', 18)} ${t('daily_gain')}</h3><span class="muted small">${t('last_14_days')}</span></div>${gains.some(g => g.vals.some(v => v)) ? h`${barChart({ labels: b7.map(b => b.label), series: gains, fmt: v => compactNum(Math.round(v)) })}${legend(gains)}` : chartEmpty()}</section>
+  <section class="card"><div class="ch"><h3>${ic('target', 18)} ${t('week_goal')}</h3><label class="muted small">${t('per_week')} <input class="inp sm-in" type="number" min="1" max="50" value="${goal}" data-change="weekGoal" aria-label="${t('week_goal')}"></label></div>
+    <div class="hero-row">${ring(Math.min(100, Math.round(pubWk / goal * 100)), 92, 'var(--accent)', pubWk + '/' + goal)}<div><b class="big sm">${pubWk >= goal ? t('goal_hit') : t('videos_to_go', { n: goal - pubWk })}</b><p class="muted small">${t('published_this_week')}</p></div></div>
+    <h4>${t('published_per_week')}</h4>${pubs.some(x => x) ? barChart({ labels: wks.map(a => fmtDate(a, { day: 'numeric', month: 'short' })), series: [{ name: t('published'), color: 'var(--ok)', vals: pubs }], height: 150 }) : chartEmpty()}</section></div>
+  ${upcoming.length ? h`<section class="card"><div class="ch"><h3>${ic('clock', 18)} ${t('upcoming_deadlines')}</h3></div><div class="list compact">${upcoming.map(v => h`<button class="row-item" data-act="vEdit" data-id="${v.id}"><span class="rmain"><b>${v.title}</b><small>${t('pf_' + v.platform)} · ${fmtDate(v.deadline, { weekday: 'short', day: 'numeric', month: 'short' })}</small></span>${vBadge(v.status)}</button>`)}</div></section>` : ''}
+  <h3 class="sec">${ic('grid', 18)} ${t('all_dashboards')}</h3>${hubCards()}`;
+}
+ACT.crGo = d => { CR.tab = d.v; refresh(); window.scrollTo(0, 0); };
+
+/* ---------- Audience analytics tab ---------- */
+function audienceTab() {
+  const pfs = AU.pf === 'all' ? AUD_PF : [AU.pf], bk = audBuckets(AU.bucket, AU.n);
+  const days = AU.bucket === 'daily' ? 30 : AU.bucket === 'weekly' ? 56 : 180, sr = audSeries(pfs, days);
+  const gains = pfs.map(pf => { const a = audAll(pf); return { name: t('pf_' + pf), color: AUD_COL[pf], vals: bk.map(b => audGain(a, b.a, b.b) || 0) }; });
+  const rows = DB.all('audience').filter(r => AU.pf === 'all' || r.platform === AU.pf).sort(byDesc(r => r.date + r.platform)).slice(0, 60);
+  const stats = pfs.map(p => ({ p, s: audStats(p) }));
+  return h`<div class="pbar">${seg([['all', t('all')], ...AUD_PF.map(p => [p, t('pf_' + p)])], AU.pf, 'audPf')}${seg([['daily', t('daily')], ['weekly', t('weekly')], ['monthly', t('monthly')]], AU.bucket, 'audBucket')}</div>
+  <div class="row"><button class="btn primary" data-act="audLog">${ic('plus', 16)} ${t('log_followers')}</button></div>
+  <section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${t('followers_growth')}</h3>${legend(sr.series)}</div>${sr.series.length ? lineChart({ labels: sr.labels, series: sr.series.map(s => ({ ...s, area: pfs.length === 1 })), fmt: v => compactNum(Math.round(v)), tipFmt: v => nfInt.format(v) }) : chartEmpty()}</section>
+  <section class="card"><div class="ch"><h3>${ic('activity', 18)} ${t('gain_per_' + AU.bucket)}</h3>${legend(gains)}</div>${gains.some(g => g.vals.some(v => v)) ? barChart({ labels: bk.map(b => b.label), series: gains, fmt: v => compactNum(Math.round(v)), tipFmt: v => sgn(Math.round(v)) }) : chartEmpty()}</section>
+  <div class="grid two">${stats.map(({ p, s }) => h`<section class="card pfcard" style="--pc:${AUD_COL[p]}"><div class="ch"><h3><span class="pfi">${ic(p, 18)}</span> ${t('pf_' + p)}</h3></div>${s.cur == null ? h`<p class="muted">${t('no_followers_yet')}</p>` : h`
+    <div class="kv"><span>${t('current')}</span><b>${nfInt.format(s.cur)}</b><span>${t('today')}</span><b>${trendBadge(s.g1, s.p1)}</b><span>${t('last_7')}</span><b>${trendBadge(s.g7, s.p7)}</b><span>${t('last_30')}</span><b>${trendBadge(s.g30, s.p30)}</b><span>${t('avg_per_day')}</span><b>${s.avg == null ? '—' : sgn(Math.round(s.avg * 10) / 10)}</b><span>${t('projected_30')}</span><b>${s.proj == null ? '—' : nfInt.format(s.proj)}</b>${s.best ? h`<span>${t('best_day')}</span><b>${sgn(s.best.g)} · ${fmtDate(s.best.d)}</b>` : ''}</div>
+    <label class="field"><span class="lbl">${t('follower_goal')}</span><input class="inp" type="number" min="0" inputmode="numeric" value="${s.goal || ''}" placeholder="${s.next || ''}" data-change="audGoal" data-pf="${p}"></label>
+    ${s.goal ? h`${prog(s.cur / s.goal * 100, AUD_COL[p])}<p class="insight">${s.cur >= s.goal ? t('goal_reached') : s.eta ? t('goal_eta', { d: fmtDate(s.eta, { day: 'numeric', month: 'short', year: 'numeric' }) }) : t('goal_need_growth')}</p>` : ''}
+    <div class="row wrap">${s.done.slice(-4).map(m => badge('ok', '🏆 ' + compactNum(m)))}</div>`}</section>`)}</div>
+  ${topVideos()}
+  <section class="card"><div class="ch"><h3>${ic('notes', 18)} ${t('entries')}</h3></div>${rows.length ? h`<div class="list compact">${rows.map(r => h`<button class="row-item" data-act="audEdit" data-id="${r.id}"><span class="pfi sm" style="--pc:${AUD_COL[r.platform]}">${ic(r.platform, 15)}</span><span class="rmain"><b>${nfInt.format(r.followers)}</b><small>${fmtDate(r.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}${r.note ? ' · ' + r.note : ''}</small></span>${ic('edit', 15)}</button>`)}</div>` : h`<p class="muted">${t('no_followers_yet')}</p>`}</section>`;
+}
+
+function topVideos() {
+  const vs = DB.all('videos').filter(v => v.views > 0).sort(byDesc(v => v.views)).slice(0, 6); if (!vs.length) return '';
+  return h`<section class="card"><div class="ch"><h3>${ic('trophy', 18)} ${t('top_videos')}</h3></div>${hbars(vs.map(v => ({ label: v.title, value: v.views, color: v.platform === 'youtube' ? AUD_COL.youtube : AUD_COL.instagram })), v => compactNum(v))}</section>`;
+}
+/* ---------- Toolkit tab ---------- */
+const TK = { topic: '', hooks: [], spark: null };
+const HOOKS = ['Nobody tells you this about {t}', '{t} in 30 seconds', 'Stop doing this with {t}', 'I tried {t} for 7 days. Here is what happened', '3 {t} mistakes you are making right now', 'The cheapest way to start {t}', '{t}: beginner vs pro', 'Why your {t} is not working', 'Do this before you try {t}', 'The {t} trick I wish I knew earlier', 'Is {t} really worth it?', '{t} explained for complete beginners'];
+const SPARKS = ['Show your daily setup and one thing you would change', 'Before vs after: fix one common mistake', 'Answer the most-asked question from your comments', 'React to a trending topic in your niche with your own take', 'Budget challenge: do it under a fixed amount', '5 free tools that save time', 'A day in your life as a creator', 'Beginner mistakes you made and how you fixed them', 'Myth vs fact in your niche', 'Behind the scenes of your last video', 'Compare two popular options and pick a winner', 'A quick tutorial: one skill in 60 seconds', 'Review something you bought this month', 'Reply to a subscriber with a video', 'Top 3 things you learned this week'];
+const CHECK = ['ck_hook', 'ck_captions', 'ck_thumb', 'ck_title', 'ck_tags', 'ck_cta', 'ck_time', 'ck_reply'];
+INP.tkTopic = v => { TK.topic = v; };
+ACT.tkGen = () => { const tp = (TK.topic || '').trim() || t('your_topic'); TK.hooks = [...HOOKS].sort(() => Math.random() - .5).slice(0, 6).map(x => x.replace('{t}', tp)); refresh(); };
+ACT.tkSpark = () => { TK.spark = SPARKS[Math.floor(Math.random() * SPARKS.length)]; refresh(); };
+ACT.tkSave = async d => { const title = d.t || ''; if (!title) return; await DB.put('ideas', { title, priority: 'medium', description: '' }); toast(t('saved')); };
+ACT.tkSaveI = async d => { const x = d.k === 'spark' ? TK.spark : TK.hooks[+d.i]; if (!x) return; await DB.put('ideas', { title: x, priority: 'medium', description: '' }); toast(t('saved')); };
+ACT.tkCheck = async d => { const c = { ...(S.ckl || {}) }; c[d.k] = !c[d.k]; await saveS({ ckl: c }); refresh(); };
+ACT.tkReset = async () => { await saveS({ ckl: {} }); refresh(); };
+ACT.hsNew = () => openForm({ title: t('new_hashtag_set'), fields: [{ name: 'name', label: t('name'), type: 'text', required: true, full: true }, { name: 'tags', label: t('hashtags'), type: 'textarea', rows: 4, full: true, ph: '#tech #mobiletips #capcut' }], onSave: async v => { const tags = (v.tags.match(/#?[\p{L}\p{N}_]+/gu) || []).map(x => x[0] === '#' ? x : '#' + x); if (!tags.length) { $('#ferr').textContent = t('err_enter_one'); return false; } await saveS({ hashSets: [...(S.hashSets || []), { id: uid(), name: v.name, tags }] }); } });
+ACT.hsDel = async d => { await saveS({ hashSets: (S.hashSets || []).filter(x => x.id !== d.id) }); refresh(); };
+ACT.hsCopy = async d => { const s = (S.hashSets || []).find(x => x.id === d.id); if (!s) return; try { await navigator.clipboard.writeText(s.tags.join(' ')); toast(t('copied')); } catch (e) { toast(s.tags.join(' '), 'warn', 6000); } };
+function toolkitTab() {
+  const ck = S.ckl || {}, done = CHECK.filter(k => ck[k]).length, sets = S.hashSets || [];
+  return h`<div class="grid two"><section class="card"><div class="ch"><h3>${ic('sparkle', 18)} ${t('hook_gen')}</h3></div><p class="muted small">${t('hook_gen_help')}</p>
+    <div class="row"><input class="inp" style="flex:1;min-width:150px" value="${TK.topic}" placeholder="${t('your_topic')}" data-input="tkTopic" maxlength="40" aria-label="${t('your_topic')}"><button class="btn primary" data-act="tkGen">${ic('sparkle', 15)} ${t('generate')}</button></div>
+    ${TK.hooks.length ? h`<div class="list compact" style="margin-top:12px">${TK.hooks.map((x, i) => h`<div class="row-item static"><span class="rmain"><b>${x}</b></span><button class="btn-ic" data-act="tkSaveI" data-i="${i}" aria-label="${t('save_as_idea')}" data-tip="${t('save_as_idea')}">${ic('idea', 18)}</button></div>`)}</div>` : ''}</section>
+  <section class="card"><div class="ch"><h3>${ic('idea', 18)} ${t('idea_spark')}</h3></div><p class="muted small">${t('idea_spark_help')}</p>
+    <div class="spark">${TK.spark ? h`<b>${TK.spark}</b>` : h`<span class="muted">${t('tap_spark')}</span>`}</div>
+    <div class="row"><button class="btn primary" data-act="tkSpark">${ic('sparkle', 15)} ${t('surprise_me')}</button>${TK.spark ? h`<button class="btn" data-act="tkSaveI" data-k="spark">${ic('plus', 15)} ${t('save_as_idea')}</button>` : ''}</div></section></div>
+  <div class="grid two"><section class="card"><div class="ch"><h3>${ic('hash', 18)} ${t('hashtag_sets')}</h3><button class="btn sm primary" data-act="hsNew">${ic('plus', 14)} ${t('add')}</button></div>
+    ${sets.length ? h`<div class="list">${sets.map(s => h`<div class="row-item static" style="align-items:flex-start"><span class="rmain"><b>${s.name}</b><small style="white-space:normal">${s.tags.join(' ')}</small></span><button class="btn-ic" data-act="hsCopy" data-id="${s.id}" aria-label="${t('copy')}" data-tip="${t('copy')}">${ic('copy', 18)}</button><button class="btn-ic" data-act="hsDel" data-id="${s.id}" aria-label="${t('delete')}">${ic('trash', 18)}</button></div>`)}</div>` : h`<p class="muted">${t('no_hashtag_sets')}</p>`}</section>
+  <section class="card"><div class="ch"><h3>${ic('check', 18)} ${t('post_checklist')}</h3><span class="badge ${done === CHECK.length ? 'ok' : 'acc'}">${done}/${CHECK.length}</span></div>${prog(done / CHECK.length * 100)}
+    <div class="list compact">${CHECK.map(k => h`<button class="row-item" data-act="tkCheck" data-k="${k}" data-nosound="1" role="checkbox" aria-checked="${!!ck[k]}"><span class="chkbtn ${ck[k] ? 'on' : ''}">${ck[k] ? ic('check', 16) : ''}</span><span class="rmain"><b style="${ck[k] ? 'text-decoration:line-through;opacity:.6' : ''}">${t(k)}</b></span></button>`)}</div>
+    <div class="row"><button class="btn sm" data-act="tkReset">${t('tm_reset')}</button></div></section></div>`;
+}
+
+/* ---------- All-dashboards hub ---------- */
+function hubCards() {
+  const td = todayStr(), hs = activeHabits().filter(x => isScheduled(x, td) && td >= x.startDate), hd = hs.filter(x => dayStatus(x, 'habitLogs', td) === 'done').length;
+  const [wa, wb] = periodRange('week', td), wm = DB.all('workouts').filter(w => w.status === 'completed' && w.date >= wa && w.date <= wb).reduce((s, w) => s + (w.duration || 0), 0), ws = weightsAsc(), lw = ws.length ? ws[ws.length - 1].kg : null;
+  const sl = todaySlots(), tk = sl.filter(s => s.state === 'taken').length;
+  const [ma, mb] = periodRange('month', td), inc = sum(incomesIn(ma, mb), 'amount'), exp = sum(expensesIn(ma, mb), 'amount');
+  const ready = DB.all('wishlist').filter(wlReady).length, ys = audStats('youtube'), is = audStats('instagram');
+  const vs = DB.all('videos'), pend = vs.filter(vPending).length;
+  const card = (route, icon, title, big, sub, pct, cls = '') => h`<a class="hubcard ${cls}" href="#/${route}"><div class="hc-h"><span class="dci">${ic(icon, 18)}</span><b>${title}</b>${ic('right', 16)}</div><div class="hc-v">${big}</div><div class="hc-s">${sub}</div>${pct != null ? prog(pct) : ''}</a>`;
+  return h`<div class="hub">${card('creator', 'video', t('nav_creator'), compactNum((ys.cur || 0) + (is.cur || 0)), `${t('pending_videos')}: ${pend}`, null, 'feat')}
+  ${card('habits', 'habits', t('nav_habits'), hs.length ? hd + '/' + hs.length : '—', t('habits_today'), hs.length ? hd / hs.length * 100 : null)}
+  ${card('fitness', 'fitness', t('nav_fitness'), wm + ' ' + t('min'), lw != null ? t('weight') + ': ' + lw + ' kg' : t('this_week'), null)}
+  ${card('health', 'heartpulse', t('nav_health'), sl.length ? tk + '/' + sl.length : '—', t('doses_today'), sl.length ? tk / sl.length * 100 : null)}
+  ${card('finance', 'wallet', t('nav_finance'), money(inc - exp), `${t('income')} ${money(inc)} · ${t('expenses')} ${money(exp)}`, inc ? clamp((inc - exp) / inc * 100, 0, 100) : null)}
+  ${card('purchases', 'cart', t('nav_purchases'), ready, t('n_ready', { n: ready }), null)}
+  ${card('notes', 'notes', t('nav_notes'), DB.all('notes').length, t('nav_notes'), null)}
+  ${card('home', 'drop', t('water'), waterToday() + '/' + (S.waterGoal || 8), t('water_glasses', { n: waterToday(), g: S.waterGoal || 8 }), waterToday() / (S.waterGoal || 8) * 100)}</div>`;
+}
+VIEWS.hub = { render() {
+  const sr = audSeries(AUD_PF, 30);
+  return h`${pageHead(t('all_dashboards'), h`<a class="btn primary" href="#/creator" data-act="crOpen">${ic('video', 16)} ${t('nav_creator')}</a>`)}<p class="muted">${t('hub_help')}</p>${hubCards()}
+  ${sr.series.length ? h`<section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${t('followers_growth')}</h3></div>${lineChart({ labels: sr.labels, series: sr.series, fmt: v => compactNum(Math.round(v)), tipFmt: v => nfInt.format(v) })}${legend(sr.series)}</section>` : ''}
+  ${homeTrends()}`;
+} };
+ACT.crOpen = () => { CR.tab = 'dashboard'; };
+
+/* ---------- Shortcut menu (three-dot) ---------- */
+ACT.menuGo = d => { closeModal(); if (d.r === 'creator') CR.tab = d.tab || 'dashboard'; if (d.tab && d.r === 'finance') FS.tab = d.tab; if (d.tab && d.r === 'fitness') FIT.tab = d.tab; if (curRoute() === d.r) refresh(); else go(d.r); };
+ACT.openMenu = () => {
+  const item = (r, i, label, tab) => h`<button class="more-item" data-act="menuGo" data-r="${r}" ${tab ? raw(`data-tab="${tab}"`) : ''}>${ic(i, 24)}<span>${label}</span></button>`;
+  openModal(t('shortcuts'), h`<button class="studio-tile" data-act="menuGo" data-r="creator" data-tab="dashboard"><span class="st-ic">${ic('video', 28)}</span><span class="st-t"><b>${t('nav_creator')}</b><small>${t('studio_tile_sub')}</small></span>${ic('right', 20)}</button>
+  <div class="moregrid" style="margin-top:12px">${item('hub', 'grid', t('all_dashboards'))}${item('creator', 'chart', t('analytics'), 'audience')}${item('habits', 'habits', t('nav_habits'))}${item('fitness', 'fitness', t('nav_fitness'))}${item('fitness', 'timer', t('timer'), 'timer')}${item('health', 'heartpulse', t('nav_health'))}${item('finance', 'wallet', t('nav_finance'))}${item('finance', 'calc', t('calculator'), 'calc')}${item('purchases', 'cart', t('nav_purchases'))}${item('notes', 'notes', t('nav_notes'))}${item('data', 'data', t('nav_data'))}${item('settings', 'settings', t('nav_settings'))}</div>`);
+};
+
+/* 18-more.js */
+/* ================= MORE GRAPHS: Life score (Home), Habit insights, Purchase insights ================= */
+const hbOverall = d => { const hs = activeHabits(), r = rangeStats(hs, 'habitLogs', d, d), s = r.byDay[d]; return s && s.sched ? s.done / s.sched : -1; };
+
+function lifeScore() {
+  const td = todayStr(), hs = activeHabits(), hr = rangeStats(hs, 'habitLogs', td, td), hp = hr.byDay[td].sched ? Math.round(hr.byDay[td].done / hr.byDay[td].sched * 100) : null;
+  const wp = Math.round(clamp(waterToday() / (S.waterGoal || 8) * 100, 0, 100));
+  const ws = weekStart(td), wk = DB.all('workouts').filter(w => w.status === 'completed' && w.date >= ws && w.date <= addDays(ws, 6)).length, fp = Math.round(clamp(wk / (S.weekGoal || 3) * 100, 0, 100));
+  let mt = 0, ms = 0; DB.all('medicines').forEach(m => medDaySlots(m, td).forEach(s => { ms++; if (s.state === 'taken') mt++; }));
+  const mp = ms ? Math.round(mt / ms * 100) : null;
+  const items = [[t('nav_habits'), hp, 'habits'], [t('water'), wp, 'water'], [t('nav_fitness'), fp, 'fitness'], [t('medicines'), mp, 'health']].filter(x => x[1] != null);
+  const score = items.length ? Math.round(items.reduce((s, x) => s + x[1], 0) / items.length) : 0;
+  return h`<section class="card span lscard"><div class="ch"><h3>${ic('trophy', 18)} ${t('life_score')}</h3><span class="muted small">${t('ls_sub')}</span></div>
+  <div class="ls-row"><div class="ls-main">${ring(score, 112, pctColor(score))}<small class="muted">${t('life_score')}</small></div>
+  <div class="ls-grid">${items.map(([l, p, r]) => h`<button class="ls-i" data-act="go" data-r="${r}"><span>${ring(p, 54, pctColor(p))}</span><b>${l}</b></button>`)}</div></div></section>`;
+}
+
+/* ---------- Habits insights ---------- */
+function habitsInsights() {
+  const hs = activeHabits(); if (!hs.length) return empty('habits', t('empty_habit_t'), t('empty_habit_s'), btn('hbNew', t('add_habit'), 'primary', {}, 'plus'));
+  const td = todayStr(), a30 = addDays(td, -29), days = eachDay(a30, td), r30 = rangeStats(hs, 'habitLogs', a30, td);
+  const trend = days.map(d => { const s = r30.byDay[d]; return s.sched ? Math.round(s.done / s.sched * 100) : 0; });
+  const a90 = addDays(td, -89), r90 = rangeStats(hs, 'habitLogs', a90, td), dw = [0, 0, 0, 0, 0, 0, 0], dn = [0, 0, 0, 0, 0, 0, 0];
+  eachDay(a90, td).forEach(d => { const s = r90.byDay[d], k = dow(d); dw[k] += s.done; dn[k] += s.sched; });
+  const order = [1, 2, 3, 4, 5, 6, 0], wpct = order.map(k => dn[k] ? Math.round(dw[k] / dn[k] * 100) : 0), bestK = order[wpct.indexOf(Math.max(...wpct))];
+  const rank = hs.map(x => ({ x, s: schedStats(x, 'habitLogs') })).sort((p, q) => q.s.pct - p.s.pct);
+  const top = rank.slice().sort((p, q) => q.s.streak - p.s.streak)[0];
+  return h`<div class="grid stats">${statCard(t('completion'), r30.pct + '%', t('last_30'), 'acc')}${statCard(t('current_streak'), '🔥 ' + (top ? top.s.streak : 0), top ? top.x.name : '')}${statCard(t('best_streak'), Math.max(0, ...rank.map(r => r.s.best)))}${statCard(t('best_day'), dowShort(bestK), Math.max(...wpct) + '%', 'ok')}</div>
+  <section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${t('hab_30')}</h3></div>${lineChart({ labels: days.map(d => String(+d.slice(8))), series: [{ name: t('completion') + ' %', color: 'var(--accent)', vals: trend }], min: 0, max: 100, fmt: v => Math.round(v) })}</section>
+  <section class="card"><div class="ch"><h3>${ic('calendar', 18)} ${t('hab_heat')}</h3></div>${heatmap(null, hbOverall, 14)}</section>
+  <div class="grid two"><section class="card"><div class="ch"><h3>${ic('chart', 18)} ${t('wk_pattern')}</h3></div>${barChart({ labels: order.map(dowShort), series: [{ name: t('completion') + ' %', color: 'var(--accent)', vals: wpct }], fmt: v => Math.round(v) })}</section>
+  <section class="card"><div class="ch"><h3>${ic('award', 18)} ${t('hab_rank')}</h3></div>${hbars(rank.map(r => ({ label: (r.x.icon || '') + ' ' + r.x.name, value: r.s.pct, color: pctColor(r.s.pct) })), v => v + '%')}</section></div>`;
+}
+
+/* ---------- Purchases insights ---------- */
+function purchaseInsights() {
+  const all = DB.all('wishlist'); if (!all.length) return empty('cart', t('empty_wish_t'), t('empty_wish_s', { n: S.waitDays }), btn('wlNew', t('add_wish'), 'primary', {}, 'plus'));
+  const cnt = s => all.filter(w => wlState(w) === s).length, bought = all.filter(w => w.status === 'purchased'), skipped = all.filter(w => w.status === 'not_needed');
+  const saved = sum(skipped, 'price'), spent = sum(bought, 'actualPrice'), rate = all.filter(w => !wlIsOpen(w)).length ? Math.round(skipped.length / all.filter(w => !wlIsOpen(w)).length * 100) : 0;
+  const parts = [{ label: t('wl_waiting'), v: cnt('waiting') + cnt('considering') + cnt('postponed'), color: CHART_COL.info }, { label: t('wl_ready'), v: cnt('ready'), color: CHART_COL.warn }, { label: t('wl_purchased'), v: cnt('purchased'), color: CHART_COL.ok }, { label: t('wl_not_needed'), v: cnt('not_needed'), color: 'var(--muted)' }];
+  const byCat = {}; bought.forEach(w => { const k = catName(DB.get('categories', w.categoryId)); byCat[k] = (byCat[k] || 0) + (w.actualPrice || 0); });
+  const pal = ['var(--accent)', 'var(--info)', 'var(--ok)', 'var(--warn)', 'var(--bad)', 'var(--muted)'], cats = Object.entries(byCat).sort((p, q) => q[1] - p[1]).slice(0, 6).map(([l, v], i) => ({ label: l, value: Math.round(v), color: pal[i] }));
+  const nec = NECESS.slice().reverse().map((n, i) => ({ label: t('nec_' + n), value: all.filter(w => w.necessity === n).length, color: [CHART_COL.bad, CHART_COL.warn, CHART_COL.info, 'var(--muted)'][i] }));
+  const td = todayStr(), ms = Array.from({ length: 6 }, (_, i) => addMonths(monthStart(td), i - 5));
+  const mSpend = ms.map(m => Math.round(sum(bought.filter(w => (w.purchaseDate || '').slice(0, 7) === m.slice(0, 7)), 'actualPrice'))), mSave = ms.map(m => Math.round(sum(skipped.filter(w => (w.decidedDate || '').slice(0, 7) === m.slice(0, 7)), 'price')));
+  return h`<div class="grid stats">${statCard(t('pur_saved'), money(saved), skipped.length + ' ' + t('items'), 'ok')}${statCard(t('spent'), money(spent), bought.length + ' ' + t('items'))}${statCard(t('skip_rate'), rate + '%', t('wait_rule_n', { n: S.waitDays }), 'acc')}${statCard(t('wishlist_value'), money(sum(all.filter(wlIsOpen), 'price')), t('open_items'))}</div>
+  <div class="grid two"><section class="card"><div class="ch"><h3>${t('pur_status')}</h3></div>${donut(parts, all.length, t('items'))}</section>
+  <section class="card"><div class="ch"><h3>${t('pur_nec')}</h3></div>${hbars(nec, v => v)}</section></div>
+  <section class="card"><div class="ch"><h3>${ic('chart', 18)} ${t('pur_month')}</h3></div>${barChart({ labels: ms.map(m => monthLabel(m).slice(0, 3)), series: [{ name: t('spent'), color: 'var(--bad)', vals: mSpend }, { name: t('pur_saved'), color: 'var(--ok)', vals: mSave }], fmt: v => money(v) })}${legend([{ name: t('spent'), color: 'var(--bad)' }, { name: t('pur_saved'), color: 'var(--ok)' }])}</section>
+  ${cats.length ? h`<section class="card"><div class="ch"><h3>${t('pur_cat')}</h3></div>${hbars(cats, money)}</section>` : ''}`;
+}
+
+/* 19-meds.js */
+/* ================= MEDICINES: professional redesign ================= */
+const MED_COL = { blue: '#3b82f6', cyan: '#12d8ea', green: '#22c55e', amber: '#f59e0b', orange: '#f97316', red: '#ef4444', pink: '#ec4899', purple: '#8b5cf6' };
+const MED_KINDS = ['tablet', 'capsule', 'syrup', 'injection', 'drops', 'other'];
+const KIND_EMOJI = { tablet: '💊', capsule: '💊', syrup: '🧴', injection: '💉', drops: '💧', other: '🩺' };
+const PERIODS = [['morning', 'sun', '#f59e0b', 0, 12], ['afternoon', 'sun', '#f97316', 12, 17], ['evening', 'moon', '#8b5cf6', 17, 21], ['night', 'moon', '#3b82f6', 21, 24]];
+const MS = { f: 'active' };
+const medColor = m => MED_COL[m.color] || Object.values(MED_COL)[Math.abs([...(m.id || m.name || 'x')].reduce((a, c) => a + c.charCodeAt(0), 0)) % 8];
+const periodOf = tm => { const hr = Math.floor(toMin(tm) / 60); return PERIODS.find(p => hr >= p[3] && hr < p[4]) || PERIODS[0]; };
+const medTakenCount = m => DB.all('medLogs').filter(l => l.medId === m.id).length;
+const medStock = m => m.stock > 0 ? Math.max(0, m.stock - medTakenCount(m)) : null;
+const refillSoon = m => { const s = medStock(m); return s != null && medStats(m).status === 'active' && s <= Math.max(3, (m.times || []).length * 3); };
+const fmtIn = mins => mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`;
+
+function medSlotCard(s, i) {
+  const m = s.med, c = medColor(m), done = s.state === 'taken', per = periodOf(s.tm);
+  return h`<div class="dose ${s.state}" style="--mc:${c};animation-delay:${i * 60}ms">
+    <span class="dose-bar"></span><span class="dose-ic">${KIND_EMOJI[m.kind] || '💊'}</span>
+    <span class="dose-main"><b>${m.name}${m.dosage ? h` <em>${m.dosage}</em>` : ''}</b><small>${fmtTime(s.tm)}${m.food && m.food !== 'any' ? ' · ' + t('food_' + m.food) : ''}${m.instructions ? ' · ' + m.instructions : ''}</small></span>
+    ${s.state === 'due' ? h`<span class="pulse-dot"></span>` : ''}
+    <button class="dose-btn ${done ? 'on' : ''}" data-act="doseToggle" data-nosound="1" data-m="${m.id}" data-d="${s.d}" data-tm="${s.tm}" aria-label="${done ? t('undo') : t('mark_taken')}">${ic('check', 22)}</button></div>`;
+}
+
+function medHero(slots) {
+  const done = slots.filter(s => s.state === 'taken').length, tot = slots.length, pct = tot ? Math.round(done / tot * 100) : 0;
+  const nxt = slots.filter(s => s.state !== 'taken').sort((a, b) => a.tm.localeCompare(b.tm)).find(s => s.state === 'due' || s.state === 'upcoming');
+  const mins = nxt ? toMin(nxt.tm) - nowMin() : 0;
+  return h`<section class="med-hero"><div class="mh-ring">${ring(pct, 116, '#fff')}<div class="mh-c"><b>${done}/${tot}</b><small>${t('doses_today')}</small></div></div>
+  <div class="mh-t"><span class="mh-k">${tot && done === tot ? '🎉 ' + t('all_done') : t('next_dose')}</span>
+  ${tot && done === tot ? h`<b>${t('nice_work')}</b>` : nxt ? h`<b>${nxt.med.name}</b><span class="mh-s">${fmtTime(nxt.tm)} · ${nxt.state === 'due' ? t('st_due') : mins > 0 ? t('in_time', { x: fmtIn(mins) }) : ''}</span>` : h`<b>${tot ? t('st_missed') : t('no_doses_today')}</b>`}</div></section>`;
+}
+
+function medWeek() {
+  const td = todayStr(), days = eachDay(addDays(td, -6), td);
+  const vals = days.map(d => { let tk = 0, sc = 0; DB.all('medicines').forEach(m => medDaySlots(m, d).forEach(s => { if (d === td && s.state === 'upcoming') return; sc++; if (s.state === 'taken') tk++; })); return sc ? Math.round(tk / sc * 100) : 0; });
+  let perfect = 0; eachDay(addDays(td, -29), td).forEach(d => { let sc = 0, tk = 0; DB.all('medicines').forEach(m => medDaySlots(m, d).forEach(s => { if (d === td && s.state === 'upcoming') return; sc++; if (s.state === 'taken') tk++; })); if (sc && sc === tk) perfect++; });
+  const by = PERIODS.map(p => ({ label: t('pt_' + p[0]), v: 0, color: p[2] })); let tot = 0;
+  DB.all('medLogs').forEach(l => { const k = PERIODS.indexOf(periodOf(l.time)); by[k].v++; tot++; });
+  return { vals, days, perfect, by, tot, avg: vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 0 };
+}
+
+function medCard2(m, i) {
+  const s = medStats(m), c = medColor(m), stock = medStock(m), cls = s.status === 'ended' ? 'mute' : s.status === 'upcoming' ? 'info' : 'ok';
+  return h`<section class="card med2" style="--mc:${c};animation-delay:${i * 70}ms"><div class="m2-h"><span class="m2-ic">${KIND_EMOJI[m.kind] || '💊'}</span><div class="m2-t"><b>${m.name}</b><small>${[m.kind ? t('mtype_' + m.kind) : '', m.dosage, m.food && m.food !== 'any' ? t('food_' + m.food) : ''].filter(Boolean).join(' · ') || (m.times || []).map(fmtTime).join(', ')}</small></div>${badge(cls, t('med_' + s.status))}</div>
+    <div class="m2-bar"><i style="width:${s.pct}%"></i></div><div class="row between"><b>${s.pct}%</b><span class="muted small">${t('doses_progress', { a: s.taken, b: s.totalDoses })}</span></div>
+    <div class="m2-chips">${(m.times || []).map(tm => h`<span class="tchip" style="--pc:${periodOf(tm)[2]}">${ic(periodOf(tm)[1], 12)} ${fmtTime(tm)}</span>`)}${stock != null ? h`<span class="tchip ${refillSoon(m) ? 'warnc' : ''}">${ic('pill', 12)} ${t('n_left', { n: stock })}</span>` : ''}</div>
+    <div class="mini-stats"><span><b>${s.taken}</b>${t('completed')}</span><span class="${s.missed ? 'bad' : ''}"><b>${s.missed}</b>${t('missed')}</span><span><b>${s.remaining}</b>${t('days_left')}</span><span><b>${s.adherence == null ? '—' : s.adherence + '%'}</b>${t('adherence')}</span></div>
+    <div class="row"><button class="btn sm primary" data-act="medOpen" data-id="${m.id}">${ic('cal', 14)} ${t('calendar_history')}</button><button class="btn sm" data-act="medEdit" data-id="${m.id}">${ic('edit', 14)} ${t('edit')}</button></div></section>`;
+}
+
+function medsTabNew() {
+  if (HS.med) { const m = DB.get('medicines', HS.med); if (m) return medDetail(m); HS.med = null; }
+  const ms = DB.all('medicines').slice().sort(byDesc(m => m.startDate)), td = todayStr(), slots = todaySlots();
+  if (!ms.length) return h`<div class="notice">${ic('shield', 18)} <span>${t('med_disclaimer')}</span></div>${empty('pill', t('empty_med_t'), t('empty_med_s'), btn('medNew', t('add_medicine'), 'primary', {}, 'plus'))}`;
+  const st = m => medStats(m).status, shown = ms.filter(m => MS.f === 'all' || st(m) === MS.f), wk = medWeek(), low = ms.filter(refillSoon);
+  const groups = PERIODS.map(p => ({ p, items: slots.filter(s => periodOf(s.tm) === p) })).filter(g => g.items.length); let n = 0;
+  return h`${medHero(slots)}
+  <div class="row"><button class="btn primary" data-act="medNew">${ic('plus', 16)} ${t('add_medicine')}</button></div>
+  ${low.length ? h`<div class="notice warn">${ic('bell', 18)} <span><b>${t('refill_soon')}:</b> ${low.map(m => `${m.name} (${t('n_left', { n: medStock(m) })})`).join(', ')}</span></div>` : ''}
+  <section class="card"><div class="ch"><h3>${ic('clock', 18)} ${t('todays_schedule')}</h3><span class="muted small">${fmtDate(td, { weekday: 'long', day: 'numeric', month: 'short' })}</span></div>
+  ${groups.length ? groups.map(g => h`<div class="pgroup" style="--pc:${g.p[2]}"><div class="pg-h">${ic(g.p[1], 16)} <b>${t('pt_' + g.p[0])}</b><span>${g.items.filter(s => s.state === 'taken').length}/${g.items.length}</span></div>${g.items.map(s => medSlotCard(s, n++))}</div>`) : h`<p class="muted">${t('no_doses_today')}</p>`}</section>
+  <div class="grid stats">${statCard(t('week_adh'), wk.avg + '%', t('last_7'), 'acc')}${statCard(t('perfect_days'), wk.perfect, t('last_30'), 'ok')}${statCard(t('med_active'), ms.filter(m => st(m) === 'active').length)}${statCard(t('refill_alerts'), low.length, '', low.length ? 'warn' : '')}</div>
+  <div class="grid two"><section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${t('week_adh')}</h3></div>${barChart({ labels: wk.days.map(d => dowShort(dow(d))), series: [{ name: t('adherence') + ' %', color: 'var(--ok)', vals: wk.vals }], fmt: v => Math.round(v) })}</section>
+  <section class="card"><div class="ch"><h3>${ic('sun', 18)} ${t('by_period')}</h3></div>${donut(wk.by, wk.tot, t('doses_today').split(' ')[0])}</section></div>
+  ${seg([['active', t('med_active')], ['upcoming', t('med_upcoming')], ['ended', t('med_ended')], ['all', t('all')]], MS.f, 'medFilter')}
+  <div class="grid two" style="margin-top:12px">${shown.length ? shown.map(medCard2) : h`<p class="muted">${t('no_doses_today')}</p>`}</div>
+  <div class="notice">${ic('shield', 18)} <span>${t('med_disclaimer')}</span></div>`;
+}
+ACT.medFilter = d => { MS.f = d.v; refresh(); };
+const _toggleDoseAct = ACT.doseToggle;
+ACT.doseToggle = async d => {
+  const was = !!DB.get('medLogs', medLogId(d.m, d.d, d.tm)); await toggleDose(d.m, d.d, d.tm); refresh();
+  if (!was && d.d === todayStr()) { const sl = todaySlots(); if (sl.length && sl.every(s => s.state === 'taken') && typeof celebrate === 'function') celebrate(); }
+};
+
 /* 20-dashboard.js */
 /* ================= DASHBOARD ================= */
 const DS = { period: 'day' };
@@ -2821,8 +3619,8 @@ function dashCard(route, title, icon, body, cls = '') {
   return h`<section class="card dc ${cls}"><button class="dch" data-act="go" data-r="${route}" aria-label="${title}"><span class="dci">${ic(icon, 18)}</span><h3>${title}</h3><span class="go">${ic('right', 16)}</span></button>${body}</section>`;
 }
 
-const DASH_SECTIONS = ['motivation', 'quick', 'water', 'habits', 'meds', 'money', 'weight', 'creator', 'purchases', 'missed'];
-const DASH_LABEL = { motivation: 'motivation', water: 'water', quick: 'quick_add', habits: 'nav_habits', meds: 'medicines', money: 'nav_finance', weight: 'nav_fitness', creator: 'nav_creator', purchases: 'nav_purchases', missed: 'missed_activities' };
+const DASH_SECTIONS = ['motivation', 'lifescore', 'quick', 'water', 'habits', 'meds', 'money', 'weight', 'creator', 'purchases', 'missed', 'trends'];
+const DASH_LABEL = { motivation: 'motivation', lifescore: 'life_score', water: 'water', quick: 'quick_add', habits: 'nav_habits', meds: 'medicines', money: 'nav_finance', weight: 'nav_fitness', creator: 'nav_creator', purchases: 'nav_purchases', missed: 'missed_activities', trends: 'home_trends' };
 const dashOrder = () => { const o = (S.dash && S.dash.order || []).filter(x => DASH_SECTIONS.includes(x)); DASH_SECTIONS.forEach(x => { if (!o.includes(x)) o.push(x); }); return o; };
 const dashHidden = () => new Set((S.dash && S.dash.hidden) || []);
 VIEWS.home = {
@@ -2840,6 +3638,8 @@ VIEWS.home = {
     const SEC = {
       motivation: () => motivationCard(),
       water: () => waterCard(),
+      trends: () => homeTrends(),
+      lifescore: () => lifeScore(),
       quick: () => h`<div class="quick span" role="group" aria-label="${t('quick_add')}"><span class="muted small">${t('quick_add')}</span><button class="chip" data-act="addExpense">${ic('plus', 13)} ${t('expense')}</button><button class="chip" data-act="addIncome">${ic('plus', 13)} ${t('income')}</button><button class="chip" data-act="addWeight">${ic('plus', 13)} ${t('weight')}</button><button class="chip" data-act="addWorkout">${ic('plus', 13)} ${t('workout')}</button><button class="chip" data-act="hbNew">${ic('plus', 13)} ${t('habit')}</button><button class="chip" data-act="medNew">${ic('plus', 13)} ${t('medicine')}</button><button class="chip" data-act="wlNew">${ic('plus', 13)} ${t('wish')}</button><button class="chip" data-act="ideaNew">${ic('plus', 13)} ${t('idea')}</button><button class="chip" data-act="nNew">${ic('plus', 13)} ${t('note')}</button></div>`,
       habits: () => dashCard('habits', t('nav_habits'), 'habits', hs.length ? h`<div class="hero-row">${ring(hr.pct, 78)}<div><div class="big sm">${p === 'day' ? `${hr.done}/${todayN}` : `${hr.done}/${hr.sched}`}</div><div class="muted small">${p === 'day' ? t('habits_done_today') : t('completion')}</div>${hr.missed ? h`<div class="bad small">${t('n_missed', { n: hr.missed })}</div>` : ''}</div></div>` : h`<p class="muted small">${t('no_habits_yet')}</p>`),
       meds: () => dashCard('health', t('medicines'), 'pill', DB.all('medicines').length ? (p === 'day' ? (slots.length ? h`<div class="list compact">${slots.slice(0, 5).map(s => h`<div class="row-item static"><span class="time">${fmtTime(s.tm)}</span><span class="rmain"><b>${s.med.name}</b></span>${stBadge(s.state)}${s.state !== 'taken' ? h`<button class="btn sm primary" data-act="dashDose" data-nosound="1" data-m="${s.med.id}" data-d="${td}" data-tm="${s.tm}" aria-label="${t('mark_taken')}">${ic('check', 14)}</button>` : ''}</div>`)}</div>${slots.length > 5 ? h`<p class="muted small">+${slots.length - 5}</p>` : ''}` : h`<p class="muted small">${t('no_doses_today')}</p>`) : h`<div class="mini-stats"><span><b>${mt}</b>${t('completed')}</span><span class="${mm ? 'bad' : ''}"><b>${mm}</b>${t('missed')}</span><span><b>${(mt + mm) ? Math.round(mt / (mt + mm) * 100) + '%' : '—'}</b>${t('adherence')}</span></div>`) : h`<p class="muted small">${t('no_meds_yet')}</p>`),
@@ -2851,7 +3651,7 @@ VIEWS.home = {
     };
     const hid = dashHidden(), order = dashOrder().filter(k => !hid.has(k));
     return h`
-    <div class="hero"><div class="hero-l">${S.avatar ? h`<img class="avatar" src="${S.avatar}" alt="">` : ''}<div><h1>${t(greetKey())}${S.name ? ', ' + S.name : ''}</h1><p class="muted">${fmtDateLong(td)}</p></div></div><div class="row">${seg([['day', t('daily')], ['week', t('weekly')], ['month', t('monthly')]], p, 'dsP')}<button class="btn" data-act="dashEdit">${ic('settings', 15)} ${t('customize')}</button></div></div>
+    <div class="hero"><div class="hero-l"><button class="ab menu-btn" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>${S.avatar ? h`<img class="avatar" src="${S.avatar}" alt="">` : ''}<div><h1>${t(greetKey())}${S.name ? ', ' + S.name : ''}</h1><p class="muted">${fmtDateLong(td)}</p></div></div><div class="row">${seg([['day', t('daily')], ['week', t('weekly')], ['month', t('monthly')]], p, 'dsP')}<button class="btn" data-act="dashEdit">${ic('settings', 15)} ${t('customize')}</button></div></div>
     ${!DB.ok ? h`<div class="notice bad">${ic('alert', 18)} <span>${t('storage_unavailable')}</span></div>` : ''}
     ${stale ? h`<div class="notice warn">${ic('data', 18)} <span>${t('backup_reminder')}</span><button class="btn sm" data-act="go" data-r="data">${t('backup_now')}</button></div>` : ''}
     ${empty0 ? h`<section class="card welcome"><div class="eico">${ic('sparkle', 30)}</div><h3>${t('welcome_t')}</h3><p>${t('welcome_s')}</p><div class="row center"><button class="btn primary" data-act="addExpense">${ic('plus', 16)} ${t('add_expense')}</button><button class="btn" data-act="hbNew">${ic('plus', 16)} ${t('add_habit')}</button><button class="btn" data-act="go" data-r="settings">${t('nav_settings')}</button></div></section>` : ''}
@@ -2883,6 +3683,7 @@ ACT.dashDose = async d => { await toggleDose(d.m, d.d, d.tm); refresh(); };
 /* ================= SETTINGS ================= */
 const SET = { tab: 'general' };
 const THEMES = [
+  { id: 'begin', accent: '#12d8ea', lbg: '#f4f8fa', dbg: '#0b0b0f' },
   { id: 'indigo', accent: '#5b5bd6', lbg: '#f5f6fa', dbg: '#0c0e14' }, { id: 'graphite', accent: '#334155', lbg: '#f4f5f7', dbg: '#0e1013' },
   { id: 'emerald', accent: '#0f9d74', lbg: '#f2f8f6', dbg: '#0a1210' }, { id: 'ocean', accent: '#0284c7', lbg: '#f2f7fb', dbg: '#0a1118' },
   { id: 'violet', accent: '#8b5cf6', lbg: '#f7f5fd', dbg: '#0f0c18' }, { id: 'rose', accent: '#e11d68', lbg: '#fbf5f7', dbg: '#140b0f' },
@@ -2940,6 +3741,7 @@ async function loadDemo() {
   await mk('wishlist', { name: 'Demo headphones', price: 2499, categoryId: 'cat-exp-shopping', necessity: 'medium', addedDate: addDays(td, -9), reviewDate: addDays(td, -2), waitDays: 7, status: 'waiting', reason: 'Demo item' });
   await mk('wishlist', { name: 'Demo keyboard', price: 1799, categoryId: 'cat-exp-shopping', necessity: 'low', addedDate: addDays(td, -2), reviewDate: addDays(td, 5), waitDays: 7, status: 'waiting' });
   await mk('ideas', { title: 'Demo idea: 5 CapCut tricks', description: 'Demo', platform: 'shorts', priority: 'high' });
+  { let y = 1180, g = 880; for (let i = 29; i >= 0; i--) { const d = addDays(td, -i); y += Math.round(3 + rnd() * 9); g += Math.round(1 + rnd() * 6); await mk('audience', { id: 'youtube|' + d, platform: 'youtube', date: d, followers: y }); await mk('audience', { id: 'instagram|' + d, platform: 'instagram', date: d, followers: g }); } }
   await mk('videos', { title: 'Demo video: budget desk setup', platform: 'youtube', status: 'editing', editing: 'progress', thumbnail: 'todo', category: 'Tech', deadline: addDays(td, 3), publishDate: addDays(td, 5), duration: 8 });
   await mk('videos', { title: 'Demo video: phone tips', platform: 'shorts', status: 'script', editing: 'todo', thumbnail: 'todo', deadline: addDays(td, -1) });
   await mk('notes', { title: 'Demo note', body: 'This is <b>demo</b> data you can remove from Settings.', categoryId: 'cat-note-general', pinned: true });
@@ -2957,6 +3759,7 @@ function setGeneral() {
     <label class="field"><span class="lbl">${t('wait_days_setting')}</span><input class="inp" type="number" min="1" max="90" value="${S.waitDays}" data-change="setWait"><small class="hint">${t('wait_days_hint')}</small></label>
     <label class="field"><span class="lbl">${t('med_grace')}</span><input class="inp" type="number" min="0" max="360" step="5" value="${S.medGrace}" data-change="setGrace"><small class="hint">${t('med_grace_hint')}</small></label>
     <label class="field"><span class="lbl">${t('currency_symbol')}</span><input class="inp" maxlength="3" value="${S.currency}" data-change="setCur"></label></div></section>
+  ${setPrefsMore()}
   <section class="card"><div class="ch"><h3>${t('reminders')}</h3></div>
     ${perm === 'unsupported' ? h`<p class="muted">${t('notif_unsupported')}</p>` : h`<div class="row between wrap"><span>${t('notif_permission')}: <b>${t('perm_' + perm)}</b></span>${perm !== 'granted' ? h`<button class="btn sm primary" data-act="notifAsk">${ic('bell', 14)} ${t('enable_notifications')}</button>` : h`<button class="btn sm" data-act="notifTest">${t('test_notification')}</button>`}</div>`}
     ${switchRow(t('remind_meds'), S.notif.meds, 'setNotif', 'data-k="meds"')}${switchRow(t('remind_habits'), S.notif.habits, 'setNotif', 'data-k="habits"')}${switchRow(t('remind_purchases'), S.notif.purchases, 'setNotif', 'data-k="purchases"')}${switchRow(t('missed_popup'), S.missedPopup, 'setMissedPopup', '', t('missed_popup_hint'))}
@@ -3002,7 +3805,7 @@ function setAbout() {
   <section class="card"><div class="notice">${ic('shield', 18)} <span>${t('med_disclaimer')}</span></div></section>`;
 }
 VIEWS.settings = {
-  render() { return h`${pageHead(t('nav_settings'))}<a class="row-item setlink" href="#/layout"><span class="dci">${ic('home', 18)}</span><span class="rmain"><b>${t('customize_dashboard')}</b><small>${t('layout_help')}</small></span>${ic('right', 18)}</a>${tabs([['general', t('general')], ['appearance', t('appearance')], ['motivation', t('motivation')], ['audio', t('audio')], ['language', t('language')], ['about', t('about')]], SET.tab, 'setTab')}${SET.tab === 'general' ? setGeneral() : SET.tab === 'appearance' ? setAppearance() : SET.tab === 'motivation' ? setMotivation() : SET.tab === 'audio' ? setAudio() : SET.tab === 'language' ? setLanguage() : setAbout()}`; },
+  render() { return h`${pageHead(t('nav_settings'))}<a class="row-item setlink" href="#/layout"><span class="dci">${ic('home', 18)}</span><span class="rmain"><b>${t('customize_dashboard')}</b><small>${t('layout_help')}</small></span>${ic('right', 18)}</a>${tabs([['general', h`${ic('settings', 16)} ${t('general')}`], ['appearance', h`${ic('palette', 16)} ${t('appearance')}`], ['motivation', h`${ic('sparkle', 16)} ${t('motivation')}`], ['audio', h`${ic('music', 16)} ${t('audio')}`], ['language', h`${ic('globe', 16)} ${t('language')}`], ['about', h`${ic('info', 16)} ${t('about')}`]], SET.tab, 'setTab')}${SET.tab === 'general' ? setGeneral() : SET.tab === 'appearance' ? setAppearance() : SET.tab === 'motivation' ? setMotivation() : SET.tab === 'audio' ? setAudio() : SET.tab === 'language' ? setLanguage() : setAbout()}`; },
   after() {
     if (SET.tab === 'about') (async () => { const el = $('#stor-info'); if (!el) return; let txt = DB.ok ? 'IndexedDB' : t('storage_unavailable_short'); try { if (navigator.storage?.persisted) txt += ' · ' + (await navigator.storage.persisted() ? t('persistent_yes') : t('persistent_no')); if (navigator.storage?.estimate) { const e = await navigator.storage.estimate(); txt += ' · ' + (e.usage / 1048576).toFixed(1) + ' MB'; } } catch (e) { } el.textContent = txt; })();
   },
@@ -3046,9 +3849,9 @@ ACT.iconW = async d => { S.iconW = d.v; await saveS({}); applyFont(); refresh();
 
 /* 22-data.js */
 /* ================= IMPORT / EXPORT (backup, migration, safe merge) ================= */
-const MODULE_GROUPS = { finance: ['incomes', 'expenses', 'jars', 'jarTx'], health: ['medicines', 'medLogs', 'careRoutines', 'careLogs'], fitness: ['weights', 'workouts'], habits: ['habits', 'habitLogs'], purchases: ['wishlist'], creator: ['ideas', 'videos'], notes: ['notes'], categories: ['categories'] };
+const MODULE_GROUPS = { finance: ['incomes', 'expenses', 'jars', 'jarTx'], health: ['medicines', 'medLogs', 'careRoutines', 'careLogs'], fitness: ['weights', 'workouts'], habits: ['habits', 'habitLogs'], purchases: ['wishlist'], creator: ['ideas', 'videos', 'audience'], notes: ['notes'], categories: ['categories'] };
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const REQ = { incomes: [['amount', 'num'], ['date', 'date']], expenses: [['amount', 'num'], ['date', 'date']], jars: [['name', 'str']], jarTx: [['amount', 'num'], ['date', 'date'], ['jarId', 'str']], medicines: [['name', 'str'], ['startDate', 'date']], medLogs: [['medId', 'str'], ['date', 'date']], careRoutines: [['name', 'str'], ['startDate', 'date']], careLogs: [['itemId', 'str'], ['date', 'date']], weights: [['kg', 'num'], ['date', 'date']], workouts: [['name', 'str'], ['date', 'date']], habits: [['name', 'str'], ['startDate', 'date']], habitLogs: [['itemId', 'str'], ['date', 'date']], wishlist: [['name', 'str']], ideas: [['title', 'str']], videos: [['title', 'str']], notes: [['id', 'str']], categories: [['type', 'str']], tombstones: [['store', 'str'], ['rid', 'str']] };
+const REQ = { incomes: [['amount', 'num'], ['date', 'date']], expenses: [['amount', 'num'], ['date', 'date']], jars: [['name', 'str']], jarTx: [['amount', 'num'], ['date', 'date'], ['jarId', 'str']], medicines: [['name', 'str'], ['startDate', 'date']], medLogs: [['medId', 'str'], ['date', 'date']], careRoutines: [['name', 'str'], ['startDate', 'date']], careLogs: [['itemId', 'str'], ['date', 'date']], weights: [['kg', 'num'], ['date', 'date']], workouts: [['name', 'str'], ['date', 'date']], habits: [['name', 'str'], ['startDate', 'date']], habitLogs: [['itemId', 'str'], ['date', 'date']], wishlist: [['name', 'str']], ideas: [['title', 'str']], videos: [['title', 'str']], audience: [['platform', 'str'], ['date', 'date'], ['followers', 'num']], notes: [['id', 'str']], categories: [['type', 'str']], tombstones: [['store', 'str'], ['rid', 'str']] };
 const PARENT = { jarTx: ['jarId', 'jars'], medLogs: ['medId', 'medicines'], habitLogs: ['itemId', 'habits'], careLogs: ['itemId', 'careRoutines'] };
 const FP = {
   expenses: r => [r.date, r.amount, r.categoryId, r.purpose, r.payment].join('|'), incomes: r => [r.date, r.amount, r.source].join('|'),
@@ -3059,6 +3862,7 @@ const BE = (code, extra) => Object.assign(new Error(code), { code, extra });
 
 /* ----- migrations: each step upgrades a backup in place from schema N to N+1 ----- */
 const MIGRATIONS = {
+  2(b) { b.data.audience = b.data.audience || []; }, // v2 → v3: audience analytics store
   1(b) { // v1 (app 0.1.x) → v2
     const d = b.data; const D = ['food', 'travel', 'shopping', 'education', 'health', 'entertainment', 'bills', 'personal', 'other'];
     if (d.income && !d.incomes) { d.incomes = d.income; delete d.income; }
@@ -3121,9 +3925,9 @@ function parseBackup(text) {
   for (const [s, [f, ps]] of Object.entries(PARENT)) clean[s] = clean[s].filter(r => { if (ids[ps].has(r[f])) return true; rejected.push({ store: s, reason: 'missing parent', rec: r }); return false; });
   return { backup: mig.b, clean, rejected, from: mig.from, steps: mig.steps, checksumOk: sumOk, settings: mig.b.settings && typeof mig.b.settings === 'object' ? mig.b.settings : null };
 }
-const IMP = { name: '', p: null, plan: null, mode: 'merge', strict: false, impSettings: false, choice: {}, err: null, done: null };
+const IMP = { name: '', p: null, plan: null, mode: 'merge', strict: false, impSettings: false, restore: false, choice: {}, err: null, done: null };
 
-function analyze(p, strict) {
+function analyze(p, strict, restoreDeleted) {
   const plan = { add: {}, update: {}, same: {}, keep: {}, conflicts: [], dupes: [], gone: [], del: [] };
   for (const s of DATA_STORES) {
     if (s === 'tombstones') continue;
@@ -3135,32 +3939,54 @@ function analyze(p, strict) {
         else if (!strict && rec.updatedAt > loc.updatedAt) plan.update[s].push(rec);
         else if (!strict && rec.updatedAt < loc.updatedAt) plan.keep[s]++;
         else plan.conflicts.push({ s, loc, rec, key: s + ':' + rec.id });
-      } else if (tomb && tomb.deletedAt >= rec.updatedAt) plan.gone.push({ s, rec });
+      } else if (tomb && tomb.deletedAt >= rec.updatedAt && !restoreDeleted) plan.gone.push({ s, rec });
       else {
         const fp = FP[s]; const m = fp && DB.all(s).find(x => fp(x) === fp(rec));
         if (m) plan.dupes.push({ s, rec, match: m, key: s + ':' + rec.id }); else plan.add[s].push(rec);
       }
     }
   }
-  for (const tb of p.clean.tombstones) { const loc = DB.get(tb.store, tb.rid); if (loc && DB.m[tb.store] && (loc.updatedAt || 0) < tb.deletedAt) plan.del.push(tb); }
   return plan;
 }
 const recTitle = r => r.name || r.title || r.purpose || r.source || r.note || r.date || r.id;
 const shortV = v => { if (v == null) return '—'; if (typeof v === 'string' && v.startsWith('data:')) return '[image]'; const s = typeof v === 'object' ? JSON.stringify(v) : String(v); return s.length > 40 ? s.slice(0, 40) + '…' : s; };
 const diffKeys = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => !['updatedAt', 'createdAt'].includes(k) && stable(a[k]) !== stable(b[k])).slice(0, 4);
 
-function buildBackup() {
-  const data = {}; DATA_STORES.forEach(s => data[s] = DB.all(s));
-  const counts = {}; DATA_STORES.forEach(s => counts[s] = data[s].length);
-  return { app: APP_ID, appName: 'Personal Life Management System', appVersion: APP_VERSION, schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), counts, checksum: fnv(JSON.stringify(data)), settings: S, data };
+const EXPORTS = {
+  all: { stores: DATA_STORES, settings: true, icon: 'data', file: 'complete' },
+  finance: { stores: ['incomes', 'expenses', 'jars', 'jarTx', 'categories'], icon: 'wallet', file: 'finance' },
+  health: { stores: ['medicines', 'medLogs', 'careRoutines', 'careLogs'], icon: 'pill', file: 'health-medicine' },
+  fitness: { stores: ['weights', 'workouts', 'habits', 'habitLogs'], icon: 'fitness', file: 'fitness-habits' },
+  creator: { stores: ['ideas', 'videos', 'audience'], icon: 'video', file: 'creator-studio' },
+  notes: { stores: ['notes', 'wishlist', 'categories'], icon: 'notes', file: 'notes-purchases' },
+  settings: { stores: [], settings: true, icon: 'palette', file: 'settings-themes' },
+};
+function buildBackup(scope = 'all') {
+  const ex = EXPORTS[scope] || EXPORTS.all, data = {}, counts = {};
+  DATA_STORES.forEach(s => { data[s] = ex.stores.includes(s) ? DB.all(s).filter(r => s !== 'tombstones' || scope === 'all' || ex.stores.includes(r.store)) : []; counts[s] = data[s].length; });
+  const b = { app: APP_ID, appName: 'Personal Life Management System', appVersion: APP_VERSION, schemaVersion: SCHEMA_VERSION, scope, exportedAt: new Date().toISOString(), counts, checksum: fnv(JSON.stringify(data)), data };
+  if (ex.settings) b.settings = S;
+  return b;
 }
 function download(name, text) { const url = URL.createObjectURL(new Blob([text], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); }
-const backupName = () => { const n = new Date(); return `lifeos-backup-${todayStr()}-${pad(n.getHours())}${pad(n.getMinutes())}.json`; };
-async function doExport({ silent } = {}) {
-  const b = buildBackup(), text = JSON.stringify(b), name = backupName(); download(name, text);
-  if (!silent) { await saveS({ lastExport: Date.now() }); const total = Object.values(b.counts).reduce((x, y) => x + y, 0); openModal(t('export_done'), h`<div class="cico ok">${ic('check', 26)}</div><p class="center"><b>${name}</b></p><p class="muted center">${t('export_done_msg', { n: total, kb: Math.max(1, Math.round(text.length / 1024)) })}</p><p class="muted small center">${t('export_transfer_tip')}</p><div class="mf center"><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`); refresh(); }
+/* The Claude artifact viewer blocks plain <a download>; use its `downloads` capability when present, else the normal browser download. */
+async function saveFile(name, text) {
+  try { const d = window.claude && window.claude.use ? await window.claude.use('downloads') : null; if (d) { await d.save({ filename: name, data: text }); return 'saved'; } }
+  catch (e) { if (e && e.code === 'declined') return 'declined'; if (e && e.code === 'host_unavailable') return 'unsupported'; }
+  try { download(name, text); return 'saved'; } catch (e) { return 'unsupported'; }
+}
+const backupName = (scope = 'all') => { const n = new Date(); return `lifeos-${EXPORTS[scope].file}-${todayStr()}-${pad(n.getHours())}${pad(n.getMinutes())}.json`; };
+let LASTTXT = '';
+async function doExport({ silent, scope = 'all' } = {}) {
+  const b = buildBackup(scope), text = JSON.stringify(b), name = backupName(scope); LASTTXT = text;
+  const r = silent ? (download(name, text), 'saved') : await saveFile(name, text);
+  if (!silent && r !== 'declined') {
+    await saveS({ lastExport: Date.now() }); const total = Object.entries(b.counts).filter(([k]) => k !== 'tombstones').reduce((x, y) => x + y[1], 0);
+    openModal(t(r === 'saved' ? 'export_done' : 'export_manual'), h`<div class="cico ok">${ic('check', 26)}</div><p class="center"><b>${name}</b></p><p class="muted center">${t('export_done_msg', { n: total, kb: Math.max(1, Math.round(text.length / 1024)) })}</p><p class="muted small center">${t('export_transfer_tip')}</p><div class="mf center"><button class="btn" data-act="copyBackup">${ic('copy', 16)} ${t('copy_backup')}</button><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`); refresh();
+  }
   return name;
 }
+ACT.copyBackup = async () => { try { await navigator.clipboard.writeText(LASTTXT); toast(t('copied')); } catch (e) { const ta = document.createElement('textarea'); ta.value = LASTTXT; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(t('copied')); } catch (x) { } ta.remove(); } };
 const countsHtml = counts => h`<div class="kv wide">${Object.entries(MODULE_GROUPS).map(([g, ss]) => h`<span>${t('grp_' + g)}</span><b>${ss.reduce((a, s) => a + (counts[s] || 0), 0)}</b>`)}</div>`;
 
 
@@ -3187,9 +4013,9 @@ VIEWS.data = {
       <div class="chips-row"><span class="pill">${t('records_total')}: <b>${totalRecords()}</b></span><span class="pill">${t('last_saved')}: <b>${DB.lastSaved ? dtl(DB.lastSaved) : '—'}</b></span><span class="pill">${t('last_export')}: <b>${S.lastExport ? dtl(S.lastExport) : t('never')}</b></span><span class="pill" id="stor-pill">${t('storage')}: <b>…</b></span></div></div></section>
     <div class="notice warn">${ic('alert', 18)} <span>${t('storage_warning')}</span></div>
     <div class="grid two">
-    <section class="card step"><div class="stepno">1</div><div class="ch"><h3>${t('backup_title')}</h3></div><p class="muted">${t('export_help')}</p>${countsHtml(cur)}<div class="row"><button class="btn primary" data-act="doExport">${ic('data', 16)} ${t('export_json')}</button>${canShare ? h`<button class="btn" data-act="doShare">${ic('share', 16)} ${t('share_backup')}</button>` : ''}</div><p class="muted small">${t('export_transfer_tip')}</p></section>
+    <section class="card step"><div class="stepno">1</div><div class="ch"><h3>${t('backup_title')}</h3></div><p class="muted">${t('export_help')}</p>${countsHtml(cur)}<div class="exgrid">${Object.keys(EXPORTS).map(k => h`<button class="exbtn ${k === 'all' ? 'main' : ''}" data-act="doExport" data-v="${k}">${ic(EXPORTS[k].icon, 22)}<span><b>${t('exp_' + k)}</b><small>${k === 'settings' ? t('exp_settings_s') : t('n_records', { n: EXPORTS[k].stores.filter(x => x !== 'tombstones').reduce((a, x) => a + (cur[x] || 0), 0) })}</small></span></button>`)}</div>${canShare ? h`<div class="row"><button class="btn" data-act="doShare">${ic('share', 16)} ${t('share_backup')}</button></div>` : ''}<p class="muted small">${t('export_transfer_tip')}</p></section>
     <section class="card step"><div class="stepno">2</div><div class="ch"><h3>${t('restore_title')}</h3></div><p class="muted">${t('import_help')}</p>
-      <label class="drop" id="dropzone" tabindex="0">${ic('upload', 28)}<b>${t('drop_here')}</b><span class="muted small">${t('or_choose')}</span><input type="file" id="impfile" accept=".json,application/json" data-change="impFile" hidden></label>${IMP.name ? h`<p class="muted small">${IMP.name}</p>` : ''}
+      <label class="drop" id="dropzone" tabindex="0">${ic('upload', 28)}<b>${t('drop_here')}</b><span class="muted small">${t('or_choose')}</span><input type="file" id="impfile" accept=".json,application/json" data-change="impFile" hidden></label><button class="btn sm" data-act="pasteImport">${ic('copy', 14)} ${t('paste_json')}</button>${IMP.name ? h`<p class="muted small">${IMP.name}</p>` : ''}
       ${IMP.err ? h`<div class="notice bad">${ic('alert', 18)} <span>${IMP.err}</span></div>` : ''}${IMP.done ? h`<div class="notice good">${ic('check', 18)} <span>${IMP.done}</span></div>` : ''}</section></div>
     ${IMP.p ? impPreview() : ''}
     <section class="card"><div class="ch"><h3>${ic('refresh', 18)} ${t('restore_points')}</h3><button class="btn sm" data-act="snapNow">${ic('plus', 14)} ${t('create_restore_point')}</button></div><p class="muted small">${t('restore_points_help', { n: SNAP_KEEP })}</p>${sn.length ? h`<div class="list">${sn.map(x => h`<div class="row-item static"><span class="rmain"><b>${dtl(x.at)}</b><small>${t('n_records', { n: Object.entries(x.counts).filter(e => e[0] !== 'tombstones').reduce((a, e) => a + e[1], 0) })} · ${fmtSize(x.size)} · ${x.reason === 'auto' ? t('auto') : t('manual')}</small></span><button class="btn sm" data-act="snapRestore" data-id="${x.id}">${t('restore')}</button>${iconBtn('snapDel', 'trash', t('delete'), { id: x.id })}</div>`)}</div>` : h`<p class="muted">${t('no_restore_points')}</p>`}</section>
@@ -3204,65 +4030,74 @@ document.addEventListener('dragover', e => { if (e.target.closest && e.target.cl
 document.addEventListener('dragleave', e => { e.target.closest && e.target.closest('#dropzone')?.classList.remove('over'); });
 document.addEventListener('drop', e => { const z = e.target.closest && e.target.closest('#dropzone'); if (z) { e.preventDefault(); z.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) f.text().then(tx => loadImportText(tx, f.name)); } });
 function impPreview() {
-  const p = IMP.p, pl = IMP.plan, rep = IMP.mode === 'replace';
+  const p = IMP.p, pl = IMP.plan, rep = false;
   const rows = DATA_STORES.filter(s => s !== 'tombstones').map(s => ({ s, n: p.clean[s].length, add: pl.add[s].length, up: pl.update[s].length, same: pl.same[s], keep: pl.keep[s], c: pl.conflicts.filter(x => x.s === s).length, d: pl.dupes.filter(x => x.s === s).length })).filter(r => r.n);
   return h`<section class="card"><div class="ch"><h3>${t('import_preview')}</h3></div>
     <div class="kv wide"><span>${t('file_version')}</span><b>${p.backup.appVersion || '?'}</b><span>${t('schema_version')}</span><b>${p.from}${p.steps.length ? ' → ' + SCHEMA_VERSION : ''}</b><span>${t('exported_at')}</span><b>${p.backup.exportedAt ? new Date(p.backup.exportedAt).toLocaleString(locale()) : '?'}</b></div>
     ${p.steps.length ? h`<div class="notice">${ic('refresh', 18)} <span>${t('migrated_from', { a: p.from, b: SCHEMA_VERSION })}</span></div>` : ''}
     ${!p.checksumOk ? h`<div class="notice warn">${ic('alert', 18)} <span>${t('checksum_bad')}</span></div>` : ''}
     ${p.rejected.length ? h`<div class="notice warn">${ic('alert', 18)} <span>${t('rejected_n', { n: p.rejected.length })}</span><button class="btn sm" data-act="impRejected">${t('save_skipped')}</button></div>` : ''}
-    ${seg([['merge', t('merge_mode')], ['replace', t('replace_mode')]], IMP.mode, 'impMode')}
-    <p class="muted small">${rep ? t('replace_help') : t('merge_help')}</p>
+    <div class="notice good">${ic('shield', 18)} <span>${t('merge_help')}</span></div>
     ${!rep ? h`<div class="table"><div class="tr th"><span>${t('module')}</span><span>${t('new_')}</span><span>${t('updated')}</span><span>${t('identical')}</span><span>${t('kept_existing')}</span><span>${t('conflicts')}</span></div>${rows.map(r => h`<div class="tr"><span>${t('store_' + r.s)}</span><span>${r.add}</span><span>${r.up}</span><span>${r.same}</span><span>${r.keep}</span><span>${r.c + r.d}</span></div>`)}</div>
       <label class="chk"><input type="checkbox" data-change="impStrict" ${IMP.strict ? 'checked' : ''}><span>${t('review_all')}</span></label>
-      ${pl.gone.length ? h`<p class="muted small">${t('gone_n', { n: pl.gone.length })}</p>` : ''}${pl.del.length ? h`<p class="muted small">${t('del_n', { n: pl.del.length })}</p>` : ''}
+      ${(pl.gone.length || IMP.restore) ? h`<label class="chk"><input type="checkbox" data-change="impRestore" ${IMP.restore ? 'checked' : ''}><span>${t('restore_deleted', { n: pl.gone.length })}</span></label>` : ''}
       ${(pl.conflicts.length || pl.dupes.length) ? h`<h4>${t('resolve_conflicts')}</h4><div class="row"><button class="btn sm" data-act="impAll" data-v="keep">${t('keep_all_mine')}</button><button class="btn sm" data-act="impAll" data-v="backup">${t('use_all_backup')}</button></div><div class="conflicts">${pl.conflicts.map(c => h`<div class="conf"><b>${t('store_' + c.s)}: ${recTitle(c.loc)}</b>${diffKeys(c.loc, c.rec).map(k => h`<small>${k}: <span class="muted">${shortV(c.loc[k])}</span> → <i>${shortV(c.rec[k])}</i></small>`)}<div class="row"><label class="chk"><input type="radio" name="c_${c.key}" data-change="impChoice" data-k="${c.key}" value="keep" ${(IMP.choice[c.key] || 'keep') === 'keep' ? 'checked' : ''}><span>${t('keep_mine')}</span></label><label class="chk"><input type="radio" name="c_${c.key}" data-change="impChoice" data-k="${c.key}" value="backup" ${IMP.choice[c.key] === 'backup' ? 'checked' : ''}><span>${t('use_backup')}</span></label></div></div>`)}
       ${pl.dupes.map(c => h`<div class="conf"><b>${t('possible_dup')} · ${t('store_' + c.s)}: ${recTitle(c.rec)}</b><div class="row"><label class="chk"><input type="radio" name="c_${c.key}" data-change="impChoice" data-k="${c.key}" value="keep" ${(IMP.choice[c.key] || 'keep') === 'keep' ? 'checked' : ''}><span>${t('skip_dup')}</span></label><label class="chk"><input type="radio" name="c_${c.key}" data-change="impChoice" data-k="${c.key}" value="backup" ${IMP.choice[c.key] === 'backup' ? 'checked' : ''}><span>${t('import_anyway')}</span></label></div></div>`)}</div>` : ''}` : h`<div class="notice bad">${ic('alert', 18)} <span>${t('replace_warn')}</span></div>`}
-    ${p.settings ? h`<label class="chk"><input type="checkbox" data-change="impSet" ${IMP.impSettings || rep ? 'checked' : ''} ${rep ? 'disabled' : ''}><span>${t('import_settings')}</span></label>` : ''}
-    <div class="row"><button class="btn ${rep ? 'danger solid' : 'primary'}" data-act="impGo">${rep ? t('replace_all_btn') : t('merge_btn')}</button><button class="btn" data-act="impCancel">${t('cancel')}</button></div></section>`;
+    ${p.settings ? h`<label class="chk"><input type="checkbox" data-change="impSet" ${IMP.impSettings ? 'checked' : ''}><span>${t('import_settings_safe')}</span></label>` : ''}
+    <div class="row"><button class="btn primary" data-act="impGo">${t('merge_btn')}</button><button class="btn" data-act="impCancel">${t('cancel')}</button></div></section>`;
 }
 function loadImportText(text, name) {
   IMP.p = null; IMP.plan = null; IMP.err = null; IMP.done = null; IMP.name = name; IMP.choice = {};
-  try { const p = parseBackup(text); IMP.p = p; IMP.plan = analyze(p, IMP.strict); IMP.impSettings = !!p.settings && !(S.updatedAt); }
+  try { const p = parseBackup(text); IMP.p = p; IMP.plan = analyze(p, IMP.strict, IMP.restore); IMP.impSettings = !!p.settings; }
   catch (e) { const m = { json: 'err_json', notobj: 'err_notapp', notapp: 'err_notapp', nodata: 'err_nodata', newer: 'err_newer', nopath: 'err_nopath' }[e.message] || 'err_generic'; IMP.err = t(m) + (e.extra && e.extra.ver ? ` (schema ${e.extra.ver})` : ''); if (m === 'err_generic') { console.error(e); IMP.err += ': ' + e.message; } }
   if (curRoute() !== 'data') go('data'); else refresh();
 }
 CHG.impFile = async (v, el) => { const f = el.files[0]; if (!f) return; const tx = await f.text(); el.value = ''; loadImportText(tx, f.name); };
-CHG.impStrict = v => { IMP.strict = v; IMP.plan = analyze(IMP.p, v); IMP.choice = {}; refresh(); };
+CHG.impStrict = v => { IMP.strict = v; IMP.plan = analyze(IMP.p, v, IMP.restore); IMP.choice = {}; refresh(); };
+CHG.impRestore = v => { IMP.restore = v; IMP.plan = analyze(IMP.p, IMP.strict, v); IMP.choice = {}; refresh(); };
 CHG.impMode = v => { }; ACT.impMode = d => { IMP.mode = d.v; refresh(); };
 CHG.impSet = v => { IMP.impSettings = v; }; CHG.impChoice = (v, el) => { IMP.choice[el.dataset.k] = v; };
 ACT.impAll = d => { [...IMP.plan.conflicts, ...IMP.plan.dupes].forEach(c => IMP.choice[c.key] = d.v); refresh(); };
 ACT.impCancel = () => { IMP.p = IMP.plan = null; IMP.name = ''; refresh(); };
 ACT.impRejected = () => download('lifeos-skipped-records.json', JSON.stringify(IMP.p.rejected, null, 1));
-ACT.doExport = () => doExport();
 ACT.doShare = async () => { const b = buildBackup(), file = new File([JSON.stringify(b)], backupName(), { type: 'application/json' }); try { if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Life OS backup' }); await saveS({ lastExport: Date.now() }); refresh(); } else doExport(); } catch (e) { if (e.name !== 'AbortError') doExport(); } };
-ACT.impGo = async () => {
-  const p = IMP.p, pl = IMP.plan; let summary;
-  if (IMP.mode === 'replace') {
-    const ok = await confirmDialog({ title: t('replace_all_btn'), msg: raw(esc(t('replace_confirm_msg')) + `<br><label class="chk" style="justify-content:center;margin-top:10px"><input type="checkbox" id="safebk" checked><span>${esc(t('safety_backup'))}</span></label>`), ok: t('replace_all_btn'), input: 'REPLACE' });
-    if (!ok) return;
-    if ($('#safebk')?.checked !== false) await doExport({ silent: true });
-    await takeSnapshot('before-replace'); for (const s of DATA_STORES) await DB.clear(s);
-    for (const s of DATA_STORES) await DB.bulk(s, p.clean[s]);
-    if (p.settings) { S = mergeSettings(DEFAULT_S, p.settings); await saveS({}); } else await saveS({});
-    summary = t('replace_done', { n: DATA_STORES.reduce((a, s) => a + p.clean[s].length, 0) });
-  } else {
-    let a = 0, u = 0, kept = 0, res = 0;
-    for (const s of DATA_STORES) {
-      if (s === 'tombstones') continue;
-      const recs = [...pl.add[s], ...pl.update[s]];
-      pl.conflicts.filter(c => c.s === s).forEach(c => { if (IMP.choice[c.key] === 'backup') { recs.push(c.rec); res++; } else kept++; });
-      pl.dupes.filter(c => c.s === s).forEach(c => { if (IMP.choice[c.key] === 'backup') recs.push(c.rec); else kept++; });
-      await DB.bulk(s, recs); a += pl.add[s].length; u += pl.update[s].length;
-    }
-    for (const tb of pl.del) { await DB._w(tb.store, 'delete', tb.rid); DB.m[tb.store].delete(tb.rid); delete DB._arr[tb.store]; await DB.put('tombstones', tb, { touch: false }); }
-    for (const tb of p.clean.tombstones) if (!DB.get(tb.store, tb.rid) && !DB.get('tombstones', tb.id)) await DB.put('tombstones', tb, { touch: false });
-    if (IMP.impSettings && p.settings) { S = mergeSettings(DEFAULT_S, p.settings); await saveS({}); }
-    summary = t('merge_done', { a, u, k: kept + Object.values(pl.keep).reduce((x, y) => x + y, 0), r: res, g: pl.gone.length, d: pl.del.length });
+/* Settings merge: never wipes local settings. Arrays are unioned; objects get missing keys; changed values from the backup win only if the backup is newer (or local was never changed). */
+const SKIP_KEYS = ['id', 'updatedAt', 'lastExport', 'welcomed', 'beginDone'];
+function mergeImportedSettings(local, imp) {
+  const out = JSON.parse(JSON.stringify(local)), newer = (imp.updatedAt || 0) > (local.updatedAt || 0);
+  for (const k of Object.keys(imp)) {
+    if (SKIP_KEYS.includes(k)) continue;
+    const l = out[k], v = imp[k], untouched = l === undefined || stable(l) === stable(DEFAULT_S[k]);
+    if (untouched) { out[k] = v; continue; }
+    if (Array.isArray(l) && Array.isArray(v)) { const seen = new Set(l.map(x => stable(x))); out[k] = [...l, ...v.filter(x => !seen.has(stable(x)))]; }
+    else if (l && v && typeof l === 'object' && typeof v === 'object' && !Array.isArray(l)) { out[k] = newer ? { ...l, ...v } : { ...v, ...l }; }
+    else if (newer) out[k] = v;
   }
+  return out;
+}
+ACT.impGo = async () => {
+  const p = IMP.p, pl = IMP.plan; await takeSnapshot('before-import');
+  let a = 0, u = 0, kept = 0, res = 0;
+  for (const s of DATA_STORES) {
+    if (s === 'tombstones') continue;
+    const recs = [...pl.add[s], ...pl.update[s]];
+    pl.conflicts.filter(c => c.s === s).forEach(c => { if (IMP.choice[c.key] === 'backup') { recs.push(c.rec); res++; } else kept++; });
+    pl.dupes.filter(c => c.s === s).forEach(c => { if (IMP.choice[c.key] === 'backup') recs.push(c.rec); else kept++; });
+    if (IMP.restore) for (const r of recs) { const tb = DB.get('tombstones', s + ':' + r.id); if (tb) { await DB._w('tombstones', 'delete', tb.id); DB.m.tombstones.delete(tb.id); delete DB._arr.tombstones; } }
+    await DB.bulk(s, recs); a += pl.add[s].length; u += pl.update[s].length;
+  }
+  for (const tb of p.clean.tombstones) if (!DB.get(tb.store, tb.rid) && !DB.get('tombstones', tb.id)) await DB.put('tombstones', tb, { touch: false });
+  if (IMP.impSettings && p.settings) { S = mergeImportedSettings(S, mergeSettings(DEFAULT_S, p.settings)); await saveS({}); }
+  const summary = t('merge_done', { a, u, k: kept + Object.values(pl.keep).reduce((x, y) => x + y, 0), r: res, g: pl.gone.length, d: 0 });
   await seedDefaults(); loadSettings(); setLang(S.lang, S.fmt); applyTheme();
   IMP.p = IMP.plan = null; IMP.name = ''; IMP.done = summary; fullRender(); toast(t('import_ok'));
 };
+ACT.pasteImport = () => openModal(t('paste_json'), h`<p class="muted small">${t('paste_help')}</p><textarea id="pastebox" rows="8" style="width:100%"></textarea><div class="mf"><button class="btn" data-act="closeModal">${t('cancel')}</button><button class="btn primary" data-act="pasteGo">${t('merge_btn')}</button></div>`);
+ACT.pasteGo = () => { const v = $('#pastebox')?.value || ''; closeModal(); if (v.trim()) loadImportText(v, t('pasted')); };
+ACT.doExport = d => doExport({ scope: d.v || 'all' });
+
+/* 23-photo.js */
+const OLD_DEFAULT_SIG = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAFAAUADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAEC';
 
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
@@ -3277,7 +4112,7 @@ function shell() {
   const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${ic(i, 20)}<span>${t('nav_' + k)}</span></a>`;
   const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}">${ic(NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
   $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b></div><nav aria-label="Main">${NAV.map(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
-  <div class="content"><header class="appbar"><button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button><button class="ab" data-act="navFwd" aria-label="${t('next')}">${ic('right', 22)}</button><div class="abt"><b>${r === 'layout' ? t('customize') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div><button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
+  <div class="content"><header class="appbar"><button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button><button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button><div class="abt"><b>${r === 'layout' ? t('customize') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div><button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
   <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s;
 }
 ACT.navBack = () => history.back(); ACT.navFwd = () => history.forward(); ACT.goHome = () => go('home'); ACT.goSettings = () => go('settings');
@@ -3324,7 +4159,7 @@ function tick() {
     if (s.state === 'due' && once(`due|${s.med.id}|${td}|${s.tm}`)) { toast(t('time_for', { n: s.med.name }), 'warn', 6000); notify(t('app_name'), t('time_for', { n: s.med.name }), 'due'); if (curRoute() === 'home' || curRoute() === 'health') refresh(); }
     if (s.state === 'missed' && now < toMin(s.tm) + (S.medGrace || 0) + 120 && once(`miss|${s.med.id}|${td}|${s.tm}`)) { toast(t('missed_dose', { n: s.med.name }), 'missed', 7000); notify(t('app_name'), t('missed_dose', { n: s.med.name }), 'miss'); if (curRoute() === 'home' || curRoute() === 'health') refresh(); }
   });
-  if (S.notif.habits && now >= 20 * 60) { const pend = activeHabits().filter(x => dayStatus(x, 'habitLogs', td) === 'pending'); if (pend.length && once('habits|' + td)) { toast(t('habits_pending', { n: pend.length }), 'warn', 6000); notify(t('app_name'), t('habits_pending', { n: pend.length }), 'habits'); } }
+  if (S.notif.habits && now >= toMin(S.habitAt || '20:00')) { const pend = activeHabits().filter(x => dayStatus(x, 'habitLogs', td) === 'pending'); if (pend.length && once('habits|' + td)) { toast(t('habits_pending', { n: pend.length }), 'warn', 6000); notify(t('app_name'), t('habits_pending', { n: pend.length }), 'habits'); } }
   if (S.notif.purchases) { const r = DB.all('wishlist').filter(wlReady); if (r.length && once('wl|' + td)) { toast(t('n_ready', { n: r.length }), 'warn', 6000); notify(t('app_name'), t('n_ready', { n: r.length }), 'wl'); } }
 }
 function startupPopup() {
@@ -3342,6 +4177,7 @@ function welcome() {
 /* ---------- boot ---------- */
 (async function boot() {
   await DB.init(); loadSettings(); await seedDefaults(); setLang(S.lang, S.fmt); applyTheme();
+  if (!location.hash && S.startPage && VIEWS[S.startPage]) location.hash = '#/' + S.startPage;
   _lastRoute = curRoute(); fullRender(); Music.section = _lastRoute;
   if (!DB.ok) toast(t('storage_unavailable'), 'error', 9000);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
