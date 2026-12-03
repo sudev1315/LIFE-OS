@@ -492,6 +492,9 @@ input,select,textarea,button{font-family:inherit}
 .fp-fab{display:none}
 @media(min-width:900px){.fp-fab{display:grid;place-items:center;position:fixed;top:14px;right:22px;z-index:40;width:42px;height:42px;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent) 45%,var(--border));background:var(--surface);color:var(--accent);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}}
 @media(max-width:899px){.fp-hero h1{font-size:1.7rem}.fp-photo{width:124px;height:124px}.fp-cc{width:64px;height:64px}.soc-edit{flex-direction:column}}
+
+.soc-row{display:flex;gap:10px;flex-wrap:wrap}.soc-btn{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;border:1px solid var(--border);background:var(--surface2);color:var(--title);text-decoration:none;font-weight:700;font-size:.9rem;transition:border-color .2s}.soc-btn:hover,.soc-btn:focus-visible{border-color:var(--accent)}
+.soc-btn .soc-ic{width:36px;height:36px;border-radius:50%;background:var(--surface)}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
@@ -615,7 +618,7 @@ const DB = {
 const DEFAULT_S = {
   id: 'main', name: '', lang: 'en', fmt: 'native',
   theme: { mode: 'dark', preset: 'begin', accent: '#12d8ea', bg: '', surface: '' }, dash: { order: [], hidden: [] }, iconW: 'regular',
-  ui: { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal' }, mot: { img: '', blend: 60, mode: 'quote', week: {} }, weekGoal: 3, audGoal: { youtube: 0, instagram: 0 }, hashSets: [], social: { youtube: '', instagram: '' }, ckl: {}, myThemes: [], startPage: 'home', time24: false, habitAt: '20:00', water: {}, waterGoal: 8, avatar: '',
+  ui: { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal' }, mot: { img: '', blend: 60, mode: 'quote', week: {} }, weekGoal: 3, audGoal: { youtube: 0, instagram: 0 }, hashSets: [], ckl: {}, myThemes: [], startPage: 'home', time24: false, habitAt: '20:00', water: {}, waterGoal: 8, avatar: '',
   sound: { on: true, vol: 0.5 },
   music: { on: false, vol: 0.3, map: {} },
   font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', medGrace: 60,
@@ -4211,36 +4214,17 @@ const FOUNDER_PHOTO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
 /* ================= FOUNDER PROFILE & ABOUT ================= */
 const FND = { sec: 'app', edit: {}, done: false };
 const SOCIAL = [
-  { k: 'youtube', label: 'yt_channel', svg: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="1.2" y="4.2" width="21.6" height="15.6" rx="4.6" fill="#FF0000"/><path d="M10 8.9l5.6 3.1-5.6 3.1z" fill="#fff"/></svg>' },
-  { k: 'instagram', label: 'ig_page', svg: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#igg)"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16" cy="8" r="1" fill="#fff"/></svg>' },
+  { k: 'youtube', label: 'yt_channel', svg: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="1.2" y="4.2" width="21.6" height="15.6" rx="4.6" fill="#FF0000"/><path d="M10 8.9l5.6 3.1-5.6 3.1z" fill="#fff"/></svg>' },
+  { k: 'instagram', label: 'ig_page', svg: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#igg)"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16" cy="8" r="1" fill="#fff"/></svg>' },
 ];
 const FEATURES = [['wallet', 'ft_fin'], ['health', 'ft_health'], ['fitness', 'ft_fit'], ['habits', 'ft_habits'], ['cart', 'ft_buy'], ['video', 'ft_creator'], ['notes', 'ft_notes'], ['palette', 'ft_theme'], ['data', 'ft_local']];
-/* only http(s) links are accepted; nothing is hardcoded or invented */
-function cleanUrl(v) {
-  v = String(v || '').trim(); if (!v) return '';
-  if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v;
-  try { const u = new URL(v); if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) return null; return u.href; } catch (e) { return null; }
-}
-const shortUrl = u => { try { const x = new URL(u); return (x.hostname.replace(/^www\./, '') + x.pathname).replace(/\/$/, ''); } catch (e) { return u; } };
+/* Fixed links provided by the founder; not editable by users. */
 const AN = () => FND.done ? '' : 'fp-in';
-
+const SOCIAL_LINKS = { youtube: 'https://youtube.com/@specky_view?si=abV-p9eZK5quI67U', instagram: 'https://www.instagram.com/specky_view?lqvp=MXg1ZG5heWJlc2gydA==' };
 function socialRow(p) {
-  const url = (S.social && S.social[p.k]) || '', editing = FND.edit[p.k] || !url;
-  return h`<div class="soc ${url ? 'has' : ''}"><span class="soc-ic">${raw(p.svg)}</span><div class="soc-b"><b>${t(p.label)}</b>
-    ${editing ? h`<div class="soc-edit"><input type="url" inputmode="url" id="soc-${p.k}" value="${url}" placeholder="${t('link_ph')}" autocomplete="off" autocapitalize="off" spellcheck="false" data-keyact="socSave" data-pf="${p.k}"><button class="btn sm" data-act="socPaste" data-pf="${p.k}">${ic('copy', 14)} ${t('paste_btn')}</button></div>
-      <div class="row"><button class="btn sm primary" data-act="socSave" data-pf="${p.k}">${ic('check', 14)} ${t('save')}</button>${url ? h`<button class="btn sm" data-act="socCancel" data-pf="${p.k}">${t('cancel')}</button>` : ''}</div>`
-      : h`<a class="soc-link" href="${url}" target="_blank" rel="noopener noreferrer">${shortUrl(url)}</a>
-      <div class="row"><a class="btn sm primary" href="${url}" target="_blank" rel="noopener noreferrer">${ic('share', 14)} ${t('open_link')}</a><button class="btn sm" data-act="socEdit" data-pf="${p.k}">${ic('edit', 14)} ${t('edit')}</button></div>`}
-    </div></div>`;
+  const url = SOCIAL_LINKS[p.k];
+  return h`<a class="soc-btn" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${t(p.label)}"><span class="soc-ic">${raw(p.svg)}</span><b>${t(p.label)}</b></a>`;
 }
-ACT.socEdit = d => { FND.edit[d.pf] = true; refresh(); setTimeout(() => $('#soc-' + d.pf)?.focus(), 30); };
-ACT.socCancel = d => { FND.edit[d.pf] = false; refresh(); };
-ACT.socPaste = async d => { try { const v = await navigator.clipboard.readText(); const el = $('#soc-' + d.pf); if (el && v) el.value = v.trim(); } catch (e) { $('#soc-' + d.pf)?.focus(); toast(t('paste_help').split('.')[0], 'warn'); } };
-ACT.socSave = async d => {
-  const el = $('#soc-' + d.pf), v = cleanUrl(el ? el.value : ''); if (v === null) { toast(t('invalid_url'), 'error'); el?.focus(); return; }
-  await saveS({ social: { ...(S.social || {}), [d.pf]: v } }); FND.edit[d.pf] = false; refresh(); toast(t('link_saved'), 'ok');
-};
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('input[data-keyact=socSave]')) { e.preventDefault(); ACT.socSave({ pf: e.target.dataset.pf }); } });
 ACT.fpSec = d => { FND.sec = d.s; refresh(); };
 
 const STORY = ['Hi Buddies! 👋', "I'm Sudev, the founder of Personal Life Management System.", 'I created this application because I personally struggled with consistency and managing different aspects of my daily life.', 'I wanted one simple place to track my habits, finances, health, fitness, personal goals and creative work.', 'Initially, I built this application for myself. Later, I realized that it could also help others organize their lives and improve their daily routines.', "That's why I decided to share this application with everyone.", 'My goal is simple: Help people become more organized, consistent and better every day.', 'Thank you for being part of this journey, Buddies! ❤️'];
@@ -4254,7 +4238,7 @@ function founderView() {
     <section class="fp-hero ${AN()}" style="--d:0ms"><div class="fp-photo"><img src="${FOUNDER_PHOTO}" alt="Sudev" width="132" height="132"></div><h1>Sudev</h1><span class="fp-role">${t('founder')}</span><p class="muted small">${t('app_name')}</p></section>
     <section class="fp-two ${AN()}" style="--d:120ms">${circ('app', 'sparkle', t('about_app'))}${circ('founder', 'user', t('about_founder'))}</section>
     <section class="card fp-body ${AN()}" style="--d:240ms">${body}</section>
-    <section class="card ${AN()}" style="--d:360ms"><div class="ch"><h3>${ic('globe', 18)} ${t('social_media')}</h3></div><p class="muted small">${t('social_help')}</p>${SOCIAL.map(socialRow)}</section>
+    <section class="card ${AN()}" style="--d:360ms"><div class="ch"><h3>${ic('globe', 18)} ${t('social_media')}</h3></div><div class="soc-row">${SOCIAL.map(socialRow)}</div></section>
   </div>`;
 }
 VIEWS.founder = { render: () => founderView(), after: () => { FND.done = true; } };
