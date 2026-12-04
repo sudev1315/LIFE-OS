@@ -588,10 +588,15 @@ html #view.first .donut,html #view.first .heat{animation:ringUp .6s cubic-bezier
 /* Edge-to-edge: one background everywhere, no gaps/lines behind bars */
 html{background:var(--bg);min-height:100%;-webkit-text-size-adjust:100%}
 html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:light}
-html,body{margin:0;padding:0;width:100%;overflow-x:hidden}
+html,body{margin:0;padding:0}
+html,body{overflow-y:visible;overflow-x:visible;height:auto}
+html{overflow-x:clip}
 body{min-height:100vh;min-height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:var(--bg)}
 #app{min-height:100vh;min-height:100dvh}
 @media(max-width:899px){.bottomnav{padding-left:calc(4px + env(safe-area-inset-left));padding-right:calc(4px + env(safe-area-inset-right));padding-bottom:calc(4px + env(safe-area-inset-bottom))}.appbar{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}}
+
+/* import picker: the invisible file input covers the whole button so the tap lands on it directly (works in every Android browser) */
+.filebtn{position:relative;overflow:hidden;cursor:pointer;min-height:44px}.filebtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;z-index:2}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
@@ -1643,6 +1648,7 @@ ft_creator|Creator Studio and Content Management|கிரியேட்டர�
 ft_notes|Notes and Personal Organization|குறிப்புகள் மற்றும் தனிப்பட்ட ஒழுங்கமைப்பு|കുറിപ്പുകളും വ്യക്തിഗത ഓർഗനൈസേഷനും|नोट्स और पर्सनल ऑर्गनाइज़ेशन
 ft_theme|Custom Themes and Settings|தனிப்பயன் தீம்கள் மற்றும் அமைப்புகள்|കസ്റ്റം തീമുകളും ക്രമീകരണങ്ങളും|कस्टम थीम और सेटिंग्स
 ft_local|Local Storage and Import/Export|உள்ளூர் சேமிப்பு மற்றும் இறக்குமதி/ஏற்றுமதி|ലോക്കൽ സ്റ്റോറേജും ഇംപോർട്ട്/എക്സ്പോർട്ടും|लोकल स्टोरेज और इम्पोर्ट/एक्सपोर्ट
+download_file|Download file|கோப்பை பதிவிறக்கு|ഫയൽ ഡൗൺലോഡ്|फ़ाइल डाउनलोड करें
 choose_json|Choose JSON File|JSON கோப்பைத் தேர்ந்தெடு|JSON ഫയൽ തിരഞ്ഞെടുക്കുക|JSON फ़ाइल चुनें
 paste_clip|Paste from clipboard|கிளிப்போர்டிலிருந்து ஒட்டு|ക്ലിപ്ബോർഡിൽ നിന്ന് ഒട്ടിക്കുക|क्लिपबोर्ड से पेस्ट करें
 pasted_n|Pasted {n} characters|{n} எழுத்துகள் ஒட்டப்பட்டது|{n} അക്ഷരങ്ങൾ ഒട്ടിച്ചു|{n} अक्षर पेस्ट हुए
@@ -2112,6 +2118,7 @@ const IC = {
   notes: '<path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6"/>',
   data: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
   upload: '<path d="M12 15V3M7 8l5-5 5 5M4 21h16"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
   settings: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><path d="M14 4v4M8 10v4M16 16v4"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', check: '<path d="M5 12l5 5 9-10"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -4892,10 +4899,21 @@ function parseLoose(raw) {
   throw BE(a < 0 ? 'nojson' : inf.open ? 'trunc' : 'json', { len: t.length, tail: t.slice(-24) });
 }
 async function readFileText(file) {
-  let buf;
-  try { buf = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error || new Error('read')); r.readAsArrayBuffer(file); }); }
-  catch (e) { buf = null; }
-  if (!buf || !buf.byteLength) { try { const tx = await file.text(); if (tx) return tx; } catch (e) { } if (!buf) throw BE('read'); throw BE('empty'); }
+  /* Android pickers (content:// URIs from Drive/WhatsApp/Files) sometimes fail or return 0 bytes on one API: try several, with retries. */
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const readers = [
+    () => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error || new Error('read')); r.readAsArrayBuffer(file); }),
+    () => file.arrayBuffer(),
+    () => new Response(file).arrayBuffer(),
+    () => file.slice(0, file.size).arrayBuffer(),
+    () => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(new TextEncoder().encode(String(r.result || ''))); r.onerror = () => rej(r.error); r.readAsText(file); }),
+  ];
+  let buf = null, sawEmpty = false;
+  for (let round = 0; round < 2 && !buf; round++) {
+    for (const rd of readers) { try { const b = await rd(); if (b && b.byteLength) { buf = b; break; } sawEmpty = true; } catch (e) { } }
+    if (!buf && round === 0) await sleep(350);
+  }
+  if (!buf) throw BE(sawEmpty ? 'empty' : 'read');
   const u = new Uint8Array(buf); let enc = 'utf-8';
   if (u[0] === 0xFF && u[1] === 0xFE) enc = 'utf-16le'; else if (u[0] === 0xFE && u[1] === 0xFF) enc = 'utf-16be';
   return new TextDecoder(enc).decode(u);
@@ -4964,19 +4982,21 @@ async function saveFile(name, text) {
   try { download(name, text); return 'saved'; } catch (e) { return 'unsupported'; }
 }
 const backupName = (scope = 'all') => { const n = new Date(); return `lifeos-${EXPORTS[scope].file}-${todayStr()}-${pad(n.getHours())}${pad(n.getMinutes())}.json`; };
-let LASTTXT = '';
+let LASTTXT = '', LASTURL = '';
+/* manual fallback: a real tappable download link (works where a scripted download is blocked) */
+function fbLink(name, text) { try { if (LASTURL) URL.revokeObjectURL(LASTURL); LASTURL = URL.createObjectURL(new Blob([text], { type: 'application/json' })); return h`<a class="btn" href="${LASTURL}" download="${name}">${ic('download', 16)} ${t('download_file')}</a>`; } catch (e) { return ''; } }
 async function doExport({ silent, scope = 'all' } = {}) {
   const b = buildBackup(scope), text = JSON.stringify(b), name = backupName(scope); LASTTXT = text;
   const r = silent ? (download(name, text), 'saved') : await saveFile(name, text);
   if (!silent && r !== 'declined') {
     await saveS({ lastExport: Date.now() }); const total = Object.entries(b.counts).filter(([k]) => k !== 'tombstones').reduce((x, y) => x + y[1], 0);
-    openModal(t(r === 'saved' ? 'export_done' : 'export_manual'), h`<div class="cico ok">${ic('check', 26)}</div><p class="center"><b>${name}</b></p><p class="muted center">${t('export_done_msg', { n: total, kb: Math.max(1, Math.round(text.length / 1024)) })}</p><p class="muted small center">${t('export_transfer_tip')}</p><div class="mf center"><button class="btn" data-act="copyBackup">${ic('copy', 16)} ${t('copy_backup')}</button><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`); refresh();
+    openModal(t(r === 'saved' ? 'export_done' : 'export_manual'), h`<div class="cico ok">${ic('check', 26)}</div><p class="center"><b>${name}</b></p><p class="muted center">${t('export_done_msg', { n: total, kb: Math.max(1, Math.round(text.length / 1024)) })}</p><p class="muted small center">${t('export_transfer_tip')}</p><div class="mf center">${fbLink(name, text)}<button class="btn" data-act="copyBackup">${ic('copy', 16)} ${t('copy_backup')}</button><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`); refresh();
   }
   return name;
 }
 async function copyText(text) {
   try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) { }
-  const ta = document.createElement('textarea'); ta.value = text; ta.readOnly = true; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(ta); ta.focus(); ta.select(); try { ta.setSelectionRange(0, text.length); } catch (e) { }
+  const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('contenteditable','true'); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(ta); ta.focus(); ta.select(); try { ta.setSelectionRange(0, text.length); } catch (e) { }
   let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } ta.remove(); return ok;
 }
 ACT.copyBackup = async d => { const text = (d && d.fresh) ? JSON.stringify(buildBackup('all')) : (LASTTXT || JSON.stringify(buildBackup('all'))); if (await copyText(text)) toast(t('copied') + ' · ' + text.length + ' chars'); else openModal(t('copy_backup'), h`<p class="muted small">${t('copy_manual')}</p><textarea id="cpbox" rows="8" readonly style="width:100%">${text}</textarea><div class="mf"><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`); setTimeout(() => { const b = $('#cpbox'); if (b) { b.focus(); b.select(); } }, 60); };
@@ -5008,7 +5028,7 @@ VIEWS.data = {
     <div class="grid two">
     <section class="card step"><div class="stepno">1</div><div class="ch"><h3>${t('backup_title')}</h3></div><p class="muted">${t('export_help')}</p>${countsHtml(cur)}<div class="exgrid">${Object.keys(EXPORTS).map(k => h`<button class="exbtn ${k === 'all' ? 'main' : ''}" data-act="doExport" data-v="${k}">${ic(EXPORTS[k].icon, 22)}<span><b>${t('exp_' + k)}</b><small>${k === 'settings' ? t('exp_settings_s') : t('n_records', { n: EXPORTS[k].stores.filter(x => x !== 'tombstones').reduce((a, x) => a + (cur[x] || 0), 0) })}</small></span></button>`)}</div><div class="row">${canShare ? h`<button class="btn" data-act="doShare">${ic('share', 16)} ${t('share_backup')}</button>` : ''}<button class="btn" data-act="copyBackup" data-fresh="1">${ic('copy', 16)} ${t('copy_backup')}</button></div><p class="muted small">${t('export_transfer_tip')}</p></section>
     <section class="card step"><div class="stepno">2</div><div class="ch"><h3>${t('restore_title')}</h3></div><p class="muted">${t('import_help')}</p>
-      <div class="drop" id="dropzone">${ic('upload', 28)}<b>${t('drop_here')}</b><label class="btn primary" for="impfile">${ic('upload', 16)} ${t('choose_json')}</label><input type="file" id="impfile" class="vh" data-change="impFile"></div><div class="row"><button class="btn sm" data-act="pasteImport">${ic('copy', 14)} ${t('paste_json')}</button></div>${IMP.name ? h`<p class="muted small">${IMP.name}</p>` : ''}
+      <div class="drop" id="dropzone">${ic('upload', 28)}<b>${t('drop_here')}</b><span class="btn primary filebtn">${ic('upload', 16)} ${t('choose_json')}<input type="file" id="impfile" data-change="impFile" aria-label="${t('choose_json')}"></span></div><div class="row"><button class="btn sm" data-act="pasteImport">${ic('copy', 14)} ${t('paste_json')}</button></div>${IMP.name ? h`<p class="muted small">${IMP.name}</p>` : ''}
       ${IMP.err ? h`<div class="notice bad">${ic('alert', 18)} <span>${IMP.err}</span></div>` : ''}${IMP.done ? h`<div class="notice good">${ic('check', 18)} <span>${IMP.done}</span></div>` : ''}</section></div>
     ${IMP.p ? impPreview() : ''}
     <section class="card"><div class="ch"><h3>${ic('refresh', 18)} ${t('restore_points')}</h3><button class="btn sm" data-act="snapNow">${ic('plus', 14)} ${t('create_restore_point')}</button></div><p class="muted small">${t('restore_points_help', { n: SNAP_KEEP })}</p>${sn.length ? h`<div class="list">${sn.map(x => h`<div class="row-item static"><span class="rmain"><b>${dtl(x.at)}</b><small>${t('n_records', { n: Object.entries(x.counts).filter(e => e[0] !== 'tombstones').reduce((a, e) => a + e[1], 0) })} · ${fmtSize(x.size)} · ${x.reason === 'auto' ? t('auto') : t('manual')}</small></span><button class="btn sm" data-act="snapRestore" data-id="${x.id}">${t('restore')}</button>${iconBtn('snapDel', 'trash', t('delete'), { id: x.id })}</div>`)}</div>` : h`<p class="muted">${t('no_restore_points')}</p>`}</section>
