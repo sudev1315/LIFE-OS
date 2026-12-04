@@ -541,6 +541,57 @@ input,select,textarea,button{font-family:inherit}
 }
 @media(max-width:560px){.goal-ends{display:grid!important;grid-template-columns:1fr auto 1fr;gap:6px;align-items:end;font-size:.78rem}.goal-ends span:first-child{text-align:left}.goal-ends span:nth-child(2){text-align:center}.goal-ends span:last-child{text-align:right}.goal-ends span b{display:block;font-size:.95rem}}
 @media(max-width:400px){.wd small{font-size:.5rem;letter-spacing:-.02em;text-overflow:clip}}
+.tx-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}.tx-sum>div{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 10px;min-width:0}.tx-sum span{display:block;font-size:.72rem;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx-sum b{font-size:1rem;font-variant-numeric:tabular-nums}.row-item .dc{display:block;margin-top:2px}.row-item .dc span{white-space:nowrap}
+
+/* ================= Glassmorphism (optional; Settings → Appearance → Glass effect) ================= */
+html[data-glass=on]{--glass-bg:color-mix(in srgb,var(--surface) var(--ga,74%),transparent);--glass-bd:color-mix(in srgb,var(--text) 12%,transparent);--glass-sh:0 8px 30px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.16)}
+html[data-glass=on][data-theme=dark]{--glass-bd:color-mix(in srgb,#fff 14%,transparent);--glass-sh:0 10px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)}
+html[data-glass=on][data-glow=on] body{background-image:radial-gradient(60vmax 46vmax at 6% -6%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 62%),radial-gradient(52vmax 42vmax at 104% 18%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%),radial-gradient(60vmax 50vmax at 40% 112%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%);background-attachment:fixed}
+html[data-glass=on] :where(.card,.stat,.empty,.mini,.restbar,.tx-sum>div,.dpill,.wd,.studio-tile,.sidebar,.appbar,.bottomnav,.tabs,.modal,.toast,.menulist .studio-tile){background:var(--glass-bg);-webkit-backdrop-filter:blur(var(--gb,16px)) saturate(150%);backdrop-filter:blur(var(--gb,16px)) saturate(150%);border-color:var(--glass-bd)}
+html[data-glass=on] :where(.card,.stat,.empty,.mini,.restbar,.modal){box-shadow:var(--glass-sh)}
+html[data-glass=on] :where(.appbar,.bottomnav){box-shadow:0 1px 0 var(--glass-bd)}
+html[data-glass=on] :where(.sidebar){border-color:var(--glass-bd)}
+html[data-glass=on] .overlay{background:rgba(5,12,18,.38);-webkit-backdrop-filter:blur(calc(var(--gb,16px) / 3));backdrop-filter:blur(calc(var(--gb,16px) / 3))}
+html[data-glass=on] :where(.row-item){background:color-mix(in srgb,var(--surface2) 55%,transparent)}
+html[data-glass=on] :where(.inp,select,textarea){background:color-mix(in srgb,var(--surface) 70%,transparent)}
+@media(max-width:560px){html[data-glass=on]{--gb-cap:14px}html[data-glass=on] :where(.card,.stat,.empty){-webkit-backdrop-filter:blur(min(var(--gb,16px),14px)) saturate(140%);backdrop-filter:blur(min(var(--gb,16px),14px)) saturate(140%)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html[data-glass=on]{--glass-bg:color-mix(in srgb,var(--surface) 96%,transparent)}}
+.dim{opacity:.5;pointer-events:none}.subh{margin:16px 0 4px}
+.secs{display:grid;gap:8px}.secd{border:1px solid var(--border);border-radius:16px;padding:6px 12px;background:color-mix(in srgb,var(--surface2) 55%,transparent)}.secd>summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 0;list-style:none;min-height:44px}.secd>summary::-webkit-details-marker{display:none}.secd>summary::after{content:'›';margin-left:auto;font-size:1.3rem;color:var(--muted);transition:transform .15s}.secd[open]>summary::after{transform:rotate(90deg)}.secd .fgrid{margin:6px 0 10px}.secd input[type=color]{width:46px;height:38px;padding:2px;border-radius:10px;border:1px solid var(--border);background:var(--surface)}
+
+/* ===== UI polish: route pop-up, first-open chart animation, premium header, edge-to-edge ===== */
+@keyframes popUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fillUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes growUp{from{opacity:.2;transform:scaleY(.04)}to{opacity:1;transform:none}}
+@keyframes ringUp{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+/* base: nothing re-animates on ordinary re-renders */
+html #view>*,html #view .grid>*,html #view .list>.row-item{animation:none}
+html .prog i,html .hbar i,html #view .prog i{animation:none}
+/* section/tab switch: quick bottom-to-top pop */
+html #view.nav-in>*{animation:popUp .26s cubic-bezier(.2,.8,.25,1) both;animation-duration:.26s!important;animation-delay:0s!important}
+html #view.nav-in>*:nth-child(2){animation-delay:.03s!important}html #view.nav-in>*:nth-child(3){animation-delay:.06s!important}html #view.nav-in>*:nth-child(n+4){animation-delay:.09s!important}
+/* first open of a section only: charts + progress rise from the bottom */
+html #view.first .prog i,html #view.first .hbar i{animation:fillUp .6s cubic-bezier(.2,.8,.25,1) both;animation-duration:.6s!important}
+html #view.first svg.chart rect,html #view.first svg.chart path,html #view.first svg.chart circle,html #view.first svg.chart polyline{transform-box:fill-box;transform-origin:50% 100%;animation:growUp .65s cubic-bezier(.2,.8,.25,1) both;animation-duration:.65s!important}
+html #view.first svg.ring{animation:ringUp .6s cubic-bezier(.2,.8,.25,1) both;animation-duration:.6s!important}
+html #view.first .donut,html #view.first .heat{animation:ringUp .6s cubic-bezier(.2,.8,.25,1) both;animation-duration:.6s!important}
+@media(prefers-reduced-motion:reduce){html #view>*,html #view *{animation:none!important}}
+
+/* Premium curved glass header (Home) + consistent glass bars */
+@media(max-width:899px){
+ .appbar{border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent)}
+ .appbar.home{margin:0;padding-bottom:16px;border-radius:0 0 28px 28px;border:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-top:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 14%,var(--bg)),color-mix(in srgb,var(--bg) 82%,transparent));box-shadow:0 10px 30px -14px color-mix(in srgb,var(--accent) 45%,rgba(0,0,0,.35))}
+ .appbar.home .abt b{font-size:1.4rem}
+ .appbar .ab{border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:color-mix(in srgb,var(--text) 10%,transparent)}
+ .bottomnav{border-radius:22px 22px 0 0;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:color-mix(in srgb,var(--surface) 84%,transparent);border:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-bottom:0}
+}
+/* Edge-to-edge: one background everywhere, no gaps/lines behind bars */
+html{background:var(--bg);min-height:100%;-webkit-text-size-adjust:100%}
+html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:light}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden}
+body{min-height:100vh;min-height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:var(--bg)}
+#app{min-height:100vh;min-height:100dvh}
+@media(max-width:899px){.bottomnav{padding-left:calc(4px + env(safe-area-inset-left));padding-right:calc(4px + env(safe-area-inset-right));padding-bottom:calc(4px + env(safe-area-inset-bottom))}.appbar{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
@@ -664,7 +715,7 @@ const DB = {
 const DEFAULT_S = {
   id: 'main', name: '', lang: 'en', fmt: 'native',
   theme: { mode: 'dark', preset: 'begin', accent: '#12d8ea', bg: '', surface: '' }, dash: { order: [], hidden: [] }, iconW: 'regular',
-  ui: { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal' }, mot: { img: '', blend: 60, mode: 'quote', week: {} }, weekGoal: 3, audGoal: { youtube: 0, instagram: 0 }, hashSets: [], ckl: {}, myThemes: [], startPage: 'home', time24: false, habitAt: '20:00', water: {}, waterGoal: 8, avatar: '',
+  ui: { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal', glass: true, blur: 16, glassA: 74, glow: true }, secUI: {}, mot: { img: '', blend: 60, mode: 'quote', week: {} }, weekGoal: 3, audGoal: { youtube: 0, instagram: 0 }, hashSets: [], ckl: {}, myThemes: [], startPage: 'home', time24: false, habitAt: '20:00', water: {}, waterGoal: 8, avatar: '',
   sound: { on: true, vol: 0.5 },
   music: { on: false, vol: 0.3, map: {} },
   font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', medGrace: 60,
@@ -1757,6 +1808,48 @@ store_fitPlans|Workout plan|பயிற்சி திட்டம்|വർ�
 store_fitSessions|Workout sessions|பயிற்சி அமர்வுகள்|വർക്കൗട്ട് സെഷനുകൾ|वर्कआउट सेशन
 store_tracks|Music playlist|இசை பிளேலிஸ்ட்|സംഗീത പ്ലേലിസ്റ്റ്|संगीत प्लेलिस्ट
 rest_short|Rest|ஓய்வு|വിശ്രമം|आराम
+tx_debit|Debit (money paid)|டெபிட் (செலுத்தியது)|ഡെബിറ്റ് (നൽകിയത്)|डेबिट (दिया गया पैसा)
+tx_credit|Credit (money received / returned)|கிரெடிட் (பெற்றது / திரும்பியது)|ക്രെഡിറ്റ് (ലഭിച്ചത് / തിരികെ ലഭിച്ചത്)|क्रेडिट (मिला / लौटाया गया पैसा)
+tx_party|Person, shop or transaction name|நபர், கடை அல்லது பரிவர்த்தனை பெயர்|വ്യക്തി, കട അല്ലെങ്കിൽ ഇടപാടിന്റെ പേര്|व्यक्ति, दुकान या लेन-देन का नाम
+tx_party_ph|e.g. Ravi, Corner shop, Phone repair|எ.கா. ரவி, அருகிலுள்ள கடை|ഉദാ. രവി, അടുത്തുള്ള കട|जैसे रवि, पास की दुकान
+tx_desc|Description|விளக்கம்|വിവരണം|विवरण
+tx_intro|Net amount = Debit − Credit. Only the net is counted in your expense totals, so nothing is counted twice.|நிகர தொகை = டெபிட் − கிரெடிட். செலவு மொத்தத்தில் நிகரம் மட்டுமே கணக்கிடப்படும்.|നെറ്റ് തുക = ഡെബിറ്റ് − ക്രെഡിറ്റ്. ചെലവ് ആകെയിൽ നെറ്റ് മാത്രമേ കണക്കാക്കൂ.|नेट राशि = डेबिट − क्रेडिट। खर्च के कुल में केवल नेट गिना जाता है।
+tx_err_one|Enter a debit or a credit amount.|டெபிட் அல்லது கிரெடிட் தொகையை உள்ளிடவும்.|ഡെബിറ്റ് അല്ലെങ്കിൽ ക്രെഡിറ്റ് തുക നൽകുക.|डेबिट या क्रेडिट राशि दर्ज करें।
+tx_net|Net|நிகரம்|നെറ്റ്|नेट
+tx_type|Transaction type|பரிவர்த்தனை வகை|ഇടപാട് തരം|लेन-देन प्रकार
+tx_all|All transactions|அனைத்தும்|എല്ലാ ഇടപാടുകളും|सभी लेन-देन
+tx_only_debit|Debit only|டெபிட் மட்டும்|ഡെബിറ്റ് മാത്രം|केवल डेबिट
+tx_only_credit|With credit|கிரெடிட் உள்ளவை|ക്രെഡിറ്റ് ഉള്ളവ|क्रेडिट वाले
+tx_with_party|With person / shop|நபர் / கடை உள்ளவை|വ്യക്തി / കട ഉള്ളവ|व्यक्ति / दुकान वाले
+tx_ledger|People & shops|நபர்கள் & கடைகள்|വ്യക്തികളും കടകളും|लोग और दुकानें
+tx_ledger_sub|All time|எல்லா காலமும்|എല്ലാ കാലവും|सभी समय
+tx_settled|Settled|தீர்க்கப்பட்டது|തീർന്നു|चुकता
+tx_balance_note|Remaining balance = Debit − Credit for that person or shop. Tap a name to see its transactions.|மீதி = டெபிட் − கிரெடிட். பெயரைத் தொட்டு பரிவர்த்தனைகளைப் பார்க்கவும்.|ബാക്കി = ഡെബിറ്റ് − ക്രെഡിറ്റ്. പേരിൽ ടാപ്പ് ചെയ്ത് ഇടപാടുകൾ കാണുക.|शेष = डेबिट − क्रेडिट। नाम पर टैप करके लेन-देन देखें।
+tx_debit_total|Debit paid|செலுத்திய டெபிட்|നൽകിയ ഡെബിറ്റ്|दिया गया डेबिट
+tx_credit_total|Credit received|பெற்ற கிரெடிட்|ലഭിച്ച ക്രെഡിറ്റ്|मिला क्रेडिट
+tx_paid_hint|Before credits|கிரெடிட்டுக்கு முன்|ക്രെഡിറ്റിന് മുമ്പ്|क्रेडिट से पहले
+tx_net_hint|Net spent: {v}|நிகர செலவு: {v}|നെറ്റ് ചെലവ്: {v}|नेट खर्च: {v}
+tx_d|Debit|டெபிட்|ഡെബിറ്റ്|डेबिट
+tx_c|Credit|கிரெடிட்|ക്രെഡിറ്റ്|क्रेडिट
+glass_title|Glass effect|கண்ணாடி விளைவு|ഗ്ലാസ് ഇഫക്റ്റ്|ग्लास इफ़ेक्ट
+glass_on|Glassmorphism|கிளாஸ்மார்பிசம்|ഗ്ലാസ്മോർഫിസം|ग्लासमॉर्फ़िज़्म
+glass_sub|Frosted, see-through cards, navigation, tabs, popups and mini-players|மங்கலான, ஒளிஊடுருவும் கார்டுகள், வழிசெலுத்தல், டேப்கள், பாப்அப்|മങ്ങിയ, സുതാര്യമായ കാർഡുകൾ, നാവിഗേഷൻ, ടാബുകൾ, പോപ്പ്അപ്പ്|धुंधले, पारदर्शी कार्ड, नेविगेशन, टैब, पॉपअप
+glass_blur|Blur|மங்கல்|ബ്ലർ|ब्लर
+glass_opacity|Card opacity|கார்டு ஒளிபுகாமை|കാർഡ് അതാര്യത|कार्ड अपारदर्शिता
+glass_read|Higher opacity = easier to read. Lower = more see-through.|அதிக ஒளிபுகாமை = படிக்க எளிது.|ഉയർന്ന അതാര്യത = വായിക്കാൻ എളുപ്പം.|अधिक अपारदर्शिता = पढ़ना आसान।
+glass_glow|Background glow|பின்னணி ஒளி|പശ്ചാത്തല ഗ്ലോ|बैकग्राउंड ग्लो
+glass_on_s|Glass on|கிளாஸ் ஆன்|ഗ്ലാസ് ഓൺ|ग्लास चालू
+glass_off_s|Glass off|கிளாஸ் ஆஃப்|ഗ്ലാസ് ഓഫ്|ग्लास बंद
+sec_title|Customize each section|ஒவ்வொரு பகுதியையும் தனிப்பயனாக்கு|ഓരോ വിഭാഗവും ഇഷ്ടാനുസൃതമാക്കുക|हर सेक्शन कस्टमाइज़ करें
+sec_help|Give a tab its own accent colour, card style, spacing, corners or glass setting. Anything left on “Same as global” follows the main settings above.|ஒரு டேப்புக்கு தனி நிறம், கார்டு பாணி, இடைவெளி, மூலைகள் அல்லது கிளாஸ் அமைக்கலாம்.|ഒരു ടാബിന് സ്വന്തം നിറം, കാർഡ് ശൈലി, അകലം, മൂലകൾ അല്ലെങ്കിൽ ഗ്ലാസ് നൽകാം.|किसी टैब को अलग रंग, कार्ड शैली, स्पेसिंग, कोने या ग्लास दें।
+sec_inherit|Same as global|பொதுவானது போல|ഗ്ലോബൽ പോലെ|ग्लोबल जैसा
+sec_accent|Accent colour|உச்சரிப்பு நிறம்|ആക്സന്റ് നിറം|एक्सेंट रंग
+sec_cards|Card style|கார்டு பாணி|കാർഡ് ശൈലി|कार्ड शैली
+sec_density|Spacing|இடைவெளி|അകലം|स्पेसिंग
+sec_radius|Corners|மூலைகள்|മൂലകൾ|कोने
+sec_glass|Glass|கிளாஸ்|ഗ്ലാസ്|ग्लास
+sec_reset|Reset this section|இந்த பகுதியை மீட்டமை|ഈ വിഭാഗം റീസെറ്റ് ചെയ്യുക|यह सेक्शन रीसेट करें
+sec_reset_all|Reset all sections|அனைத்தையும் மீட்டமை|എല്ലാം റീസെറ്റ് ചെയ്യുക|सभी रीसेट करें
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -2513,15 +2606,34 @@ function celebrate(big) {
 /* ================= TOOLS: calculator, timer, water, UI customisation, motivation settings ================= */
 
 /* ---------- interface customisation (applied as data-attributes on <html>) ---------- */
-const UI_DEFAULT = { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal' };
+const UI_DEFAULT = { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal', glass: true, blur: 16, glassA: 74, glow: true };
+const secUI = r => (S.secUI && S.secUI[r]) || {};
 function applyUI() {
-  const u = { ...UI_DEFAULT, ...(S.ui || {}) }, d = document.documentElement.dataset;
-  d.density = u.density; d.radius = u.radius; d.cards = u.cards; d.anim = u.anim ? 'on' : 'off'; d.width = u.width;
+  const g = { ...UI_DEFAULT, ...(S.ui || {}) }, r = (typeof curRoute === 'function') ? curRoute() : 'home', o = secUI(r);
+  const d = document.documentElement.dataset, st = document.documentElement.style;
+  d.density = o.density || g.density; d.radius = o.radius || g.radius; d.cards = o.cards || g.cards; d.anim = g.anim ? 'on' : 'off'; d.width = g.width;
+  const glass = o.glass ? o.glass === 'on' : g.glass !== false; d.glass = glass ? 'on' : 'off'; d.glow = g.glow !== false ? 'on' : 'off';
+  st.setProperty('--gb', clamp(+g.blur || 0, 0, 30) + 'px'); st.setProperty('--ga', clamp(+g.glassA || 74, 50, 100) + '%');
+  const th = themeDraft || S.theme, acc = /^#[0-9a-f]{6}$/i.test(o.accent || '') ? o.accent : th.accent;
+  st.setProperty('--accent', acc); st.setProperty('--accent-ink', lum(acc) > .42 ? '#0b1115' : '#ffffff');
 }
-const uiSetter = k => async d => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), [k]: d.v }; await saveS({}); applyUI(); refresh(); };
+const uiSave = async patch => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), ...patch }; await saveS({}); applyUI(); };
+const uiSetter = k => async d => { await uiSave({ [k]: d.v }); refresh(); };
 ACT.uiDensity = uiSetter('density'); ACT.uiRadius = uiSetter('radius'); ACT.uiCards = uiSetter('cards'); ACT.uiWidth = uiSetter('width');
-CHG.uiAnim = async v => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), anim: v }; await saveS({}); applyUI(); };
+CHG.uiAnim = async v => { await uiSave({ anim: v }); };
+CHG.uiGlass = async v => { await uiSave({ glass: !!v }); refresh(); };
+CHG.uiGlow = async v => { await uiSave({ glow: !!v }); };
+const uiSaveSoon = debounce(() => saveS({}), 300);
+INP.uiBlur = v => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), blur: +v }; applyUI(); const l = $('#ui-blur-l'); if (l) l.textContent = v + 'px'; uiSaveSoon(); };
+INP.uiGlassA = v => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), glassA: +v }; applyUI(); const l = $('#ui-ga-l'); if (l) l.textContent = v + '%'; uiSaveSoon(); };
 ACT.uiReset = async () => { S.ui = { ...UI_DEFAULT }; await saveS({}); applyUI(); refresh(); };
+/* per-section styling: accent colour, card style, spacing, corners and glass for one main tab */
+const secPut = async (sec, k, v) => { const o = { ...secUI(sec) }; if (v) o[k] = v; else delete o[k]; const n = { ...(S.secUI || {}) }; if (Object.keys(o).length) n[sec] = o; else delete n[sec]; S.secUI = n; await saveS({}); applyUI(); refresh(); };
+CHG.secSel = (v, el) => secPut(el.dataset.sec, el.dataset.k, v);
+CHG.secAccent = (v, el) => secPut(el.dataset.sec, 'accent', v);
+ACT.secSet = d => secPut(d.sec, d.k, d.v);
+ACT.secClear = async d => { const n = { ...(S.secUI || {}) }; delete n[d.sec]; S.secUI = n; await saveS({}); applyUI(); refresh(); };
+ACT.secClearAll = async () => { S.secUI = {}; await saveS({}); applyUI(); refresh(); };
 function uiCustomCard() {
   const u = { ...UI_DEFAULT, ...(S.ui || {}) };
   const row = (label, items, cur, act) => h`<div class="field"><span class="lbl">${label}</span>${seg(items, cur, act)}</div>`;
@@ -2530,7 +2642,22 @@ function uiCustomCard() {
   ${row(t('ui_corners'), [['sharp', t('ui_sharp')], ['soft', t('ui_soft')], ['round', t('ui_round')]], u.radius, 'uiRadius')}
   ${row(t('ui_cards'), [['flat', t('ui_flat')], ['shadow', t('ui_shadow')], ['outline', t('ui_outline')]], u.cards, 'uiCards')}
   ${row(t('ui_width'), [['narrow', t('ui_narrow')], ['normal', t('ui_normal')], ['wide', t('ui_wide')]], u.width, 'uiWidth')}</div>
-  ${switchRow(t('ui_anim'), u.anim, 'uiAnim')}</section>`;
+  ${switchRow(t('ui_anim'), u.anim, 'uiAnim')}
+  <h4 class="subh">${t('glass_title')}</h4>
+  ${switchRow(t('glass_on'), u.glass !== false, 'uiGlass', '', t('glass_sub'))}
+  <div class="${u.glass === false ? 'dim' : ''}"><label class="field"><span class="lbl">${t('glass_blur')}: <b id="ui-blur-l">${u.blur}px</b></span><input type="range" min="0" max="30" step="1" value="${u.blur}" data-input="uiBlur" aria-label="${t('glass_blur')}"></label>
+  <label class="field"><span class="lbl">${t('glass_opacity')}: <b id="ui-ga-l">${u.glassA}%</b></span><input type="range" min="50" max="100" step="1" value="${u.glassA}" data-input="uiGlassA" aria-label="${t('glass_opacity')}"><small class="muted">${t('glass_read')}</small></label>
+  ${switchRow(t('glass_glow'), u.glow !== false, 'uiGlow')}</div></section>
+  ${secStyleCard()}`;
+}
+function secStyleCard() {
+  const SEC = ['home', 'finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes'], SI = { home: 'home', finance: 'wallet', health: 'health', fitness: 'fitness', habits: 'habits', purchases: 'cart', creator: 'video', notes: 'notes' };
+  const sel = (sec, k, opts, cur) => h`<label class="field"><span class="lbl">${t('sec_' + k)}</span><select data-change="secSel" data-sec="${sec}" data-k="${k}"><option value="">${t('sec_inherit')}</option>${opts.map(([v, l]) => h`<option value="${v}" ${cur === v ? 'selected' : ''}>${l}</option>`)}</select></label>`;
+  return h`<section class="card"><div class="ch"><h3>${ic('palette', 18)} ${t('sec_title')}</h3><button class="btn sm" data-act="secClearAll">${t('sec_reset_all')}</button></div><p class="muted small">${t('sec_help')}</p>
+  <div class="secs">${SEC.map(sec => { const o = secUI(sec), set = Object.keys(o).length; return h`<details class="secd" ${set ? 'open' : ''}><summary><span class="dci">${ic(SI[sec], 16)}</span><b>${t('nav_' + sec)}</b>${set ? h`<i class="dot" style="background:${o.accent || 'var(--accent)'}"></i>` : ''}</summary>
+    <div class="fgrid"><label class="field"><span class="lbl">${t('sec_accent')}</span><span class="row"><input type="color" value="${o.accent || (S.theme && S.theme.accent) || '#12d8ea'}" data-change="secAccent" data-sec="${sec}" aria-label="${t('sec_accent')}"><button class="btn sm" data-act="secSet" data-sec="${sec}" data-k="accent" data-v="">${t('sec_inherit')}</button></span></label>
+    ${sel(sec, 'cards', [['flat', t('ui_flat')], ['shadow', t('ui_shadow')], ['outline', t('ui_outline')]], o.cards)}${sel(sec, 'density', [['compact', t('ui_compact')], ['comfortable', t('ui_comfortable')], ['spacious', t('ui_spacious')]], o.density)}${sel(sec, 'radius', [['sharp', t('ui_sharp')], ['soft', t('ui_soft')], ['round', t('ui_round')]], o.radius)}${sel(sec, 'glass', [['on', t('glass_on_s')], ['off', t('glass_off_s')]], o.glass)}</div>
+    ${set ? h`<button class="btn sm" data-act="secClear" data-sec="${sec}">${t('sec_reset')}</button>` : ''}</details>`; })}</div></section>`;
 }
 
 /* ---------- saved custom themes + hex inputs ---------- */
@@ -2807,21 +2934,33 @@ function setPrefsMore() {
 
 /* 10-finance.js */
 /* ================= FINANCE ================= */
-const FS = { tab: 'overview', period: 'month', ref: todayStr(), q: '', cat: '', pay: '', sort: 'new', jarHist: 'day' };
+const FS = { type: '', tab: 'overview', period: 'month', ref: todayStr(), q: '', cat: '', pay: '', sort: 'new', jarHist: 'day' };
 
 /* ---------- forms ---------- */
+/* debit = money paid, credit = money received/returned for the same transaction. `amount` always stores the NET (debit − credit)
+   so every existing summary counts a transaction exactly once. Old records without debit/credit read as debit = amount. */
+const exDebit = e => e.debit != null ? e.debit : Math.max(0, e.amount || 0);
+const exCredit = e => e.credit != null ? e.credit : 0;
 function openExpense(rec, pre) {
-  const r = rec || {};
+  const r = rec || {}, p0 = pre || {};
   openForm({
-    title: rec ? t('edit_expense') : t('add_expense'), values: { date: todayStr(), payment: 'upi', categoryId: 'cat-exp-food', ...(pre || {}), ...r },
+    title: rec ? t('edit_expense') : t('add_expense'), intro: t('tx_intro'),
+    values: { date: todayStr(), payment: 'upi', categoryId: 'cat-exp-food', ...p0, ...r, debit: rec ? exDebit(r) : (p0.debit != null ? p0.debit : p0.amount), credit: rec ? exCredit(r) : (p0.credit || '') },
     fields: [
-      { name: 'amount', label: t('amount'), type: 'number', min: 0.01, step: '0.01', required: true, inputmode: 'decimal' },
+      { name: 'debit', label: t('tx_debit'), type: 'number', min: 0, step: '0.01', inputmode: 'decimal' },
+      { name: 'credit', label: t('tx_credit'), type: 'number', min: 0, step: '0.01', inputmode: 'decimal' },
+      { name: 'party', label: t('tx_party'), type: 'text', full: true, ph: t('tx_party_ph') },
+      { name: 'purpose', label: t('tx_desc'), type: 'text', full: true },
       { name: 'date', label: t('date'), type: 'date', required: true },
       { name: 'categoryId', label: t('category'), type: 'select', options: catOptions('expense') },
       { name: 'payment', label: t('payment_method'), type: 'select', options: PAY.map(p => [p, payName(p)]) },
-      { name: 'purpose', label: t('purpose'), type: 'text', full: true },
     ],
-    onSave: async v => { v.amount = round2(v.amount); await DB.put('expenses', { ...r, ...v }); },
+    validate: v => (round2(+v.debit || 0) + round2(+v.credit || 0)) > 0 ? null : t('tx_err_one'),
+    onSave: async v => {
+      const debit = round2(+v.debit || 0), credit = round2(+v.credit || 0); delete v.debit; delete v.credit;
+      v.party = (v.party || '').trim();
+      await DB.put('expenses', { ...r, ...v, debit, credit, amount: round2(debit - credit) });
+    },
     onDelete: rec ? async () => DB.del('expenses', rec.id) : null,
     deleteMsg: rec && rec.sourceType === 'wishlist' ? t('delete_linked_expense') : undefined,
   });
@@ -2914,8 +3053,11 @@ function finOverview() {
   const [a, b] = periodRange(FS.period, FS.ref), exps = expensesIn(a, b), incs = incomesIn(a, b);
   const inc = sum(incs, 'amount'), exp = sum(exps, 'amount'), net = round2(inc - exp);
   const byCat = {}; exps.forEach(e => byCat[e.categoryId || 'cat-exp-other'] = (byCat[e.categoryId || 'cat-exp-other'] || 0) + e.amount);
+  Object.keys(byCat).forEach(k => { if (byCat[k] <= 0) delete byCat[k]; });
+  const dTot = sum(exps, exDebit), cTot = sum(exps, exCredit);
   const cats = Object.entries(byCat).map(([id, v]) => ({ id, label: catIcon(DB.get('categories', id)) + ' ' + catName(DB.get('categories', id)), value: round2(v), color: colorFor(id) })).sort(byDesc(x => x.value));
-  cats.forEach(c => c.pct = exp ? Math.round(c.value / exp * 100) : 0);
+  const catSum = cats.reduce((a, c) => a + c.value, 0);
+  cats.forEach(c => c.pct = catSum ? Math.round(c.value / catSum * 100) : 0);
   const bk = bucketsFor(FS.period, FS.ref), labels = bk.map(x => x.label);
   const sI = bk.map(x => sum(incomesIn(x.a, x.b), 'amount')), sE = bk.map(x => sum(expensesIn(x.a, x.b), 'amount'));
   const ser = [{ name: t('income'), color: 'var(--ok)', vals: sI }, { name: t('expenses'), color: 'var(--bad)', vals: sE }];
@@ -2931,6 +3073,7 @@ function finOverview() {
     ${statCard(t('net_balance'), money(net), t('income_minus_exp'), net < 0 ? 'bad' : '')}
     ${statCard(t('total_savings'), money(totalSavings()), t('all_jars'), 'acc', 'finTab', { v: 'savings' })}
     ${statCard(t('available_cash'), money(availableCash()), t('after_savings'), '')}
+    ${cTot > 0 ? statCard(t('tx_debit_total'), money(dTot), t('tx_paid_hint'), 'bad') : ''}${cTot > 0 ? statCard(t('tx_credit_total'), money(cTot), t('tx_net_hint', { v: money(exp) }), 'ok') : ''}
   </div>
   ${!hasAny ? empty('wallet', t('empty_fin_t'), t('empty_fin_s'), h`<div class="row center">${btn('addExpense', t('add_expense'), 'primary', {}, 'plus')}${btn('addIncome', t('add_income'), '', {}, 'plus')}</div>`) : h`
   <div class="grid two">
@@ -2940,21 +3083,32 @@ function finOverview() {
   </div>${finInsights(exps, cats, inc, exp, months, mI, mE)}`}`;
 }
 function expRow(e) {
-  const c = DB.get('categories', e.categoryId);
-  return h`<button class="row-item" data-act="expEdit" data-id="${e.id}"><span class="eic" style="--c:${colorFor(e.categoryId)}">${catIcon(c)}</span><span class="rmain"><b>${e.purpose || catName(c)}</b><small>${catName(c)} · ${payName(e.payment)} · ${fmtDate(e.date, { day: 'numeric', month: 'short', year: 'numeric' })}${e.sourceType === 'wishlist' ? ' · ' + t('from_wishlist') : ''}</small></span><span class="amt bad">−${money(e.amount)}</span></button>`;
+  const c = DB.get('categories', e.categoryId), d = exDebit(e), cr = exCredit(e), net = round2(e.amount), both = cr > 0;
+  const amt = net > 0 ? h`<span class="amt bad">−${money(net)}</span>` : net < 0 ? h`<span class="amt ok">+${money(-net)}</span>` : h`<span class="amt">${money(0)}</span>`;
+  return h`<button class="row-item" data-act="expEdit" data-id="${e.id}"><span class="eic" style="--c:${colorFor(e.categoryId)}">${catIcon(c)}</span><span class="rmain"><b>${e.party || e.purpose || catName(c)}</b>${e.party && e.purpose ? h`<small>${e.purpose}</small>` : ''}<small>${catName(c)} · ${payName(e.payment)} · ${fmtDate(e.date, { day: 'numeric', month: 'short', year: 'numeric' })}${e.sourceType === 'wishlist' ? ' · ' + t('from_wishlist') : ''}</small>${both ? h`<small class="dc"><span class="bad">${t('tx_d')}: ${money(d)}</span> · <span class="ok">${t('tx_c')}: ${money(cr)}</span> · ${t('tx_net')}: ${money(net)}</small>` : ''}</span>${amt}</button>`;
 }
+function partyLedger() {
+  const g = {}; DB.all('expenses').filter(e => e.party).forEach(e => { const k = e.party.toLowerCase(); const x = g[k] = g[k] || { name: e.party, d: 0, c: 0, n: 0 }; x.d += exDebit(e); x.c += exCredit(e); x.n++; });
+  const rows = Object.values(g).map(x => ({ ...x, d: round2(x.d), c: round2(x.c), bal: round2(x.d - x.c) })).sort(byDesc(x => Math.abs(x.bal)));
+  if (!rows.length) return '';
+  return h`<section class="card"><div class="ch"><h3>${ic('wallet', 18)} ${t('tx_ledger')}</h3><span class="muted small">${t('tx_ledger_sub')}</span></div><div class="list compact">${rows.slice(0, 12).map(x => h`<button class="row-item" data-act="finParty" data-v="${x.name}"><span class="rmain"><b>${x.name}</b><small><span class="bad">${t('tx_d')} ${money(x.d)}</span> · <span class="ok">${t('tx_c')} ${money(x.c)}</span> · ${x.n}×</small></span><span class="amt ${x.bal === 0 ? '' : x.bal > 0 ? 'bad' : 'ok'}">${x.bal === 0 ? t('tx_settled') : money(Math.abs(x.bal))}</span></button>`)}</div><p class="muted small">${t('tx_balance_note')}</p></section>`;
+}
+ACT.finParty = d => { FS.q = d.v; FS.tab = 'expenses'; refresh(); };
+CHG.finType = v => { FS.type = v; refresh(); };
 function finExpenses() {
   const [a, b] = periodRange(FS.period, FS.ref), q = FS.q.toLowerCase();
-  let list = expensesIn(a, b).filter(e => (!FS.cat || e.categoryId === FS.cat) && (!FS.pay || e.payment === FS.pay) && (!q || (e.purpose || '').toLowerCase().includes(q) || catName(DB.get('categories', e.categoryId)).toLowerCase().includes(q) || String(e.amount).includes(q)));
+  let list = expensesIn(a, b).filter(e => (!FS.cat || e.categoryId === FS.cat) && (!FS.pay || e.payment === FS.pay) && (!q || (e.purpose || '').toLowerCase().includes(q) || (e.party || '').toLowerCase().includes(q) || catName(DB.get('categories', e.categoryId)).toLowerCase().includes(q) || String(e.amount).includes(q)) && (!FS.type || (FS.type === 'credit' ? exCredit(e) > 0 : FS.type === 'debit' ? exCredit(e) === 0 : FS.type === 'party' ? !!e.party : true)));
   list.sort(FS.sort === 'old' ? byAsc(e => e.date + e.createdAt) : FS.sort === 'high' ? byDesc(e => e.amount) : FS.sort === 'low' ? byAsc(e => e.amount) : byDesc(e => e.date + String(e.createdAt)));
-  const total = sum(list, 'amount');
+  const total = sum(list, 'amount'), dT = sum(list, exDebit), cT = sum(list, exCredit);
   return h`<div class="filters"><label class="search">${ic('search', 16)}<input id="fq" data-input="finQ" value="${FS.q}" placeholder="${t('search')}" aria-label="${t('search')}"></label>
     <select data-change="finCat" aria-label="${t('category')}"><option value="">${t('all_categories')}</option>${catOptions('expense').map(o => h`<option value="${o[0]}" ${FS.cat === o[0] ? 'selected' : ''}>${o[1]}</option>`)}</select>
     <select data-change="finPay" aria-label="${t('payment_method')}"><option value="">${t('all_payments')}</option>${PAY.map(p => h`<option value="${p}" ${FS.pay === p ? 'selected' : ''}>${payName(p)}</option>`)}</select>
+    <select data-change="finType" aria-label="${t('tx_type')}">${[['', t('tx_all')], ['debit', t('tx_only_debit')], ['credit', t('tx_only_credit')], ['party', t('tx_with_party')]].map(o => h`<option value="${o[0]}" ${(FS.type || '') === o[0] ? 'selected' : ''}>${o[1]}</option>`)}</select>
     <select data-change="finSort" aria-label="${t('sort')}">${[['new', t('sort_new')], ['old', t('sort_old')], ['high', t('sort_high')], ['low', t('sort_low')]].map(o => h`<option value="${o[0]}" ${FS.sort === o[0] ? 'selected' : ''}>${o[1]}</option>`)}</select>
     <button class="btn" data-act="openCats" data-type="expense">${ic('edit', 15)} ${t('categories')}</button></div>
-    <div class="sumline"><span>${t('n_records', { n: list.length })}</span><b class="bad">${money(total)}</b></div>
-    ${list.length ? h`<div class="list">${list.slice(0, 300).map(expRow)}</div>${list.length > 300 ? h`<p class="muted small center">${t('showing_first', { n: 300 })}</p>` : ''}` : empty('wallet', t('empty_exp_t'), t('empty_exp_s'), btn('addExpense', t('add_expense'), 'primary', {}, 'plus'))}`;
+    <div class="tx-sum"><div><span>${t('tx_d')}</span><b class="bad">${money(dT)}</b></div><div><span>${t('tx_c')}</span><b class="ok">${money(cT)}</b></div><div><span>${t('tx_net')}</span><b>${money(total)}</b></div></div>
+    <div class="sumline"><span>${t('n_records', { n: list.length })}</span><b class="${total < 0 ? 'ok' : 'bad'}">${money(total)}</b></div>
+    ${list.length ? h`<div class="list">${list.slice(0, 300).map(expRow)}</div>${list.length > 300 ? h`<p class="muted small center">${t('showing_first', { n: 300 })}</p>` : ''}` : empty('wallet', t('empty_exp_t'), t('empty_exp_s'), btn('addExpense', t('add_expense'), 'primary', {}, 'plus'))}${partyLedger()}`;
 }
 function finIncome() {
   const [a, b] = periodRange(FS.period, FS.ref), q = FS.q.toLowerCase();
@@ -4611,16 +4765,13 @@ function setLanguage() {
     ${(S.lang === 'ta' || S.lang === 'ml') ? h`<label class="field"><span class="lbl">${t('writing_format')}</span><select data-change="setFmt"><option value="native" ${S.fmt !== 'latin' ? 'selected' : ''}>${S.lang === 'ta' ? 'தமிழ் (Tamil script)' : 'മലയാളം (Malayalam script)'}</option><option value="latin" ${S.fmt === 'latin' ? 'selected' : ''}>${S.lang === 'ta' ? 'Tanglish (English letters)' : 'Manglish (English letters)'}</option></select></label>` : ''}</div>
     <p class="muted small">${t('lang_note')}</p></section>`;
 }
-function setAbout() {
-  return h`<section class="card about"><div class="logo-lg">${ic('sparkle', 34)}</div><h2>${t('app_name')}</h2><p class="about-line">${t('app_name')} <span>|</span> ${t('founder')}: <b>Sudev</b></p><p class="muted">${t('app_tag')}</p>
-    <div class="kv"><span>${t('founder')}</span><b>Sudev</b><span>${t('version')}</span><b>${APP_VERSION}</b><span>${t('founder_profile')}</span><b><a class="linkish" href="#/founder">Sudev ›</a></b><span>${t('schema_version')}</span><b>${SCHEMA_VERSION}</b><span>${t('storage')}</span><b id="stor-info">…</b></div></section>
-  <section class="card"><div class="notice warn">${ic('alert', 18)} <span>${t('storage_warning')}</span></div><div class="row"><button class="btn" data-act="persistAsk">${ic('shield', 14)} ${t('request_persist')}</button><button class="btn primary" data-act="go" data-r="data">${ic('data', 14)} ${t('backup_now')}</button></div><p class="muted small">${t('no_sync')}</p></section>
+function setStorageCard() {
+  return h`<section class="card"><div class="notice warn">${ic('alert', 18)} <span>${t('storage_warning')}</span></div><div class="row"><button class="btn" data-act="persistAsk">${ic('shield', 14)} ${t('request_persist')}</button><button class="btn primary" data-act="go" data-r="data">${ic('data', 14)} ${t('backup_now')}</button></div><p class="muted small">${t('no_sync')}</p></section>
   <section class="card"><div class="notice">${ic('shield', 18)} <span>${t('med_disclaimer')}</span></div></section>`;
 }
 VIEWS.settings = {
-  render() { return h`${pageHead(t('nav_settings'))}<a class="row-item setlink" href="#/layout"><span class="dci">${ic('home', 18)}</span><span class="rmain"><b>${t('customize_dashboard')}</b><small>${t('layout_help')}</small></span>${ic('right', 18)}</a>${tabs([['general', h`${ic('settings', 16)} ${t('general')}`], ['appearance', h`${ic('palette', 16)} ${t('appearance')}`], ['motivation', h`${ic('sparkle', 16)} ${t('motivation')}`], ['audio', h`${ic('music', 16)} ${t('audio')}`], ['language', h`${ic('globe', 16)} ${t('language')}`], ['about', h`${ic('info', 16)} ${t('about')}`]], SET.tab, 'setTab')}${SET.tab === 'general' ? setGeneral() : SET.tab === 'appearance' ? setAppearance() : SET.tab === 'motivation' ? setMotivation() : SET.tab === 'audio' ? setAudio() : SET.tab === 'language' ? setLanguage() : setAbout()}`; },
+  render() { if (SET.tab === 'about') SET.tab = 'general'; return h`${pageHead(t('nav_settings'))}<a class="row-item setlink" href="#/layout"><span class="dci">${ic('home', 18)}</span><span class="rmain"><b>${t('customize_dashboard')}</b><small>${t('layout_help')}</small></span>${ic('right', 18)}</a>${tabs([['general', h`${ic('settings', 16)} ${t('general')}`], ['appearance', h`${ic('palette', 16)} ${t('appearance')}`], ['motivation', h`${ic('sparkle', 16)} ${t('motivation')}`], ['audio', h`${ic('music', 16)} ${t('audio')}`], ['language', h`${ic('globe', 16)} ${t('language')}`]], SET.tab, 'setTab')}${SET.tab === 'appearance' ? setAppearance() : SET.tab === 'motivation' ? setMotivation() : SET.tab === 'audio' ? setAudio() : SET.tab === 'language' ? setLanguage() : setGeneral()}${SET.tab === 'general' || !['appearance','motivation','audio','language'].includes(SET.tab) ? setStorageCard() : ''}`; },
   after() {
-    if (SET.tab === 'about') (async () => { const el = $('#stor-info'); if (!el) return; let txt = DB.ok ? 'IndexedDB' : t('storage_unavailable_short'); try { if (navigator.storage?.persisted) txt += ' · ' + (await navigator.storage.persisted() ? t('persistent_yes') : t('persistent_no')); if (navigator.storage?.estimate) { const e = await navigator.storage.estimate(); txt += ' · ' + (e.usage / 1048576).toFixed(1) + ' MB'; } } catch (e) { } el.textContent = txt; })();
   },
 };
 ACT.setTab = d => { if (SET.tab === 'appearance') revertTheme(); SET.tab = d.v; refresh(); };
@@ -4667,7 +4818,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const REQ = { incomes: [['amount', 'num'], ['date', 'date']], expenses: [['amount', 'num'], ['date', 'date']], jars: [['name', 'str']], jarTx: [['amount', 'num'], ['date', 'date'], ['jarId', 'str']], medicines: [['name', 'str'], ['startDate', 'date']], medLogs: [['medId', 'str'], ['date', 'date']], careRoutines: [['name', 'str'], ['startDate', 'date']], careLogs: [['itemId', 'str'], ['date', 'date']], weights: [['kg', 'num'], ['date', 'date']], workouts: [['name', 'str'], ['date', 'date']], fitPlans: [['id', 'str']], fitSessions: [['date', 'date']], tracks: [['name', 'str']], habits: [['name', 'str'], ['startDate', 'date']], habitLogs: [['itemId', 'str'], ['date', 'date']], wishlist: [['name', 'str']], ideas: [['title', 'str']], videos: [['title', 'str']], audience: [['platform', 'str'], ['date', 'date'], ['followers', 'num']], notes: [['id', 'str']], categories: [['type', 'str']], tombstones: [['store', 'str'], ['rid', 'str']] };
 const PARENT = { jarTx: ['jarId', 'jars'], medLogs: ['medId', 'medicines'], habitLogs: ['itemId', 'habits'], careLogs: ['itemId', 'careRoutines'] };
 const FP = {
-  expenses: r => [r.date, r.amount, r.categoryId, r.purpose, r.payment].join('|'), incomes: r => [r.date, r.amount, r.source].join('|'),
+  expenses: r => [r.date, r.amount, r.categoryId, r.purpose, r.payment, r.debit, r.credit, r.party].join('|'), incomes: r => [r.date, r.amount, r.source].join('|'),
   workouts: r => [r.date, r.name, r.duration].join('|'), notes: r => [r.title, plain(r.body)].join('|'), videos: r => r.title, ideas: r => r.title, wishlist: r => [r.name, r.addedDate].join('|'),
 };
 const stable = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => (a[x] = v[x], a), {}) : v);
@@ -4988,8 +5139,8 @@ function shell() {
   const r = curRoute();
   const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${ic(i, 20)}<span>${t('nav_' + k)}</span></a>`;
   const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}">${ic(NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
-  $('#app').innerHTML = h`<button class="fp-fab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 20)}</button><aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b></div><nav aria-label="Main">${NAV.map(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
-  <div class="content"><header class="appbar">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button><div class="abt"><b>${r === 'layout' ? t('customize') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
+  $('#app').innerHTML = h`${r === 'home' ? h`<button class="fp-fab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 20)}</button>` : ''}<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b></div><nav aria-label="Main">${NAV.map(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
+  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' ? h`<button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><span id="bellslot">${raw(bellHtml())}</span>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
   <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s;
 }
 ACT.navBack = () => history.back(); ACT.navFwd = () => history.forward(); ACT.goHome = () => go('home'); ACT.goSettings = () => go('settings');
@@ -5000,8 +5151,11 @@ ACT.miniMusic = () => { Music.playing ? Music.pause() : Music.start(); };
 function updateMiniMusic() { $('#mini-music')?.classList.toggle('on', Music.playing); }
 ACT.moreMenu = () => openModal(t('more'), h`<div class="moregrid">${NAV.filter(n => !MOBILE_NAV.includes(n[0])).map(([k, i]) => h`<a class="more-item" href="#/${k}" data-act="closeModal">${ic(i, 26)}<span>${t('nav_' + k)}</span></a>`)}</div>`);
 
+const SEEN = new Set();
 function renderView() {
   const r = curRoute(), v = $('#view'); if (!v) return;
+  try { applyUI(); } catch (e) { }
+  const nav = _lastRoute !== r, first = !SEEN.has(r); SEEN.add(r); v.className = (nav ? 'nav-in ' : '') + (first ? 'first' : '');
   const fq = document.activeElement && document.activeElement.id === 'fq' ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
   const top = window.scrollY;
   try { v.innerHTML = VIEWS[r].render().s; } catch (e) { console.error(e); v.innerHTML = `<div class="notice bad">${esc(t('err_generic'))}: ${esc(e.message)}</div>`; }
