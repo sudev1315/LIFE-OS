@@ -654,6 +654,10 @@ body{min-height:100vh;min-height:100dvh;padding-left:env(safe-area-inset-left);p
 
 /* import picker: the invisible file input covers the whole button so the tap lands on it directly (works in every Android browser) */
 .filebtn{position:relative;overflow:hidden;cursor:pointer;min-height:44px}.filebtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;z-index:2}
+.pvt .tr{grid-template-columns:1.5fr repeat(6,1fr);font-size:.78rem}.pvt .tr.tot{font-weight:800;background:var(--surface2)}.reclist{margin:6px 0 0;padding:0 0 0 4px;list-style:none;max-height:180px;overflow:auto}.reclist li{padding:3px 0;font-size:.84rem;border-bottom:1px solid var(--border)}.reclist small{color:var(--muted);margin-right:6px}
+.pvt .tr{grid-template-columns:minmax(74px,1.8fr) repeat(6,minmax(0,1fr));gap:4px;padding:7px 8px}.pvt .tr>span:not(:first-child){text-align:center}.pvt .tr.th{font-size:.58rem;letter-spacing:0;line-height:1.15;align-items:end}.pvt .tr>span:first-child{overflow-wrap:anywhere}
+.pvt .tr.th{font-size:.5rem}.pvt .tr.th>span{overflow-wrap:anywhere}
+.modsel{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0}.modsel .chk{padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}.modsel .chk b{margin-left:4px;color:var(--accent)}.strat{display:grid;gap:8px;margin:6px 0}.strat-i{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface2);color:var(--text);cursor:pointer}.strat-i small{color:var(--muted);font-weight:500;font-size:.8rem}.strat-i.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface2))}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
@@ -672,7 +676,7 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const pad = n => String(n).padStart(2, '0');
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const todayStr = () => ymd(new Date());
-const pd = s => { const [a, b, c] = s.split('-').map(Number); return new Date(a, b - 1, c); };
+const pd = s => { const [a, b, c] = String(s || '').split('-').map(Number); return new Date(a, b - 1, c); };
 const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ymd(d); };
 const addMonths = (s, n) => { const d = pd(s); d.setDate(1); d.setMonth(d.getMonth() + n); return ymd(d); };
 const diffDays = (a, b) => Math.round((pd(b) - pd(a)) / 864e5);
@@ -767,7 +771,12 @@ const DB = {
     this.m[store].delete(id); delete this._arr[store];
     if (store !== 'tombstones') await this.put('tombstones', { id: store + ':' + id, store, rid: id, deletedAt: Date.now() });
   },
-  async bulk(store, recs) { if (!recs.length) return; await this._w(store, 'bulk', recs); recs.forEach(r => this.m[store].set(r.id, r)); delete this._arr[store]; },
+  async bulk(store, recs) { if (!recs.length) return; for (let i = 0; i < recs.length; i += 100) { const part = recs.slice(i, i + 100); await this._w(store, 'bulk', part); part.forEach(r => this.m[store].set(r.id, r)); } delete this._arr[store]; },
+  /* reads records straight back from IndexedDB (not the in-memory cache) to prove they were really persisted */
+  readBack(store, ids) {
+    if (!this.idb) return Promise.resolve(null);
+    return new Promise(res => { try { const t = this.idb.transaction(store), o = t.objectStore(store), out = new Map(); let n = ids.length; if (!n) return res(out); ids.forEach(id => { const q = o.get(id); q.onsuccess = () => { if (q.result) out.set(id, q.result); if (!--n) res(out); }; q.onerror = () => { if (!--n) res(out); }; }); } catch (e) { res(null); } });
+  },
   async clear(store) { await this._w(store, 'clear'); this.m[store].clear(); delete this._arr[store]; },
   async clearAll() { for (const s of ALL_STORES) await this.clear(s); },
   async removeWhere(store, fn) { for (const r of this.all(store).filter(fn)) await this.del(store, r.id); },
@@ -1927,6 +1936,34 @@ st_slide|Slide|சறுக்கு|സ്ലൈഡ്|स्लाइड
 st_scale|Scale|அளவு|സ്കെയിൽ|स्केल
 st_pop|Pop|பாப்|പോപ്|पॉप
 st_reveal|Smooth reveal|மென்மையான வெளிப்பாடு|സ്മൂത്ത് റിവീൽ|स्मूद रिवील
+in_file|In file|கோப்பில்|ഫയലിൽ|फ़ाइल में
+total|Total|மொத்தம்|ആകെ|कुल
+backup_scope|Backup type|காப்பு வகை|ബാക്കപ്പ് തരം|बैकअप प्रकार
+verified_n|{n} records verified saved ({t} total on this device)|{n} பதிவுகள் சேமிக்கப்பட்டதை உறுதிசெய்தது (மொத்தம் {t})|{n} റെക്കോർഡുകൾ സേവ് ആയതായി ഉറപ്പാക്കി (ആകെ {t})|{n} रिकॉर्ड सेव होने की पुष्टि (कुल {t})
+err_snapshot|Could not create the safety backup, so nothing was changed. Free some storage and try again.|பாதுகாப்பு காப்புப்பிரதி உருவாக்க முடியவில்லை; எதுவும் மாற்றப்படவில்லை.|സുരക്ഷാ ബാക്കപ്പ് ഉണ്ടാക്കാനായില്ല; ഒന്നും മാറ്റിയിട്ടില്ല.|सुरक्षा बैकअप नहीं बन सका, इसलिए कुछ नहीं बदला।
+err_verify|{n} records could not be confirmed as saved. Your existing data is untouched; try again.|{n} பதிவுகள் சேமிக்கப்பட்டதை உறுதிசெய்ய முடியவில்லை.|{n} റെക്കോർഡുകൾ സേവ് ആയെന്ന് ഉറപ്പാക്കാനായില്ല.|{n} रिकॉर्ड सेव होने की पुष्टि नहीं हुई।
+export_verify_failed|The backup could not be verified as complete, so it was not saved. Nothing was changed. Please try again.|காப்புப்பிரதி முழுமையானது என உறுதிசெய்ய முடியவில்லை; சேமிக்கப்படவில்லை.|ബാക്കപ്പ് പൂർണമാണെന്ന് ഉറപ്പാക്കാനായില്ല; സേവ് ചെയ്തില്ല.|बैकअप के पूर्ण होने की पुष्टि नहीं हुई, इसलिए सेव नहीं किया गया।
+imp_modules|Choose what to import|எதை இறக்குமதி செய்வது என தேர்ந்தெடு|എന്ത് ഇമ്പോർട്ട് ചെയ്യണമെന്ന് തിരഞ്ഞെടുക്കുക|क्या इम्पोर्ट करना है चुनें
+imp_settings_row|Settings, themes & layout|அமைப்புகள், தீம்கள் & தளவமைப்பு|ക്രമീകരണങ്ങൾ, തീമുകൾ, ലേഔട്ട്|सेटिंग्स, थीम और लेआउट
+select_none|None|எதுவுமில்லை|ഒന്നുമില്ല|कोई नहीं
+imp_strategy|Import method|இறக்குமதி முறை|ഇമ്പോർട്ട് രീതി|इम्पोर्ट तरीका
+strat_merge|Merge (recommended)|இணை (பரிந்துரை)|ലയിപ്പിക്കുക (ശുപാർശ)|मर्ज (अनुशंसित)
+strat_merge_d|Adds records you don't have. Updates a record only if the backup copy is newer. Never deletes anything.|இல்லாத பதிவுகளைச் சேர்க்கும்; காப்புப்பிரதி புதியதாக இருந்தால் மட்டும் புதுப்பிக்கும்.|ഇല്ലാത്തവ ചേർക്കും; ബാക്കപ്പ് പുതിയതെങ്കിൽ മാത്രം അപ്ഡേറ്റ് ചെയ്യും.|जो नहीं है जोड़ता है; बैकअप नया हो तभी अपडेट करता है।
+strat_add|Add new only|புதியவற்றை மட்டும் சேர்|പുതിയവ മാത്രം ചേർക്കുക|केवल नए जोड़ें
+strat_add_d|Only adds records missing on this device. Existing records are never changed.|இந்த சாதனத்தில் இல்லாத பதிவுகளை மட்டும் சேர்க்கும்.|ഈ ഉപകരണത്തിൽ ഇല്ലാത്തവ മാത്രം ചേർക്കും.|केवल वही जोड़ता है जो इस डिवाइस पर नहीं हैं।
+strat_review|Review each difference|ஒவ்வொரு வேறுபாட்டையும் பார்|ഓരോ വ്യത്യാസവും പരിശോധിക്കുക|हर अंतर देखें
+strat_review_d|Like merge, but you choose keep-mine or use-backup for every record that differs.|ஒவ்வொரு வேறுபட்ட பதிவுக்கும் நீங்கள் தேர்வு செய்வீர்கள்.|വ്യത്യാസമുള്ള ഓരോ റെക്കോർഡിനും നിങ്ങൾ തിരഞ്ഞെടുക്കും.|हर अलग रिकॉर्ड के लिए आप चुनते हैं।
+will_apply|Will add {a} · update {u} · skip {s}|சேர்க்கும் {a} · புதுப்பிக்கும் {u} · தவிர்க்கும் {s}|ചേർക്കും {a} · അപ്ഡേറ്റ് {u} · ഒഴിവാക്കും {s}|जोड़ेगा {a} · अपडेट {u} · छोड़ेगा {s}
+confirm_import|Apply this import?|இந்த இறக்குமதியை செயல்படுத்தவா?|ഈ ഇമ്പോർട്ട് പ്രയോഗിക്കണോ?|यह इम्पोर्ट लागू करें?
+confirm_import_msg|Add {a}, update {u}, skip {s}. A safety backup is saved first and nothing is deleted.|சேர்க்கும் {a}, புதுப்பிக்கும் {u}, தவிர்க்கும் {s}. முதலில் பாதுகாப்பு காப்புப்பிரதி சேமிக்கப்படும்; எதுவும் நீக்கப்படாது.|ചേർക്കും {a}, അപ്ഡേറ്റ് {u}, ഒഴിവാക്കും {s}. ആദ്യം സുരക്ഷാ ബാക്കപ്പ് സേവ് ചെയ്യും; ഒന്നും ഇല്ലാതാക്കില്ല.|जोड़ेगा {a}, अपडेट {u}, छोड़ेगा {s}। पहले सुरक्षा बैकअप बनेगा; कुछ नहीं हटेगा।
+nothing_selected|Nothing is selected to import.|இறக்குமதி செய்ய எதுவும் தேர்ந்தெடுக்கப்படவில்லை.|ഇമ്പോർട്ട് ചെയ്യാൻ ഒന്നും തിരഞ്ഞെടുത്തിട്ടില്ല.|इम्पोर्ट के लिए कुछ चुना नहीं गया।
+no_storage_warn|This browser is not allowing permanent storage here, so imported data may disappear when you close the app. Open the app in a normal browser tab (not inside another app) and try again.|இந்த உலாவி நிரந்தர சேமிப்பை அனுமதிக்கவில்லை; தரவு மறையலாம். சாதாரண உலாவி டேபில் திறந்து மீண்டும் முயற்சிக்கவும்.|ഈ ബ്രൗസർ സ്ഥിരം സ്റ്റോറേജ് അനുവദിക്കുന്നില്ല; ഡാറ്റ നഷ്ടമായേക്കാം. സാധാരണ ബ്രൗസർ ടാബിൽ തുറന്ന് വീണ്ടും ശ്രമിക്കുക.|यह ब्राउज़र स्थायी स्टोरेज नहीं दे रहा, डेटा गायब हो सकता है। सामान्य ब्राउज़र टैब में खोलकर फिर कोशिश करें।
+snap_continue|Download safety copy & continue|பாதுகாப்பு நகலைப் பதிவிறக்கி தொடர்|സുരക്ഷാ കോപ്പി ഡൗൺലോഡ് ചെയ്ത് തുടരുക|सुरक्षा कॉपी डाउनलोड कर जारी रखें
+diag_btn|Diagnostics|கண்டறிதல்|ഡയഗ്നോസ്റ്റിക്സ്|डायग्नोस्टिक्स
+diag_title|Import diagnostics|இறக்குமதி கண்டறிதல்|ഇമ്പോർട്ട് ഡയഗ്നോസ്റ്റിക്സ്|इम्पोर्ट डायग्नोस्टिक्स
+diag_help|If an import ever fails, copy this text. It shows the exact step and error.|இறக்குமதி தோல்வியடைந்தால் இந்த உரையை நகலெடுக்கவும்.|ഇമ്പോർട്ട് പരാജയപ്പെട്ടാൽ ഈ ടെക്സ്റ്റ് കോപ്പി ചെയ്യുക.|इम्पोर्ट विफल हो तो यह टेक्स्ट कॉपी करें।
+select_all|Select all|அனைத்தையும் தேர்ந்தெடு|എല്ലാം തിരഞ്ഞെടുക്കുക|सभी चुनें
+importing|Importing…|இறக்குமதி செய்கிறது…|ഇമ്പോർട്ട് ചെയ്യുന്നു…|इम्पोर्ट हो रहा है…
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -2496,7 +2533,7 @@ async function seedDefaults() {
   for (const k of NOTE_DEFAULTS) { const id = 'cat-note-' + k; if (!have.has(id) && !dead.has(id)) await DB.put('categories', { id, type: 'note', key: k, name: k, createdAt: 1, updatedAt: 1 }, { touch: false }); }
 }
 const catsOf = type => DB.all('categories').filter(c => c.type === type).sort((a, b) => (a.key === 'other' ? 1 : 0) - (b.key === 'other' ? 1 : 0) || catName(a).localeCompare(catName(b)));
-const catName = c => c ? (c.key ? t('cat_' + c.key) : c.name) : t('cat_other');
+const catName = c => c ? (c.key ? t('cat_' + c.key) : (c.name || t('cat_other'))) : t('cat_other');
 const CAT_ICONS = { food: '🍽️', travel: '🚌', shopping: '🛍️', education: '🎓', health: '💊', entertainment: '🎬', bills: '🧾', personal: '🙂', other: '📦', general: '📝', ideas: '💡', work: '💼' };
 const ICONSET = ['🍽️', '☕', '🚌', '🚗', '✈️', '🛍️', '🎓', '💊', '🏥', '🎬', '🎮', '🧾', '🏠', '💡', '📱', '💻', '🎧', '👕', '🙂', '🎁', '💰', '🏦', '📈', '🧘', '🏋️', '🏃', '🥗', '💧', '📚', '✍️', '🌙', '⏰', '🧴', '🪥', '💇', '📝', '💼', '🎯', '⭐', '📦', '🏷️', '🐶', '🎵', '🔧'];
 const catIcon = c => (c && (c.icon || CAT_ICONS[c.key])) || '🏷️';
@@ -5017,14 +5054,40 @@ function parseBackup(text) {
   const mig = migrateBackup(b), { clean, rejected } = validateRecords(mig.b);
   /* merge duplicate categories by (type|name) and remap references */
   const remap = {}; const localCats = DB.all('categories');
-  clean.categories = clean.categories.filter(c => { const l = localCats.find(x => x.id !== c.id && x.type === c.type && catName(x).toLowerCase() === String(c.key ? t('cat_' + c.key) : c.name).toLowerCase()); if (l && !DB.get('categories', c.id)) { remap[c.id] = l.id; return false; } return true; });
+  clean.categories = clean.categories.filter(c => { const l = localCats.find(x => x.id !== c.id && x.type === c.type && String(catName(x)).toLowerCase() === String(c.key ? t('cat_' + c.key) : (c.name || '')).toLowerCase()); if (l && !DB.get('categories', c.id)) { remap[c.id] = l.id; return false; } return true; });
   Object.keys(remap).length && [['expenses', 'categoryId'], ['wishlist', 'categoryId'], ['notes', 'categoryId']].forEach(([s, f]) => clean[s].forEach(r => { if (remap[r[f]]) r[f] = remap[r[f]]; }));
   /* orphans */
   const ids = {}; for (const p of Object.values(PARENT)) ids[p[1]] = new Set([...DB.all(p[1]).map(x => x.id), ...clean[p[1]].map(x => x.id)]);
   for (const [s, [f, ps]] of Object.entries(PARENT)) clean[s] = clean[s].filter(r => { if (ids[ps].has(r[f])) return true; rejected.push({ store: s, reason: 'missing parent', rec: r }); return false; });
   return { backup: mig.b, clean, rejected, from: mig.from, steps: mig.steps, checksumOk: sumOk, settings: mig.b.settings && typeof mig.b.settings === 'object' ? mig.b.settings : null };
 }
-const IMP = { name: '', p: null, plan: null, mode: 'merge', strict: false, impSettings: false, restore: false, choice: {}, err: null, done: null };
+/* ---- diagnostics: every import stage is recorded so a failure names the exact step (shown in the UI, copyable) ---- */
+const DIAG = { log: [] };
+function diag(stage, info) { const e = { at: new Date().toISOString(), stage, info: String(info == null ? '' : info).slice(0, 300) }; DIAG.log.push(e); if (DIAG.log.length > 40) DIAG.log.shift(); try { localStorage.setItem('lifeos_diag', JSON.stringify(DIAG.log.slice(-25))); } catch (x) { } }
+const diagText = () => `Life OS ${APP_VERSION} schema ${SCHEMA_VERSION}\nUA: ${navigator.userAgent}\nIndexedDB: ${DB.ok ? 'ok' : 'UNAVAILABLE'} secure:${window.isSecureContext} standalone:${window.matchMedia && matchMedia('(display-mode: standalone)').matches}\n` + DIAG.log.map(e => `${e.at} ${e.stage} ${e.info}`).join('\n');
+const errStage = (e, stage) => (e && e.name ? e.name + ': ' : '') + (e && e.message || e) + ' [' + stage + ']';
+const IMP_GROUPS = ['finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes'];
+/* stores that will really be imported: selected modules (+ categories whenever a module that uses them is selected) */
+function impStores() {
+  const sel = IMP.sel || {}, out = new Set();
+  IMP_GROUPS.forEach(g => { if (sel[g]) MODULE_GROUPS[g].forEach(x => out.add(x)); });
+  if (sel.finance || sel.purchases || sel.notes || sel.categories) out.add('categories');
+  return out;
+}
+const groupCount = (p, g) => MODULE_GROUPS[g].reduce((a, x) => a + (p.clean[x] || []).length, 0);
+/* what will happen with the current selection + strategy */
+function impSummary() {
+  const pl = IMP.plan, st = impStores(); let add = 0, up = 0, skip = 0, ask = 0;
+  for (const s of DATA_STORES) {
+    if (s === 'tombstones') continue;
+    if (!st.has(s)) { skip += IMP.p.clean[s].length; continue; }
+    add += pl.add[s].length; skip += pl.same[s] + pl.keep[s];
+    if (IMP.strategy === 'add') skip += pl.update[s].length; else up += pl.update[s].length;
+  }
+  pl.conflicts.concat(pl.dupes).forEach(c => { if (!st.has(c.s)) return; if (IMP.strategy === 'add' || IMP.choice[c.key] !== 'backup') skip++; else up++; });
+  return { add, up, skip };
+}
+const IMP = { name: '', p: null, plan: null, mode: 'merge', strategy: 'merge', sel: {}, strict: false, impSettings: false, restore: false, choice: {}, err: null, done: null };
 
 function analyze(p, strict, restoreDeleted) {
   const plan = { add: {}, update: {}, same: {}, keep: {}, conflicts: [], dupes: [], gone: [], del: [] };
@@ -5040,7 +5103,7 @@ function analyze(p, strict, restoreDeleted) {
         else plan.conflicts.push({ s, loc, rec, key: s + ':' + rec.id });
       } else if (tomb && tomb.deletedAt >= rec.updatedAt && !restoreDeleted) plan.gone.push({ s, rec });
       else {
-        const fp = FP[s]; const m = fp && DB.all(s).find(x => fp(x) === fp(rec));
+        const fp = FP[s]; const sf = r => { try { return fp(r); } catch (e) { return null; } }, fr = fp && sf(rec); const m = fp && fr != null && DB.all(s).find(x => sf(x) === fr);
         if (m) plan.dupes.push({ s, rec, match: m, key: s + ':' + rec.id }); else plan.add[s].push(rec);
       }
     }
@@ -5078,8 +5141,20 @@ const backupName = (scope = 'all') => { const n = new Date(); return `lifeos-${E
 let LASTTXT = '', LASTURL = '';
 /* manual fallback: a real tappable download link (works where a scripted download is blocked) */
 function fbLink(name, text) { try { if (LASTURL) URL.revokeObjectURL(LASTURL); LASTURL = URL.createObjectURL(new Blob([text], { type: 'application/json' })); return h`<a class="btn" href="${LASTURL}" download="${name}">${ic('download', 16)} ${t('download_file')}</a>`; } catch (e) { return ''; } }
+/* Proves a backup text is complete: it must parse and every store's record count must equal what the app holds. */
+function verifyBackupText(text, b) {
+  try {
+    const v = JSON.parse(text); if (!v || typeof v !== 'object' || v.app !== APP_ID || !v.data) return { ok: false };
+    let total = 0;
+    for (const s of DATA_STORES) { const n = (v.data[s] || []).length; if (n !== b.counts[s]) return { ok: false, store: s }; if (s !== 'tombstones') total += n; }
+    if (b.settings && !v.settings) return { ok: false, store: 'settings' };
+    return { ok: true, total, size: text.length };
+  } catch (e) { return { ok: false, err: e.message }; }
+}
+const exportFailed = () => openModal(t('err_generic'), h`<div class="notice bad">${ic('alert', 18)} <span>${t('export_verify_failed')}</span></div><div class="mf"><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`);
 async function doExport({ silent, scope = 'all' } = {}) {
   const b = buildBackup(scope), text = JSON.stringify(b), name = backupName(scope); LASTTXT = text;
+  if (!verifyBackupText(text, b).ok) { exportFailed(); return name; }
   const r = silent ? (download(name, text), 'saved') : await saveFile(name, text);
   if (!silent && r !== 'declined') {
     await saveS({ lastExport: Date.now() }); const total = Object.entries(b.counts).filter(([k]) => k !== 'tombstones').reduce((x, y) => x + y[1], 0);
@@ -5092,7 +5167,7 @@ async function copyText(text) {
   const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('contenteditable','true'); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(ta); ta.focus(); ta.select(); try { ta.setSelectionRange(0, text.length); } catch (e) { }
   let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } ta.remove(); return ok;
 }
-ACT.copyBackup = async d => { const text = (d && d.fresh) ? JSON.stringify(buildBackup('all')) : (LASTTXT || JSON.stringify(buildBackup('all'))); if (await copyText(text)) toast(t('copied') + ' · ' + text.length + ' chars'); else openModal(t('copy_backup'), h`<p class="muted small">${t('copy_manual')}</p><textarea id="cpbox" rows="8" readonly style="width:100%">${text}</textarea><div class="mf"><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`); setTimeout(() => { const b = $('#cpbox'); if (b) { b.focus(); b.select(); } }, 60); };
+ACT.copyBackup = async d => { const bb = buildBackup('all'), text = (d && d.fresh) || !LASTTXT ? JSON.stringify(bb) : LASTTXT; if ((d && d.fresh || !LASTTXT) && !verifyBackupText(text, bb).ok) return exportFailed(); if (d && d.fresh || !LASTTXT) LASTTXT = text; if (await copyText(text)) toast(t('copied') + ' · ' + text.length + ' chars'); else openModal(t('copy_backup'), h`<p class="muted small">${t('copy_manual')}</p><textarea id="cpbox" rows="8" readonly style="width:100%">${text}</textarea><div class="mf"><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`); setTimeout(() => { const b = $('#cpbox'); if (b) { b.focus(); b.select(); } }, 60); };
 const countsHtml = counts => h`<div class="kv wide">${Object.entries(MODULE_GROUPS).map(([g, ss]) => h`<span>${t('grp_' + g)}</span><b>${ss.reduce((a, s) => a + (counts[s] || 0), 0)}</b>`)}</div>`;
 
 
@@ -5121,7 +5196,7 @@ VIEWS.data = {
     <div class="grid two">
     <section class="card step"><div class="stepno">1</div><div class="ch"><h3>${t('backup_title')}</h3></div><p class="muted">${t('export_help')}</p>${countsHtml(cur)}<div class="exgrid">${Object.keys(EXPORTS).map(k => h`<button class="exbtn ${k === 'all' ? 'main' : ''}" data-act="doExport" data-v="${k}">${ic(EXPORTS[k].icon, 22)}<span><b>${t('exp_' + k)}</b><small>${k === 'settings' ? t('exp_settings_s') : t('n_records', { n: EXPORTS[k].stores.filter(x => x !== 'tombstones').reduce((a, x) => a + (cur[x] || 0), 0) })}</small></span></button>`)}</div><div class="row">${canShare ? h`<button class="btn" data-act="doShare">${ic('share', 16)} ${t('share_backup')}</button>` : ''}<button class="btn" data-act="copyBackup" data-fresh="1">${ic('copy', 16)} ${t('copy_backup')}</button></div><p class="muted small">${t('export_transfer_tip')}</p></section>
     <section class="card step"><div class="stepno">2</div><div class="ch"><h3>${t('restore_title')}</h3></div><p class="muted">${t('import_help')}</p>
-      <div class="drop" id="dropzone">${ic('upload', 28)}<b>${t('drop_here')}</b><span class="btn primary filebtn">${ic('upload', 16)} ${t('choose_json')}<input type="file" id="impfile" data-change="impFile" aria-label="${t('choose_json')}"></span></div><div class="row"><button class="btn sm" data-act="pasteImport">${ic('copy', 14)} ${t('paste_json')}</button></div>${IMP.name ? h`<p class="muted small">${IMP.name}</p>` : ''}
+      <div class="drop" id="dropzone">${ic('upload', 28)}<b>${t('drop_here')}</b><span class="btn primary filebtn">${ic('upload', 16)} ${t('choose_json')}<input type="file" id="impfile" data-change="impFile" aria-label="${t('choose_json')}"></span></div><div class="row"><button class="btn sm" data-act="pasteImport">${ic('copy', 14)} ${t('paste_json')}</button><button class="btn sm" data-act="impDiag">${ic('info', 14)} ${t('diag_btn')}</button></div>${IMP.name ? h`<p class="muted small">${IMP.name}</p>` : ''}
       ${IMP.err ? h`<div class="notice bad">${ic('alert', 18)} <span>${IMP.err}</span></div>` : ''}${IMP.done ? h`<div class="notice good">${ic('check', 18)} <span>${IMP.done}</span></div>` : ''}</section></div>
     ${IMP.p ? impPreview() : ''}
     <section class="card"><div class="ch"><h3>${ic('refresh', 18)} ${t('restore_points')}</h3><button class="btn sm" data-act="snapNow">${ic('plus', 14)} ${t('create_restore_point')}</button></div><p class="muted small">${t('restore_points_help', { n: SNAP_KEEP })}</p>${sn.length ? h`<div class="list">${sn.map(x => h`<div class="row-item static"><span class="rmain"><b>${dtl(x.at)}</b><small>${t('n_records', { n: Object.entries(x.counts).filter(e => e[0] !== 'tombstones').reduce((a, e) => a + e[1], 0) })} · ${fmtSize(x.size)} · ${x.reason === 'auto' ? t('auto') : t('manual')}</small></span><button class="btn sm" data-act="snapRestore" data-id="${x.id}">${t('restore')}</button>${iconBtn('snapDel', 'trash', t('delete'), { id: x.id })}</div>`)}</div>` : h`<p class="muted">${t('no_restore_points')}</p>`}</section>
@@ -5135,30 +5210,43 @@ ACT.snapRestore = d => { const x = DB.m.settings.get(d.id); if (x) loadImportTex
 document.addEventListener('dragover', e => { if (e.target.closest && e.target.closest('#dropzone')) { e.preventDefault(); e.target.closest('#dropzone').classList.add('over'); } });
 document.addEventListener('dragleave', e => { e.target.closest && e.target.closest('#dropzone')?.classList.remove('over'); });
 document.addEventListener('drop', e => { const z = e.target.closest && e.target.closest('#dropzone'); if (z) { e.preventDefault(); z.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) readFileText(f).then(tx => loadImportText(tx, f.name), () => { IMP.err = t('err_read'); refresh(); }); } });
+function recLists(p, pl) {
+  const part = (label, cls, get) => { const it = DATA_STORES.filter(s => s !== 'tombstones').flatMap(s => get(s).map(r => [s, r])); if (!it.length) return ''; return h`<details class="secd"><summary><span class="badge ${cls}">${label}</span> <b>${it.length}</b></summary><ul class="reclist">${it.slice(0, 60).map(([s, r]) => h`<li><small>${t('store_' + s)}</small> ${String(recTitle(r)).slice(0, 60)}</li>`)}${it.length > 60 ? h`<li class="muted">+${it.length - 60} …</li>` : ''}</ul></details>`; };
+  return h`${part(t('new_'), 'ok', s => pl.add[s])}${part(t('updated'), 'warn', s => pl.update[s])}`;
+}
 function impPreview() {
   const p = IMP.p, pl = IMP.plan, rep = false;
-  const rows = DATA_STORES.filter(s => s !== 'tombstones').map(s => ({ s, n: p.clean[s].length, add: pl.add[s].length, up: pl.update[s].length, same: pl.same[s], keep: pl.keep[s], c: pl.conflicts.filter(x => x.s === s).length, d: pl.dupes.filter(x => x.s === s).length })).filter(r => r.n);
+  const rows = DATA_STORES.filter(s => s !== 'tombstones').map(s => ({ s, n: p.clean[s].length, add: pl.add[s].length, up: pl.update[s].length, same: pl.same[s], keep: pl.keep[s], c: pl.conflicts.filter(x => x.s === s).length, d: pl.dupes.filter(x => x.s === s).length })).filter(r => r.n && impStores().has(r.s));
+  const sm = impSummary();
   return h`<section class="card"><div class="ch"><h3>${t('import_preview')}</h3></div>
-    <div class="kv wide"><span>${t('file_name')}</span><b>${IMP.name || '?'}</b><span>${t('file_version')}</span><b>${p.backup.appVersion || '?'}</b><span>${t('schema_version')}</span><b>${p.from}${p.steps.length ? ' → ' + SCHEMA_VERSION : ''}</b><span>${t('exported_at')}</span><b>${p.backup.exportedAt ? new Date(p.backup.exportedAt).toLocaleString(locale()) : '?'}</b></div>
+    <div class="kv wide"><span>${t('file_name')}</span><b>${IMP.name || '?'}</b><span>${t('backup_scope')}</span><b>${p.backup.scope || 'all'}</b><span>${t('file_version')}</span><b>${p.backup.appVersion || '?'}</b><span>${t('schema_version')}</span><b>${p.from}${p.steps.length ? ' → ' + SCHEMA_VERSION : ''}</b><span>${t('exported_at')}</span><b>${p.backup.exportedAt ? new Date(p.backup.exportedAt).toLocaleString(locale()) : '?'}</b></div>
     ${p.steps.length ? h`<div class="notice">${ic('refresh', 18)} <span>${t('migrated_from', { a: p.from, b: SCHEMA_VERSION })}</span></div>` : ''}
     ${!p.checksumOk ? h`<div class="notice warn">${ic('alert', 18)} <span>${t('checksum_bad')}</span></div>` : ''}
     ${p.rejected.length ? h`<div class="notice warn">${ic('alert', 18)} <span>${t('rejected_n', { n: p.rejected.length })}</span><button class="btn sm" data-act="impRejected">${t('save_skipped')}</button></div>` : ''}
+    ${!DB.ok ? h`<div class="notice bad">${ic('alert', 18)} <span>${t('no_storage_warn')}</span></div>` : ''}
+    <h4>${t('imp_modules')}</h4><div class="modsel">${IMP_GROUPS.map(g => { const n = groupCount(p, g); return h`<label class="chk ${n ? '' : 'dim'}"><input type="checkbox" data-change="impSel" data-g="${g}" ${IMP.sel[g] ? 'checked' : ''} ${n ? '' : 'disabled'}><span>${t('grp_' + g)} <b>${n}</b></span></label>`; })}${p.settings ? h`<label class="chk"><input type="checkbox" data-change="impSet" ${IMP.impSettings ? 'checked' : ''}><span>${t('imp_settings_row')}</span></label>` : ''}</div><div class="row"><button class="btn sm" data-act="impSelAll" data-v="1">${t('select_all')}</button><button class="btn sm" data-act="impSelAll" data-v="0">${t('select_none')}</button></div>
+    <h4>${t('imp_strategy')}</h4><div class="strat">${[['merge', 'strat_merge'], ['add', 'strat_add'], ['review', 'strat_review']].map(([k, l]) => h`<button class="strat-i ${IMP.strategy === k ? 'on' : ''}" data-act="impStrategy" data-v="${k}" aria-pressed="${String(IMP.strategy === k)}"><b>${t(l)}</b><small>${t(l + '_d')}</small></button>`)}</div>
     <div class="notice good">${ic('shield', 18)} <span>${t('merge_help')}</span></div>
-    ${!rep ? h`<div class="table"><div class="tr th"><span>${t('module')}</span><span>${t('new_')}</span><span>${t('updated')}</span><span>${t('identical')}</span><span>${t('kept_existing')}</span><span>${t('conflicts')}</span></div>${rows.map(r => h`<div class="tr"><span>${t('store_' + r.s)}</span><span>${r.add}</span><span>${r.up}</span><span>${r.same}</span><span>${r.keep}</span><span>${r.c + r.d}</span></div>`)}</div>
+    ${!rep ? h`<div class="notice">${ic('info', 18)} <span>${t('will_apply', { a: sm.add, u: sm.up, s: sm.skip })}</span></div><div class="table pvt"><div class="tr th"><span>${t('module')}</span><span>${t('in_file')}</span><span>${t('new_')}</span><span>${t('updated')}</span><span>${t('identical')}</span><span>${t('kept_existing')}</span><span>${t('conflicts')}</span></div>${rows.map(r => h`<div class="tr"><span>${t('store_' + r.s)}</span><span>${r.n}</span><span>${r.add}</span><span>${r.up}</span><span>${r.same}</span><span>${r.keep}</span><span>${r.c + r.d}</span></div>`)}<div class="tr tot"><span>${t('total')}</span><span>${rows.reduce((x, r) => x + r.n, 0)}</span><span>${rows.reduce((x, r) => x + r.add, 0)}</span><span>${rows.reduce((x, r) => x + r.up, 0)}</span><span>${rows.reduce((x, r) => x + r.same, 0)}</span><span>${rows.reduce((x, r) => x + r.keep, 0)}</span><span>${rows.reduce((x, r) => x + r.c + r.d, 0)}</span></div></div>
+      ${recLists(p, pl)}
       <label class="chk"><input type="checkbox" data-change="impStrict" ${IMP.strict ? 'checked' : ''}><span>${t('review_all')}</span></label>
       ${(pl.gone.length || IMP.restore) ? h`<label class="chk"><input type="checkbox" data-change="impRestore" ${IMP.restore ? 'checked' : ''}><span>${t('restore_deleted', { n: pl.gone.length })}</span></label>` : ''}
       ${(pl.conflicts.length || pl.dupes.length) ? h`<h4>${t('resolve_conflicts')}</h4><div class="row"><button class="btn sm" data-act="impAll" data-v="keep">${t('keep_all_mine')}</button><button class="btn sm" data-act="impAll" data-v="backup">${t('use_all_backup')}</button></div><div class="conflicts">${pl.conflicts.map(c => h`<div class="conf"><b>${t('store_' + c.s)}: ${recTitle(c.loc)}</b>${diffKeys(c.loc, c.rec).map(k => h`<small>${k}: <span class="muted">${shortV(c.loc[k])}</span> → <i>${shortV(c.rec[k])}</i></small>`)}<div class="row"><label class="chk"><input type="radio" name="c_${c.key}" data-change="impChoice" data-k="${c.key}" value="keep" ${(IMP.choice[c.key] || 'keep') === 'keep' ? 'checked' : ''}><span>${t('keep_mine')}</span></label><label class="chk"><input type="radio" name="c_${c.key}" data-change="impChoice" data-k="${c.key}" value="backup" ${IMP.choice[c.key] === 'backup' ? 'checked' : ''}><span>${t('use_backup')}</span></label></div></div>`)}
       ${pl.dupes.map(c => h`<div class="conf"><b>${t('possible_dup')} · ${t('store_' + c.s)}: ${recTitle(c.rec)}</b><div class="row"><label class="chk"><input type="radio" name="c_${c.key}" data-change="impChoice" data-k="${c.key}" value="keep" ${(IMP.choice[c.key] || 'keep') === 'keep' ? 'checked' : ''}><span>${t('skip_dup')}</span></label><label class="chk"><input type="radio" name="c_${c.key}" data-change="impChoice" data-k="${c.key}" value="backup" ${IMP.choice[c.key] === 'backup' ? 'checked' : ''}><span>${t('import_anyway')}</span></label></div></div>`)}</div>` : ''}` : h`<div class="notice bad">${ic('alert', 18)} <span>${t('replace_warn')}</span></div>`}
-    ${p.settings ? h`<label class="chk"><input type="checkbox" data-change="impSet" ${IMP.impSettings ? 'checked' : ''}><span>${t('import_settings_safe')}</span></label>` : ''}
-    <div class="row"><button class="btn primary" data-act="impGo">${t('merge_btn')}</button><button class="btn" data-act="impCancel">${t('cancel')}</button></div></section>`;
+    <div class="row">${IMP.snapFail ? h`<button class="btn" data-act="impForce">${t('snap_continue')}</button>` : ''}<button class="btn primary" data-act="impGo">${t('merge_btn')}</button><button class="btn" data-act="impCancel">${t('cancel')}</button></div></section>`;
 }
 function loadImportText(text, name) {
   IMP.p = null; IMP.plan = null; IMP.err = null; IMP.done = null; IMP.name = name; IMP.choice = {};
-  try { const p = parseBackup(text); IMP.p = p; IMP.plan = analyze(p, IMP.strict, IMP.restore); IMP.impSettings = !!p.settings; }
-  catch (e) { const m = { json: 'err_json', trunc: 'err_trunc', empty: 'err_empty', nojson: 'err_nojson', read: 'err_read', notobj: 'err_notapp', notapp: 'err_notapp', nodata: 'err_nodata', newer: 'err_newer', nopath: 'err_nopath' }[e.message] || 'err_generic'; IMP.err = t(m) + (e.extra && e.extra.ver ? ` (schema ${e.extra.ver})` : '') + (e.extra && e.extra.len ? ` [${e.extra.len} chars · …${e.extra.tail.replace(/\s+/g, ' ')}]` : ''); if (m === 'err_generic') { console.error(e); IMP.err += ': ' + e.message; } }
+  try { diag('parse', name + ' ' + text.length + ' chars'); const p = parseBackup(text); IMP.p = p; diag('analyze', 'schema ' + p.from); IMP.strategy = 'merge'; IMP.strict = false; IMP.plan = analyze(p, IMP.strict, IMP.restore); IMP.impSettings = !!p.settings; IMP.sel = {}; IMP_GROUPS.forEach(g => { IMP.sel[g] = groupCount(p, g) > 0; }); IMP.sel.categories = false; diag('preview', 'ready'); }
+  catch (e) { const m = { json: 'err_json', trunc: 'err_trunc', empty: 'err_empty', nojson: 'err_nojson', read: 'err_read', notobj: 'err_notapp', notapp: 'err_notapp', nodata: 'err_nodata', newer: 'err_newer', nopath: 'err_nopath' }[e.message] || 'err_generic'; diag('error', e && (e.stack || e.message)); IMP.err = t(m) + (m === 'err_generic' ? ': ' + errStage(e, 'analyze') : '') + (e.extra && e.extra.ver ? ` (schema ${e.extra.ver})` : '') + (e.extra && e.extra.len ? ` [${e.extra.len} chars · …${e.extra.tail.replace(/\s+/g, ' ')}]` : ''); if (m === 'err_generic') { console.error(e); IMP.err += ': ' + e.message; } }
   if (curRoute() !== 'data') go('data'); else refresh();
 }
 CHG.impFile = async (v, el) => { const f = el.files && el.files[0]; if (!f) return; toast(t('reading_file')); let tx; try { tx = await readFileText(f); } catch (e) { IMP.p = null; IMP.plan = null; IMP.done = null; IMP.name = f.name; IMP.err = t(e.message === 'empty' ? 'err_empty' : 'err_read'); el.value = ''; if (curRoute() !== 'data') go('data'); else refresh(); return; } el.value = ''; loadImportText(tx, f.name + (f.size ? ' · ' + fmtSize(f.size) : '')); };
+ACT.impStrategy = d => { IMP.strategy = d.v; IMP.strict = d.v === 'review'; IMP.plan = analyze(IMP.p, IMP.strict, IMP.restore); IMP.choice = {}; refresh(); };
+CHG.impSel = (v, el) => { IMP.sel[el.dataset.g] = !!v; refresh(); };
+ACT.impSelAll = d => { IMP_GROUPS.forEach(g => { IMP.sel[g] = d.v === '1' && groupCount(IMP.p, g) > 0; }); IMP.impSettings = d.v === '1' && !!IMP.p.settings; refresh(); };
+ACT.impDiag = () => openModal(t('diag_title'), h`<p class="muted small">${t('diag_help')}</p><textarea id="diagbox" rows="9" readonly style="width:100%;font-size:12px">${diagText()}</textarea><div class="mf"><button class="btn" data-act="diagCopy">${ic('copy', 14)} ${t('copy_backup')}</button><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`);
+ACT.diagCopy = async () => { if (await copyText(diagText())) toast(t('copied')); else { const b = $('#diagbox'); b && (b.focus(), b.select()); } };
 CHG.impStrict = v => { IMP.strict = v; IMP.plan = analyze(IMP.p, v, IMP.restore); IMP.choice = {}; refresh(); };
 CHG.impRestore = v => { IMP.restore = v; IMP.plan = analyze(IMP.p, IMP.strict, v); IMP.choice = {}; refresh(); };
 CHG.impMode = v => { }; ACT.impMode = d => { IMP.mode = d.v; refresh(); };
@@ -5181,23 +5269,52 @@ function mergeImportedSettings(local, imp) {
   }
   return out;
 }
-ACT.impGo = async () => {
-  const p = IMP.p, pl = IMP.plan; await takeSnapshot('before-import');
-  let a = 0, u = 0, kept = 0, res = 0;
-  for (const s of DATA_STORES) {
-    if (s === 'tombstones') continue;
-    const recs = [...pl.add[s], ...pl.update[s]];
-    pl.conflicts.filter(c => c.s === s).forEach(c => { if (IMP.choice[c.key] === 'backup') { recs.push(c.rec); res++; } else kept++; });
-    pl.dupes.filter(c => c.s === s).forEach(c => { if (IMP.choice[c.key] === 'backup') recs.push(c.rec); else kept++; });
-    if (IMP.restore) for (const r of recs) { const tb = DB.get('tombstones', s + ':' + r.id); if (tb) { await DB._w('tombstones', 'delete', tb.id); DB.m.tombstones.delete(tb.id); delete DB._arr.tombstones; } }
-    await DB.bulk(s, recs); a += pl.add[s].length; u += pl.update[s].length;
+ACT.impGo = async d => {
+  const p = IMP.p, pl = IMP.plan; if (!p || !pl || IMP.busy) return;
+  const st = impStores(), sm = impSummary(), setOn = !!(IMP.impSettings && p.settings);
+  if (!st.size && !setOn) { IMP.err = t('nothing_selected'); return refresh(); }
+  if (!(d && d.confirmed)) {
+    const okc = await confirmDialog({ title: t('confirm_import'), msg: t('confirm_import_msg', { a: sm.add, u: sm.up, s: sm.skip }), ok: t('merge_btn'), danger: false });
+    if (!okc) return;
   }
-  for (const tb of p.clean.tombstones) if (!DB.get(tb.store, tb.rid) && !DB.get('tombstones', tb.id)) await DB.put('tombstones', tb, { touch: false });
-  if (IMP.impSettings && p.settings) { S = mergeImportedSettings(S, mergeSettings(DEFAULT_S, p.settings)); await saveS({}); }
-  const summary = t('merge_done', { a, u, k: kept + Object.values(pl.keep).reduce((x, y) => x + y, 0), r: res, g: pl.gone.length, d: 0 });
-  await seedDefaults(); loadSettings(); setLang(S.lang, S.fmt); applyTheme();
-  IMP.p = IMP.plan = null; IMP.name = ''; IMP.done = summary; fullRender(); toast(t('import_ok'));
+  IMP.busy = true; let stage = 'start'; const pbtn = $('[data-act=impGo]'), pstep = txt => { if (pbtn) { pbtn.disabled = true; pbtn.textContent = txt; } };
+  pstep(t('importing'));
+  try {
+    /* 1. safety backup first: if it cannot be made, nothing is changed */
+    stage = 'snapshot'; diag(stage, 'before ' + totalRecords() + ' records');
+    if (totalRecords() && !IMP.skipSnap) { try { await takeSnapshot('before-import'); } catch (e) { diag('snapshot-fail', e && (e.name + ' ' + e.message)); IMP.err = t('err_snapshot') + ' (' + errStage(e, 'snapshot') + ')'; IMP.snapFail = true; IMP.busy = false; return refresh(); } }
+    IMP.skipSnap = false; IMP.snapFail = false;
+    let a = 0, u = 0, kept = 0, res = 0; const wrote = [];
+    for (const s of DATA_STORES) {
+      if (s === 'tombstones' || !st.has(s)) continue;
+      stage = 'write:' + s; pstep(t('importing') + ' · ' + t('store_' + s));
+      const recs = [...pl.add[s]]; if (IMP.strategy !== 'add') recs.push(...pl.update[s]);
+      pl.conflicts.filter(c => c.s === s).forEach(c => { if (IMP.strategy !== 'add' && IMP.choice[c.key] === 'backup') { recs.push(c.rec); res++; } else kept++; });
+      pl.dupes.filter(c => c.s === s).forEach(c => { if (IMP.strategy !== 'add' && IMP.choice[c.key] === 'backup') recs.push(c.rec); else kept++; });
+      if (IMP.restore) for (const r of recs) { const tb = DB.get('tombstones', s + ':' + r.id); if (tb) { await DB._w('tombstones', 'delete', tb.id); DB.m.tombstones.delete(tb.id); delete DB._arr.tombstones; } }
+      await DB.bulk(s, recs); a += pl.add[s].length; if (IMP.strategy !== 'add') u += pl.update[s].length; recs.forEach(r => wrote.push([s, r]));
+    }
+    stage = 'tombstones'; for (const tb of p.clean.tombstones) if (st.has(tb.store) && !DB.get(tb.store, tb.rid) && !DB.get('tombstones', tb.id)) await DB.put('tombstones', tb, { touch: false });
+    stage = 'settings'; if (setOn) { S = mergeImportedSettings(S, mergeSettings(DEFAULT_S, p.settings)); await saveS({}); }
+    /* 2. prove the data is really in IndexedDB: read it back through a fresh transaction */
+    stage = 'verify'; let missing = 0, persisted = true;
+    const by = {}; wrote.forEach(([s, r]) => (by[s] = by[s] || []).push(r));
+    for (const [s, rs] of Object.entries(by)) {
+      const back = await DB.readBack(s, rs.map(r => r.id));
+      if (back === null) { persisted = false; missing += rs.length; continue; }
+      rs.forEach(r => { const x = back.get(r.id); if (!x || (x.updatedAt || 0) < (r.updatedAt || 0)) missing++; });
+    }
+    diag('verify', (wrote.length - missing) + '/' + wrote.length + ' persisted');
+    const summary = t('merge_done', { a, u, k: kept + Object.values(pl.keep).reduce((x, y) => x + y, 0), r: res, g: pl.gone.length, d: 0 }) + ' · ' + t('verified_n', { n: wrote.length - missing, t: totalRecords() });
+    /* 3. refresh the UI: none of these may undo or hide an import that already succeeded */
+    stage = 'refresh';
+    for (const f of [() => seedDefaults(), () => loadSettings(), () => setLang(S.lang, S.fmt), () => applyTheme()]) { try { await f(); } catch (e) { diag('refresh-warn', e && e.message); } }
+    IMP.p = IMP.plan = null; IMP.name = ''; IMP.err = missing ? (persisted ? t('err_verify', { n: missing }) : t('no_storage_warn')) : null; IMP.done = summary;
+    try { fullRender(); } catch (e) { diag('render-warn', e && e.message); refresh(); } toast(t('import_ok'));
+  } catch (e) { console.error(e); diag('error', e && (e.stack || e.message)); IMP.err = t('err_generic') + ': ' + errStage(e, stage); try { refresh(); } catch (x) { } }
+  finally { IMP.busy = false; }
 };
+ACT.impForce = async () => { IMP.skipSnap = true; IMP.err = null; try { await saveFile(backupName('all'), JSON.stringify(buildBackup('all'))); } catch (e) { } ACT.impGo({ confirmed: false }); };
 ACT.pasteImport = () => openModal(t('paste_json'), h`<p class="muted small">${t('paste_help')}</p><textarea id="pastebox" rows="8" style="width:100%" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="{ &quot;app&quot;: &quot;LifeOS&quot; … }"></textarea><p class="muted small" id="pastestat"></p><div class="mf"><button class="btn" data-act="pasteClip">${ic('copy', 14)} ${t('paste_clip')}</button><button class="btn" data-act="closeModal">${t('cancel')}</button><button class="btn primary" data-act="pasteGo">${t('merge_btn')}</button></div>`);
 ACT.pasteClip = async () => { const box = $('#pastebox'), st = $('#pastestat'); try { const v = await navigator.clipboard.readText(); if (!v) throw 0; box.value = v; st.textContent = t('pasted_n', { n: v.length }); } catch (e) { box.focus(); st.textContent = t('paste_manual'); } };
 ACT.pasteGo = () => { const v = $('#pastebox')?.value || ''; if (!v.trim()) { const st = $('#pastestat'); if (st) st.textContent = t('err_empty'); return; } closeModal(); loadImportText(v, t('pasted') + ' · ' + v.length + ' chars'); };
@@ -5328,7 +5445,7 @@ function welcome() {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(e => console.warn('SW', e));
   setTimeout(() => autoSnapshot().catch(() => { }), 4000);
-  setTimeout(() => { welcome(); if (S.welcomed) startupPopup(); tick(); }, 400);
+  setTimeout(() => { try { welcome(); } catch (e) { console.error(e); } try { if (S.welcomed) startupPopup(); } catch (e) { console.error(e); } try { tick(); } catch (e) { console.error(e); } }, 400);
   setInterval(tick, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); if (!$('#modal') && !NS.edit) refresh(); } });
   window.__ready = true; try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
