@@ -560,23 +560,80 @@ html[data-glass=on] :where(.inp,select,textarea){background:color-mix(in srgb,va
 .secs{display:grid;gap:8px}.secd{border:1px solid var(--border);border-radius:16px;padding:6px 12px;background:color-mix(in srgb,var(--surface2) 55%,transparent)}.secd>summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 0;list-style:none;min-height:44px}.secd>summary::-webkit-details-marker{display:none}.secd>summary::after{content:'›';margin-left:auto;font-size:1.3rem;color:var(--muted);transition:transform .15s}.secd[open]>summary::after{transform:rotate(90deg)}.secd .fgrid{margin:6px 0 10px}.secd input[type=color]{width:46px;height:38px;padding:2px;border-radius:10px;border:1px solid var(--border);background:var(--surface)}
 
 /* ===== UI polish: route pop-up, first-open chart animation, premium header, edge-to-edge ===== */
-@keyframes popUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* ===== Motion system: style / speed / intensity driven by CSS variables set in applyUI() ===== */
+html{--am-t:1;--am-d:22;--am-s:.92;--am-b:3;--am-kf:amReveal;--ease:cubic-bezier(.2,.8,.25,1)}
+html[data-astyle=fade]{--am-kf:amFade}html[data-astyle=slide]{--am-kf:amSlide}html[data-astyle=scale]{--am-kf:amScale}html[data-astyle=pop]{--am-kf:amPop}html[data-astyle=reveal]{--am-kf:amReveal}
+@keyframes amFade{from{opacity:0}}
+@keyframes amSlide{from{opacity:0;transform:translateY(calc(var(--am-d)*1px))}}
+@keyframes amScale{from{opacity:0;transform:scale(var(--am-s))}}
+@keyframes amPop{0%{opacity:0;transform:scale(calc(var(--am-s) - .06))}60%{opacity:1;transform:scale(calc(1.015 + (1 - var(--am-s))*.35))}100%{transform:none}}
+@keyframes amReveal{from{opacity:0;transform:translateY(calc(var(--am-d)*.8px));filter:blur(calc(var(--am-b)*1px))}}
 @keyframes fillUp{from{transform:translateY(100%)}to{transform:none}}
-@keyframes growUp{from{opacity:.2;transform:scaleY(.04)}to{opacity:1;transform:none}}
+@keyframes growUp{from{opacity:.25;transform:scaleY(0)}to{opacity:1;transform:none}}
+@keyframes drawLn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dotPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes ringFill{from{stroke-dashoffset:214}}
+@keyframes segIn{from{stroke-dasharray:0 400}}
 @keyframes ringUp{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(105%)}to{transform:none}}
+@keyframes sheetDown{to{transform:translateY(105%)}}
+@keyframes ovIn{from{opacity:0}}@keyframes ovOut{to{opacity:0}}
+@keyframes tilePop{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
 /* base: nothing re-animates on ordinary re-renders */
 html #view>*,html #view .grid>*,html #view .list>.row-item{animation:none}
-html .prog i,html .hbar i,html #view .prog i{animation:none}
-/* section/tab switch: quick bottom-to-top pop */
-html #view.nav-in>*{animation:popUp .26s cubic-bezier(.2,.8,.25,1) both;animation-duration:.26s!important;animation-delay:0s!important}
-html #view.nav-in>*:nth-child(2){animation-delay:.03s!important}html #view.nav-in>*:nth-child(3){animation-delay:.06s!important}html #view.nav-in>*:nth-child(n+4){animation-delay:.09s!important}
-/* first open of a section only: charts + progress rise from the bottom */
-html #view.first .prog i,html #view.first .hbar i{animation:fillUp .6s cubic-bezier(.2,.8,.25,1) both;animation-duration:.6s!important}
-html #view.first svg.chart rect,html #view.first svg.chart path,html #view.first svg.chart circle,html #view.first svg.chart polyline{transform-box:fill-box;transform-origin:50% 100%;animation:growUp .65s cubic-bezier(.2,.8,.25,1) both;animation-duration:.65s!important}
-html #view.first svg.ring{animation:ringUp .6s cubic-bezier(.2,.8,.25,1) both;animation-duration:.6s!important}
-html #view.first .donut,html #view.first .heat{animation:ringUp .6s cubic-bezier(.2,.8,.25,1) both;animation-duration:.6s!important}
-@media(prefers-reduced-motion:reduce){html #view>*,html #view *{animation:none!important}}
-
+html .prog i,html .hbar i,html #view .prog i,html .chart path,html .chart rect,html .chart circle,html .ring,html .stat .sv,html .big{animation:none}
+.chart .ln{stroke-dasharray:none}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-anim=off]) #view.nav-in>*{animation:var(--am-kf) calc(.3s*var(--am-t)) var(--ease) both;animation-duration:calc(.3s*var(--am-t))!important;animation-delay:0s!important}
+html:not([data-anim=off]) #view.nav-in>*:nth-child(2){animation-delay:calc(.04s*var(--am-t))!important}
+html:not([data-anim=off]) #view.nav-in>*:nth-child(3){animation-delay:calc(.08s*var(--am-t))!important}
+html:not([data-anim=off]) #view.nav-in>*:nth-child(n+4){animation-delay:calc(.12s*var(--am-t))!important}
+html:not([data-anim=off]) #view.nav-in .grid>*,html:not([data-anim=off]) #view.nav-in .list>.row-item{animation:var(--am-kf) calc(.34s*var(--am-t)) var(--ease) both;animation-duration:calc(.34s*var(--am-t))!important}
+html:not([data-anim=off]) #view.nav-in .grid>*:nth-child(1),html:not([data-anim=off]) #view.nav-in .list>.row-item:nth-child(1){animation-delay:calc(.06s*var(--am-t))!important}
+html:not([data-anim=off]) #view.nav-in .grid>*:nth-child(2),html:not([data-anim=off]) #view.nav-in .list>.row-item:nth-child(2){animation-delay:calc(.10s*var(--am-t))!important}
+html:not([data-anim=off]) #view.nav-in .grid>*:nth-child(3),html:not([data-anim=off]) #view.nav-in .list>.row-item:nth-child(3){animation-delay:calc(.14s*var(--am-t))!important}
+html:not([data-anim=off]) #view.nav-in .grid>*:nth-child(4),html:not([data-anim=off]) #view.nav-in .list>.row-item:nth-child(4){animation-delay:calc(.18s*var(--am-t))!important}
+html:not([data-anim=off]) #view.nav-in .grid>*:nth-child(n+5),html:not([data-anim=off]) #view.nav-in .list>.row-item:nth-child(n+5){animation-delay:calc(.22s*var(--am-t))!important}
+html:not([data-anim=off]) #view.first .prog i,html:not([data-anim=off]) #view.first .hbar i{animation:fillUp calc(.7s*var(--am-t)) var(--ease) both;animation-duration:calc(.7s*var(--am-t))!important}
+html:not([data-anim=off]) #view.first .chart .bar{transform-box:fill-box;transform-origin:50% 100%;animation:growUp calc(.7s*var(--am-t)) var(--ease) both;animation-duration:calc(.7s*var(--am-t))!important;animation-delay:calc(var(--k,0)*.03s*var(--am-t))!important}
+html:not([data-anim=off]) #view.first .chart .ln{stroke-dasharray:1;animation:drawLn calc(1s*var(--am-t)) var(--ease) both;animation-duration:calc(1s*var(--am-t))!important;animation-delay:.05s!important}
+html:not([data-anim=off]) #view.first .chart .ar{animation:amFade calc(.9s*var(--am-t)) ease both;animation-duration:calc(.9s*var(--am-t))!important;animation-delay:calc(.4s*var(--am-t))!important}
+html:not([data-anim=off]) #view.first .chart .dt{transform-box:fill-box;transform-origin:center;animation:dotPop calc(.35s*var(--am-t)) var(--ease) both;animation-duration:calc(.35s*var(--am-t))!important;animation-delay:calc(.25s*var(--am-t) + var(--k,0)*.03s)!important}
+html:not([data-anim=off]) #view.first svg.ring .rg{animation:ringFill calc(1s*var(--am-t)) var(--ease) both;animation-duration:calc(1s*var(--am-t))!important}
+html:not([data-anim=off]) #view.first .donut svg .seg{animation:segIn calc(.9s*var(--am-t)) var(--ease) both;animation-duration:calc(.9s*var(--am-t))!important}
+html:not([data-anim=off]) #view.first .hm-c{animation:amReveal calc(.5s*var(--am-t)) var(--ease) both;animation-duration:calc(.5s*var(--am-t))!important;animation-delay:calc(var(--k,0)*.03s*var(--am-t))!important}
+html:not([data-anim=off]) #view.first .big,html:not([data-anim=off]) #view.first .stat .sv,html:not([data-anim=off]) #view.first .donut-t b{animation:amPop calc(.55s*var(--am-t)) var(--ease) both;animation-duration:calc(.55s*var(--am-t))!important;animation-delay:calc(.12s*var(--am-t))!important}
+html:not([data-anim=off]) .overlay{animation:ovIn calc(.2s*var(--am-t)) ease both!important}
+html:not([data-anim=off]) .overlay.closing{animation:ovOut calc(.2s*var(--am-t)) ease both!important;pointer-events:none}
+html:not([data-anim=off]) .overlay .modal{animation:amPop calc(.28s*var(--am-t)) var(--ease) both!important}
+html:not([data-anim=off]) .overlay.closing .modal{animation:amFade calc(.2s*var(--am-t)) ease reverse both!important}
+@media(max-width:899px){html:not([data-anim=off]) .overlay:not(.top) .modal{animation:sheetUp calc(.34s*var(--am-t)) cubic-bezier(.22,1,.36,1) both!important}
+html:not([data-anim=off]) .overlay.closing:not(.top) .modal{animation:sheetDown calc(.22s*var(--am-t)) ease-in both!important}}
+html:not([data-anim=off]) .more-sheet .more-item{animation:tilePop calc(.4s*var(--am-t)) var(--ease) both;animation-duration:calc(.4s*var(--am-t))!important;animation-delay:calc(.08s*var(--am-t) + var(--k,0)*.045s)!important}
+html:not([data-anim=off]) .anim-prev.go i{animation:var(--am-kf) calc(.5s*var(--am-t)) var(--ease) both;animation-duration:calc(.5s*var(--am-t))!important}
+html:not([data-anim=off]) .anim-prev.go i:nth-child(2){animation-delay:.06s!important}
+html:not([data-anim=off]) .anim-prev.go i:nth-child(3){animation-delay:.12s!important}
+html:not([data-anim=off]) .anim-prev.go i:nth-child(4){animation-delay:.18s!important}
+html:not([data-anim=off]) .btn,html:not([data-anim=off]) .btn-ic,html:not([data-anim=off]) .tab,html:not([data-anim=off]) .chip,html:not([data-anim=off]) .more-item,html:not([data-anim=off]) .row-item,html:not([data-anim=off]) .nl,html:not([data-anim=off]) .ab,html:not([data-anim=off]) .seg button,html:not([data-anim=off]) .exbtn{transition:transform calc(.16s*var(--am-t)) var(--ease),box-shadow .2s ease,background .2s ease,border-color .2s ease,color .2s ease}
+html:not([data-anim=off]) .btn:active,html:not([data-anim=off]) .btn-ic:active,html:not([data-anim=off]) .tab:active,html:not([data-anim=off]) .chip:active,html:not([data-anim=off]) .more-item:active,html:not([data-anim=off]) .exbtn:active,html:not([data-anim=off]) .seg button:active{transform:scale(.95)}
+html:not([data-anim=off]) .row-item:active{transform:scale(.985)}
+html:not([data-anim=off]) .fab:active{transform:scale(.9) rotate(90deg)}
+html:not([data-anim=off]) .bottomnav .nl.on svg{animation:amPop calc(.35s*var(--am-t)) var(--ease) both}
+}
+.anim-prev{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.anim-prev i{height:46px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 70%,transparent),color-mix(in srgb,var(--accent) 22%,transparent));display:block}
+.dim{opacity:.5;pointer-events:none}
+/* ===== More sheet: glass tiles ===== */
+.more-sheet{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.more-sheet .mb{padding-top:4px}
+.more-sheet .moregrid{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.more-sheet .more-item{position:relative;gap:10px;padding:18px 8px 14px;border-radius:22px;border:1px solid color-mix(in srgb,var(--hue) 22%,var(--border));background:linear-gradient(160deg,color-mix(in srgb,var(--hue) 13%,var(--surface)),color-mix(in srgb,var(--surface) 88%,transparent));box-shadow:0 6px 18px -10px color-mix(in srgb,var(--hue) 60%,transparent);font-weight:700;overflow:hidden}
+.more-sheet .more-item::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% -10%,color-mix(in srgb,var(--hue) 22%,transparent),transparent 70%);pointer-events:none}
+.more-sheet .mi-ico{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--hue),color-mix(in srgb,var(--hue) 62%,#000));box-shadow:0 8px 16px -8px var(--hue),inset 0 1px 0 rgba(255,255,255,.35);position:relative;z-index:1}
+.more-sheet .mi-t{position:relative;z-index:1;font-size:.84rem;line-height:1.15}
+.more-sheet .more-item:hover{transform:translateY(-3px)}
+html[data-glass=on] .more-sheet{background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(var(--gb,16px)) saturate(1.4);backdrop-filter:blur(var(--gb,16px)) saturate(1.4);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-bottom:0}
+.more-sheet .mh h3{font-size:1.15rem}
+@media(min-width:900px){.more-sheet{max-width:440px}}
 /* Premium curved glass header (Home) + consistent glass bars */
 @media(max-width:899px){
  .appbar{border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent)}
@@ -1856,6 +1913,20 @@ sec_radius|Corners|மூலைகள்|മൂലകൾ|कोने
 sec_glass|Glass|கிளாஸ்|ഗ്ലാസ്|ग्लास
 sec_reset|Reset this section|இந்த பகுதியை மீட்டமை|ഈ വിഭാഗം റീസെറ്റ് ചെയ്യുക|यह सेक्शन रीसेट करें
 sec_reset_all|Reset all sections|அனைத்தையும் மீட்டமை|എല്ലാം റീസെറ്റ് ചെയ്യുക|सभी रीसेट करें
+anim_title|Animations & motion|அனிமேஷன் & இயக்கம்|ആനിമേഷനും ചലനവും|एनिमेशन और गति
+anim_sub|Master switch for every animation in the app|ஆப்பில் உள்ள அனைத்து அனிமேஷன்களுக்கான முதன்மை சுவிட்ச்|ആപ്പിലെ എല്ലാ ആനിമേഷനുകളുടെയും മാസ്റ്റർ സ്വിച്ച്|ऐप के सभी एनिमेशन का मास्टर स्विच
+anim_style|Animation style|அனிமேஷன் பாணி|ആനിമേഷൻ ശൈലി|एनिमेशन शैली
+anim_speed|Speed|வேகம்|വേഗത|गति
+anim_int|Intensity|தீவிரம்|തീവ്രത|तीव्रता
+anim_repeat|Replay charts every visit|ஒவ்வொரு முறையும் வரைபடங்களை மீண்டும் இயக்கு|ഓരോ സന്ദർശനത്തിലും ചാർട്ടുകൾ വീണ്ടും കാണിക്കുക|हर बार चार्ट फिर से चलाएँ
+anim_repeat_sub|Off: charts animate only the first time a section opens|ஆஃப்: பிரிவு முதல் முறை திறக்கும்போது மட்டும்|ഓഫ്: വിഭാഗം ആദ്യം തുറക്കുമ്പോൾ മാത്രം|बंद: चार्ट केवल पहली बार खुलने पर
+anim_preview|Preview|முன்னோட்டம்|പ്രിവ്യൂ|पूर्वावलोकन
+anim_note|Animations pause automatically when your device uses “reduce motion”.|உங்கள் சாதனம் “இயக்கத்தைக் குறை” பயன்படுத்தினால் அனிமேஷன்கள் தானாக நிற்கும்.|ഡിവൈസിൽ “റെഡ്യൂസ് മോഷൻ” ഉണ്ടെങ്കിൽ ആനിമേഷൻ സ്വയം നിൽക്കും.|डिवाइस में “रिड्यूस मोशन” होने पर एनिमेशन अपने आप रुकते हैं।
+st_fade|Fade|மங்கல்|ഫേഡ്|फ़ेड
+st_slide|Slide|சறுக்கு|സ്ലൈഡ്|स्लाइड
+st_scale|Scale|அளவு|സ്കെയിൽ|स्केल
+st_pop|Pop|பாப்|പോപ്|पॉप
+st_reveal|Smooth reveal|மென்மையான வெளிப்பாடு|സ്മൂത്ത് റിവീൽ|स्मूद रिवील
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -2147,7 +2218,7 @@ const empty = (icon, title, sub, btn) => h`<div class="empty"><div class="eico">
 const prog = (p, color) => h`<div class="prog" role="progressbar" aria-valuenow="${Math.round(clamp(p, 0, 100))}" aria-valuemin="0" aria-valuemax="100"><i style="width:${clamp(p, 0, 100)}%;${color ? 'background:' + color : ''}"></i></div>`;
 const ring = (p, size = 84, color = 'var(--accent)', label) => {
   const r = 34, c = 2 * Math.PI * r, o = c * (1 - clamp(p, 0, 100) / 100);
-  return h`<svg class="ring" width="${size}" height="${size}" viewBox="0 0 80 80" role="img" aria-label="${Math.round(p)}%"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="8"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${o.toFixed(1)}" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .5s"/><text x="40" y="45" text-anchor="middle" font-size="${label ? 15 : 17}" font-weight="700" fill="currentColor">${label ?? Math.round(p) + '%'}</text></svg>`;
+  return h`<svg class="ring" width="${size}" height="${size}" viewBox="0 0 80 80" role="img" aria-label="${Math.round(p)}%"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="8"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${color}" stroke-width="8" class="rg" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${o.toFixed(1)}" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .5s"/><text x="40" y="45" text-anchor="middle" font-size="${label ? 15 : 17}" font-weight="700" fill="currentColor">${label ?? Math.round(p) + '%'}</text></svg>`;
 };
 const btn = (act, label, cls = '', data = {}, icon) => h`<button class="btn ${cls}" data-act="${act}" ${raw(Object.entries(data).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' '))}>${icon ? ic(icon, 16) : ''}${label}</button>`;
 const iconBtn = (act, icon, label, data = {}, cls = '') => h`<button class="btn-ic ${cls}" data-act="${act}" title="${label}" aria-label="${label}" ${raw(Object.entries(data).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' '))}>${ic(icon, 17)}</button>`;
@@ -2182,13 +2253,18 @@ function toast(msg, type = 'ok', ms = 3200) {
 
 /* ---------- modal + dialogs ---------- */
 function openModal(title, body, { wide } = {}) {
-  closeModal();
+  closeModal(true);
   const ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'modal';
   ov.innerHTML = `<div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h3>${esc(title)}</h3><button class="btn-ic" data-act="closeModal" aria-label="${esc(t('close'))}">${ic('x', 18)}</button></div><div class="mb">${val(body)}</div></div>`;
   ov.addEventListener('mousedown', e => { if (e.target === ov) closeModal(); });
   document.body.appendChild(ov); document.body.classList.add('noscroll');
 }
-function closeModal() { $('#modal')?.remove(); document.body.classList.remove('noscroll'); }
+function closeModal(instant) {
+  const m = $('#modal'); document.body.classList.remove('noscroll'); if (!m) return;
+  const on = !instant && document.documentElement.dataset.anim !== 'off' && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+  if (!on) { m.remove(); return; }
+  m.removeAttribute('id'); m.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); m.classList.add('closing'); setTimeout(() => m.remove(), 220);
+}
 ACT.closeModal = () => closeModal();
 
 function confirmDialog({ title, msg, ok, danger = true, input } = {}) {
@@ -2299,9 +2375,9 @@ function lineChart({ labels, series, height = 230, fmt = niceNum, tipFmt, min, m
   series.forEach(s => {
     const pts = s.vals.map((v, i) => v == null ? null : [X(i), Y(v), v, i]).filter(Boolean); if (!pts.length) return;
     const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
-    if (s.area && pts.length > 1) g += `<path d="${d}L${pts[pts.length - 1][0].toFixed(1)} ${H - pb}L${pts[0][0].toFixed(1)} ${H - pb}Z" fill="${s.color}" opacity=".10"/>`;
-    g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.dash ? 1.8 : 2.4}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="6 5" opacity=".8"' : ''}/>`;
-    if (n <= 70 && !s.dash) pts.forEach(p => { g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="var(--surface)" stroke="${s.color}" stroke-width="2"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="12" fill="transparent" data-tip="${esc((series.length > 1 ? s.name + ' · ' : '') + labels[p[3]] + ': ' + (tipFmt || fmt)(p[2]))}"/>`; });
+    if (s.area && pts.length > 1) g += `<path class="ar" d="${d}L${pts[pts.length - 1][0].toFixed(1)} ${H - pb}L${pts[0][0].toFixed(1)} ${H - pb}Z" fill="${s.color}" opacity=".10"/>`;
+    g += `<path${s.dash ? '' : ' class="ln" pathLength="1"'} d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.dash ? 1.8 : 2.4}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="6 5" opacity=".8"' : ''}/>`;
+    if (n <= 70 && !s.dash) pts.forEach(p => { g += `<circle class="dt" style="--k:${p[3]}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="var(--surface)" stroke="${s.color}" stroke-width="2"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="12" fill="transparent" data-tip="${esc((series.length > 1 ? s.name + ' · ' : '') + labels[p[3]] + ': ' + (tipFmt || fmt)(p[2]))}"/>`; });
   });
   return raw(`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="chart">${g}</svg>`);
 }
@@ -2313,7 +2389,7 @@ function barChart({ labels, series, height = 230, fmt = niceNum, tipFmt }) {
   const step = Math.ceil(n / 8);
   labels.forEach((l, i) => {
     const cx = pl + gw * i + gw / 2; if (i % step === 0) g += `<text x="${cx}" y="${H - 8}" text-anchor="middle" class="axt">${esc(l)}</text>`;
-    series.forEach((s, k) => { const v = s.vals[i] || 0, x = cx - (bw * series.length) / 2 + k * bw, y = Y(v); g += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 1.5).toFixed(1)}" height="${Math.max(0, H - pb - y).toFixed(1)}" rx="3" fill="${s.color}" data-tip="${esc(s.name + ' · ' + l + ': ' + (tipFmt || fmt)(v))}"/>`; });
+    series.forEach((s, k) => { const v = s.vals[i] || 0, x = cx - (bw * series.length) / 2 + k * bw, y = Y(v); g += `<rect class="bar" style="--k:${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 1.5).toFixed(1)}" height="${Math.max(0, H - pb - y).toFixed(1)}" rx="3" fill="${s.color}" data-tip="${esc(s.name + ' · ' + l + ': ' + (tipFmt || fmt)(v))}"/>`; });
   });
   return raw(`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="chart">${g}</svg>`);
 }
@@ -2613,13 +2689,16 @@ function celebrate(big) {
 /* ================= TOOLS: calculator, timer, water, UI customisation, motivation settings ================= */
 
 /* ---------- interface customisation (applied as data-attributes on <html>) ---------- */
-const UI_DEFAULT = { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal', glass: true, blur: 16, glassA: 74, glow: true };
+const UI_DEFAULT = { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal', glass: true, blur: 16, glassA: 74, glow: true, animStyle: 'reveal', animSpeed: 100, animInt: 60, animRepeat: false };
 const secUI = r => (S.secUI && S.secUI[r]) || {};
 function applyUI() {
   const g = { ...UI_DEFAULT, ...(S.ui || {}) }, r = (typeof curRoute === 'function') ? curRoute() : 'home', o = secUI(r);
   const d = document.documentElement.dataset, st = document.documentElement.style;
   d.density = o.density || g.density; d.radius = o.radius || g.radius; d.cards = o.cards || g.cards; d.anim = g.anim ? 'on' : 'off'; d.width = g.width;
   const glass = o.glass ? o.glass === 'on' : g.glass !== false; d.glass = glass ? 'on' : 'off'; d.glow = g.glow !== false ? 'on' : 'off';
+  const spd = clamp(+g.animSpeed || 100, 50, 200) / 100, it = clamp(g.animInt == null ? 60 : +g.animInt, 0, 100);
+  d.astyle = ['fade', 'slide', 'scale', 'pop', 'reveal'].includes(g.animStyle) ? g.animStyle : 'reveal';
+  st.setProperty('--am-t', (1 / spd).toFixed(3)); st.setProperty('--am-d', (4 + it * 0.3).toFixed(1)); st.setProperty('--am-s', (1 - it * 0.0013).toFixed(3)); st.setProperty('--am-b', (it * 0.05).toFixed(2));
   st.setProperty('--gb', clamp(+g.blur || 0, 0, 30) + 'px'); st.setProperty('--ga', clamp(+g.glassA || 74, 50, 100) + '%');
   const th = themeDraft || S.theme, acc = /^#[0-9a-f]{6}$/i.test(o.accent || '') ? o.accent : th.accent;
   st.setProperty('--accent', acc); st.setProperty('--accent-ink', lum(acc) > .42 ? '#0b1115' : '#ffffff');
@@ -2627,7 +2706,15 @@ function applyUI() {
 const uiSave = async patch => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), ...patch }; await saveS({}); applyUI(); };
 const uiSetter = k => async d => { await uiSave({ [k]: d.v }); refresh(); };
 ACT.uiDensity = uiSetter('density'); ACT.uiRadius = uiSetter('radius'); ACT.uiCards = uiSetter('cards'); ACT.uiWidth = uiSetter('width');
-CHG.uiAnim = async v => { await uiSave({ anim: v }); };
+CHG.uiAnim = async v => { await uiSave({ anim: v }); refresh(); };
+ACT.uiAnimStyle = async d => { await uiSave({ animStyle: d.v }); refresh(); animPreview(); };
+CHG.uiAnimRepeat = async v => { await uiSave({ animRepeat: !!v }); };
+INP.uiAnimSpeed = v => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), animSpeed: +v }; applyUI(); const l = $('#ui-as-l'); if (l) l.textContent = v + '%'; uiSaveSoon(); };
+INP.uiAnimInt = v => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), animInt: +v }; applyUI(); const l = $('#ui-ai-l'); if (l) l.textContent = v + '%'; uiSaveSoon(); };
+CHG.uiAnimSpeed = CHG.uiAnimInt = () => animPreview();
+/* replays the entrance on the preview tiles so the chosen style / speed / intensity can be judged live */
+function animPreview() { const b = $('#anim-prev'); if (!b) return; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+ACT.animPreview = animPreview;
 CHG.uiGlass = async v => { await uiSave({ glass: !!v }); refresh(); };
 CHG.uiGlow = async v => { await uiSave({ glow: !!v }); };
 const uiSaveSoon = debounce(() => saveS({}), 300);
@@ -2649,7 +2736,13 @@ function uiCustomCard() {
   ${row(t('ui_corners'), [['sharp', t('ui_sharp')], ['soft', t('ui_soft')], ['round', t('ui_round')]], u.radius, 'uiRadius')}
   ${row(t('ui_cards'), [['flat', t('ui_flat')], ['shadow', t('ui_shadow')], ['outline', t('ui_outline')]], u.cards, 'uiCards')}
   ${row(t('ui_width'), [['narrow', t('ui_narrow')], ['normal', t('ui_normal')], ['wide', t('ui_wide')]], u.width, 'uiWidth')}</div>
-  ${switchRow(t('ui_anim'), u.anim, 'uiAnim')}
+  <h4 class="subh">${t('anim_title')}</h4>
+  ${switchRow(t('ui_anim'), u.anim, 'uiAnim', '', t('anim_sub'))}
+  <div class="${u.anim ? '' : 'dim'}">${row(t('anim_style'), [['fade', t('st_fade')], ['slide', t('st_slide')], ['scale', t('st_scale')], ['pop', t('st_pop')], ['reveal', t('st_reveal')]], u.animStyle, 'uiAnimStyle')}
+  <label class="field"><span class="lbl">${t('anim_speed')}: <b id="ui-as-l">${u.animSpeed}%</b></span><input type="range" min="50" max="200" step="10" value="${u.animSpeed}" data-input="uiAnimSpeed" data-change="uiAnimSpeed" aria-label="${t('anim_speed')}"></label>
+  <label class="field"><span class="lbl">${t('anim_int')}: <b id="ui-ai-l">${u.animInt}%</b></span><input type="range" min="0" max="100" step="5" value="${u.animInt}" data-input="uiAnimInt" data-change="uiAnimInt" aria-label="${t('anim_int')}"></label>
+  ${switchRow(t('anim_repeat'), !!u.animRepeat, 'uiAnimRepeat', '', t('anim_repeat_sub'))}
+  <div class="anim-prev go" id="anim-prev" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="row"><button class="btn sm" data-act="animPreview">${ic('sparkle', 14)} ${t('anim_preview')}</button></div><p class="muted small">${t('anim_note')}</p></div>
   <h4 class="subh">${t('glass_title')}</h4>
   ${switchRow(t('glass_on'), u.glass !== false, 'uiGlass', '', t('glass_sub'))}
   <div class="${u.glass === false ? 'dim' : ''}"><label class="field"><span class="lbl">${t('glass_blur')}: <b id="ui-blur-l">${u.blur}px</b></span><input type="range" min="0" max="30" step="1" value="${u.blur}" data-input="uiBlur" aria-label="${t('glass_blur')}"></label>
@@ -2822,7 +2915,7 @@ const CHART_COL = { ok: 'var(--ok)', bad: 'var(--bad)', warn: 'var(--warn)', acc
 function donut(parts, centre, sub) {
   const total = parts.reduce((s, p) => s + p.v, 0), R = 52, C = 2 * Math.PI * R; let off = 0, g = '';
   if (!total) g = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="16"/>`;
-  parts.filter(p => p.v > 0).forEach(p => { const len = p.v / total * C; g += `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${p.color}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-tip="${esc(p.label + ': ' + p.v)}"/>`; off += len; });
+  parts.filter(p => p.v > 0).forEach(p => { const len = p.v / total * C; g += `<circle class="seg" cx="70" cy="70" r="${R}" fill="none" stroke="${p.color}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-tip="${esc(p.label + ': ' + p.v)}"/>`; off += len; });
   return h`<div class="donut"><div class="donut-c"><svg viewBox="0 0 140 140" role="img" aria-label="${esc(centre || '')}"><g transform="rotate(-90 70 70)">${raw(g)}</g></svg><div class="donut-t"><b>${centre}</b>${sub ? h`<small>${sub}</small>` : ''}</div></div>
   <ul class="donut-l">${parts.map(p => h`<li><i style="background:${p.color}"></i><span>${p.label}</span><b>${p.v}</b></li>`)}</ul></div>`;
 }
@@ -2838,7 +2931,7 @@ function stackChart({ labels, series, height = 220 }) {
   labels.forEach((l, i) => {
     const cx = pl + gw * i + gw / 2; let base = 0;
     if (i % step === 0) g += `<text x="${cx}" y="${H - 8}" text-anchor="middle" class="axt">${esc(l)}</text>`;
-    series.forEach((s, k) => { const v = s.vals[i] || 0; if (!v) return; const y1 = Y(base + v), y0 = Y(base); g += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y0 - y1).toFixed(1)}" rx="${k === series.length - 1 ? 4 : 1}" fill="${s.color}" data-tip="${esc(s.name + ' · ' + l + ': ' + v)}"/>`; base += v; });
+    series.forEach((s, k) => { const v = s.vals[i] || 0; if (!v) return; const y1 = Y(base + v), y0 = Y(base); g += `<rect class="bar" style="--k:${i}" x="${(cx - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y0 - y1).toFixed(1)}" rx="${k === series.length - 1 ? 4 : 1}" fill="${s.color}" data-tip="${esc(s.name + ' · ' + l + ': ' + v)}"/>`; base += v; });
     if (totals[i] && n <= 16) g += `<text x="${cx}" y="${Y(totals[i]) - 5}" text-anchor="middle" class="axt val">${totals[i]}</text>`;
   });
   return raw(`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="chart">${g}</svg>`);
@@ -2852,7 +2945,7 @@ function heatmap(days, pctOf, weeks = 12) {
       const d = addDays(start, w * 7 + k), p = d > end ? null : pctOf(d);
       const bg = p == null ? 'transparent' : p < 0 ? 'var(--surface2)' : `color-mix(in srgb,var(--accent) ${Math.round(18 + p * 82)}%,var(--surface2))`;
       col.push(`<i class="hm ${d === end ? 'now' : ''}" style="background:${bg}" data-tip="${esc(fmtDate(d) + (p == null || p < 0 ? '' : ': ' + Math.round(p * 100) + '%'))}"></i>`);
-    } cols.push(`<div class="hm-c">${col.join('')}</div>`);
+    } cols.push(`<div class="hm-c" style="--k:${w}">${col.join('')}</div>`);
   }
   return h`<div class="hm-wrap"><div class="hm-days">${[1, 2, 3, 4, 5, 6, 0].map(d => h`<span>${dowShort(d)}</span>`)}</div><div class="hm-grid">${raw(cols.join(''))}</div></div><div class="hm-leg"><span>${t('less')}</span>${[.1, .35, .6, .85, 1].map(p => raw(`<i class="hm" style="background:color-mix(in srgb,var(--accent) ${Math.round(18 + p * 82)}%,var(--surface2))"></i>`))}<span>${t('more')}</span></div>`;
 }
@@ -5169,13 +5262,14 @@ ACT.quickMenu = () => openModal(t('quick_add'), h`<div class="moregrid">${QUICK.
 ACT.qa = d => { closeModal(); setTimeout(() => ACT[d.a] && ACT[d.a]({}), 30); };
 ACT.miniMusic = () => { Music.playing ? Music.pause() : Music.start(); };
 function updateMiniMusic() { $('#mini-music')?.classList.toggle('on', Music.playing); }
-ACT.moreMenu = () => openModal(t('more'), h`<div class="moregrid">${NAV.filter(n => !MOBILE_NAV.includes(n[0])).map(([k, i]) => h`<a class="more-item" href="#/${k}" data-act="closeModal">${ic(i, 26)}<span>${t('nav_' + k)}</span></a>`)}</div>`);
+const MORE_HUE = { health: '#ef4466', fitness: '#f97316', habits: '#22c55e', purchases: '#f59e0b', creator: '#ec4899', notes: '#eab308', data: '#06b6d4', settings: '#8b5cf6', finance: '#10b981', home: '#3b82f6' };
+ACT.moreMenu = () => { openModal(t('more'), h`<div class="moregrid">${NAV.filter(n => !MOBILE_NAV.includes(n[0])).map(([k, i], x) => h`<a class="more-item" href="#/${k}" data-act="closeModal" style="--k:${x};--hue:${MORE_HUE[k] || 'var(--accent)'}"><span class="mi-ico">${ic(i, 24)}</span><span class="mi-t">${t('nav_' + k)}</span></a>`)}</div>`); $('#modal .modal')?.classList.add('more-sheet'); };
 
-const SEEN = new Set();
+const SEEN = new Set(); let _navAt = 0, _navCls = '';
 function renderView() {
   const r = curRoute(), v = $('#view'); if (!v) return;
   try { applyUI(); } catch (e) { }
-  const nav = _lastRoute !== r, first = !SEEN.has(r); SEEN.add(r); v.className = (nav ? 'nav-in ' : '') + (first ? 'first' : '');
+  const nav = _lastRoute !== r, first = !SEEN.has(r) || (nav && !!(S.ui && S.ui.animRepeat)); SEEN.add(r); let cls = (nav ? 'nav-in ' : '') + (first ? 'first' : ''); if (nav) { _navAt = Date.now(); _navCls = cls; } else if (Date.now() - _navAt < 500) cls = _navCls; v.className = cls;
   const fq = document.activeElement && document.activeElement.id === 'fq' ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
   const top = window.scrollY;
   try { v.innerHTML = VIEWS[r].render().s; } catch (e) { console.error(e); v.innerHTML = `<div class="notice bad">${esc(t('err_generic'))}: ${esc(e.message)}</div>`; }
