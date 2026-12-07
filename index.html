@@ -620,7 +620,7 @@ html:not([data-anim=off]) .row-item:active{transform:scale(.985)}
 html:not([data-anim=off]) .fab:active{transform:scale(.9) rotate(90deg)}
 html:not([data-anim=off]) .bottomnav .nl.on svg{animation:amPop calc(.35s*var(--am-t)) var(--ease) both}
 }
-.anim-prev{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.anim-prev i{height:46px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 70%,transparent),color-mix(in srgb,var(--accent) 22%,transparent));display:block}
+.anim-prev{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.anim-prev i{height:26px;border-radius:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 70%,transparent),color-mix(in srgb,var(--accent) 22%,transparent));display:block}
 .dim{opacity:.5;pointer-events:none}
 /* ===== More sheet: glass tiles ===== */
 .more-sheet{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
@@ -684,7 +684,7 @@ button,[data-act]{-webkit-user-select:none;user-select:none}
 .prog i{background-image:none}
 .dose.due,.pulse-dot{animation-iteration-count:3}
 @media(max-width:820px){
-  html[data-glass=on] :where(.card,.stat,.empty,.mini,.restbar,.tx-sum>div,.dpill,.wd,.studio-tile,.tabs,.toast,.menulist .studio-tile){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--surface) 94%,transparent)}
+  html[data-glass=on] :where(.card,.stat,.empty,.mini,.restbar,.tx-sum>div,.dpill,.wd,.studio-tile,.tabs,.toast,.menulist .studio-tile){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--surface) var(--ga,94%),transparent)}
   .card{box-shadow:0 1px 2px color-mix(in srgb,var(--text) 6%,transparent)}
   .spin{animation-duration:12s}
 }
@@ -884,7 +884,7 @@ html.fs-open body{overflow:hidden}
 /* ================= LIQUID GLASS (opt-in: Settings → Appearance) ================= */
 .lq-prev{position:relative;display:flex;gap:10px;padding:16px;border-radius:20px;margin:6px 0 10px;overflow:hidden;background:radial-gradient(90% 120% at 0% 0%,color-mix(in srgb,var(--accent) 70%,transparent),transparent 60%),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,var(--acc2,var(--accent)) 65%,transparent),transparent 60%),radial-gradient(80% 100% at 60% 130%,color-mix(in srgb,var(--acc3,var(--accent)) 55%,transparent),transparent 60%),var(--bg)}
 .lq-prev i{flex:1;height:54px;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -10px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-html[data-liquid=on]{--lqb:calc(10px + var(--lq,.6)*28px);--lqa:calc(.10 + var(--lq,.6)*.16);--lqr:26px}
+html[data-liquid=on]{--lqb:var(--gb,16px);--lqa:calc(.05 + (100 - var(--gan,74))*.0045);--lqr:26px}
 html[data-liquid=on] body{background-image:none!important;background-color:var(--bg)!important}
 html[data-liquid=on] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);background-image:radial-gradient(75vmax 60vmax at 6% -10%,color-mix(in srgb,var(--accent) 62%,transparent),transparent 62%),radial-gradient(65vmax 55vmax at 104% 14%,color-mix(in srgb,var(--acc2,var(--accent)) 56%,transparent),transparent 64%),radial-gradient(75vmax 62vmax at 38% 114%,color-mix(in srgb,var(--acc3,var(--accent)) 52%,transparent),transparent 64%)}
 html[data-liquid=on][data-theme=light] body::before{background-image:radial-gradient(75vmax 60vmax at 6% -10%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 62%),radial-gradient(65vmax 55vmax at 104% 14%,color-mix(in srgb,var(--acc2,var(--accent)) 34%,transparent),transparent 64%),radial-gradient(75vmax 62vmax at 38% 114%,color-mix(in srgb,var(--acc3,var(--accent)) 32%,transparent),transparent 64%)}
@@ -947,13 +947,59 @@ html:not([data-anim=off]) .more-sheet .more-item{animation:none!important}
 .more-sheet .more-item,.more-sheet .mi-ico{box-shadow:none!important;transition:none}
 .more-sheet .more-item::after{display:none}
 .more-sheet{contain:layout paint;will-change:transform}
+
+/* skip / cancel (X) button on habit rows and medicine doses */
+.skipx{flex:none;width:32px;height:32px;min-width:32px;border-radius:50%;border:1.5px solid var(--border);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.skipx:hover{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.skipx.on{background:var(--muted);border-color:var(--muted);color:var(--surface)}
+.skipx:active{transform:scale(.88)}
+.dose .skipx{margin-left:2px}
+
+/* ================= Settings: accordion, merged glass, tiny music controls ================= */
+html[data-liquid=on] body::before{opacity:calc(.3 + var(--lq,.6)*.7)}
+.acc{padding:0!important;overflow:hidden}
+.acc-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;color:var(--text)}
+.acc-h b{flex:1;font-size:1rem;font-weight:700}
+.acc-h>svg{color:var(--muted);flex:none}
+.acc-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:inherit}
+.acc.open .acc-h{border-bottom:1px solid var(--border)}
+.acc-b{padding:14px 16px 18px;display:grid;gap:12px;animation:accIn .22s ease both}
+@keyframes accIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.acc-b .card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
+.acc-b .card+.card{border-top:1px solid var(--border)!important;padding-top:14px!important}
+.acc-b>.card:first-child>.ch h3,.acc-b>.card:first-child>.ch:has(h3:only-child){display:none}
+.acc-b .subh{margin:6px 0 2px}
+.acc-b .list{margin:0}
+.about-t{display:flex;align-items:center;gap:12px}.about-t small{display:block;color:var(--muted)}.about{display:grid;gap:10px}
+.pri-chips{display:flex;flex-wrap:wrap;gap:8px}.pri-chips .chip{display:inline-flex;align-items:center;gap:6px}
+html:not([data-anim=off]) .acc-b{animation:accIn .22s ease both}
+html[data-anim=off] .acc-b{animation:none}
+/* Home music: tiny next icon */
+.mini-nx{margin-left:auto;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:var(--accent);flex:none}
+.mini-nx:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.mini-nx[hidden]{display:none}
+.ab-next{width:30px!important;min-width:30px!important;padding:0!important}
+.ab-next[hidden]{display:none}
+.ab-music.on{color:var(--accent)}
+.mini.on{color:var(--accent)}
+/* Transparency slider really drives card backgrounds (the old solid --tint overrode it) */
+html[data-glass=on]{--tint:color-mix(in srgb,color-mix(in srgb,var(--accent) 5%,var(--surface)) var(--ga,74%),transparent)}
+@media(max-width:820px){html[data-glass=on]{--tint:color-mix(in srgb,color-mix(in srgb,var(--accent) 5%,var(--surface)) calc(var(--gan,74)*.6% + 40%),transparent)}}
+/* roomier Home header on phones when the music icons are shown */
+@media(max-width:560px){
+  .appbar.home{gap:6px}
+  .appbar.home .ab{width:38px;min-width:38px;height:38px}
+  .appbar.home .ab-next{width:28px!important;min-width:28px!important}
+  .appbar.home .abt{min-width:0;flex:1 1 0;overflow:hidden}
+  .appbar.home .abt b,.appbar.home .abt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION = '1.5.2', SCHEMA_VERSION = 6, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION = '1.6.0', SCHEMA_VERSION = 6, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -2196,9 +2242,9 @@ tx_d|Debit|டெபிட்|ഡെബിറ്റ്|डेबिट
 tx_c|Credit|கிரெடிட்|ക്രെഡിറ്റ്|क्रेडिट
 glass_title|Glass effect|கண்ணாடி விளைவு|ഗ്ലാസ് ഇഫക്റ്റ്|ग्लास इफ़ेक्ट
 glass_on|Glassmorphism|கிளாஸ்மார்பிசம்|ഗ്ലാസ്മോർഫിസം|ग्लासमॉर्फ़िज़्म
-glass_sub|Frosted, see-through cards, navigation, tabs, popups and mini-players|மங்கலான, ஒளிஊடுருவும் கார்டுகள், வழிசெலுத்தல், டேப்கள், பாப்அப்|മങ്ങിയ, സുതാര്യമായ കാർഡുകൾ, നാവിഗേഷൻ, ടാബുകൾ, പോപ്പ്അപ്പ്|धुंधले, पारदर्शी कार्ड, नेविगेशन, टैब, पॉपअप
+glass_sub|One glass effect for cards, bars, menus and popups.|கார்டு, பட்டி, மெனு, popup அனைத்திற்கும் ஒரே கண்ணாடி விளைவு.|കാർഡ്, ബാർ, മെനു, പോപ്പ്അപ് എല്ലാത്തിനും ഒരു ഗ്ലാസ് ഇഫക്റ്റ്.|कार्ड, बार, मेनू और पॉपअप के लिए एक ग्लास इफ़ेक्ट।
 glass_blur|Blur|மங்கல்|ബ്ലർ|ब्लर
-glass_opacity|Card opacity|கார்டு ஒளிபுகாமை|കാർഡ് അതാര്യത|कार्ड अपारदर्शिता
+glass_opacity|Transparency (lower = more see-through)|ஒளிபுகாமை (குறைந்தால் அதிகம் தெரியும்)|സുതാര്യത (കുറഞ്ഞാൽ കൂടുതൽ കാണാം)|पारदर्शिता (कम = ज़्यादा पारदर्शी)
 glass_read|Higher opacity = easier to read. Lower = more see-through.|அதிக ஒளிபுகாமை = படிக்க எளிது.|ഉയർന്ന അതാര്യത = വായിക്കാൻ എളുപ്പം.|अधिक अपारदर्शिता = पढ़ना आसान।
 glass_glow|Background glow|பின்னணி ஒளி|പശ്ചാത്തല ഗ്ലോ|बैकग्राउंड ग्लो
 glass_on_s|Glass on|கிளாஸ் ஆன்|ഗ്ലാസ് ഓൺ|ग्लास चालू
@@ -2593,6 +2639,27 @@ cur_mode|Pointer style|Pointer வகை|പോയിന്റർ ശൈലി|�
 cur_icon|Arrow + section icon|Arrow + section icon|ആരോ + സെക്ഷൻ ഐക്കൺ|एरो + सेक्शन आइकन
 cur_sys|Normal system mouse|சாதாரண system mouse|സാധാരണ സിസ്റ്റം മൗസ്|सामान्य सिस्टम माउस
 cur_size|Pointer size|Pointer அளவு|പോയിന്റർ വലിപ്പം|पॉइंटर आकार
+skip_day|Not done today (cancel)|இன்று செய்யவில்லை (ரத்து)|ഇന്ന് ചെയ്തില്ല (റദ്ദാക്കുക)|आज नहीं किया (रद्द)
+skip_dose|Skip this dose (cancel)|இந்த டோஸ் தவிர் (ரத்து)|ഈ ഡോസ് ഒഴിവാക്കുക (റദ്ദാക്കുക)|यह डोज़ छोड़ें (रद्द)
+st_skipped|Skipped|தவிர்த்தது|ഒഴിവാക്കി|छोड़ा
+set_theme|Theme & colours|தீம் & நிறங்கள்|തീമും നിറങ്ങളും|थीम और रंग
+set_typeicons|Font & icons|எழுத்துரு & icons|ഫോണ്ടും ഐക്കണുകളും|फ़ॉन्ट और आइकन
+set_layout|Layout & spacing|அமைப்பு & இடைவெளி|ലേഔട്ടും അകലവും|लेआउट और स्पेसिंग
+set_safety|Data safety|தரவு பாதுகாப்பு|ഡാറ്റ സുരക്ഷ|डेटा सुरक्षा
+set_about|About|பற்றி|കുറിച്ച്|जानकारी
+set_made_by|Made by Sudev|Sudev உருவாக்கியது|Sudev നിർമ്മിച്ചത്|Sudev द्वारा बनाया
+glass_style|Look|தோற்றம்|രൂപം|रूप
+glass_frost|Frosted|மங்கல் கண்ணாடி|ഫ്രോസ്റ്റഡ്|फ्रॉस्टेड
+glass_liquid|Liquid|லிக்விட்|ലിക്വിഡ്|लिक्विड
+glass_phone_note|On phones, blur is kept light to save battery; transparency always works.|Phone-ல் பேட்டரிக்காக blur குறைவாக இருக்கும்; ஒளிபுகாமை எப்போதும் வேலை செய்யும்.|ഫോണിൽ ബാറ്ററിക്കായി ബ്ലർ കുറവായിരിക്കും; സുതാര്യത എപ്പോഴും പ്രവർത്തിക്കും.|फोन में बैटरी के लिए ब्लर हल्का रहता है; पारदर्शिता हमेशा काम करती है।
+music_home_sub|Shows a music button on Home|Home-ல் music பொத்தான் காட்டும்|ഹോമിൽ മ്യൂസിക് ബട്ടൺ കാണിക്കും|होम पर म्यूज़िक बटन दिखाता है
+music_own_on|Home plays your own songs below, one after another.|Home-ல் கீழே உள்ள உங்கள் பாடல்கள் தொடர்ந்து ஒலிக்கும்.|ഹോമിൽ താഴെയുള്ള നിങ്ങളുടെ പാട്ടുകൾ തുടർച്ചയായി പ്ലേ ചെയ്യും.|होम पर नीचे आपके गाने एक के बाद एक चलेंगे।
+music_own_hint|Add 4–5 of your own songs; Home will play them.|உங்கள் 4–5 பாடல்களைச் சேர்த்தால் Home-ல் ஒலிக்கும்.|നിങ്ങളുടെ 4–5 പാട്ടുകൾ ചേർത്താൽ ഹോമിൽ പ്ലേ ചെയ്യും.|अपने 4–5 गाने जोड़ें; होम उन्हें चलाएगा।
+music_ambient|Soft ambient music (no songs)|மென்மையான இசை (பாடல் இல்லாதபோது)|സോഫ്റ്റ് ആംബിയന്റ് സംഗീതം|हल्का एम्बिएंट संगीत
+wn_set2|Settings are now tidy: sections open only when you tap them; Language, Sound & Notifications live in General, Daily motivation in Appearance.|Settings சுத்தமாகியது: தட்டினால் மட்டுமே பகுதி திறக்கும்; Language, Sound, Notifications General-ல்; Daily motivation Appearance-ல்.|സെറ്റിംഗ്സ് വൃത്തിയാക്കി: ടാപ്പ് ചെയ്താൽ മാത്രം തുറക്കും.|सेटिंग्स साफ़: टैप करने पर ही सेक्शन खुलता है।
+wn_glass1|One Glass effect (Frosted or Liquid) – blur and transparency sliders now really work.|ஒரே Glass effect (Frosted அல்லது Liquid) – blur, transparency slider இப்போ சரியாக வேலை செய்கிறது.|ഒറ്റ ഗ്ലാസ് ഇഫക്റ്റ് – ബ്ലറും സുതാര്യതയും ഇപ്പോൾ പ്രവർത്തിക്കുന്നു.|एक ग्लास इफ़ेक्ट – ब्लर और पारदर्शिता स्लाइडर अब काम करते हैं।
+wn_skip|New X button: cancel a missed habit day or medicine dose ("not done today").|புதிய X பொத்தான்: தவறிய habit நாள் அல்லது மருந்தை ரத்து செய்யலாம்.|പുതിയ X ബട്ടൺ: മുടങ്ങിയ ശീലമോ മരുന്നോ റദ്ദാക്കാം.|नया X बटन: छूटी आदत या दवा रद्द करें।
+wn_ownmusic|Upload your own songs; Home plays them with a tiny Next icon.|உங்கள் பாடல்களை upload செய்யலாம்; Home-ல் சிறிய Next icon உடன் ஒலிக்கும்.|സ്വന്തം പാട്ടുകൾ അപ്‌ലോഡ് ചെയ്യാം; ഹോമിൽ ചെറിയ Next ഐക്കൺ.|अपने गाने अपलोड करें; होम पर छोटा Next आइकन।
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -2824,6 +2891,8 @@ const IC = {
   bed: '<path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="1.5"/>',
   run: '<circle cx="14" cy="5" r="2"/><path d="M8 21l3-6-3-3 3-4 4 3 3 1M11 15l3 2v4"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  cursor: '<path d="M5 3l14 7-6 2.2L10.8 19z"/>',
+  dash: '<rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/>',
   star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
   award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
   activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
@@ -3143,7 +3212,7 @@ const Music = {
   setVol(v) { if (this.master) this.master.gain.value = v * 0.5; },
   duck() { if (!this.playing || !this.master) return; const ac = _ac, g = this.master.gain; g.cancelScheduledValues(ac.currentTime); g.setTargetAtTime(S.music.vol * 0.12, ac.currentTime, .05); g.setTargetAtTime(S.music.vol * 0.5, ac.currentTime + 1.2, .4); },
   onSection(sec) { this.section = sec; if (this.playing) this.setTheme(this.themeFor(sec)); },
-  ui() { const el = $('#music-state'); if (el) el.textContent = this.playing ? t('music_playing') : t('music_stopped'); const mini = $('#mini-music'); if (mini) mini.classList.toggle('on', this.playing); },
+  ui() { const el = $('#music-state'); if (el) el.textContent = this.playing ? t('music_playing') : t('music_stopped'); if (typeof bgMusicUi === 'function') bgMusicUi(); },
 };
 
 /* 05-logic.js */
@@ -3192,7 +3261,7 @@ function isScheduled(it, d) {
 const logKey = (id, d) => id + '|' + d;
 function dayStatus(it, store, d) {
   if (!isScheduled(it, d)) return 'off';
-  if (DB.get(store, logKey(it.id, d))) return 'done';
+  const lg = DB.get(store, logKey(it.id, d)); if (lg) return lg.status === 'skip' ? 'skip' : 'done';
   const td = todayStr(); return d < td ? 'missed' : d === td ? 'pending' : 'upcoming';
 }
 function schedStats(it, store) {
@@ -3200,7 +3269,7 @@ function schedStats(it, store) {
   let done = 0, missed = 0, run = 0, best = 0;
   if (it.startDate <= to) for (const d of eachDay(it.startDate, to)) {
     const s = dayStatus(it, store, d);
-    if (s === 'done') { done++; run++; best = Math.max(best, run); } else if (s === 'missed') { missed++; run = 0; }
+    if (s === 'done') { done++; run++; best = Math.max(best, run); } else if (s === 'missed') { missed++; run = 0; }  /* 'skip' = cancelled day: counts for nothing, keeps streak */
   }
   const sched = done + missed;
   return { done, missed, sched, pct: sched ? Math.round(done / sched * 100) : 0, streak: run, best };
@@ -3210,7 +3279,7 @@ function rangeStats(items, store, a, b) {
   for (const d of eachDay(a, b)) {
     let dd = 0, ds = 0;
     for (const it of items) {
-      const s = dayStatus(it, store, d); if (s === 'off' || s === 'upcoming') continue;
+      const s = dayStatus(it, store, d); if (s === 'off' || s === 'upcoming' || s === 'skip') continue;
       if (s === 'done') { done++; dd++; ds++; } else if (s === 'missed') { missed++; ds++; } else { pending++; ds++; }
     }
     byDay[d] = { done: dd, sched: ds };
@@ -3219,7 +3288,8 @@ function rangeStats(items, store, a, b) {
 }
 async function toggleLog(store, itemId, d) {
   const key = logKey(itemId, d);
-  if (DB.get(store, key)) { await DB.del(store, key); sound('click'); }
+  const ex = DB.get(store, key);
+  if (ex && ex.status !== 'skip') { await DB.del(store, key); sound('click'); }
   else { await DB.put(store, { id: key, itemId, date: d, status: 'done', doneAt: Date.now() }); sound('complete'); if (typeof celebrate === 'function' && store === 'habitLogs') celebrate(activeHabits().filter(x => isScheduled(x, d)).every(x => dayStatus(x, 'habitLogs', d) === 'done')); }
 }
 const daysLabel = days => { const d = days || ALLDAYS; if (d.length === 7) return t('every_day'); return [1, 2, 3, 4, 5, 6, 0].filter(x => d.includes(x)).map(dowShort).join(' '); };
@@ -3229,7 +3299,7 @@ const activeHabits = () => DB.all('habits').filter(x => !x.archived);
 const medLogId = (m, d, tm) => `${m}|${d}|${tm}`;
 const medEnd = m => m.endDate || addDays(m.startDate, (m.durationDays || 1) - 1);
 function slotState(m, d, tm) {
-  if (DB.get('medLogs', medLogId(m.id, d, tm))) return 'taken';
+  const ml = DB.get('medLogs', medLogId(m.id, d, tm)); if (ml) return ml.status === 'skip' ? 'skipped' : 'taken';
   const td = todayStr(); if (d > td) return 'upcoming'; if (d < td) return 'missed';
   const now = nowMin(), sm = toMin(tm); if (now >= sm + (S.medGrace || 0)) return 'missed'; if (now >= sm) return 'due'; return 'upcoming';
 }
@@ -3250,7 +3320,8 @@ function todaySlots() {
 }
 async function toggleDose(medId, d, tm) {
   const id = medLogId(medId, d, tm);
-  if (DB.get('medLogs', id)) { await DB.del('medLogs', id); sound('click'); }
+  const ex = DB.get('medLogs', id);
+  if (ex && ex.status !== 'skip') { await DB.del('medLogs', id); sound('click'); }
   else { await DB.put('medLogs', { id, medId, date: d, time: tm, status: 'taken', takenAt: Date.now() }); sound('complete'); }
 }
 
@@ -3296,6 +3367,18 @@ function missedActivities(days = 3) {
   return out.sort(byDesc(x => x.d));
 }
 const VIEWS = {};
+
+/* "I didn't do this today": cancels a missed/pending day so it stops counting as missed. Tap again to undo. */
+async function skipLog(store, itemId, d) {
+  const key = logKey(itemId, d), ex = DB.get(store, key);
+  if (ex && ex.status === 'skip') await DB.del(store, key); else await DB.put(store, { id: key, itemId, date: d, status: 'skip', doneAt: Date.now() });
+  sound('click');
+}
+async function skipDose(medId, d, tm) {
+  const id = medLogId(medId, d, tm), ex = DB.get('medLogs', id);
+  if (ex && ex.status === 'skip') await DB.del('medLogs', id); else await DB.put('medLogs', { id, medId, date: d, time: tm, status: 'skip', takenAt: Date.now() });
+  sound('click');
+}
 
 /* 06-motivation.js */
 /* ================= MOTIVATION, ILLUSTRATION, CELEBRATION ================= */
@@ -3393,7 +3476,7 @@ function applyUI() {
   const th = themeDraft || S.theme, acc = /^#[0-9a-f]{6}$/i.test(o.accent || '') ? o.accent : th.accent;
   st.setProperty('--accent', acc); st.setProperty('--accent-ink', lum(acc) > .42 ? '#0b1115' : '#ffffff');
   try { perfApply(); } catch (e) { }
-  d.liquid = g.liquid ? 'on' : 'off'; st.setProperty('--lq', (clamp(+g.lqAmt || 0, 0, 100) / 100).toFixed(2));
+  d.liquid = (g.liquid && glass !== false && g.glass !== false) ? 'on' : 'off'; st.setProperty('--gan', clamp(+g.glassA || 74, 50, 100)); st.setProperty('--lq', (clamp(+g.lqAmt || 0, 0, 100) / 100).toFixed(2));
   try { st.setProperty('--acc2', hueShift(acc, 38)); st.setProperty('--acc3', hueShift(acc, -34)); } catch (e) { }
 }
 const uiSave = async patch => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), ...patch }; await saveS({}); applyUI(); };
@@ -3412,13 +3495,18 @@ CHG.uiGlass = async v => { await uiSave({ glass: !!v }); refresh(); };
 CHG.uiGlow = async v => { await uiSave({ glow: !!v }); };
 CHG.uiLiquid = async v => { await uiSave({ liquid: !!v }); refresh(); if (window.syncBars) setTimeout(syncBars, 60); toast(t(v ? 'lq_on_toast' : 'lq_off_toast')); };
 INP.uiLq = v => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), lqAmt: +v }; applyUI(); const l = $('#ui-lq-l'); if (l) l.textContent = v + '%'; uiSaveSoon(); };
-function liquidCard() {
-  const u = { ...UI_DEFAULT, ...(S.ui || {}) };
-  return h`<section class="card lq-card"><div class="ch"><h3>${ic('sparkle', 18)} ${t('lq_title')}</h3>${u.liquid ? badge('ok', '✓') : ''}</div><p class="muted small">${t('lq_help')}</p>
-  <div class="lq-prev" aria-hidden="true"><i></i><i></i><i></i></div>
-  ${switchRow(t('lq_title'), !!u.liquid, 'uiLiquid', '', t('lq_sub'))}
+ACT.uiGlassStyle = async d => { await uiSave({ liquid: d.v === 'liquid' }); refresh(); if (window.syncBars) setTimeout(syncBars, 60); };
+/* ONE glass effect: on/off, a look (frosted or liquid) and the sliders that really drive both looks */
+function glassBody() {
+  const u = { ...UI_DEFAULT, ...(S.ui || {}) }, on = u.glass !== false, lq = !!u.liquid;
+  return h`${switchRow(t('glass_title'), on, 'uiGlass', '', t('glass_sub'))}
+  <div class="${on ? '' : 'dim'}"><div class="field"><span class="lbl">${t('glass_style')}</span>${seg([['frost', t('glass_frost')], ['liquid', t('glass_liquid')]], lq ? 'liquid' : 'frost', 'uiGlassStyle')}</div>
+  <label class="field"><span class="lbl">${t('glass_blur')}: <b id="ui-blur-l">${u.blur}px</b></span><input type="range" min="0" max="30" step="1" value="${u.blur}" data-input="uiBlur" aria-label="${t('glass_blur')}"></label>
+  <label class="field"><span class="lbl">${t('glass_opacity')}: <b id="ui-ga-l">${u.glassA}%</b></span><input type="range" min="50" max="100" step="1" value="${u.glassA}" data-input="uiGlassA" aria-label="${t('glass_opacity')}"><small class="muted">${t('glass_read')}</small></label>
+  <div class="${lq ? '' : 'dim'}"><label class="field"><span class="lbl">${t('lq_strength')}: <b id="ui-lq-l">${u.lqAmt}%</b></span><input type="range" min="0" max="100" step="1" value="${u.lqAmt}" data-input="uiLq" aria-label="${t('lq_strength')}"></label></div>
+  <div class="${lq ? 'dim' : ''}">${switchRow(t('glass_glow'), u.glow !== false, 'uiGlow')}</div>
   <div class="field"><span class="lbl">${t('perf_title')}</span>${seg([['auto', t('perf_auto')], ['full', t('perf_full')], ['lite', t('perf_lite')]], u.perf || 'auto', 'uiPerf')}<small class="muted">${t('perf_help')}</small></div>
-  <div class="${u.liquid ? '' : 'dim'}"><label class="field"><span class="lbl">${t('lq_strength')}: <b id="ui-lq-l">${u.lqAmt}%</b></span><input type="range" min="0" max="100" step="1" value="${u.lqAmt}" data-input="uiLq" aria-label="${t('lq_strength')}"></label></div></section>`;
+  <p class="muted small">${t('glass_phone_note')}</p></div>`;
 }
 CHG.uiCursor = async v => { await uiSave({ cursor: !!v }); if (window.curSync) curSync(); };
 ACT.uiCurMode = async d => { await uiSave({ cursor: d.v === 'icon' }); if (window.curSync) curSync(); refresh(); };
@@ -3440,37 +3528,33 @@ CHG.secAccent = (v, el) => secPut(el.dataset.sec, 'accent', v);
 ACT.secSet = d => secPut(d.sec, d.k, d.v);
 ACT.secClear = async d => { const n = { ...(S.secUI || {}) }; delete n[d.sec]; S.secUI = n; await saveS({}); applyUI(); refresh(); };
 ACT.secClearAll = async () => { S.secUI = {}; await saveS({}); applyUI(); refresh(); };
-function uiCustomCard() {
-  const u = { ...UI_DEFAULT, ...(S.ui || {}) };
-  const row = (label, items, cur, act) => h`<div class="field"><span class="lbl">${label}</span>${seg(items, cur, act)}</div>`;
-  return h`<section class="card"><div class="ch"><h3>${ic('settings', 18)} ${t('ui_custom')}</h3><button class="btn sm" data-act="uiReset">${t('ui_reset')}</button></div><div class="fgrid">
+const uiRow = (label, items, cur, act) => h`<div class="field"><span class="lbl">${label}</span>${seg(items, cur, act)}</div>`;
+function layoutBody() {
+  const u = { ...UI_DEFAULT, ...(S.ui || {}) }, row = uiRow;
+  return h`<div class="fgrid">
   ${row(t('ui_density'), [['compact', t('ui_compact')], ['comfortable', t('ui_comfortable')], ['spacious', t('ui_spacious')]], u.density, 'uiDensity')}
   ${row(t('ui_corners'), [['sharp', t('ui_sharp')], ['soft', t('ui_soft')], ['round', t('ui_round')]], u.radius, 'uiRadius')}
   ${row(t('ui_cards'), [['flat', t('ui_flat')], ['shadow', t('ui_shadow')], ['outline', t('ui_outline')]], u.cards, 'uiCards')}
   ${row(t('ui_width'), [['narrow', t('ui_narrow')], ['normal', t('ui_normal')], ['wide', t('ui_wide')]], u.width, 'uiWidth')}</div>
-  <h4 class="subh">${t('anim_title')}</h4>
-  ${switchRow(t('ui_anim'), u.anim, 'uiAnim', '', t('anim_sub'))}
-  ${cursorBlock(u)}
+  <div class="row"><button class="btn sm" data-act="uiReset">${t('ui_reset')}</button></div>`;
+}
+function animBody() {
+  const u = { ...UI_DEFAULT, ...(S.ui || {}) }, row = uiRow;
+  return h`${switchRow(t('ui_anim'), u.anim, 'uiAnim', '', t('anim_sub'))}
   <div class="${u.anim ? '' : 'dim'}">${row(t('anim_style'), [['fade', t('st_fade')], ['slide', t('st_slide')], ['scale', t('st_scale')], ['pop', t('st_pop')], ['reveal', t('st_reveal')]], u.animStyle, 'uiAnimStyle')}
   <label class="field"><span class="lbl">${t('anim_speed')}: <b id="ui-as-l">${u.animSpeed}%</b></span><input type="range" min="50" max="200" step="10" value="${u.animSpeed}" data-input="uiAnimSpeed" data-change="uiAnimSpeed" aria-label="${t('anim_speed')}"></label>
   <label class="field"><span class="lbl">${t('anim_int')}: <b id="ui-ai-l">${u.animInt}%</b></span><input type="range" min="0" max="100" step="5" value="${u.animInt}" data-input="uiAnimInt" data-change="uiAnimInt" aria-label="${t('anim_int')}"></label>
   ${switchRow(t('anim_repeat'), !!u.animRepeat, 'uiAnimRepeat', '', t('anim_repeat_sub'))}
-  <div class="anim-prev go" id="anim-prev" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="row"><button class="btn sm" data-act="animPreview">${ic('sparkle', 14)} ${t('anim_preview')}</button></div><p class="muted small">${t('anim_note')}</p></div>
-  <h4 class="subh">${t('glass_title')}</h4>
-  ${switchRow(t('glass_on'), u.glass !== false, 'uiGlass', '', t('glass_sub'))}
-  <div class="${u.glass === false ? 'dim' : ''}"><label class="field"><span class="lbl">${t('glass_blur')}: <b id="ui-blur-l">${u.blur}px</b></span><input type="range" min="0" max="30" step="1" value="${u.blur}" data-input="uiBlur" aria-label="${t('glass_blur')}"></label>
-  <label class="field"><span class="lbl">${t('glass_opacity')}: <b id="ui-ga-l">${u.glassA}%</b></span><input type="range" min="50" max="100" step="1" value="${u.glassA}" data-input="uiGlassA" aria-label="${t('glass_opacity')}"><small class="muted">${t('glass_read')}</small></label>
-  ${switchRow(t('glass_glow'), u.glow !== false, 'uiGlow')}</div></section>
-  ${secStyleCard()}`;
+  <div class="anim-prev go" id="anim-prev" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="row"><button class="btn sm" data-act="animPreview">${ic('sparkle', 14)} ${t('anim_preview')}</button></div></div>`;
 }
 function secStyleCard() {
   const SEC = ['home', 'finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes', 'studies'], SI = { studies: 'book', home: 'home', finance: 'wallet', health: 'health', fitness: 'fitness', habits: 'habits', purchases: 'cart', creator: 'video', notes: 'notes' };
   const sel = (sec, k, opts, cur) => h`<label class="field"><span class="lbl">${t('sec_' + k)}</span><select data-change="secSel" data-sec="${sec}" data-k="${k}"><option value="">${t('sec_inherit')}</option>${opts.map(([v, l]) => h`<option value="${v}" ${cur === v ? 'selected' : ''}>${l}</option>`)}</select></label>`;
-  return h`<section class="card"><div class="ch"><h3>${ic('palette', 18)} ${t('sec_title')}</h3><button class="btn sm" data-act="secClearAll">${t('sec_reset_all')}</button></div><p class="muted small">${t('sec_help')}</p>
+  return h`<p class="muted small">${t('sec_help')}</p><div class="row"><button class="btn sm" data-act="secClearAll">${t('sec_reset_all')}</button></div>
   <div class="secs">${SEC.map(sec => { const o = secUI(sec), set = Object.keys(o).length; return h`<details class="secd" ${set ? 'open' : ''}><summary><span class="dci">${ic(SI[sec], 16)}</span><b>${t('nav_' + sec)}</b>${set ? h`<i class="dot" style="background:${o.accent || 'var(--accent)'}"></i>` : ''}</summary>
     <div class="fgrid"><label class="field"><span class="lbl">${t('sec_accent')}</span><span class="row"><input type="color" value="${o.accent || (S.theme && S.theme.accent) || '#12d8ea'}" data-change="secAccent" data-sec="${sec}" aria-label="${t('sec_accent')}"><button class="btn sm" data-act="secSet" data-sec="${sec}" data-k="accent" data-v="">${t('sec_inherit')}</button></span></label>
     ${sel(sec, 'cards', [['flat', t('ui_flat')], ['shadow', t('ui_shadow')], ['outline', t('ui_outline')]], o.cards)}${sel(sec, 'density', [['compact', t('ui_compact')], ['comfortable', t('ui_comfortable')], ['spacious', t('ui_spacious')]], o.density)}${sel(sec, 'radius', [['sharp', t('ui_sharp')], ['soft', t('ui_soft')], ['round', t('ui_round')]], o.radius)}${sel(sec, 'glass', [['on', t('glass_on_s')], ['off', t('glass_off_s')]], o.glass)}</div>
-    ${set ? h`<button class="btn sm" data-act="secClear" data-sec="${sec}">${t('sec_reset')}</button>` : ''}</details>`; })}</div></section>`;
+    ${set ? h`<button class="btn sm" data-act="secClear" data-sec="${sec}">${t('sec_reset')}</button>` : ''}</details>`; })}</div>`;
 }
 
 /* ---------- saved custom themes + hex inputs ---------- */
@@ -3487,9 +3571,8 @@ ACT.myThemeUse = d => { const m = (S.myThemes || []).find(x => x.id === d.id); i
 ACT.myThemeDel = async d => { await saveS({ myThemes: (S.myThemes || []).filter(x => x.id !== d.id) }); refresh(); };
 function myThemesCard() {
   const l = S.myThemes || [];
-  return h`<section class="card"><div class="ch"><h3>${t('my_themes')}</h3></div>
-  <div class="row"><input class="inp" id="mtname" maxlength="24" placeholder="${t('theme_name')}" aria-label="${t('theme_name')}" style="flex:1;min-width:140px"><button class="btn primary" data-act="myThemeSave">${t('save_theme')}</button></div>
-  ${l.length ? h`<div class="chips" style="margin-top:12px">${l.map(m => h`<span class="chip"><button class="linkish" data-act="myThemeUse" data-id="${m.id}"><i class="dot" style="display:inline-block;background:${m.theme.accent};margin-right:6px"></i>${m.name}</button><button class="btn-ic" style="min-width:28px;min-height:28px;width:28px;height:28px" data-act="myThemeDel" data-id="${m.id}" aria-label="${t('delete')}">${ic('x', 14)}</button></span>`)}</div>` : h`<p class="muted small">${t('no_my_themes')}</p>`}</section>`;
+  return h`<div class="row"><input class="inp" id="mtname" maxlength="24" placeholder="${t('theme_name')}" aria-label="${t('theme_name')}" style="flex:1;min-width:140px"><button class="btn primary" data-act="myThemeSave">${t('save_theme')}</button></div>
+  ${l.length ? h`<div class="chips" style="margin-top:12px">${l.map(m => h`<span class="chip"><button class="linkish" data-act="myThemeUse" data-id="${m.id}"><i class="dot" style="display:inline-block;background:${m.theme.accent};margin-right:6px"></i>${m.name}</button><button class="btn-ic" style="min-width:28px;min-height:28px;width:28px;height:28px" data-act="myThemeDel" data-id="${m.id}" aria-label="${t('delete')}">${ic('x', 14)}</button></span>`)}</div>` : h`<p class="muted small">${t('no_my_themes')}</p>`}`;
 }
 
 /* ---------- motivation settings ---------- */
@@ -3739,12 +3822,12 @@ CHG.setHabitAt = async v => { if (/^\d\d:\d\d$/.test(v)) await saveS({ habitAt: 
 CHG.setCurPick = async v => { if (v) { await saveS({ currency: v }); refresh(); } };
 CHG.setWaterGoal2 = async v => { await saveS({ waterGoal: clamp(Math.round(+v) || 8, 1, 30) }); toast(t('saved')); };
 function setPrefsMore() {
-  return h`<section class="card"><div class="ch"><h3>${ic('settings', 18)} ${t('more_options')}</h3></div><div class="fgrid">
+  return h`<h4 class="subh">${t('more_options')}</h4><div class="fgrid">
    <label class="field"><span class="lbl">${t('start_page')}</span><select data-change="setStart">${START_PAGES.map(k => h`<option value="${k}" ${(S.startPage || 'home') === k ? 'selected' : ''}>${t('nav_' + k)}</option>`)}</select></label>
    <label class="field"><span class="lbl">${t('habit_remind_at')}</span><input class="inp" type="time" value="${S.habitAt || '20:00'}" data-change="setHabitAt"></label>
    <label class="field"><span class="lbl">${t('currency_pick')}</span><select data-change="setCurPick"><option value="">—</option>${['₹', '$', '€', '£', '¥', 'AED ', 'SAR ', 'RM'].map(c => h`<option value="${c}" ${S.currency === c ? 'selected' : ''}>${c.trim()}</option>`)}</select></label>
    <label class="field"><span class="lbl">${t('water_goal')}</span><input class="inp" type="number" min="1" max="30" value="${S.waterGoal || 8}" data-change="setWaterGoal2"></label></div>
-   ${switchRow(t('time24'), !!S.time24, 'setT24')}</section>`;
+   ${switchRow(t('time24'), !!S.time24, 'setT24')}`;
 }
 
 /* 10-finance.js */
@@ -4170,7 +4253,7 @@ const csvCard = () => h`<section class="card"><div class="ch"><h3>${ic('download
 /* ================= HEALTH: medicines + personal care ================= */
 const HS = { tab: 'overview', med: null, month: monthStart(todayStr()), day: todayStr(), care: null, careCat: 'all', cMonth: monthStart(todayStr()), cDay: todayStr() };
 const CARE_CATS = ['hair', 'skin', 'dental', 'other'];
-const stBadge = s => s === 'taken' ? badge('ok', '✓ ' + t('st_taken')) : s === 'missed' ? badge('bad', t('st_missed')) : s === 'due' ? badge('warn', t('st_due')) : badge('mute', t('st_upcoming'));
+const stBadge = s => s === 'skipped' ? badge('mute', t('st_skipped')) : s === 'taken' ? badge('ok', '✓ ' + t('st_taken')) : s === 'missed' ? badge('bad', t('st_missed')) : s === 'due' ? badge('warn', t('st_due')) : badge('mute', t('st_upcoming'));
 
 /* ---------- forms ---------- */
 function openMedicine(rec) {
@@ -4255,7 +4338,7 @@ function medCard(m) {
     <div class="row"><button class="btn sm primary" data-act="medOpen" data-id="${m.id}">${ic('cal', 14)} ${t('calendar_history')}</button><button class="btn sm" data-act="medEdit" data-id="${m.id}">${ic('edit', 14)} ${t('edit')}</button></div></section>`;
 }
 function slotRow(s) {
-  return h`<div class="row-item static"><span class="time">${fmtTime(s.tm)}</span><span class="rmain"><b>${s.med.name}</b><small>${s.med.instructions || ''}</small></span>${stBadge(s.state)}<button class="btn sm ${s.state === 'taken' ? '' : 'primary'}" data-act="doseToggle" data-nosound="1" data-m="${s.med.id}" data-d="${s.d}" data-tm="${s.tm}">${s.state === 'taken' ? t('undo') : s.state === 'missed' ? t('mark_late') : t('mark_taken')}</button></div>`;
+  return h`<div class="row-item static"><span class="time">${fmtTime(s.tm)}</span><span class="rmain"><b>${s.med.name}</b><small>${s.med.instructions || ''}</small></span>${stBadge(s.state)}<button class="btn sm ${s.state === 'taken' ? '' : 'primary'}" data-act="doseToggle" data-nosound="1" data-m="${s.med.id}" data-d="${s.d}" data-tm="${s.tm}">${s.state === 'taken' ? t('undo') : s.state === 'missed' ? t('mark_late') : t('mark_taken')}</button>${s.state !== 'taken' ? h`<button class="skipx ${s.state === 'skipped' ? 'on' : ''}" data-act="doseSkip" data-nosound="1" data-m="${s.med.id}" data-d="${s.d}" data-tm="${s.tm}" aria-label="${t('skip_dose')}" title="${t('skip_dose')}">${ic('x', 16)}</button>` : ''}</div>`;
 }
 function medDetail(m) {
   const s = medStats(m), end = medEnd(m);
@@ -4347,6 +4430,7 @@ ACT.medOpen = d => { HS.med = d.id; HS.month = monthStart(todayStr()); HS.day = 
 ACT.medBack = () => { HS.med = null; refresh(); };
 ACT.medMonth = d => { HS.month = addMonths(HS.month, +d.v); refresh(); };
 ACT.medDay = d => { HS.day = d.d; refresh(); };
+ACT.doseSkip = async d => { await skipDose(d.m, d.d, d.tm); refresh(); };
 ACT.doseToggle = async d => { await toggleDose(d.m, d.d, d.tm); refresh(); };
 ACT.careNew = () => openRoutine(); ACT.careEdit = d => openRoutine(DB.get('careRoutines', d.id));
 ACT.careOpen = d => { HS.care = d.id; HS.cMonth = monthStart(todayStr()); HS.cDay = todayStr(); refresh(); window.scrollTo(0, 0); };
@@ -4787,7 +4871,7 @@ function musicInit() {
     a.addEventListener('error', () => { if (!a.src) return; MP.err = 'play'; MP.playing = false; toast(t('music_err'), 'error'); mpPaint(true); });
     const ok = await AUDB.open(); MP.storeOk = ok;
     if (ok) { try { (await AUDB.keys()).forEach(k => MP.have.add(k)); } catch (e) { MP.storeOk = false; } }
-    mpBuildOrder(); if (curRoute() === 'fitness') refresh();
+    mpBuildOrder(); if (curRoute() === 'fitness' || curRoute() === 'settings') refresh();
   })();
   return MP.ready;
 }
@@ -4846,7 +4930,7 @@ function mpPaint(full) {
   if (!full) return;
   const mini = $('#mini-player'); if (mini) mini.outerHTML = miniPlayer().s;
   const fp = $('#mpfull'); if (fp) fp.innerHTML = fullPlayerHtml().s;
-  if (curRoute() === 'fitness' && FIT.tab === 'music') { const pl = $('#mp-list'); if (pl) pl.innerHTML = trackList().s; }
+  { const pl = $('#mp-list'); if (pl) pl.innerHTML = trackList().s; } if (typeof bgMusicUi === 'function') bgMusicUi();
 }
 const cap = s => s;
 function miniPlayer() {
@@ -4915,8 +4999,8 @@ ACT.mpToggle = () => mpToggle();
 ACT.mpNext = () => mpNext();
 ACT.mpPrev = () => mpPrev();
 ACT.mpPlayTrack = async d => { if (MP.cur === d.id && MP.audio && MP.audio.src) { await mpToggle(); return mpPaint(true); } return mpPlay(d.id); };
-ACT.mpShuffle = () => { MP.shuffle = !MP.shuffle; mpBuildOrder(); saveMusicS(); if (curRoute() === 'fitness') refresh(); mpPaint(true); };
-ACT.mpRepeat = () => { MP.repeat = { off: 'all', all: 'one', one: 'off' }[MP.repeat]; saveMusicS(); if (curRoute() === 'fitness') refresh(); mpPaint(true); };
+ACT.mpShuffle = () => { MP.shuffle = !MP.shuffle; mpBuildOrder(); saveMusicS(); if ($('#mp-list')) refresh(); mpPaint(true); };
+ACT.mpRepeat = () => { MP.repeat = { off: 'all', all: 'one', one: 'off' }[MP.repeat]; saveMusicS(); if ($('#mp-list')) refresh(); mpPaint(true); };
 INP.mpVol = v => { MP.vol = clamp((+v || 0) / 100, 0, 1); if (MP.audio) MP.audio.volume = MP.vol; saveMusicS(); };
 INP.mpSeekMove = (v) => { MP.seeking = true; const ct = $('#mpf-cur'); if (ct) ct.textContent = mpDur(+v); };
 CHG.mpSeek = v => { if (MP.audio && MP.audio.src) { try { MP.audio.currentTime = +v || 0; } catch (e) { } } MP.seeking = false; mpPaint(false); };
@@ -4957,19 +5041,19 @@ function openHabit(rec) {
     deleteMsg: t('delete_habit_msg'),
   });
 }
-const hbBadge = s => s === 'done' ? badge('ok', '✓ ' + t('done')) : s === 'missed' ? badge('bad', t('st_missed')) : s === 'pending' ? badge('warn', t('st_pending')) : badge('mute', t('st_upcoming'));
+const hbBadge = s => s === 'skip' ? badge('mute', t('st_skipped')) : s === 'done' ? badge('ok', '✓ ' + t('done')) : s === 'missed' ? badge('bad', t('st_missed')) : s === 'pending' ? badge('warn', t('st_pending')) : badge('mute', t('st_upcoming'));
 
 function habitsToday() {
   const d = HB.day, hs = activeHabits().filter(x => isScheduled(x, d)), rs = rangeStats(hs, 'habitLogs', d, d), off = activeHabits().length - hs.length, future = d > todayStr();
   return h`<div class="pbar"><div class="pnav"><button class="btn-ic" data-act="hbDay" data-v="-1" aria-label="${t('prev')}">${ic('left', 16)}</button><span class="plabel">${fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long' })}</span><button class="btn-ic" data-act="hbDay" data-v="1" aria-label="${t('next')}">${ic('right', 16)}</button><button class="btn sm" data-act="hbDay" data-v="0">${t('today')}</button></div></div>
   ${hs.length ? h`<section class="card"><div class="hero-row">${ring(hs.length ? Math.round(rs.done / hs.length * 100) : 0, 92)}<div><div class="big">${rs.done}/${hs.length}</div><div class="muted">${t('habits_done_today')}</div>${rs.missed ? h`<div class="bad small">${t('n_missed', { n: rs.missed })}</div>` : ''}</div></div></section>
-  <div class="list">${hs.map(x => { const st = dayStatus(x, 'habitLogs', d), ss = schedStats(x, 'habitLogs'); return h`<div class="row-item static ${st}"><button class="chkbtn ${st === 'done' ? 'on' : ''}" data-act="hbToggle" data-nosound="1" data-id="${x.id}" data-d="${d}" ${future ? 'disabled' : ''} aria-label="${st === 'done' ? t('undo') : t('mark_done')}">${st === 'done' ? ic('check', 18) : ''}</button><button class="rmain linkish" data-act="hbOpen" data-id="${x.id}"><b>${x.icon || ''} ${x.name}</b><small>${daysLabel(x.days)}${x.endDate ? ' · ' + t('target_on', { d: fmtDate(x.endDate, { day: 'numeric', month: 'short' }) }) : ''}</small></button>${ss.streak ? h`<span class="streak" title="${t('streak')}">🔥 ${ss.streak}</span>` : ''}${hbBadge(st)}</div>`; })}</div>
+  <div class="list">${hs.map(x => { const st = dayStatus(x, 'habitLogs', d), ss = schedStats(x, 'habitLogs'); return h`<div class="row-item static ${st}"><button class="chkbtn ${st === 'done' ? 'on' : ''}" data-act="hbToggle" data-nosound="1" data-id="${x.id}" data-d="${d}" ${future ? 'disabled' : ''} aria-label="${st === 'done' ? t('undo') : t('mark_done')}">${st === 'done' ? ic('check', 18) : ''}</button><button class="rmain linkish" data-act="hbOpen" data-id="${x.id}"><b>${x.icon || ''} ${x.name}</b><small>${daysLabel(x.days)}${x.endDate ? ' · ' + t('target_on', { d: fmtDate(x.endDate, { day: 'numeric', month: 'short' }) }) : ''}</small></button>${ss.streak ? h`<span class="streak" title="${t('streak')}">🔥 ${ss.streak}</span>` : ''}${hbBadge(st)}${st !== 'done' && st !== 'off' && !future ? h`<button class="skipx ${st === 'skip' ? 'on' : ''}" data-act="hbSkip" data-nosound="1" data-id="${x.id}" data-d="${d}" aria-label="${st === 'skip' ? t('undo') : t('skip_day')}" title="${st === 'skip' ? t('undo') : t('skip_day')}">${ic('x', 16)}</button>` : ''}</div>`; })}</div>
   ${off ? h`<p class="muted small center">${t('n_not_scheduled', { n: off })}</p>` : ''}`
       : empty('habits', activeHabits().length ? t('nothing_scheduled_t') : t('empty_habit_t'), activeHabits().length ? t('nothing_scheduled_s') : t('empty_habit_s'), btn('hbNew', t('add_habit'), 'primary', {}, 'plus'))}`;
 }
 function habitDetail(x) {
   const s = schedStats(x, 'habitLogs'), td = todayStr();
-  const cell = d => { const st = dayStatus(x, 'habitLogs', d); return { cls: st === 'done' ? 'ok' : st === 'missed' ? 'miss' : st === 'pending' ? 'pend' : 'off', html: st === 'off' ? '' : '<i class="cdot"></i>' }; };
+  const cell = d => { const st = dayStatus(x, 'habitLogs', d); return { cls: st === 'done' ? 'ok' : st === 'missed' ? 'miss' : st === 'pending' ? 'pend' : 'off', html: (st === 'off' || st === 'skip') ? '' : '<i class="cdot"></i>' }; };
   const hist = x.startDate <= td ? eachDay(x.startDate, x.endDate && x.endDate < td ? x.endDate : td).reverse().filter(d => isScheduled(x, d)).slice(0, 120) : [];
   const dl = x.endDate ? diffDays(td, x.endDate) : null;
   return h`<button class="btn sm" data-act="hbBack">${ic('left', 14)} ${t('back')}</button>
@@ -4977,7 +5061,7 @@ function habitDetail(x) {
     <div class="grid stats">${statCard(t('completion'), s.pct + '%')}${statCard(t('current_streak'), '🔥 ' + s.streak)}${statCard(t('best_streak'), s.best)}${statCard(t('completed'), s.done, '', 'ok')}${statCard(t('missed'), s.missed, '', s.missed ? 'bad' : '')}</div></div>
   <div class="grid two"><section class="card"><div class="ch"><h3>${t('habit_calendar')}</h3><div class="pnav"><button class="btn-ic" data-act="hbMonth" data-v="-1" aria-label="${t('prev')}">${ic('left', 16)}</button><span class="plabel">${monthLabel(HB.month)}</span><button class="btn-ic" data-act="hbMonth" data-v="1" aria-label="${t('next')}">${ic('right', 16)}</button></div></div>${calGrid(HB.month, cell, 'hbCal', HB.mday)}
     <div class="legend cal-l"><span><i style="background:var(--ok)"></i>${t('done')}</span><span><i style="background:var(--bad)"></i>${t('st_missed')}</span><span><i style="background:var(--border)"></i>${t('not_scheduled_today')}</span></div>
-    ${dayStatus(x, 'habitLogs', HB.mday) !== 'off' && HB.mday <= td ? h`<div class="row between"><span class="muted small">${fmtDate(HB.mday, { weekday: 'short', day: 'numeric', month: 'short' })}</span><button class="btn sm" data-act="hbToggle" data-nosound="1" data-id="${x.id}" data-d="${HB.mday}">${dayStatus(x, 'habitLogs', HB.mday) === 'done' ? t('undo') : t('mark_done')}</button></div>` : ''}</section>
+    ${dayStatus(x, 'habitLogs', HB.mday) !== 'off' && HB.mday <= td ? h`<div class="row between"><span class="muted small">${fmtDate(HB.mday, { weekday: 'short', day: 'numeric', month: 'short' })}</span><button class="btn sm" data-act="hbToggle" data-nosound="1" data-id="${x.id}" data-d="${HB.mday}">${dayStatus(x, 'habitLogs', HB.mday) === 'done' ? t('undo') : t('mark_done')}</button>${dayStatus(x, 'habitLogs', HB.mday) !== 'done' ? h`<button class="btn sm" data-act="hbSkip" data-nosound="1" data-id="${x.id}" data-d="${HB.mday}">${dayStatus(x, 'habitLogs', HB.mday) === 'skip' ? t('undo') : t('skip_day')}</button>` : ''}</div>` : ''}</section>
     <section class="card"><div class="ch"><h3>${t('habit_history')}</h3></div>${hist.length ? h`<div class="list compact">${hist.map(d => h`<div class="row-item static"><span class="rmain"><b>${fmtDate(d, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</b></span>${hbBadge(dayStatus(x, 'habitLogs', d))}</div>`)}</div>` : h`<p class="muted">${t('not_started')}</p>`}</section></div>`;
 }
 function habitsAll() {
@@ -5001,6 +5085,7 @@ ACT.hbNew = () => openHabit(); ACT.hbEdit = d => openHabit(DB.get('habits', d.id
 ACT.hbOpen = d => { HB.tab = 'all'; HB.sel = d.id; HB.month = monthStart(todayStr()); HB.mday = todayStr(); refresh(); window.scrollTo(0, 0); };
 ACT.hbBack = () => { HB.sel = null; refresh(); };
 ACT.hbMonth = d => { HB.month = addMonths(HB.month, +d.v); refresh(); }; ACT.hbCal = d => { HB.mday = d.d; refresh(); };
+ACT.hbSkip = async d => { await skipLog('habitLogs', d.id, d.d); refresh(); };
 ACT.hbToggle = async d => { await toggleLog('habitLogs', d.id, d.d); refresh(); };
 ACT.hbRep = d => { HB.rep = d.v; refresh(); };
 ACT.hbRefN = d => { HB.ref = d.v === '0' ? todayStr() : shiftRef(HB.rep, HB.ref, +d.v); refresh(); };
@@ -5790,7 +5875,7 @@ function medSlotCard(s, i) {
     <span class="dose-bar"></span><span class="dose-ic">${KIND_EMOJI[m.kind] || '💊'}</span>
     <span class="dose-main"><b>${m.name}${m.dosage ? h` <em>${m.dosage}</em>` : ''}</b><small>${fmtTime(s.tm)}${m.food && m.food !== 'any' ? ' · ' + t('food_' + m.food) : ''}${m.instructions ? ' · ' + m.instructions : ''}</small></span>
     ${s.state === 'due' ? h`<span class="pulse-dot"></span>` : ''}
-    <button class="dose-btn ${done ? 'on' : ''}" data-act="doseToggle" data-nosound="1" data-m="${m.id}" data-d="${s.d}" data-tm="${s.tm}" aria-label="${done ? t('undo') : t('mark_taken')}">${ic('check', 22)}</button></div>`;
+    <button class="dose-btn ${done ? 'on' : ''}" data-act="doseToggle" data-nosound="1" data-m="${m.id}" data-d="${s.d}" data-tm="${s.tm}" aria-label="${done ? t('undo') : t('mark_taken')}">${ic('check', 22)}</button>${!done ? h`<button class="skipx ${s.state === 'skipped' ? 'on' : ''}" data-act="doseSkip" data-nosound="1" data-m="${m.id}" data-d="${s.d}" data-tm="${s.tm}" aria-label="${s.state === 'skipped' ? t('undo') : t('skip_dose')}" title="${s.state === 'skipped' ? t('undo') : t('skip_dose')}">${ic('x', 16)}</button>` : ''}</div>`;
 }
 
 function medHero(slots) {
@@ -5924,7 +6009,7 @@ const TAB_SETS = () => ({
   stTab: { title: 'nav_studies', icon: 'book', items: [['overview', 'overview'], ['timer', 'st_timer'], ['subjects', 'st_subjects'], ['notes', 'nav_notes']] },
   psTab: { title: 'nav_purchases', icon: 'cart', items: [['all', 'all'], ['waiting', 'waiting_items'], ['ready', 'ready_review'], ['decided', 'decided'], ['owned', 'ow_tab'], ['insights', 'insights']] },
   crTab: { title: 'nav_creator', icon: 'video', items: [['dashboard', 'dashboard'], ['audience', 'audience'], ['pipeline', 'videos'], ['ideas', 'ideas'], ['calendar', 'calendar'], ['summary', 'summary'], ['deals', 'deals'], ['library', 'library'], ['toolkit', 'toolkit']] },
-  setTab: { title: 'nav_settings', icon: 'settings', items: [['general', 'general'], ['appearance', 'appearance'], ['motivation', 'motivation'], ['audio', 'audio'], ['language', 'language']] },
+  setTab: { title: 'nav_settings', icon: 'settings', items: [['general', 'general'], ['appearance', 'appearance']] },
 });
 const tabOrderOf = (act, set) => { const o = (S.tabOrder && S.tabOrder[act]) || [], keys = set.items.map(x => x[0]); const r = o.filter(k => keys.includes(k)); keys.forEach(k => { if (!r.includes(k)) r.push(k); }); return r; };
 function tabOrderHtml() {
@@ -5972,11 +6057,11 @@ function focusCard() {
 /* the focus chips pass the tab-state name through data-actname; wrap ACT.focusTab to read it */
 { const f = ACT.focusTab; ACT.focusTab = d => f({ ...d, act: d.actname }); }
 ACT.setPriority = async d => { await saveS({ priority: d.v === (S.priority || '') ? '' : d.v }); toast(t('saved')); refresh(); };
-function priorityCard() {
+function priorityBody() {
   const cur = priMod();
-  return h`<section class="card"><div class="ch"><h3>${ic('star', 18)} ${t('pri_title')}</h3>${cur ? h`<button class="btn sm" data-act="setPriority" data-v="">${t('pri_clear')}</button>` : ''}</div><p class="muted small">${t('pri_help')}</p>
-  <div class="moregrid pri-grid">${PRI_MODS.map(([k, i]) => h`<button class="more-item ${cur === k ? 'on' : ''}" data-act="setPriority" data-v="${k}" aria-pressed="${String(cur === k)}" style="${cur === k ? 'outline:2px solid var(--accent)' : ''}"><span class="mi-ico">${ic(i, 24)}</span><span class="mi-t">${t('nav_' + k)}</span>${cur === k ? h`<small class="acc">${ic('check', 12)} ${t('pri_first')}</small>` : ''}</button>`)}</div></section>`;
+  return h`<p class="muted small">${t('pri_help')}</p><div class="chips pri-chips">${PRI_MODS.map(([k, i]) => h`<button class="chip ${cur === k ? 'on' : ''}" data-act="setPriority" data-v="${k}" aria-pressed="${String(cur === k)}">${ic(i, 15)} ${t('nav_' + k)}${cur === k ? h` ${ic('check', 13)}` : ''}</button>`)}</div>${cur ? h`<div class="row"><button class="btn sm" data-act="setPriority" data-v="">${t('pri_clear')}</button></div>` : ''}`;
 }
+function priorityCard() { return h`<section class="card"><div class="ch"><h3>${ic('star', 18)} ${t('pri_title')}</h3></div>${priorityBody()}</section>`; }
 /* ---- bottom bar choice ---- */
 const BAR_DEFAULT = ['home', 'finance', 'habits', 'health', 'fitness'];
 function bottomKeys() {
@@ -5999,7 +6084,7 @@ const navOrdered = () => { const p = priMod(), l = NAV.slice(); if (!p) return l
 
 /* 21-settings.js */
 /* ================= SETTINGS ================= */
-const SET = { tab: 'general' };
+const SET = { tab: 'general', acc: '' };
 const THEMES = [
   { id: 'begin', accent: '#12d8ea', lbg: '#f4f8fa', dbg: '#0b0b0f' },
   { id: 'indigo', accent: '#5b5bd6', lbg: '#f5f6fa', dbg: '#0c0e14' }, { id: 'graphite', accent: '#334155', lbg: '#f4f5f7', dbg: '#0e1013' },
@@ -6073,63 +6158,71 @@ const hasDemo = () => DATA_STORES.some(s => DB.all(s).some(x => x.demo));
 
 /* ---------- views ---------- */
 const switchRow = (label, on, change, extra = '', sub = '') => h`<label class="switch"><span><b>${label}</b>${sub ? h`<small>${sub}</small>` : ''}</span><input type="checkbox" role="switch" ${on ? 'checked' : ''} data-change="${change}" ${raw(extra)}><i></i></label>`;
+/* ---------- accordion: only the section names show; a section opens when tapped ---------- */
+const accSec = (id, ico, title, body) => { const open = SET.acc === id || SET.acc === '*'; return h`<section class="card acc ${open ? 'open' : ''}" id="acc-${id}"><button class="acc-h" data-act="setAcc" data-id="${id}" aria-expanded="${String(open)}"><span class="dci">${ic(ico, 18)}</span><b>${title}</b>${ic(open ? 'up' : 'down', 18)}</button>${open ? h`<div class="acc-b">${body()}</div>` : ''}</section>`; };
+ACT.setAcc = d => { SET.acc = SET.acc === d.id ? '' : d.id; refresh(); setTimeout(() => { const el = document.getElementById('acc-' + SET.acc); if (el && SET.acc) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60); };
 function setGeneral() {
   const perm = self.Notification ? Notification.permission : 'unsupported';
-  return h`<section class="card"><div class="ch"><h3>${t('profile')}</h3></div><label class="field"><span class="lbl">${t('your_name')}</span><input class="inp" id="set-name" value="${S.name}" maxlength="40" data-input="setName" placeholder="${t('name_ph')}"></label></section>
-  <section class="card"><div class="ch"><h3>${t('preferences')}</h3></div><div class="fgrid">
+  const profile = () => h`<label class="field"><span class="lbl">${t('your_name')}</span><input class="inp" id="set-name" value="${S.name}" maxlength="40" data-input="setName" placeholder="${t('name_ph')}"></label>`;
+  const language = () => h`<div class="fgrid">
+    <label class="field"><span class="lbl">${t('language')}</span><select data-change="setLang">${Object.keys(LANG_NAMES).map(k => h`<option value="${k}" ${S.lang === k ? 'selected' : ''}>${LANG_NAMES[k]}</option>`)}</select></label>
+    ${(S.lang === 'ta' || S.lang === 'ml') ? h`<label class="field"><span class="lbl">${t('writing_format')}</span><select data-change="setFmt"><option value="native" ${S.fmt !== 'latin' ? 'selected' : ''}>${S.lang === 'ta' ? 'தமிழ் (Tamil script)' : 'മലയാളം (Malayalam script)'}</option><option value="latin" ${S.fmt === 'latin' ? 'selected' : ''}>${S.lang === 'ta' ? 'Tanglish (English letters)' : 'Manglish (English letters)'}</option></select></label>` : ''}</div><p class="muted small">${t('lang_note')}</p>`;
+  const prefs = () => h`<div class="fgrid">
     <label class="field"><span class="lbl">${t('wait_days_setting')}</span><input class="inp" type="number" min="1" max="90" value="${S.waitDays}" data-change="setWait"><small class="hint">${t('wait_days_hint')}</small></label>
     <label class="field"><span class="lbl">${t('med_grace')}</span><input class="inp" type="number" min="0" max="360" step="5" value="${S.medGrace}" data-change="setGrace"><small class="hint">${t('med_grace_hint')}</small></label>
-    <label class="field"><span class="lbl">${t('currency_symbol')}</span><input class="inp" maxlength="3" value="${S.currency}" data-change="setCur"></label><label class="field"><span class="lbl">${t('num_format')}</span><select data-change="setNumFmt">${[['in', '1,23,456.78'], ['intl', '123,456.78'], ['eu', '123.456,78']].map(([k, l]) => h`<option value="${k}" ${(S.numFmt || 'in') === k ? 'selected' : ''}>${l}</option>`)}</select></label></div></section>
-  ${setPrefsMore()}
-  <section class="card"><div class="ch"><h3>${t('reminders')}</h3></div>
-    ${perm === 'unsupported' ? h`<p class="muted">${t('notif_unsupported')}</p>` : h`<div class="row between wrap"><span>${t('notif_permission')}: <b>${t('perm_' + perm)}</b></span>${perm !== 'granted' ? h`<button class="btn sm primary" data-act="notifAsk">${ic('bell', 14)} ${t('enable_notifications')}</button>` : h`<button class="btn sm" data-act="notifTest">${t('test_notification')}</button>`}</div>`}
+    <label class="field"><span class="lbl">${t('currency_symbol')}</span><input class="inp" maxlength="3" value="${S.currency}" data-change="setCur"></label><label class="field"><span class="lbl">${t('num_format')}</span><select data-change="setNumFmt">${[['in', '1,23,456.78'], ['intl', '123,456.78'], ['eu', '123.456,78']].map(([k, l]) => h`<option value="${k}" ${(S.numFmt || 'in') === k ? 'selected' : ''}>${l}</option>`)}</select></label></div>${setPrefsMore()}`;
+  const notif = () => h`${perm === 'unsupported' ? h`<p class="muted">${t('notif_unsupported')}</p>` : h`<div class="row between wrap"><span>${t('notif_permission')}: <b>${t('perm_' + perm)}</b></span>${perm !== 'granted' ? h`<button class="btn sm primary" data-act="notifAsk">${ic('bell', 14)} ${t('enable_notifications')}</button>` : h`<button class="btn sm" data-act="notifTest">${t('test_notification')}</button>`}</div>`}
     ${switchRow(t('remind_meds'), S.notif.meds, 'setNotif', 'data-k="meds"')}${switchRow(t('remind_habits'), S.notif.habits, 'setNotif', 'data-k="habits"')}${switchRow(t('remind_purchases'), S.notif.purchases, 'setNotif', 'data-k="purchases"')}${switchRow(t('missed_popup'), S.missedPopup, 'setMissedPopup', '', t('missed_popup_hint'))}
-    <p class="muted small">${t('notif_limit')}</p></section>
-  <section class="card"><div class="ch"><h3>${t('demo_data')}</h3></div><p class="muted">${t('demo_help')}</p><div class="row">${hasDemo() ? h`<button class="btn danger" data-act="demoOff">${t('remove_demo')}</button>` : h`<button class="btn" data-act="demoOn">${t('load_demo')}</button>`}</div></section>`;
+    <p class="muted small">${t('notif_limit')}</p>`;
+  const about = () => h`<div class="about"><div class="about-t"><span class="dci">${ic('sparkle', 18)}</span><div><b>${t('app_name')}</b><small>v${APP_VERSION} · ${t('set_made_by')}</small></div></div>
+    <a class="row-item setlink" href="#/whatsnew"><span class="dci">${ic('sparkle', 18)}</span><span class="rmain"><b>${t('wn_title')}</b><small>v${APP_VERSION}</small></span>${ic('right', 18)}</a>
+    <a class="row-item setlink" href="#/founder"><span class="dci">${ic('user', 18)}</span><span class="rmain"><b>${t('founder_profile')}</b></span>${ic('right', 18)}</a></div>`;
+  const demo = () => h`<p class="muted">${t('demo_help')}</p><div class="row">${hasDemo() ? h`<button class="btn danger" data-act="demoOff">${t('remove_demo')}</button>` : h`<button class="btn" data-act="demoOn">${t('load_demo')}</button>`}</div>`;
+  return h`${accSec('profile', 'user', t('profile'), profile)}${accSec('priority', 'star', t('pri_title'), priorityBody)}${accSec('language', 'globe', t('language'), language)}${accSec('prefs', 'settings', t('preferences'), prefs)}${accSec('sound', 'music', t('audio'), setAudio)}${accSec('notif', 'bell', t('reminders'), notif)}${accSec('safety', 'shield', t('set_safety'), setStorageBody)}${accSec('about', 'info', t('set_about'), about)}${accSec('demo', 'data', t('demo_data'), demo)}`;
 }
 function setAppearance() {
   const th = draftOf(), dirty = !!themeDraft;
-  return h`${dirty ? h`<div class="notice sticky">${ic('info', 18)} <span>${t('previewing')}</span><button class="btn sm primary" data-act="themeApply">${t('apply')}</button><button class="btn sm" data-act="themeRevert">${t('revert')}</button></div>` : ''}
-  <section class="card"><div class="ch"><h3>${t('font')}</h3></div><div class="fgrid"><label class="field"><span class="lbl">${t('font_style')}</span><select data-change="fontFam">${Object.keys(FONTS).map(k => h`<option value="${k}" ${(S.font.family) === k ? 'selected' : ''}>${t('font_' + k)}</option>`)}${(S.font.custom || []).map(c => h`<option value="custom:${c.id}" ${S.font.family === 'custom:' + c.id ? 'selected' : ''}>${c.name}</option>`)}</select></label><div class="field"><span class="lbl">${t('font_size')}</span>${seg([['sm', 'A−'], ['md', 'A'], ['lg', 'A+'], ['xl', 'A++']], S.font.size, 'fontSize')}</div></div>${fontUploadHtml()}<p class="font-sample"><b>${t('app_name')}</b><br>${t('welcome_t')} · 1234567890 · ₹1,250.50</p></section>
-  <section class="card"><div class="ch"><h3>${t('icon_style')}</h3></div>${seg([['light', t('icon_light')], ['regular', t('icon_regular')], ['bold', t('icon_bold')]], S.iconW || 'regular', 'iconW')}<div class="row icon-demo">${['home', 'wallet', 'health', 'fitness', 'habits', 'cart', 'video', 'notes'].map(i => ic(i, 24))}</div><p class="muted small">${t('icon_help')}</p></section>
-  <section class="card"><div class="ch"><h3>${t('bg_style')}</h3></div>${seg(BG_STYLES.map(k => [k, t('bgs_' + k)]), (S.ui && S.ui.bgStyle) || 'soft', 'uiBgs')}<p class="muted small">${t('bg_style_help')}</p></section>
-  <section class="card"><div class="ch"><h3>${t('mode')}</h3></div>${seg([['light', t('light')], ['dark', t('dark')], ['system', t('system')]], th.mode, 'thMode')}</section>
-  <section class="card"><div class="ch"><h3>${t('color_themes')}</h3></div><div class="themes">${THEMES.map(x => h`<button class="theme ${th.preset === x.id && th.accent === x.accent ? 'on' : ''}" data-act="thPreset" data-id="${x.id}" aria-label="${t('theme_' + x.id)}"><i style="background:${x.accent}"></i><span>${t('theme_' + x.id)}</span></button>`)}</div></section>
-  <section class="card"><div class="ch"><h3>${t('custom_colors')}</h3></div><div class="fgrid">
+  const theme = () => h`<div class="field"><span class="lbl">${t('mode')}</span>${seg([['light', t('light')], ['dark', t('dark')], ['system', t('system')]], th.mode, 'thMode')}</div>
+  <h4 class="subh">${t('color_themes')}</h4><div class="themes">${THEMES.map(x => h`<button class="theme ${th.preset === x.id && th.accent === x.accent ? 'on' : ''}" data-act="thPreset" data-id="${x.id}" aria-label="${t('theme_' + x.id)}"><i style="background:${x.accent}"></i><span>${t('theme_' + x.id)}</span></button>`)}</div>
+  <h4 class="subh">${t('custom_colors')}</h4><div class="fgrid">
     <label class="field"><span class="lbl">${t('accent_color')}</span><div class="row"><input type="color" value="${th.accent}" data-change="thAccent" data-input="thAccent"><input class="inp hex" value="${th.accent}" maxlength="7" spellcheck="false" data-change="thHex" data-k="accent" aria-label="${t('hex_code')}"></div></label>
     <label class="field"><span class="lbl">${t('bg_color')}</span><div class="row"><input type="color" value="${th.bg || '#f3f8fa'}" data-change="thBg"><input class="inp hex" value="${th.bg || ''}" placeholder="#RRGGBB" maxlength="7" spellcheck="false" data-change="thHex" data-k="bg" aria-label="${t('hex_code')}"><button class="btn sm" data-act="thClear" data-k="bg">${t('default')}</button></div></label>
-    <label class="field"><span class="lbl">${t('surface_color')}</span><div class="row"><input type="color" value="${th.surface || '#ffffff'}" data-change="thSurface"><input class="inp hex" value="${th.surface || ''}" placeholder="#RRGGBB" maxlength="7" spellcheck="false" data-change="thHex" data-k="surface" aria-label="${t('hex_code')}"><button class="btn sm" data-act="thClear" data-k="surface">${t('default')}</button></div></label></div><p class="muted small">${t('custom_hint')}</p></section>
-  ${liquidCard()}${myThemesCard()}${uiCustomCard()}
-  <section class="card"><div class="ch"><h3>${t('preview')}</h3></div><div class="row wrap"><button class="btn primary">${t('save')}</button><button class="btn">${t('cancel')}</button>${badge('ok', t('st_taken'))}${badge('bad', t('st_missed'))}${badge('warn', t('st_due'))}</div>${prog(62)}</section>`;
+    <label class="field"><span class="lbl">${t('surface_color')}</span><div class="row"><input type="color" value="${th.surface || '#ffffff'}" data-change="thSurface"><input class="inp hex" value="${th.surface || ''}" placeholder="#RRGGBB" maxlength="7" spellcheck="false" data-change="thHex" data-k="surface" aria-label="${t('hex_code')}"><button class="btn sm" data-act="thClear" data-k="surface">${t('default')}</button></div></label></div><p class="muted small">${t('custom_hint')}</p>`;
+  const typeIcons = () => h`<div class="fgrid"><label class="field"><span class="lbl">${t('font_style')}</span><select data-change="fontFam">${Object.keys(FONTS).map(k => h`<option value="${k}" ${(S.font.family) === k ? 'selected' : ''}>${t('font_' + k)}</option>`)}${(S.font.custom || []).map(c => h`<option value="custom:${c.id}" ${S.font.family === 'custom:' + c.id ? 'selected' : ''}>${c.name}</option>`)}</select></label><div class="field"><span class="lbl">${t('font_size')}</span>${seg([['sm', 'A−'], ['md', 'A'], ['lg', 'A+'], ['xl', 'A++']], S.font.size, 'fontSize')}</div></div>${fontUploadHtml()}<p class="font-sample"><b>${t('app_name')}</b><br>${t('welcome_t')} · 1234567890 · ₹1,250.50</p>
+  <h4 class="subh">${t('icon_style')}</h4>${seg([['light', t('icon_light')], ['regular', t('icon_regular')], ['bold', t('icon_bold')]], S.iconW || 'regular', 'iconW')}<div class="row icon-demo">${['home', 'wallet', 'health', 'fitness', 'habits', 'cart', 'video', 'notes'].map(i => ic(i, 24))}</div><p class="muted small">${t('icon_help')}</p>`;
+  const bg = () => h`${seg(BG_STYLES.map(k => [k, t('bgs_' + k)]), (S.ui && S.ui.bgStyle) || 'soft', 'uiBgs')}<p class="muted small">${t('bg_style_help')}</p>`;
+  const pointer = () => cursorBlock({ ...UI_DEFAULT, ...(S.ui || {}) });
+  return h`${dirty ? h`<div class="notice sticky">${ic('info', 18)} <span>${t('previewing')}</span><button class="btn sm primary" data-act="themeApply">${t('apply')}</button><button class="btn sm" data-act="themeRevert">${t('revert')}</button></div>` : ''}
+  ${accSec('theme', 'palette', t('set_theme'), theme)}${accSec('type', 'edit', t('set_typeicons'), typeIcons)}${accSec('bg', 'grid', t('bg_style'), bg)}${accSec('glass', 'sparkle', t('glass_title'), glassBody)}${accSec('anim', 'play', t('anim_title'), animBody)}${accSec('pointer', 'cursor', t('cur_title'), pointer)}${accSec('layout', 'dash', t('set_layout'), layoutBody)}${accSec('secs', 'home', t('sec_title'), secStyleCard)}${accSec('mot', 'sparkle', t('motivation'), setMotivation)}${accSec('mythemes', 'star', t('my_themes'), myThemesCard)}`;
 }
 function setAudio() {
-  const m = S.music;
-  return h`<section class="card"><div class="ch"><h3>${ic('bell', 18)} ${t('sound_effects')}</h3></div>${switchRow(t('enable_sounds'), S.sound.on, 'sndOn')}
+  const m = S.music; try { musicInit(); } catch (e) { }
+  const tr = DB.all('tracks').length;
+  return h`<h4 class="subh">${t('sound_effects')}</h4>${switchRow(t('enable_sounds'), S.sound.on, 'sndOn')}
     <label class="field"><span class="lbl">${t('volume')}: <b id="sv-l">${Math.round(S.sound.vol * 100)}%</b></span><input type="range" min="0" max="100" value="${Math.round(S.sound.vol * 100)}" data-input="sndVol" aria-label="${t('volume')}"></label>
-    <div class="row wrap">${['click', 'success', 'complete', 'alert', 'missed'].map(n => h`<button class="btn sm" data-act="sndPrev" data-n="${n}" data-nosound="1">${ic('play', 13)} ${t('snd_' + n)}</button>`)}</div></section>
-  <section class="card"><div class="ch"><h3>${ic('music', 18)} ${t('background_music')}</h3></div>${switchRow(t('enable_music'), m.on, 'musOn', '', t('music_no_auto'))}
-    ${m.on ? h`<div class="notice">${ic('info', 18)} <span>${t('music_generated')}</span></div>
+    <div class="row wrap">${['click', 'success', 'complete', 'alert', 'missed'].map(n => h`<button class="btn sm" data-act="sndPrev" data-n="${n}" data-nosound="1">${ic('play', 13)} ${t('snd_' + n)}</button>`)}</div>
+  <h4 class="subh">${t('background_music')}</h4>${switchRow(t('enable_music'), m.on, 'musOn', '', t('music_home_sub'))}
+    ${m.on ? h`<p class="muted small">${tr ? t('music_own_on') : t('music_own_hint')}</p>${musicTab()}
+    <details class="secd"><summary><span class="dci">${ic('music', 16)}</span><b>${t('music_ambient')}</b></summary><div class="notice">${ic('info', 18)} <span>${t('music_generated')}</span></div>
     <label class="field"><span class="lbl">${t('volume')}: <b id="mv-l">${Math.round(m.vol * 100)}%</b></span><input type="range" min="0" max="100" value="${Math.round(m.vol * 100)}" data-input="musVol" aria-label="${t('volume')}"></label>
-    <div class="row wrap"><button class="btn primary" data-act="musPlay" data-nosound="1">${ic('play', 14)} ${t('play')}</button><button class="btn" data-act="musPause" data-nosound="1">${ic('pause', 14)} ${t('pause')}</button><button class="btn" data-act="musStop" data-nosound="1">${ic('stop', 14)} ${t('stop')}</button><span id="music-state" class="muted">${Music.playing ? t('music_playing') : t('music_stopped')}</span></div>
-    <h4>${t('music_per_section')}</h4><div class="fgrid"><label class="field"><span class="lbl">${t('default_theme')}</span><select data-change="musMap" data-sec="_all">${musOpts(m.map._all || 'calm', false)}</select></label>${SECTIONS.map(s => h`<label class="field"><span class="lbl">${t('nav_' + s)}</span><select data-change="musMap" data-sec="${s}">${musOpts(m.map[s] || '', true)}</select></label>`)}</div>` : ''}</section>`;
+    <div class="fgrid"><label class="field"><span class="lbl">${t('default_theme')}</span><select data-change="musMap" data-sec="_all">${musOpts(m.map._all || 'calm', false)}</select></label>${SECTIONS.map(s => h`<label class="field"><span class="lbl">${t('nav_' + s)}</span><select data-change="musMap" data-sec="${s}">${musOpts(m.map[s] || '', true)}</select></label>`)}</div></details>` : ''}`;
 }
 const musOpts = (cur, inherit) => h`${inherit ? h`<option value="" ${!cur ? 'selected' : ''}>${t('use_default')}</option>` : ''}${Object.entries(MUSIC_THEMES).map(([k, v]) => h`<option value="${k}" ${cur === k ? 'selected' : ''}>${t(v.name)}</option>`)}<option value="off" ${cur === 'off' ? 'selected' : ''}>${t('music_off_section')}</option>`;
-function setLanguage() {
-  return h`<section class="card"><div class="ch"><h3>${ic('book', 18)} ${t('language')}</h3></div><div class="fgrid">
-    <label class="field"><span class="lbl">${t('language')}</span><select data-change="setLang">${Object.keys(LANG_NAMES).map(k => h`<option value="${k}" ${S.lang === k ? 'selected' : ''}>${LANG_NAMES[k]}</option>`)}</select></label>
-    ${(S.lang === 'ta' || S.lang === 'ml') ? h`<label class="field"><span class="lbl">${t('writing_format')}</span><select data-change="setFmt"><option value="native" ${S.fmt !== 'latin' ? 'selected' : ''}>${S.lang === 'ta' ? 'தமிழ் (Tamil script)' : 'മലയാളം (Malayalam script)'}</option><option value="latin" ${S.fmt === 'latin' ? 'selected' : ''}>${S.lang === 'ta' ? 'Tanglish (English letters)' : 'Manglish (English letters)'}</option></select></label>` : ''}</div>
-    <p class="muted small">${t('lang_note')}</p></section>`;
-}
-function setStorageCard() {
-  return h`<section class="card"><div class="notice warn">${ic('alert', 18)} <span>${t('storage_warning')}</span></div><div class="row"><button class="btn" data-act="persistAsk">${ic('shield', 14)} ${t('request_persist')}</button><button class="btn primary" data-act="go" data-r="data">${ic('data', 14)} ${t('backup_now')}</button></div><p class="muted small">${t('no_sync')}</p></section>
-  <section class="card"><div class="notice">${ic('shield', 18)} <span>${t('med_disclaimer')}</span></div></section>`;
+function setStorageBody() {
+  return h`<div class="notice warn">${ic('alert', 18)} <span>${t('storage_warning')}</span></div><div class="row"><button class="btn" data-act="persistAsk">${ic('shield', 14)} ${t('request_persist')}</button><button class="btn primary" data-act="go" data-r="data">${ic('data', 14)} ${t('backup_now')}</button></div><p class="muted small">${t('no_sync')}</p>
+  <div class="notice">${ic('shield', 18)} <span>${t('med_disclaimer')}</span></div>`;
 }
 VIEWS.settings = {
-  render() { if (SET.tab === 'about') SET.tab = 'general'; return h`${pageHead(t('nav_settings'))}<a class="row-item setlink" href="#/layout"><span class="dci">${ic('home', 18)}</span><span class="rmain"><b>${t('customize_dashboard')}</b><small>${t('layout_help')}</small></span>${ic('right', 18)}</a><a class="row-item setlink" href="#/whatsnew"><span class="dci">${ic('sparkle', 18)}</span><span class="rmain"><b>${t('wn_title')}</b><small>v${APP_VERSION}</small></span>${ic('right', 18)}</a>${priorityCard()}${tabs([['general', h`${ic('settings', 16)} ${t('general')}`], ['appearance', h`${ic('palette', 16)} ${t('appearance')}`], ['motivation', h`${ic('sparkle', 16)} ${t('motivation')}`], ['audio', h`${ic('music', 16)} ${t('audio')}`], ['language', h`${ic('globe', 16)} ${t('language')}`]], SET.tab, 'setTab')}${SET.tab === 'appearance' ? setAppearance() : SET.tab === 'motivation' ? setMotivation() : SET.tab === 'audio' ? setAudio() : SET.tab === 'language' ? setLanguage() : setGeneral()}${SET.tab === 'general' || !['appearance','motivation','audio','language'].includes(SET.tab) ? setStorageCard() : ''}`; },
+  render() {
+    const m = { motivation: ['appearance', 'mot'], audio: ['general', 'sound'], language: ['general', 'language'], about: ['general', 'about'] }[SET.tab];
+    if (m) { SET.tab = m[0]; SET.acc = m[1]; }
+    if (SET.tab !== 'appearance') SET.tab = 'general';
+    return h`${pageHead(t('nav_settings'))}<a class="row-item setlink" href="#/layout"><span class="dci">${ic('home', 18)}</span><span class="rmain"><b>${t('customize_dashboard')}</b><small>${t('layout_help')}</small></span>${ic('right', 18)}</a>${tabs([['general', h`${ic('settings', 16)} ${t('general')}`], ['appearance', h`${ic('palette', 16)} ${t('appearance')}`]], SET.tab, 'setTab')}${SET.tab === 'appearance' ? setAppearance() : setGeneral()}`;
+  },
   after() {
   },
 };
-ACT.setTab = d => { if (SET.tab === 'appearance') revertTheme(); SET.tab = d.v; refresh(); };
+ACT.setTab = d => { if (SET.tab === 'appearance') revertTheme(); SET.tab = d.v; SET.acc = ''; refresh(); };
 INP.setName = v => { S.name = v.trim(); sv(); };
 CHG.setWait = async v => { S.waitDays = clamp(Math.round(+v) || 7, 1, 90); await saveS({}); toast(t('saved')); refresh(); };
 CHG.setGrace = async v => { S.medGrace = clamp(Math.round(+v) || 0, 0, 360); await saveS({}); toast(t('saved')); refresh(); };
@@ -6776,6 +6869,7 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-i', v: '1.6.0', date: '2026-12-07', items: ['wn_set2', 'wn_glass1', 'wn_skip', 'wn_ownmusic'] },
   { id: '2026-12-h2', v: '1.5.2', date: '2026-12-07', items: ['wn_icur'] },
   { id: '2026-12-g', v: '1.5.1', date: '2026-12-07', items: ['wn_smooth', 'wn_tabs'] },
   { id: '2026-12-f', v: '1.5.0', date: '2026-12-06', items: ['wn_liquid', 'wn_iconhue'] },
@@ -6902,16 +6996,26 @@ function shell() {
   const r = curRoute();
   const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${ic(i, 20)}<span>${t('nav_' + k)}</span></a>`;
   const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}">${ic(NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
-  $('#app').innerHTML = h`${r === 'home' ? h`<button class="fp-fab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 20)}</button><button class="fp-fab bkb bkfab" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 20)}</button>` : ''}<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b></div><nav aria-label="Main">${navOrdered().map(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
-  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' ? h`<button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
-  <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s; updateBk();
+  $('#app').innerHTML = h`${r === 'home' ? h`<button class="fp-fab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 20)}</button><button class="fp-fab bkb bkfab" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 20)}</button>` : ''}<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b></div><nav aria-label="Main">${navOrdered().map(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="mpNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
+  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="mpNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${r === 'home' ? h`<button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
+  <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s; updateBk(); try { bgMusicUi(); } catch (e) { }
 }
 ACT.navBack = () => history.back(); ACT.navFwd = () => history.forward(); ACT.goHome = () => go('home'); ACT.goSettings = () => go('settings');
 const QUICK = [['addExpense', 'expense', 'wallet'], ['addIncome', 'income', 'plus'], ['addWeight', 'weight', 'fitness'], ['addWorkout', 'workout', 'fitness'], ['hbNew', 'habit', 'habits'], ['medNew', 'medicine', 'pill'], ['wlNew', 'wish', 'cart'], ['ideaNew', 'idea', 'video'], ['nNew', 'note', 'notes']];
 ACT.quickMenu = () => openModal(t('quick_add'), h`<div class="moregrid">${QUICK.map(([a, k, i]) => h`<button class="more-item" data-act="qa" data-a="${a}">${ic(i, 26)}<span>${t(k)}</span></button>`)}</div>`);
 ACT.qa = d => { closeModal(); setTimeout(() => ACT[d.a] && ACT[d.a]({}), 30); };
-ACT.miniMusic = () => { Music.playing ? Music.pause() : Music.start(); };
-function updateMiniMusic() { $('#mini-music')?.classList.toggle('on', Music.playing); }
+/* Home "Background music": plays the user's own uploaded tracks (next one follows automatically); falls back to the soft generated music when there are none */
+const hasOwnMusic = () => DB.all('tracks').length > 0;
+ACT.miniMusic = async () => {
+  if (hasOwnMusic()) { if (Music.playing) Music.pause(); await musicInit(); if (MP.repeat === 'off') { MP.repeat = 'all'; saveMusicS(); } await mpToggle(); bgMusicUi(); return; }
+  Music.playing ? Music.pause() : Music.start();
+};
+function bgMusicUi() {
+  const own = hasOwnMusic(), on = own ? !!MP.playing : Music.playing;
+  $$('#mini-music,#ab-music').forEach(e => e.classList.toggle('on', on));
+  $$('.mini-nx,#ab-next').forEach(e => { e.hidden = !(own && on); });
+}
+function updateMiniMusic() { bgMusicUi(); }
 const MORE_HUE = { studies: '#6366f1', health: '#ef4466', fitness: '#f97316', habits: '#22c55e', purchases: '#f59e0b', creator: '#ec4899', notes: '#eab308', data: '#06b6d4', settings: '#8b5cf6', finance: '#10b981', home: '#3b82f6' };
 ACT.moreMenu = () => { openModal(t('more'), h`<div class="moregrid">${navOrdered().filter(n => !MOBILE_NAV.includes(n[0])).map(([k, i], x) => h`<a class="more-item" href="#/${k}" data-act="closeModal" style="--k:${x};--hue:var(--accent)"><span class="mi-ico">${ic(i, 24)}</span><span class="mi-t">${t('nav_' + k)}</span></a>`)}</div>`); $('#modal .modal')?.classList.add('more-sheet'); };
 
