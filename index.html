@@ -756,7 +756,7 @@ html[data-glass=on] .modal,html .modal{background:color-mix(in srgb,var(--surfac
 /* ===== Theme-tinted surfaces: cards, stats, tabs, pages follow the accent (no plain white/black) ===== */
 html{--tint:color-mix(in srgb,var(--accent) 5%,var(--surface));--tint2:color-mix(in srgb,var(--accent) 9%,var(--surface2));--tintb:color-mix(in srgb,var(--accent) 20%,var(--border))}
 html :where(.card:not(.mot),.stat,.empty,.mini,.restbar,.tx-sum>div,.dpill,.wd){background:var(--tint)!important;border-color:var(--tintb)!important}
-html[data-theme=light] body,html[data-theme=light] main{background-image:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--bg)),var(--bg) 320px)}
+html[data-theme=light] body{background-repeat:no-repeat;background-image:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--bg)),var(--bg) 320px)}
 html :where(.tabs){background:var(--tint2)!important;border-color:var(--tintb)!important}
 html :where(.seg){background:var(--tint2)}
 html :where(.btn:not(.primary):not(.danger):not(.glass)){background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-color:var(--tintb)}
@@ -957,12 +957,12 @@ html:not([data-anim=off]) .more-sheet .more-item{animation:none!important}
 
 /* ================= Settings: accordion, merged glass, tiny music controls ================= */
 html[data-liquid=on] body::before{opacity:calc(.3 + var(--lq,.6)*.7)}
-.acc{padding:0!important;overflow:hidden}
+.accd{padding:0!important;overflow:hidden}
 .acc-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;color:var(--text)}
 .acc-h b{flex:1;font-size:1rem;font-weight:700}
 .acc-h>svg{color:var(--muted);flex:none}
 .acc-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:inherit}
-.acc.open .acc-h{border-bottom:1px solid var(--border)}
+.accd.open .acc-h{border-bottom:1px solid var(--border)}
 .acc-b{padding:14px 16px 18px;display:grid;gap:12px;animation:accIn .22s ease both}
 @keyframes accIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .acc-b .card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
@@ -993,13 +993,49 @@ html[data-glass=on]{--tint:color-mix(in srgb,color-mix(in srgb,var(--accent) 5%,
   .appbar.home .abt{min-width:0;flex:1 1 0;overflow:hidden}
   .appbar.home .abt b,.appbar.home .abt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 }
+
+/* ===== PC Home: breathing room, header icons in a proper place ===== */
+.hero-act{display:none}
+@media(min-width:900px){
+  .hero-act{display:flex;align-items:center;gap:8px;margin-left:6px;padding-left:14px;border-left:1px solid var(--border)}
+  .hero-act .ab{position:relative;width:42px;height:42px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:none;transition:transform .15s,border-color .15s}
+  .hero-act .ab:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-act .ab:active{transform:scale(.92)}
+  .hero-act .bkb{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .hero-act .bkb[hidden]{display:none}
+  .hero-act .avatar{width:30px;height:30px;border-radius:50%;object-fit:cover}
+  .hero-act .bell .nb{top:-4px;right:-4px}
+  main{max-width:1200px;padding:30px 40px 90px}
+  .phead{padding-right:0}
+  .hero{margin-bottom:22px;gap:18px;align-items:center}
+  .hero-l{gap:14px}
+  .grid.dash{gap:20px}
+  .card{padding:22px}
+  .hsearch{margin-bottom:20px}
+  .dc .row-item.static{gap:10px;padding:10px 12px}
+  .dc .row-item .rmain{min-width:0;flex:1}
+  .dc .row-item .rmain b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .dc .row-item .time,.dc .row-item .badge{flex:none;white-space:nowrap}
+}
+/* clickable stat cards (buttons) had no padding, so their text sat higher than the neighbours */
+button.stat,.stat{padding:12px 14px}
+@media(max-width:899px){button.stat,.stat{padding:16px}}
+@media(max-width:560px){button.stat,.stat{padding:12px}}
+@media(min-width:900px){button.stat,.stat{padding:14px 16px}
+  .dc .row-item .rmain b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+/* search overlay: always a solid page so the text behind never shows through */
+html .fsearch,html[data-liquid=on] .fsearch,html[data-liquid=on][data-theme=light] .fsearch,html[data-glass=on] .fsearch{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1}
+html[data-theme=dark] .fsearch,html[data-theme=dark][data-liquid=on] .fsearch{background:var(--bg)!important}
+html .fsearch .fs-back,html .fsearch .fs-field,html .fsearch .fs-chip:not(.on){background:var(--surface)!important}
+
+html[data-theme=light] main,html[data-theme=light] .content{background-image:none}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION = '1.6.0', SCHEMA_VERSION = 6, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION = '1.6.2', SCHEMA_VERSION = 6 /* IndexedDB version */, BACKUP_SCHEMA = 6 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -1139,7 +1175,7 @@ function mergeSettings(base, stored) {
   }
   return o;
 }
-function loadSettings() { S = mergeSettings(DEFAULT_S, DB.get('settings', 'main')); if (S.theme.preset === 'cyan' && S.theme.accent === '#0891b2') S.theme = { ...S.theme, preset: 'indigo', accent: '#5b5bd6' }; if (!S.beginDone) { if (S.theme.preset === 'indigo' && S.theme.accent === '#5b5bd6' && !S.theme.bg && !S.theme.surface) S.theme = { ...S.theme, mode: 'dark', preset: 'begin', accent: '#12d8ea' }; S.beginDone = 1; } if (S.avatar && typeof OLD_DEFAULT_SIG !== 'undefined' && S.avatar.slice(23, 623) === OLD_DEFAULT_SIG) { S.avatar = ''; setTimeout(() => saveS({}), 0); } }
+function loadSettings() { S = mergeSettings(DEFAULT_S, DB.get('settings', 'main')); if (S.theme.preset === 'cyan' && S.theme.accent === '#0891b2') S.theme = { ...S.theme, preset: 'indigo', accent: '#5b5bd6' }; if (!S.beginDone) { if (S.theme.preset === 'indigo' && S.theme.accent === '#5b5bd6' && !S.theme.bg && !S.theme.surface) S.theme = { ...S.theme, mode: 'dark', preset: 'begin', accent: '#12d8ea' }; S.beginDone = 1; } if (S.avatar && typeof OLD_DEFAULT_SIG !== 'undefined' && S.avatar.slice(23, 623) === OLD_DEFAULT_SIG) { S.avatar = ''; setTimeout(() => saveS({}), 0); }  if (S.arV !== 2) { S.arV = 2; if (S.ui && S.ui.animRepeat !== true) S.ui = { ...S.ui, animRepeat: true }; delete S.ui.arV; } }
 async function saveS(patch) {
   S = { ...S, ...patch, id: 'main', updatedAt: Date.now() };
   await DB._w('settings', 'put', S); DB.m.settings.set('main', S);
@@ -2654,12 +2690,26 @@ glass_liquid|Liquid|லிக்விட்|ലിക്വിഡ്|लिक�
 glass_phone_note|On phones, blur is kept light to save battery; transparency always works.|Phone-ல் பேட்டரிக்காக blur குறைவாக இருக்கும்; ஒளிபுகாமை எப்போதும் வேலை செய்யும்.|ഫോണിൽ ബാറ്ററിക്കായി ബ്ലർ കുറവായിരിക്കും; സുതാര്യത എപ്പോഴും പ്രവർത്തിക്കും.|फोन में बैटरी के लिए ब्लर हल्का रहता है; पारदर्शिता हमेशा काम करती है।
 music_home_sub|Shows a music button on Home|Home-ல் music பொத்தான் காட்டும்|ഹോമിൽ മ്യൂസിക് ബട്ടൺ കാണിക്കും|होम पर म्यूज़िक बटन दिखाता है
 music_own_on|Home plays your own songs below, one after another.|Home-ல் கீழே உள்ள உங்கள் பாடல்கள் தொடர்ந்து ஒலிக்கும்.|ഹോമിൽ താഴെയുള്ള നിങ്ങളുടെ പാട്ടുകൾ തുടർച്ചയായി പ്ലേ ചെയ്യും.|होम पर नीचे आपके गाने एक के बाद एक चलेंगे।
-music_own_hint|Add 4–5 of your own songs; Home will play them.|உங்கள் 4–5 பாடல்களைச் சேர்த்தால் Home-ல் ஒலிக்கும்.|നിങ്ങളുടെ 4–5 പാട്ടുകൾ ചേർത്താൽ ഹോമിൽ പ്ലേ ചെയ്യും.|अपने 4–5 गाने जोड़ें; होम उन्हें चलाएगा।
+music_own_hint|Home plays 4 built-in soft tracks by default (tap Next to change). Add your own songs to play those instead.|Home-ல் இயல்பாக 4 மென்மையான இசை ஒலிக்கும் (Next தட்டி மாற்றலாம்). உங்கள் பாடல்களைச் சேர்த்தால் அவை ஒலிக்கும்.|ഹോമിൽ സ്വതവേ 4 സോഫ്റ്റ് ട്രാക്കുകൾ പ്ലേ ചെയ്യും (Next ടാപ്പ് ചെയ്യുക). സ്വന്തം പാട്ടുകൾ ചേർത്താൽ അവ പ്ലേ ചെയ്യും.|होम पर डिफ़ॉल्ट रूप से 4 हल्के ट्रैक चलते हैं (Next दबाएँ)। अपने गाने जोड़ें तो वही चलेंगे।
 music_ambient|Soft ambient music (no songs)|மென்மையான இசை (பாடல் இல்லாதபோது)|സോഫ്റ്റ് ആംബിയന്റ് സംഗീതം|हल्का एम्बिएंट संगीत
 wn_set2|Settings are now tidy: sections open only when you tap them; Language, Sound & Notifications live in General, Daily motivation in Appearance.|Settings சுத்தமாகியது: தட்டினால் மட்டுமே பகுதி திறக்கும்; Language, Sound, Notifications General-ல்; Daily motivation Appearance-ல்.|സെറ്റിംഗ്സ് വൃത്തിയാക്കി: ടാപ്പ് ചെയ്താൽ മാത്രം തുറക്കും.|सेटिंग्स साफ़: टैप करने पर ही सेक्शन खुलता है।
 wn_glass1|One Glass effect (Frosted or Liquid) – blur and transparency sliders now really work.|ஒரே Glass effect (Frosted அல்லது Liquid) – blur, transparency slider இப்போ சரியாக வேலை செய்கிறது.|ഒറ്റ ഗ്ലാസ് ഇഫക്റ്റ് – ബ്ലറും സുതാര്യതയും ഇപ്പോൾ പ്രവർത്തിക്കുന്നു.|एक ग्लास इफ़ेक्ट – ब्लर और पारदर्शिता स्लाइडर अब काम करते हैं।
 wn_skip|New X button: cancel a missed habit day or medicine dose ("not done today").|புதிய X பொத்தான்: தவறிய habit நாள் அல்லது மருந்தை ரத்து செய்யலாம்.|പുതിയ X ബട്ടൺ: മുടങ്ങിയ ശീലമോ മരുന്നോ റദ്ദാക്കാം.|नया X बटन: छूटी आदत या दवा रद्द करें।
 wn_ownmusic|Upload your own songs; Home plays them with a tiny Next icon.|உங்கள் பாடல்களை upload செய்யலாம்; Home-ல் சிறிய Next icon உடன் ஒலிக்கும்.|സ്വന്തം പാട്ടുകൾ അപ്‌ലോഡ് ചെയ്യാം; ഹോമിൽ ചെറിയ Next ഐക്കൺ.|अपने गाने अपलोड करें; होम पर छोटा Next आइकन।
+wn_homepc|Cleaner Home on PC; founder, bell and backup now sit together at the top right of Home only.|PC-ல் Home சுத்தமாக; founder, bell, backup Home-ன் வலது மேல் ஒரே இடத்தில்.|PC-യിൽ Home വൃത്തിയായി; founder, bell, backup Home-ന്റെ വലത്ത് മുകളിൽ.|PC पर Home साफ़; founder, bell, backup अब Home के ऊपर दाईं ओर।
+wn_defmusic|Built-in default music tracks play when you have not uploaded your own.|நீங்கள் upload செய்யாதபோது default இசை தானாக ஒலிக்கும்.|നിങ്ങൾ അപ്‌ലോഡ് ചെയ്യാത്തപ്പോൾ default സംഗീതം പ്ലേ ചെയ്യും.|अपना संगीत न होने पर डिफ़ॉल्ट संगीत बजेगा।
+wn_animfix|Tab animations now replay every time you open a tab.|Tab திறக்கும் ஒவ்வொரு முறையும் animation மீண்டும் ஓடும்.|ടാബ് തുറക്കുമ്പോഴെല്ലാം animation വീണ്ടും പ്ലേ ചെയ്യും.|हर बार टैब खोलने पर एनिमेशन फिर चलेगा।
+repaired_n|{n} records from the older file were automatically fixed (dates, numbers, field names) so nothing is lost.|பழைய கோப்பிலிருந்து {n} பதிவுகள் (தேதி, எண், புலப் பெயர்) தானாக சரிசெய்யப்பட்டன; எதுவும் இழக்கப்படாது.|പഴയ ഫയലിൽ നിന്നുള്ള {n} റെക്കോർഡുകൾ (തീയതി, സംഖ്യ, ഫീൽഡ് പേര്) സ്വയം ശരിയാക്കി; ഒന്നും നഷ്ടപ്പെടില്ല.|पुरानी फ़ाइल के {n} रिकॉर्ड (तारीख़, संख्या, फ़ील्ड नाम) अपने-आप ठीक किए गए; कुछ नहीं खोएगा।
+err_newer_ok|This backup is from a newer app version. Everything this version understands will be imported; the rest is skipped safely.|இந்தக் காப்பு புதிய பதிப்பிலிருந்து வந்தது. இந்தப் பதிப்பு புரிந்துகொள்ளும் அனைத்தும் இறக்குமதி செய்யப்படும்; மற்றவை பாதுகாப்பாக தவிர்க்கப்படும்.|ഈ ബാക്കപ്പ് പുതിയ പതിപ്പിൽ നിന്നുള്ളതാണ്. ഈ പതിപ്പിന് മനസ്സിലാകുന്നവ ഇമ്പോർട്ട് ചെയ്യും; ബാക്കി സുരക്ഷിതമായി ഒഴിവാക്കും.|यह बैकअप नए ऐप संस्करण का है। जो यह संस्करण समझता है वह इम्पोर्ट होगा; बाक़ी सुरक्षित रूप से छोड़ा जाएगा।
+rolled_back|Import failed, so your original data was fully restored. Nothing was changed.|இறக்குமதி தோல்வியடைந்தது; உங்கள் அசல் தரவு முழுமையாக மீட்டெடுக்கப்பட்டது. எதுவும் மாறவில்லை.|ഇമ്പോർട്ട് പരാജയപ്പെട്ടു; നിങ്ങളുടെ യഥാർത്ഥ ഡാറ്റ പൂർണ്ണമായി തിരികെ വച്ചു. ഒന്നും മാറിയിട്ടില്ല.|इम्पोर्ट विफल रहा, इसलिए आपका मूल डेटा पूरी तरह बहाल कर दिया गया। कुछ नहीं बदला।
+rollback_failed|Automatic rollback also failed — restore from Backup history (a safety copy was taken first).|தானியங்கி மீட்பும் தோல்வி — Backup history-யிலிருந்து மீட்டெடுக்கவும் (முதலில் பாதுகாப்பு நகல் எடுக்கப்பட்டது).|ഓട്ടോമാറ്റിക് റോൾബാക്കും പരാജയപ്പെട്ടു — Backup history-യിൽ നിന്ന് പുനഃസ്ഥാപിക്കുക (സുരക്ഷാ പകർപ്പ് ആദ്യം എടുത്തിട്ടുണ്ട്).|स्वचालित रोलबैक भी विफल — Backup history से बहाल करें (पहले सुरक्षा प्रति ली गई थी)।
+grp_studies|Studies|படிப்பு|പഠനം|पढ़ाई
+store_subjects|Study subjects|பாடங்கள்|പഠന വിഷയങ്ങൾ|अध्ययन विषय
+store_studyNotes|Study notes|படிப்புக் குறிப்புகள்|പഠന കുറിപ്പുകൾ|अध्ययन नोट्स
+store_studySessions|Study sessions|படிப்பு அமர்வுகள்|പഠന സെഷനുകൾ|अध्ययन सत्र
+store_tombstones|Deleted-record markers|நீக்கிய பதிவு குறிகள்|ഇല്ലാതാക്കിയ രേഖകൾ|हटाए गए रिकॉर्ड चिह्न
+wn_compat|Backups from any older version now import automatically (auto-upgrade), and a failed import rolls back to your original data.|எந்த பழைய பதிப்பின் backup-ம் தானாக மேம்படுத்தி import ஆகும்; import தோல்வியடைந்தால் அசல் தரவு மீட்கப்படும்.|ഏത് പഴയ പതിപ്പിന്റെ ബാക്കപ്പും സ്വയം അപ്ഗ്രേഡ് ചെയ്ത് ഇമ്പോർട്ട് ആകും; പരാജയപ്പെട്ടാൽ യഥാർത്ഥ ഡാറ്റ തിരികെ വരും.|किसी भी पुराने संस्करण का बैकअप अपने-आप अपग्रेड होकर इम्पोर्ट होगा; विफल होने पर मूल डेटा बहाल हो जाएगा।
+wn_studyimp|Fixed: Studies data (subjects, notes, sessions) is now included when importing a backup.|சரிசெய்தது: backup import-ல் Studies தரவு (பாடங்கள், குறிப்புகள், அமர்வுகள்) இப்போது சேர்கிறது.|പരിഹരിച്ചു: ബാക്കപ്പ് ഇമ്പോർട്ടിൽ Studies ഡാറ്റ (വിഷയങ്ങൾ, കുറിപ്പുകൾ, സെഷനുകൾ) ഇപ്പോൾ ഉൾപ്പെടുന്നു.|ठीक किया: बैकअप इम्पोर्ट में अब Studies डेटा (विषय, नोट्स, सत्र) शामिल है।
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -3185,7 +3235,7 @@ const MUSIC_THEMES = {
 const SECTIONS = ['home', 'finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes'];
 const Music = {
   playing: false, theme: null, timer: null, master: null, duckUntil: 0, section: 'home',
-  themeFor(section) { return S.music.map[section] || S.music.map._all || 'calm'; },
+  themeFor(section) { const m = (S.music && S.music.map) || {}; return m[section] || m._all || 'calm'; },
   async start() {
     if (this.playing) return; const ac = audioCtx(); if (!ac) { toast(t('audio_unsupported'), 'warn'); return; }
     this.master = ac.createGain(); this.master.gain.value = S.music.vol * 0.5; this.master.connect(ac.destination);
@@ -3457,7 +3507,7 @@ function celebrate(big) {
 /* ================= TOOLS: calculator, timer, water, UI customisation, motivation settings ================= */
 
 /* ---------- interface customisation (applied as data-attributes on <html>) ---------- */
-const UI_DEFAULT = { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal', glass: true, blur: 16, glassA: 74, glow: true, animStyle: 'reveal', animSpeed: 100, animInt: 60, animRepeat: false, bgStyle: 'soft', liquid: false, lqAmt: 60, perf: 'auto' };
+const UI_DEFAULT = { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal', glass: true, blur: 16, glassA: 74, glow: true, animStyle: 'reveal', animSpeed: 100, animInt: 60, animRepeat: true, bgStyle: 'soft', liquid: false, lqAmt: 60, perf: 'auto' };
 const secUI = r => (S.secUI && S.secUI[r]) || {};
 function hueShift(hex, deg) {
   const r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0, s = 0; const l = (mx + mn) / 2;
@@ -5979,7 +6029,7 @@ VIEWS.home = {
     };
     const hid = dashHidden(), full = homeFull(), order = dashOrder().filter(k => !hid.has(k) && (full || HOME_SIMPLE.includes(k)));
     return h`
-    <div class="hero"><div class="hero-l"><button class="ab menu-btn" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>${S.avatar ? h`<img class="avatar" src="${S.avatar}" alt="">` : ''}<div><h1>${t(greetKey())}${S.name ? ', ' + S.name : ''}</h1><p class="muted">${fmtDateLong(td)}</p></div></div><div class="row">${seg([['day', t('daily')], ['week', t('weekly')], ['month', t('monthly')]], p, 'dsP')}<button class="btn" data-act="dashEdit">${ic('settings', 15)} ${t('customize')}</button></div></div>
+    <div class="hero"><div class="hero-l"><button class="ab menu-btn" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>${S.avatar ? h`<img class="avatar" src="${S.avatar}" alt="">` : ''}<div><h1>${t(greetKey())}${S.name ? ', ' + S.name : ''}</h1><p class="muted">${fmtDateLong(td)}</p></div></div><div class="row">${seg([['day', t('daily')], ['week', t('weekly')], ['month', t('monthly')]], p, 'dsP')}<button class="btn" data-act="dashEdit">${ic('settings', 15)} ${t('customize')}</button><div class="hero-act"><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 20)}</button><span id="bellslot2">${raw(bellHtml())}</span><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}" title="${t('founder_profile')}">${S.avatar ? h`<img class="avatar sm" src="${S.avatar}" alt="">` : ic('user', 20)}</button></div></div></div>
     <button class="hsearch" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 18)}<span>${t('search_ph')}</span><kbd>Ctrl K</kbd></button>
     ${!DB.ok ? h`<div class="notice bad">${ic('alert', 18)} <span>${t('storage_unavailable')}</span></div>` : ''}
     ${empty0 ? h`<section class="card welcome"><div class="eico">${ic('sparkle', 30)}</div><h3>${t('welcome_t')}</h3><p>${t('welcome_s')}</p><div class="row center"><button class="btn primary" data-act="addExpense">${ic('plus', 16)} ${t('add_expense')}</button><button class="btn" data-act="hbNew">${ic('plus', 16)} ${t('add_habit')}</button><button class="btn" data-act="go" data-r="settings">${t('nav_settings')}</button></div></section>` : ''}
@@ -6159,7 +6209,7 @@ const hasDemo = () => DATA_STORES.some(s => DB.all(s).some(x => x.demo));
 /* ---------- views ---------- */
 const switchRow = (label, on, change, extra = '', sub = '') => h`<label class="switch"><span><b>${label}</b>${sub ? h`<small>${sub}</small>` : ''}</span><input type="checkbox" role="switch" ${on ? 'checked' : ''} data-change="${change}" ${raw(extra)}><i></i></label>`;
 /* ---------- accordion: only the section names show; a section opens when tapped ---------- */
-const accSec = (id, ico, title, body) => { const open = SET.acc === id || SET.acc === '*'; return h`<section class="card acc ${open ? 'open' : ''}" id="acc-${id}"><button class="acc-h" data-act="setAcc" data-id="${id}" aria-expanded="${String(open)}"><span class="dci">${ic(ico, 18)}</span><b>${title}</b>${ic(open ? 'up' : 'down', 18)}</button>${open ? h`<div class="acc-b">${body()}</div>` : ''}</section>`; };
+const accSec = (id, ico, title, body) => { const open = SET.acc === id || SET.acc === '*'; return h`<section class="card accd ${open ? 'open' : ''}" id="acc-${id}"><button class="acc-h" data-act="setAcc" data-id="${id}" aria-expanded="${String(open)}"><span class="dci">${ic(ico, 18)}</span><b>${title}</b>${ic(open ? 'up' : 'down', 18)}</button>${open ? h`<div class="acc-b">${body()}</div>` : ''}</section>`; };
 ACT.setAcc = d => { SET.acc = SET.acc === d.id ? '' : d.id; refresh(); setTimeout(() => { const el = document.getElementById('acc-' + SET.acc); if (el && SET.acc) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60); };
 function setGeneral() {
   const perm = self.Notification ? Notification.permission : 'unsupported';
@@ -6273,61 +6323,6 @@ const FP = {
 const stable = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => (a[x] = v[x], a), {}) : v);
 const BE = (code, extra) => Object.assign(new Error(code), { code, extra });
 
-/* ----- migrations: each step upgrades a backup in place from schema N to N+1 ----- */
-const MIGRATIONS = {
-  5(b) { ['subjects', 'studyNotes', 'studySessions'].forEach(k => { b.data[k] = b.data[k] || []; }); }, // v5 → v6: studies
-  4(b) { ['loans', 'deals', 'snippets'].forEach(k => { b.data[k] = b.data[k] || []; }); }, // v4 → v5: lending, brand deals, creator library
-  3(b) { ['fitPlans', 'fitSessions', 'tracks'].forEach(k => { b.data[k] = b.data[k] || []; }); }, // v3 → v4: weekly workout plan, workout sessions, music playlist
-  2(b) { b.data.audience = b.data.audience || []; }, // v2 → v3: audience analytics store
-  1(b) { // v1 (app 0.1.x) → v2
-    const d = b.data; const D = ['food', 'travel', 'shopping', 'education', 'health', 'entertainment', 'bills', 'personal', 'other'];
-    if (d.income && !d.incomes) { d.incomes = d.income; delete d.income; }
-    if (d.weight && !d.weights) { d.weights = d.weight.map(w => ({ ...w, kg: w.kg ?? w.weight })); delete d.weight; }
-    d.categories = d.categories || [];
-    (d.expenses || []).forEach(e => {
-      if (e.note !== undefined && e.purpose === undefined) { e.purpose = e.note; delete e.note; }
-      if (e.method !== undefined && e.payment === undefined) { const m = String(e.method).toLowerCase(); e.payment = PAY.includes(m) ? m : 'other'; delete e.method; }
-      if (e.category !== undefined && !e.categoryId) {
-        const n = String(e.category).trim().toLowerCase();
-        if (D.includes(n)) e.categoryId = 'cat-exp-' + n;
-        else { const id = 'cat-exp-c-' + fnv(n); e.categoryId = id; if (!d.categories.some(c => c.id === id)) d.categories.push({ id, type: 'expense', name: e.category, createdAt: 0, updatedAt: 0 }); }
-        delete e.category;
-      }
-    });
-    (d.habits || []).forEach(x => { if (x.frequency !== undefined && !x.days) { x.days = x.frequency === 'daily' ? [...ALLDAYS] : x.frequency; delete x.frequency; } });
-  },
-};
-function migrateBackup(b) {
-  if (!b || typeof b !== 'object' || Array.isArray(b)) throw BE('notobj');
-  if (b.app !== APP_ID) throw BE('notapp');
-  if (!b.data || typeof b.data !== 'object' || Array.isArray(b.data)) throw BE('nodata');
-  let ver = Number.isInteger(b.schemaVersion) ? b.schemaVersion : 1;
-  const from = ver; if (ver > SCHEMA_VERSION) throw BE('newer', { ver });
-  const steps = [];
-  while (ver < SCHEMA_VERSION) { if (!MIGRATIONS[ver]) throw BE('nopath', { ver }); MIGRATIONS[ver](b); steps.push(ver + '→' + (ver + 1)); ver++; }
-  b.schemaVersion = ver;
-  return { b, from, steps };
-}
-function validateRecords(b) {
-  const rejected = [], clean = {};
-  for (const s of DATA_STORES) {
-    const arr = b.data[s]; clean[s] = [];
-    if (arr === undefined) continue;
-    if (!Array.isArray(arr)) { rejected.push({ store: s, reason: 'not an array', rec: arr }); continue; }
-    for (const rec of arr) {
-      if (!rec || typeof rec !== 'object' || Array.isArray(rec)) { rejected.push({ store: s, reason: 'not an object', rec }); continue; }
-      let bad = null;
-      for (const [f, ty] of (REQ[s] || [])) { const v = rec[f]; if (ty === 'num' && !(typeof v === 'number' && isFinite(v))) bad = f; else if (ty === 'date' && !(typeof v === 'string' && DATE_RE.test(v))) bad = f; else if (ty === 'str' && !(typeof v === 'string' && v)) { if (!(f === 'id' && rec.id)) bad = f; } if (bad) break; }
-      if (bad) { rejected.push({ store: s, reason: 'invalid ' + bad, rec }); continue; }
-      const r = { ...rec };
-      if (!r.id) r.id = 'mig-' + s + '-' + fnv(stable(r));
-      if (typeof r.id !== 'string') r.id = String(r.id);
-      r.createdAt = Number.isFinite(r.createdAt) ? r.createdAt : 0; r.updatedAt = Number.isFinite(r.updatedAt) ? r.updatedAt : 0;
-      clean[s].push(r);
-    }
-  }
-  return { clean, rejected };
-}
 /* ---- tolerant, diagnosable JSON reading (Android WebView / WhatsApp / clipboard safe) ---- */
 function cleanText(t) { return String(t == null ? '' : t).replace(/^[\uFEFF\u200B-\u200D\u2060]+/, '').replace(/[\u200B-\u200D\u2060\uFEFF]/g, '').replace(/\u00a0/g, ' ').replace(/[\u2028\u2029]/g, '\n').trim(); }
 function jsonDepth(t) { let d = 0, str = false, esc = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (str) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') str = false; } else if (c === '"') str = true; else if (c === '{' || c === '[') d++; else if (c === '}' || c === ']') d--; } return { d, open: str || d > 0 }; }
@@ -6365,7 +6360,7 @@ async function readFileText(file) {
 function parseBackup(text) {
   const b = parseLoose(text);
   const claimed = b && b.checksum, sumOk = !claimed || (b.data && fnv(JSON.stringify(b.data)) === claimed);
-  const mig = migrateBackup(b), { clean, rejected } = validateRecords(mig.b);
+  const mig = migrateBackup(b), { clean, rejected, repaired } = validateRecords(mig.b);
   /* merge duplicate categories by (type|name) and remap references */
   const remap = {}; const localCats = DB.all('categories');
   clean.categories = clean.categories.filter(c => { const l = localCats.find(x => x.id !== c.id && x.type === c.type && String(catName(x)).toLowerCase() === String(c.key ? t('cat_' + c.key) : (c.name || '')).toLowerCase()); if (l && !DB.get('categories', c.id)) { remap[c.id] = l.id; return false; } return true; });
@@ -6373,14 +6368,14 @@ function parseBackup(text) {
   /* orphans */
   const ids = {}; for (const p of Object.values(PARENT)) ids[p[1]] = new Set([...DB.all(p[1]).map(x => x.id), ...clean[p[1]].map(x => x.id)]);
   for (const [s, [f, ps]] of Object.entries(PARENT)) clean[s] = clean[s].filter(r => { if (ids[ps].has(r[f])) return true; rejected.push({ store: s, reason: 'missing parent', rec: r }); return false; });
-  return { backup: mig.b, clean, rejected, from: mig.from, steps: mig.steps, checksumOk: sumOk, settings: mig.b.settings && typeof mig.b.settings === 'object' ? mig.b.settings : null };
+  return { backup: mig.b, clean, rejected, repaired, warnings: mig.warnings, from: mig.from, steps: mig.steps, checksumOk: sumOk, settings: mig.b.settings && typeof mig.b.settings === 'object' ? mig.b.settings : null };
 }
 /* ---- diagnostics: every import stage is recorded so a failure names the exact step (shown in the UI, copyable) ---- */
 const DIAG = { log: [] };
 function diag(stage, info) { const e = { at: new Date().toISOString(), stage, info: String(info == null ? '' : info).slice(0, 300) }; DIAG.log.push(e); if (DIAG.log.length > 40) DIAG.log.shift(); try { localStorage.setItem('lifeos_diag', JSON.stringify(DIAG.log.slice(-25))); } catch (x) { } }
-const diagText = () => `Life OS ${APP_VERSION} schema ${SCHEMA_VERSION}\nUA: ${navigator.userAgent}\nIndexedDB: ${DB.ok ? 'ok' : 'UNAVAILABLE'} secure:${window.isSecureContext} standalone:${window.matchMedia && matchMedia('(display-mode: standalone)').matches}\n` + DIAG.log.map(e => `${e.at} ${e.stage} ${e.info}`).join('\n');
+const diagText = () => `Life OS ${APP_VERSION} backup-schema ${BACKUP_SCHEMA} db ${SCHEMA_VERSION}\nUA: ${navigator.userAgent}\nIndexedDB: ${DB.ok ? 'ok' : 'UNAVAILABLE'} secure:${window.isSecureContext} standalone:${window.matchMedia && matchMedia('(display-mode: standalone)').matches}\n` + DIAG.log.map(e => `${e.at} ${e.stage} ${e.info}`).join('\n');
 const errStage = (e, stage) => (e && e.name ? e.name + ': ' : '') + (e && e.message || e) + ' [' + stage + ']';
-const IMP_GROUPS = ['finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes'];
+const IMP_GROUPS = ['finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes', 'studies'];
 /* stores that will really be imported: selected modules (+ categories whenever a module that uses them is selected) */
 function impStores() {
   const sel = IMP.sel || {}, out = new Set();
@@ -6392,7 +6387,7 @@ const groupCount = (p, g) => MODULE_GROUPS[g].reduce((a, x) => a + (p.clean[x] |
 const IMP = { name: '', p: null, plan: null, mode: 'merge', strategy: 'merge', sel: {}, act: { add: true, rep: false }, rm: new Set(), strict: false, impSettings: false, restore: false, choice: {}, err: null, done: null };
 
 function analyze(p, strict, restoreDeleted) {
-  const plan = { add: {}, update: {}, same: {}, keep: {}, conflicts: [], dupes: [], gone: [], del: [] };
+  const plan = { add: {}, update: {}, same: {}, keep: {}, conflicts: [], dupes: [], gone: [], del: [] }, fpIdx = {};
   for (const s of DATA_STORES) {
     if (s === 'tombstones') continue;
     plan.add[s] = []; plan.update[s] = []; plan.same[s] = 0; plan.keep[s] = 0;
@@ -6405,7 +6400,7 @@ function analyze(p, strict, restoreDeleted) {
         else plan.conflicts.push({ s, loc, rec, key: s + ':' + rec.id });
       } else if (tomb && tomb.deletedAt >= rec.updatedAt && !restoreDeleted) plan.gone.push({ s, rec });
       else {
-        const fp = FP[s]; const sf = r => { try { return fp(r); } catch (e) { return null; } }, fr = fp && sf(rec); const m = fp && fr != null && DB.all(s).find(x => sf(x) === fr);
+        const fp = FP[s]; const sf = r => { try { return fp(r); } catch (e) { return null; } }; if (fp && !fpIdx[s]) { fpIdx[s] = new Map(); for (const x of DB.all(s)) { const k = sf(x); if (k != null && !fpIdx[s].has(k)) fpIdx[s].set(k, x); } } const fr = fp && sf(rec); const m = fp && fr != null && fpIdx[s].get(fr);
         if (m) plan.dupes.push({ s, rec, match: m, key: s + ':' + rec.id }); else plan.add[s].push(rec);
       }
     }
@@ -6429,7 +6424,7 @@ const EXPORTS = {
 function buildBackup(scope = 'all') {
   const ex = EXPORTS[scope] || EXPORTS.all, data = {}, counts = {};
   DATA_STORES.forEach(s => { data[s] = ex.stores.includes(s) ? DB.all(s).filter(r => s !== 'tombstones' || scope === 'all' || ex.stores.includes(r.store)) : []; counts[s] = data[s].length; });
-  const b = { app: APP_ID, appName: 'Personal Life Management System', appVersion: APP_VERSION, schemaVersion: SCHEMA_VERSION, scope, exportedAt: new Date().toISOString(), counts, checksum: fnv(JSON.stringify(data)), data };
+  const b = { app: APP_ID, appName: 'Personal Life Management System', appVersion: APP_VERSION, schemaVersion: BACKUP_SCHEMA, dbVersion: SCHEMA_VERSION, scope, exportedAt: new Date().toISOString(), counts, checksum: fnv(JSON.stringify(data)), data };
   if (ex.settings) b.settings = ex.settings === 'notheme' ? settingsNoTheme() : S;
   if (ex.settings === 'notheme') b.noTheme = true;
   return b;
@@ -6522,10 +6517,10 @@ ACT.snapRestore = async d => {
   const x = DB.m.settings.get(d.id); if (!x) return;
   const n = Object.entries(x.counts).filter(e => e[0] !== 'tombstones').reduce((a, e) => a + e[1], 0);
   if (!await confirmDialog({ title: t('restore_q'), msg: t('restore_msg', { date: dtl(x.at), n }), ok: t('restore') })) return;
-  let stage = 'parse';
+  let stage = 'parse', cap = null;
   try {
     const b = parseLoose(x.text), mig = migrateBackup(b), { clean } = validateRecords(mig.b);
-    stage = 'snapshot'; await takeSnapshot('before-restore');
+    stage = 'snapshot'; await takeSnapshot('before-restore'); cap = captureState();
     for (const s of DATA_STORES) {
       stage = 'restore:' + s; const keep = new Set(clean[s].map(r => r.id));
       for (const r of DB.all(s).filter(r => !keep.has(r.id))) { await DB._w(s, 'delete', r.id); DB.m[s].delete(r.id); }
@@ -6535,7 +6530,7 @@ ACT.snapRestore = async d => {
     if (mig.b.settings) { const keep = mig.b.noTheme ? { theme: S.theme, ui: S.ui, secUI: S.secUI } : {}; S = { ...mergeSettings(DEFAULT_S, mig.b.settings), ...keep }; await saveS({}); }
     await seedDefaults(); loadSettings(); setLang(S.lang, S.fmt); applyTheme();
     IMP.done = t('restored_ok', { date: dtl(x.at) }); IMP.err = null; fullRender(); toast(t('import_ok'));
-  } catch (e) { console.error(e); diag('restore-error', e && (e.stack || e.message)); IMP.err = t('err_generic') + ': ' + errStage(e, stage); refresh(); }
+  } catch (e) { console.error(e); diag('restore-error', e && (e.stack || e.message)); let rb = ''; if (cap) { try { await restoreState(cap); rb = ' · ' + t('rolled_back'); try { fullRender(); } catch (z) { } } catch (z) { diag('rollback-fail', z && z.message); } } IMP.err = t('err_generic') + ': ' + errStage(e, stage) + rb; refresh(); }
 };
 /* ===== simplified import: three clear actions (Add / Replace / Remove) + Apply All ===== */
 const IMP_RM_CAP = 200;
@@ -6571,7 +6566,9 @@ function impPreview() {
     <div class="ch"><h3>${t('import_preview')}</h3></div>
     <p class="imp-file"><b>${IMP.name || '?'}</b><br><small class="muted">${p.backup.exportedAt ? new Date(p.backup.exportedAt).toLocaleString(locale()) : ''} · v${p.backup.appVersion || '?'} · ${t('n_records', { n: DATA_STORES.filter(s => s !== 'tombstones').reduce((a, s) => a + p.clean[s].length, 0) })}</small>${p.settings ? h`<br><small class="muted">${t('settings_included')}</small>` : ''}</p>
     ${!DB.ok ? h`<div class="notice bad">${ic('alert', 18)} <span>${t('no_storage_warn')}</span></div>` : ''}
-    ${p.steps.length ? h`<div class="notice">${ic('refresh', 18)} <span>${t('migrated_from', { a: p.from, b: SCHEMA_VERSION })}</span></div>` : ''}
+    ${p.steps.length ? h`<div class="notice">${ic('refresh', 18)} <span>${t('migrated_from', { a: p.from, b: BACKUP_SCHEMA })}</span></div>` : ''}
+    ${p.repaired ? h`<div class="notice">${ic('refresh', 18)} <span>${t('repaired_n', { n: p.repaired })}</span></div>` : ''}
+    ${(p.warnings || []).some(w => w.startsWith('newer:')) ? h`<div class="notice warn">${ic('alert', 18)} <span>${t('err_newer_ok')}</span></div>` : ''}
     ${p.rejected.length ? h`<div class="notice warn">${ic('alert', 18)} <span>${t('rejected_n', { n: p.rejected.length })}</span><button class="btn sm" data-act="impRejected">${t('save_skipped')}</button></div>` : ''}
     ${groups.length > 1 ? h`<label class="field scope"><span class="lbl">${t('imp_scope')}</span><select data-change="impScope"><option value="all" ${scopeVal === 'all' ? 'selected' : ''}>${t('imp_everything')}</option>${groups.map(g => h`<option value="${g}" ${scopeVal === g ? 'selected' : ''}>${t('grp_' + g)}</option>`)}</select></label>` : ''}
     <div class="acts">
@@ -6612,7 +6609,7 @@ function mergeImportedSettings(local, imp) {
   const out = JSON.parse(JSON.stringify(local)), newer = (imp.updatedAt || 0) > (local.updatedAt || 0);
   for (const k of Object.keys(imp)) {
     if (SKIP_KEYS.includes(k)) continue;
-    const l = out[k], v = imp[k], untouched = l === undefined || stable(l) === stable(DEFAULT_S[k]);
+    const l = out[k], v = imp[k], untouched = l === undefined || stable(l) === stable(DEFAULT_S[k]) || (k === 'ui' && typeof UI_DEFAULT !== 'undefined' && stable({ ...UI_DEFAULT, ...l }) === stable(UI_DEFAULT));
     if (untouched) { out[k] = v; continue; }
     if (Array.isArray(l) && Array.isArray(v)) { const seen = new Set(l.map(x => stable(x))); out[k] = [...l, ...v.filter(x => !seen.has(stable(x)))]; }
     else if (l && v && typeof l === 'object' && typeof v === 'object' && !Array.isArray(l)) { out[k] = newer ? { ...l, ...v } : { ...v, ...l }; }
@@ -6631,13 +6628,13 @@ ACT.impGo = async d => {
     const okc = await confirmDialog({ title: t('confirm_import'), msg: raw(esc(lines).replace(/&lt;br&gt;/g, '<br>') + '<br><br>' + esc(t('cf_safe'))), ok: t('apply_all'), danger: !!rmKeys.length });
     if (!okc) return;
   }
-  IMP.busy = true; let stage = 'start'; const pbtn = $('[data-act=impGo]'), pstep = txt => { if (pbtn) { pbtn.disabled = true; pbtn.textContent = txt; } };
+  IMP.busy = true; let stage = 'start', cap = null; const pbtn = $('[data-act=impGo]'), pstep = txt => { if (pbtn) { pbtn.disabled = true; pbtn.textContent = txt; } };
   pstep(t('importing'));
   try {
     /* 1. complete backup of this device first; if it cannot be made nothing is changed */
     stage = 'snapshot'; diag(stage, 'before ' + totalRecords() + ' records');
     if (totalRecords() && !IMP.skipSnap) { try { await takeSnapshot('before-import'); } catch (e) { diag('snapshot-fail', e && (e.name + ' ' + e.message)); IMP.err = t('err_snapshot') + ' (' + errStage(e, 'snapshot') + ')'; IMP.snapFail = true; IMP.busy = false; return refresh(); } }
-    IMP.skipSnap = false; IMP.snapFail = false;
+    IMP.skipSnap = false; IMP.snapFail = false; cap = captureState();
     let a = 0, u = 0, r = 0; const wrote = [];
     for (const s of DATA_STORES) {
       if (s === 'tombstones' || !st.has(s)) continue;
@@ -6668,7 +6665,7 @@ ACT.impGo = async d => {
     for (const f of [() => seedDefaults(), () => loadSettings(), () => setLang(S.lang, S.fmt), () => applyTheme()]) { try { await f(); } catch (e) { diag('refresh-warn', e && e.message); } }
     IMP.p = IMP.plan = null; IMP.name = ''; IMP.rm = new Set(); IMP.err = missing ? (persisted ? t('err_verify', { n: missing }) : t('no_storage_warn')) : null; IMP.done = summary;
     try { fullRender(); } catch (e) { diag('render-warn', e && e.message); refresh(); } toast(t('import_ok'));
-  } catch (e) { console.error(e); diag('error', e && (e.stack || e.message)); IMP.err = t('err_generic') + ': ' + errStage(e, stage); try { refresh(); } catch (x) { } }
+  } catch (e) { console.error(e); diag('error', e && (e.stack || e.message)); let rb = ''; if (cap) { try { stage += ' → rollback'; await restoreState(cap); rb = ' · ' + t('rolled_back'); diag('rollback', 'original data restored'); try { await loadSettings(); applyTheme(); fullRender(); } catch (z) { } } catch (z) { diag('rollback-fail', z && (z.stack || z.message)); rb = ' · ' + t('rollback_failed'); } } IMP.err = t('err_generic') + ': ' + errStage(e, stage) + rb; try { refresh(); } catch (x) { } }
   finally { IMP.busy = false; }
 };
 ACT.impForce = async () => { IMP.skipSnap = true; IMP.err = null; try { await saveFile(backupName('all'), JSON.stringify(buildBackup('all'))); } catch (e) { } ACT.impGo({ confirmed: false }); };
@@ -6676,6 +6673,220 @@ ACT.pasteImport = () => openModal(t('paste_json'), h`<p class="muted small">${t(
 ACT.pasteClip = async () => { const box = $('#pastebox'), st = $('#pastestat'); try { const v = await navigator.clipboard.readText(); if (!v) throw 0; box.value = v; st.textContent = t('pasted_n', { n: v.length }); } catch (e) { box.focus(); st.textContent = t('paste_manual'); } };
 ACT.pasteGo = () => { const v = $('#pastebox')?.value || ''; if (!v.trim()) { const st = $('#pastestat'); if (st) st.textContent = t('err_empty'); return; } closeModal(); loadImportText(v, t('pasted') + ' · ' + v.length + ' chars'); };
 ACT.doExport = d => doExport({ scope: d.v || 'all' });
+
+/* 22a-compat.js */
+/* ================= BACKUP COMPATIBILITY LAYER =================
+   Root design (permanent):
+   • A backup is described by its OWN schemaVersion (BACKUP_SCHEMA = shape of the exported JSON). It is independent of the app
+     version and of the IndexedDB version, so updating the app never invalidates an old file.
+   • Every file goes through the same pipeline, in memory, on a private deep copy (the original text/object is never touched):
+       unwrap container → map legacy store names → detect/infer schema → walk migrations N→N+1 → structural repair
+       (ids, dates, numbers, legacy field names – always run, so even mis-labelled files are fixed) → per-record validation
+       that REPAIRS before it ever rejects.
+   • Nothing is deleted from the source: legacy fields are copied, unknown fields/stores are preserved or reported.
+   • Newer-than-known files are imported best-effort with a warning instead of being refused.
+   To change the data shape in future: bump BACKUP_SCHEMA and append MIGRATIONS[oldVersion]. */
+const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+const STORE_ALIAS = (() => {
+  const m = {}; DATA_STORES.forEach(s => { m[norm(s)] = s; });
+  Object.entries({
+    income: 'incomes', earnings: 'incomes', expense: 'expenses', spending: 'expenses', category: 'categories', jar: 'jars', savingsjars: 'jars', savings: 'jars', jartransactions: 'jarTx', jartransaction: 'jarTx', jartxs: 'jarTx', jarlogs: 'jarTx',
+    medicine: 'medicines', meds: 'medicines', medication: 'medicines', medications: 'medicines', medlog: 'medLogs', medicinelogs: 'medLogs', medicinelog: 'medLogs', doselogs: 'medLogs', careroutine: 'careRoutines', care: 'careRoutines', carelog: 'careLogs',
+    weight: 'weights', weightlogs: 'weights', weightlog: 'weights', workout: 'workouts', habit: 'habits', habitlog: 'habitLogs', habitchecks: 'habitLogs', checkins: 'habitLogs',
+    wish: 'wishlist', wishes: 'wishlist', wishlists: 'wishlist', purchases: 'wishlist', idea: 'ideas', video: 'videos', audiences: 'audience', deal: 'deals', branddeals: 'deals', snippet: 'snippets', library: 'snippets',
+    note: 'notes', fitplan: 'fitPlans', plans: 'fitPlans', fitsession: 'fitSessions', sessions: 'fitSessions', track: 'tracks', music: 'tracks', playlist: 'tracks', loan: 'loans', lending: 'loans',
+    subject: 'subjects', studynote: 'studyNotes', studysession: 'studySessions', tombstone: 'tombstones', deleted: 'tombstones',
+  }).forEach(([k, v]) => { if (!m[k]) m[k] = v; });
+  return m;
+})();
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const deepCopy = v => { try { return structuredClone(v); } catch (e) { return JSON.parse(JSON.stringify(v)); } };
+const META_KEYS = new Set(['app', 'appname', 'appversion', 'version', 'schemaversion', 'schema', 'format', 'scope', 'exportedat', 'exported', 'counts', 'checksum', 'settings', 'notheme', 'migratedfrom', 'data', 'tables', 'stores', 'db']);
+
+/* ---- value normalisers ---- */
+const pad2 = n => String(n).padStart(2, '0');
+function toMs(v) {
+  if (typeof v === 'number' && isFinite(v)) return v >= 1e9 && v < 1e11 ? Math.round(v * 1000) : v; // 10-digit = unix seconds; small numbers are kept as they are
+  if (typeof v === 'string' && v.trim()) { const s = v.trim(); if (/^\d+(\.\d+)?$/.test(s)) return toMs(+s); const d = Date.parse(s); return isFinite(d) ? d : 0; }
+  if (v instanceof Date) return v.getTime();
+  return 0;
+}
+function normDate(v) {
+  if (typeof v === 'string') {
+    const s = v.trim(); if (DATE_RE.test(s)) return s;
+    let m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$/.exec(s); if (m) return m[1] + '-' + pad2(m[2]) + '-' + pad2(m[3]);
+    m = /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(s); if (m) return m[1] + '-' + pad2(m[2]) + '-' + pad2(m[3]);
+    m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(s); if (m) { const a = +m[1], b = +m[2]; if (b > 12 && a <= 12) return m[3] + '-' + pad2(a) + '-' + pad2(b); return m[3] + '-' + pad2(b) + '-' + pad2(a); } // day-first (India), month-first only if unambiguous
+    if (/^\d{10,13}$/.test(s)) return normDate(+s);
+    const d = Date.parse(s); if (isFinite(d)) return ymd(new Date(d));
+    return v;
+  }
+  if (typeof v === 'number' && isFinite(v) && v >= 1e9) return ymd(new Date(v < 1e11 ? v * 1000 : v));
+  if (v instanceof Date && isFinite(v)) return ymd(v);
+  return v;
+}
+function normNum(v) {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') { const s = v.replace(/[₹$€£,\s]/g, '').replace(/^\((.*)\)$/, '-$1'); if (s !== '' && isFinite(+s)) return +s; }
+  return v;
+}
+const DATE_FIELDS = ['date', 'startDate', 'endDate', 'addedDate', 'deadline', 'dueDate', 'reviewDate', 'boughtDate', 'publishDate', 'scheduledDate'];
+const NUM_FIELDS = ['amount', 'kg', 'minutes', 'followers', 'duration', 'price', 'budget', 'target', 'subs', 'views', 'likes'];
+/* legacy field name → current field name (copied only when the current one is absent; the legacy one is kept) */
+const FIELD_ALIAS = {
+  expenses: { note: 'purpose', notes: 'purpose', description: 'purpose', title: 'purpose', method: 'payment', paymentMethod: 'payment', amt: 'amount', value: 'amount', createdDate: 'date' },
+  incomes: { income: 'source', name: 'source', from: 'source', amt: 'amount', value: 'amount' },
+  weights: { weight: 'kg', value: 'kg', weightKg: 'kg' },
+  workouts: { title: 'name', type: 'name', mins: 'duration', minutes: 'duration' },
+  medicines: { start: 'startDate', startsOn: 'startDate', medicine: 'name', title: 'name' },
+  careRoutines: { start: 'startDate', title: 'name' },
+  habits: { start: 'startDate', title: 'name', created: 'startDate' },
+  habitLogs: { habitId: 'itemId', habit: 'itemId' },
+  careLogs: { routineId: 'itemId', careId: 'itemId' },
+  medLogs: { medicineId: 'medId', medicine: 'medId' },
+  jarTx: { jar: 'jarId', jarid: 'jarId' },
+  wishlist: { title: 'name', item: 'name', added: 'addedDate' },
+  ideas: { name: 'title' }, videos: { name: 'title' }, notes: { content: 'body', text: 'body' }, tracks: { title: 'name' },
+  audience: { count: 'followers', subscribers: 'followers' }, deals: { company: 'brand', name: 'brand' }, loans: { name: 'person', who: 'person' },
+  subjects: { title: 'name' }, studyNotes: { name: 'title' }, snippets: { content: 'text', body: 'text' },
+};
+/* old exports stored category by name and used other field names for the expense/habit shape */
+function legacyShape(d) {
+  const D = ['food', 'travel', 'shopping', 'education', 'health', 'entertainment', 'bills', 'personal', 'other'];
+  d.categories = Array.isArray(d.categories) ? d.categories : [];
+  (d.weights || []).forEach(w => { if (isObj(w) && w.kg === undefined && w.weight !== undefined) w.kg = w.weight; });
+  (d.expenses || []).forEach(e => {
+    if (!isObj(e)) return;
+    if (e.note !== undefined && e.purpose === undefined) e.purpose = e.note;
+    if (e.method !== undefined && e.payment === undefined) { const m = String(e.method).toLowerCase(); e.payment = PAY.includes(m) ? m : 'other'; }
+    if (e.category !== undefined && !e.categoryId && e.category !== null && String(e.category).trim()) {
+      const n = String(e.category).trim().toLowerCase();
+      if (D.includes(n)) e.categoryId = 'cat-exp-' + n;
+      else { const id = 'cat-exp-c-' + fnv(n); e.categoryId = id; if (!d.categories.some(c => isObj(c) && c.id === id)) d.categories.push({ id, type: 'expense', name: String(e.category).trim(), createdAt: 0, updatedAt: 0 }); }
+    }
+  });
+  (d.habits || []).forEach(x => { if (isObj(x) && x.frequency !== undefined && !x.days) x.days = x.frequency === 'daily' ? [...ALLDAYS] : (Array.isArray(x.frequency) ? x.frequency : [...ALLDAYS]); });
+}
+/* ----- version migrations: MIGRATIONS[n] upgrades the data shape from schema n to n+1 (each is idempotent and only ADDS) ----- */
+const MIGRATIONS = {
+  1(b) { legacyShape(b.data); },                                                                   // 1 (app 0.1.x) → 2: income/weight renames, expense category by name, habit frequency
+  2(b) { b.data.audience = b.data.audience || []; },                                              // 2 → 3: audience analytics
+  3(b) { ['fitPlans', 'fitSessions', 'tracks'].forEach(k => { b.data[k] = b.data[k] || []; }); }, // 3 → 4: weekly plan, sessions, music playlist
+  4(b) { ['loans', 'deals', 'snippets'].forEach(k => { b.data[k] = b.data[k] || []; }); },        // 4 → 5: lending, brand deals, library
+  5(b) { ['subjects', 'studyNotes', 'studySessions'].forEach(k => { b.data[k] = b.data[k] || []; }); }, // 5 → 6: studies
+};
+/* ---- 1. find the data container, map store names, detect/infer the schema ---- */
+function unwrapBackup(raw) {
+  if (!isObj(raw)) throw BE('notobj');
+  let o = raw;
+  for (const k of ['backup', 'payload', 'export', 'lifeos', 'result']) if (isObj(o[k]) && !o.data && !o.tables && !o.stores && (o[k].data || o[k].tables || o[k].stores)) { o = o[k]; break; }
+  const cont = [o.data, o.tables, o.stores, o.db].find(isObj);
+  const src = cont || o, stores = {}, unknown = [], warnings = [];
+  let recognised = 0;
+  for (const [k, v] of Object.entries(src)) {
+    if (!cont && META_KEYS.has(norm(k))) continue;
+    const name = STORE_ALIAS[norm(k)];
+    if (!name) { if (cont && (Array.isArray(v) || isObj(v))) unknown.push(k); continue; }
+    let arr = Array.isArray(v) ? v : isObj(v) ? Object.entries(v).map(([id, r]) => (isObj(r) ? (r.id === undefined ? { ...r, id } : r) : r)) : null;
+    if (!arr) continue;
+    recognised++; stores[name] = (stores[name] || []).concat(arr);
+  }
+  return { o, stores, unknown, recognised, warnings, hasContainer: !!cont };
+}
+function inferSchema(o, st) {
+  const sv = o.schemaVersion !== undefined ? o.schemaVersion : o.schema;
+  const n = typeof sv === 'string' && /^\d+$/.test(sv.trim()) ? +sv : sv;
+  if (Number.isInteger(n) && n >= 1) return { v: n, inferred: false };
+  const av = String(o.appVersion || o.version || ''), major = /^(\d+)\./.exec(av);
+  if (major && +major[1] === 0) return { v: 1, inferred: true };
+  const has = k => (st[k] || []).length > 0 || k in st;
+  if (has('subjects') || has('studyNotes') || has('studySessions')) return { v: 6, inferred: true };
+  if (has('loans') || has('deals') || has('snippets')) return { v: 5, inferred: true };
+  if (has('fitPlans') || has('fitSessions') || has('tracks')) return { v: 4, inferred: true };
+  if (has('audience')) return { v: 3, inferred: true };
+  return { v: (o.data && (o.data.income || o.data.weight)) ? 1 : 2, inferred: true };
+}
+/* ---- 2. the entry point: raw parsed JSON → current-schema backup object (private copy) ---- */
+function migrateBackup(raw) {
+  if (!isObj(raw)) throw BE('notobj');
+  const u = unwrapBackup(raw);
+  if (!u.recognised) { if (raw.app !== APP_ID) throw BE('notapp'); if (!u.hasContainer) throw BE('nodata'); } // an empty LifeOS file is fine; anything else with no recognisable data is not a backup
+  const { v: from, inferred } = inferSchema(u.o, u.stores), warnings = [...u.warnings], steps = [];
+  const data = deepCopy(u.stores); DATA_STORES.forEach(s => { if (data[s] === undefined) delete data[s]; });
+  const b = {
+    app: APP_ID, appName: u.o.appName || 'Personal Life Management System', appVersion: String(u.o.appVersion || u.o.version || '0.0.0'), schemaVersion: from, scope: u.o.scope, exportedAt: u.o.exportedAt || u.o.exported || '', counts: u.o.counts,
+    checksum: u.o.checksum, data, noTheme: u.o.noTheme || u.o.notheme, unknownStores: u.unknown,
+  };
+  const st = u.o.settings !== undefined ? u.o.settings : (isObj(u.o.data) ? u.o.data.settings : undefined);
+  const sObj = Array.isArray(st) ? st.find(x => isObj(x) && x.id === 'main') : st; if (isObj(sObj)) b.settings = deepCopy(sObj);
+  if (u.o.app && u.o.app !== APP_ID) warnings.push('foreign-app:' + String(u.o.app).slice(0, 40));
+  let ver = from;
+  if (ver > BACKUP_SCHEMA) warnings.push('newer:' + ver);                                               // from a newer app: import what we understand
+  while (ver < BACKUP_SCHEMA) {
+    const m = MIGRATIONS[ver]; if (!m) { warnings.push('no-step:' + ver); ver++; continue; }          // never block on a missing step; the structural repair below still runs
+    try { m(b); } catch (e) { warnings.push('step-failed:' + ver + ':' + (e && e.message)); }
+    steps.push(ver + '→' + (ver + 1)); ver++;
+  }
+  try { legacyShape(b.data); } catch (e) { warnings.push('shape-failed:' + (e && e.message)); } // also fixes files whose schemaVersion label is wrong
+  if (inferred) warnings.push('schema-inferred:' + from);
+  b.schemaVersion = Math.max(ver, BACKUP_SCHEMA);
+  return { b, from, steps, warnings };
+}
+/* ---- 3. per-record repair + validation. A record is only rejected when its core value cannot be recovered. ---- */
+const NAMEISH = new Set(['name', 'title', 'brand', 'person', 'text', 'platform', 'type', 'store']);
+function repairRecord(s, rec, ctx) {
+  const r = { ...rec }; let fixed = false;
+  const al = FIELD_ALIAS[s]; if (al) for (const [from, to] of Object.entries(al)) if (r[to] === undefined && r[from] !== undefined && r[from] !== null && r[from] !== '') { r[to] = r[from]; fixed = true; }
+  for (const f of DATE_FIELDS) if (r[f] !== undefined && r[f] !== null && r[f] !== '') { const n = normDate(r[f]); if (n !== r[f]) { r[f] = n; fixed = true; } }
+  for (const f of NUM_FIELDS) if (typeof r[f] === 'string') { const n = normNum(r[f]); if (n !== r[f]) { r[f] = n; fixed = true; } }
+  for (const f of ['createdAt', 'updatedAt']) { if (!Number.isFinite(r[f])) { r[f] = toMs(r[f]); if (r[f]) fixed = true; } else if (r[f] >= 1e9 && r[f] < 1e11) { r[f] = r[f] * 1000; fixed = true; } }
+  if (r.id !== undefined && r.id !== null && typeof r.id !== 'string') { r.id = String(r.id); fixed = true; }
+  for (const f of ['jarId', 'medId', 'itemId']) if (r[f] !== undefined && r[f] !== null && typeof r[f] !== 'string') { r[f] = String(r[f]); fixed = true; }
+  const fallbackDate = () => r.createdAt > 0 ? ymd(new Date(r.createdAt)) : (ctx.exportedDate || '');
+  let bad = null;
+  for (const [f, ty] of (REQ[s] || [])) {
+    const v = r[f];
+    if (ty === 'num') { if (!(typeof v === 'number' && isFinite(v))) { bad = f; break; } }
+    else if (ty === 'date') { if (!(typeof v === 'string' && DATE_RE.test(v))) { const fb = fallbackDate(); if (fb && (v === undefined || v === null || v === '')) { r[f] = fb; fixed = true; } else { bad = f; break; } } }
+    else if (ty === 'str') { if (!(typeof v === 'string' && v)) { if (f === 'id') continue; if (NAMEISH.has(f)) { r[f] = '(unnamed)'; fixed = true; } else { bad = f; break; } } }
+  }
+  return { r, bad, fixed };
+}
+function validateRecords(b) {
+  const rejected = [], clean = {}; let repaired = 0;
+  const ctx = { exportedDate: (b.exportedAt && isFinite(Date.parse(b.exportedAt))) ? ymd(new Date(Date.parse(b.exportedAt))) : '' };
+  for (const s of DATA_STORES) {
+    const arr = b.data[s]; clean[s] = [];
+    if (arr === undefined) continue;
+    if (!Array.isArray(arr)) { rejected.push({ store: s, reason: 'not an array', rec: arr }); continue; }
+    const seen = new Set();
+    for (const rec of arr) {
+      if (!isObj(rec)) { rejected.push({ store: s, reason: 'not an object', rec }); continue; }
+      const { r, bad, fixed } = repairRecord(s, rec, ctx);
+      if (bad) { rejected.push({ store: s, reason: 'invalid ' + bad, rec }); continue; }
+      if (!r.id) r.id = 'mig-' + s + '-' + fnv(stable(rec));
+      if (seen.has(r.id)) { const o = clean[s].find(x => x.id === r.id); if (stable(o) === stable(r)) continue; r.id = r.id + '-dup' + fnv(stable(rec)); fixed = true; } // same id, different content: keep both
+      seen.add(r.id);
+      r.createdAt = Number.isFinite(r.createdAt) ? r.createdAt : 0; r.updatedAt = Number.isFinite(r.updatedAt) ? r.updatedAt : 0;
+      if (fixed) repaired++;
+      clean[s].push(r);
+    }
+  }
+  return { clean, rejected, repaired };
+}
+/* ---- 4. in-memory copy of the live database, so a failed import can put EVERYTHING back exactly as it was ---- */
+function captureState() {
+  const cap = { stores: {}, S: JSON.parse(JSON.stringify(S)) };
+  for (const s of DATA_STORES) cap.stores[s] = [...DB.all(s)];
+  return cap;
+}
+async function restoreState(cap) {
+  for (const s of DATA_STORES) {
+    await DB._w(s, 'clear'); DB.m[s] = new Map(); delete DB._arr[s];
+    await DB.bulk(s, cap.stores[s]); cap.stores[s].forEach(r => DB.m[s].set(r.id, r)); delete DB._arr[s];
+  }
+  S = cap.S; await DB._w('settings', 'put', S); DB.m.settings.set('main', S);
+}
 
 /* 23-photo.js */
 const OLD_DEFAULT_SIG = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAFAAUADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAEC';
@@ -6869,6 +7080,8 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-k', v: '1.6.2', date: '2026-12-08', items: ['wn_compat', 'wn_studyimp'] },
+  { id: '2026-12-j', v: '1.6.1', date: '2026-12-08', items: ['wn_homepc', 'wn_defmusic', 'wn_animfix'] },
   { id: '2026-12-i', v: '1.6.0', date: '2026-12-07', items: ['wn_set2', 'wn_glass1', 'wn_skip', 'wn_ownmusic'] },
   { id: '2026-12-h2', v: '1.5.2', date: '2026-12-07', items: ['wn_icur'] },
   { id: '2026-12-g', v: '1.5.1', date: '2026-12-07', items: ['wn_smooth', 'wn_tabs'] },
@@ -6996,8 +7209,8 @@ function shell() {
   const r = curRoute();
   const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${ic(i, 20)}<span>${t('nav_' + k)}</span></a>`;
   const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}">${ic(NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
-  $('#app').innerHTML = h`${r === 'home' ? h`<button class="fp-fab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 20)}</button><button class="fp-fab bkb bkfab" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 20)}</button>` : ''}<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b></div><nav aria-label="Main">${navOrdered().map(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="mpNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
-  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="mpNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${r === 'home' ? h`<button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
+  $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b></div><nav aria-label="Main">${navOrdered().map(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
+  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${r === 'home' ? h`<button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
   <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s; updateBk(); try { bgMusicUi(); } catch (e) { }
 }
 ACT.navBack = () => history.back(); ACT.navFwd = () => history.forward(); ACT.goHome = () => go('home'); ACT.goSettings = () => go('settings');
@@ -7010,10 +7223,18 @@ ACT.miniMusic = async () => {
   if (hasOwnMusic()) { if (Music.playing) Music.pause(); await musicInit(); if (MP.repeat === 'off') { MP.repeat = 'all'; saveMusicS(); } await mpToggle(); bgMusicUi(); return; }
   Music.playing ? Music.pause() : Music.start();
 };
+/* default songs: with no uploaded tracks, Home plays the built-in soft tracks; Next moves to the following one */
+const bgNext = () => {
+  if (hasOwnMusic()) return mpNext();
+  const ids = Object.keys(MUSIC_THEMES), cur = Music.theme && ids.includes(Music.theme) ? Music.theme : themeNow(), nx = ids[(ids.indexOf(cur) + 1) % ids.length];
+  S.music = { ...S.music, map: { ...S.music.map, _all: nx } }; saveS({}); Music.theme = null; if (Music.playing) Music.setTheme(nx); toast(t(MUSIC_THEMES[nx].name), 'info', 1800);
+};
+const themeNow = () => Music.themeFor(Music.section);
+ACT.bgNext = bgNext;
 function bgMusicUi() {
   const own = hasOwnMusic(), on = own ? !!MP.playing : Music.playing;
   $$('#mini-music,#ab-music').forEach(e => e.classList.toggle('on', on));
-  $$('.mini-nx,#ab-next').forEach(e => { e.hidden = !(own && on); });
+  $$('.mini-nx,#ab-next').forEach(e => { e.hidden = !on; });
 }
 function updateMiniMusic() { bgMusicUi(); }
 const MORE_HUE = { studies: '#6366f1', health: '#ef4466', fitness: '#f97316', habits: '#22c55e', purchases: '#f59e0b', creator: '#ec4899', notes: '#eab308', data: '#06b6d4', settings: '#8b5cf6', finance: '#10b981', home: '#3b82f6' };
@@ -7032,6 +7253,7 @@ function renderView() {
   if (fq) { const el = $('#fq'); if (el) { el.focus(); try { el.setSelectionRange(fq[0], fq[1]); } catch (e) { } } }
   if (_lastRoute === r) window.scrollTo(0, top);
   VIEWS[r].after && VIEWS[r].after();
+  try { updateBk(); } catch (e) { }
   try { const tb = v.querySelector('.tabs'), on = tb && tb.querySelector('.tab.on'); if (on && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = on.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2; } catch (e) { }
 }
 function refresh() { renderView(); updateBell(); }
@@ -7106,7 +7328,7 @@ function notifItems() {
   return out;
 }
 function bellHtml() { const n = notifItems().length; return `<button class="ab bell" data-act="openNotifs" aria-label="${esc(t('notifications'))}">${ic('bell', 22)}${n ? `<i class="nb">${n > 9 ? '9+' : n}</i>` : ''}</button>`; }
-function updateBell() { const el = document.getElementById('bellslot'); if (el) el.innerHTML = bellHtml(); }
+function updateBell() { const hh = bellHtml(); ['bellslot', 'bellslot2'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = hh; }); }
 ACT.openNotifs = () => { const it = notifItems(); openModal(t('notifications'), it.length ? h`<div class="list compact">${it.map(x => h`<a class="row-item" href="#/${x.r}" data-act="closeModal"><span class="nic ${x.k}">${ic(x.ic, 18)}</span><span class="rmain"><b>${x.txt}</b></span>${x.act ? h`<span class="badge">${x.act}</span>` : ''}</a>`)}</div>` : h`<div class="empty-n">${ic('check', 28)}<p>${t('all_caught_up')}</p></div>`); };
 
 </script></body></html>
