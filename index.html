@@ -1029,15 +1029,97 @@ html[data-theme=dark] .fsearch,html[data-theme=dark][data-liquid=on] .fsearch{ba
 html .fsearch .fs-back,html .fsearch .fs-field,html .fsearch .fs-chip:not(.on){background:var(--surface)!important}
 
 html[data-theme=light] main,html[data-theme=light] .content{background-image:none}
+/* ===== Goals ===== */
+.gl-barw{display:flex;align-items:center;gap:10px}.gl-barw .prog{flex:1;margin:8px 0;position:relative;overflow:visible}.gl-barw.big .prog{height:12px}
+.gl-bar>i{height:100%}.gl-mark{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;border-radius:2px;background:var(--text);opacity:.55}
+.gl-pct{font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
+.gl-card{display:block;width:100%;text-align:left;border-left:4px solid var(--gc,var(--accent))!important;cursor:pointer}
+.gl-ch{display:flex;align-items:center;gap:12px}.gl-ch .rmain{flex:1;min-width:0}.gl-ch .rmain b,.gl-ch .rmain small{display:block;overflow:hidden;text-overflow:ellipsis}
+.gl-ch .dci{background:color-mix(in srgb,var(--gc,var(--accent)) 16%,transparent);color:var(--gc,var(--accent))}
+.gl-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted);align-items:center}.gl-meta span{display:inline-flex;align-items:center;gap:4px}
+.gl-next{flex-basis:100%;color:var(--text);opacity:.8}
+.gl-list{display:flex;flex-direction:column;gap:6px}.gl-list.in{margin:6px 0 2px 34px}
+.gl-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--surface2)}
+.gl-row .rmain{flex:1;min-width:0}.gl-row .rmain b{display:block;overflow-wrap:anywhere}.gl-row .rmain small{display:block;color:var(--muted)}
+.gl-row.done .rmain b{text-decoration:line-through;opacity:.6}
+.gl-chk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--border);background:transparent;display:grid;place-items:center;color:#fff;cursor:pointer;padding:0}
+.gl-chk.on{background:var(--accent);border-color:var(--accent)}.gl-chk.off{border-style:dashed;opacity:.35;cursor:default}
+.gl-late{color:var(--bad,#e11d48);font-style:normal;font-weight:600}
+.gl-ms{padding:10px 0;border-top:1px solid var(--border)}.gl-ms:first-of-type{border-top:0}.gl-msh{display:flex;align-items:center;gap:10px}.gl-msh .rmain{flex:1;min-width:0}.gl-msh .rmain b,.gl-msh .rmain small{display:block}
+.gl-ms.done .gl-msh b{opacity:.65}.prog.sm{height:5px;margin:6px 0}
+.gl-head{border-left:4px solid var(--gc,var(--accent))!important}.gl-title{margin:0;font-size:1.25rem;overflow-wrap:anywhere}
+.gl-why{margin:10px 0;padding:10px 14px;border-left:3px solid var(--gc,var(--accent));background:var(--surface2);border-radius:0 12px 12px 0;font-style:italic}
+.gl-next-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;background:var(--surface2);margin:8px 0}
+.gl-dates{margin:2px 0 6px}.gl-pva{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.gl-parts{display:grid;gap:8px;margin:10px 0}.gl-parts>div{display:grid;grid-template-columns:minmax(90px,1.2fr) 3fr 4ch;gap:10px;align-items:center}.gl-parts .prog{margin:0}.gl-parts b{text-align:right}
+.gl-quote{font-size:1.02rem;line-height:1.55;margin:4px 0}
+.gl-fl{display:flex;align-items:center;gap:12px}.gl-fl .rmain{flex:1;min-width:0}.gl-fl .rmain b,.gl-fl .rmain small{display:block}
+.gl-focus{border:1px solid var(--accent)!important}.gl-clock{font-variant-numeric:tabular-nums;font-size:1.4rem}
+.gl-heat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:3px;margin:10px 0 6px;max-width:360px}
+.gl-heat i,.gl-legend i{display:block;aspect-ratio:1;border-radius:4px;background:var(--surface2)}
+.gl-heat i.on,.gl-legend i.on{background:var(--accent)}.gl-heat i.miss,.gl-legend i.miss{background:color-mix(in srgb,var(--accent) 18%,var(--surface2));outline:1px dashed var(--border)}.gl-heat i.now{outline:2px solid var(--accent)}.gl-heat i.x{opacity:.25}.gl-heat i.off,.gl-legend i.off{opacity:.5}
+.gl-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gl-legend i{display:inline-block;width:12px;height:12px;aspect-ratio:auto}
+.gl-clip{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.gl-att{border-left:4px solid #f59e0b!important}.gl-nudge{border-left:4px solid var(--accent)!important}
+@media(max-width:560px){.gl-parts>div{grid-template-columns:1fr 2fr 4ch}.gl-heat{max-width:100%}.gl-row{padding:8px}}
+
+@media(max-width:560px){.mini-stats.gl4{display:grid;grid-template-columns:1fr 1fr}}
+.mini-stats.gl4>span{min-width:0;overflow-wrap:anywhere}
+
+/* ===== Clean & professional polish (v1.7.2): visual-only, no layout/feature change ===== */
+:root{--r:16px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* sidebar: calmer, consistent rhythm */
+.sidebar{gap:2px;padding:18px 12px;border-right:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
+.sidebar nav{display:flex;flex-direction:column;gap:2px}
+.sidebar .brand{padding:2px 10px 18px;margin-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--text) 7%,transparent)}
+.sidebar .nl{padding:9px 12px;font-size:.92rem;font-weight:600;border-radius:10px;transition:background .15s,color .15s}
+.sidebar .nl .ic{opacity:.85}
+.sidebar .nl:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.sidebar .nl.on{background:color-mix(in srgb,var(--accent) 13%,transparent);font-weight:700}
+.sidebar .nl.on::before{left:-12px;top:10px;bottom:10px;width:3px}
+.side-foot{margin-top:auto;padding:10px 12px 2px;border-top:1px solid color-mix(in srgb,var(--text) 7%,transparent);font-size:.75rem;opacity:.7}
+/* cards: one consistent surface language */
+.card{border-radius:16px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--text) 9%,transparent);box-shadow:0 1px 2px color-mix(in srgb,#000 14%,transparent)}
+.card .ch{margin-bottom:10px}
+.card .ch h3,.card>h3{font-size:1rem;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.card .row-item{border-radius:12px;border:1px solid color-mix(in srgb,var(--text) 7%,transparent)}
+.muted,.small.muted{line-height:1.45}
+h1,h2,h3{letter-spacing:-.015em}
+.hero h1{letter-spacing:-.025em}
+/* controls */
+.btn{font-weight:650;border-radius:12px;transition:transform .12s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{box-shadow:0 1px 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.chip,.pill,.badge{letter-spacing:.01em}
+.tabs,.seg{border:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+/* app bar: lighter, less decoration */
+.appbar{border-bottom:1px solid color-mix(in srgb,var(--text) 7%,transparent)}
+.appbar .ab:not(.bkb){border:1px solid color-mix(in srgb,var(--text) 9%,transparent);background:color-mix(in srgb,var(--text) 4%,transparent);box-shadow:none}
+.appbar.home{border-radius:0 0 20px 20px;box-shadow:none}
+.appbar .abt b{font-weight:750;letter-spacing:-.01em}
+.appbar .abt small{opacity:.7}
+@media(max-width:899px){
+  .appbar.home .abt small{display:none}            /* the name is already in the greeting below */
+  main{padding:12px 14px 100px}
+  .card{padding:14px 16px;margin-bottom:12px}
+  .bottomnav{background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
+  .bottomnav .nl{font-size:.68rem;font-weight:600;letter-spacing:.01em}
+  .bottomnav .nl.on{background:none}
+  .more-item,.sc{min-height:68px;border-radius:14px}
+}
+@media(min-width:900px){ main{padding:26px 28px 80px} }
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION = '1.6.2', SCHEMA_VERSION = 6 /* IndexedDB version */, BACKUP_SCHEMA = 6 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION = '1.7.2', SCHEMA_VERSION = 7 /* IndexedDB version */, BACKUP_SCHEMA = 7 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
-  'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'tombstones'];
+  'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -2710,6 +2792,323 @@ store_studySessions|Study sessions|படிப்பு அமர்வுக�
 store_tombstones|Deleted-record markers|நீக்கிய பதிவு குறிகள்|ഇല്ലാതാക്കിയ രേഖകൾ|हटाए गए रिकॉर्ड चिह्न
 wn_compat|Backups from any older version now import automatically (auto-upgrade), and a failed import rolls back to your original data.|எந்த பழைய பதிப்பின் backup-ம் தானாக மேம்படுத்தி import ஆகும்; import தோல்வியடைந்தால் அசல் தரவு மீட்கப்படும்.|ഏത് പഴയ പതിപ്പിന്റെ ബാക്കപ്പും സ്വയം അപ്ഗ്രേഡ് ചെയ്ത് ഇമ്പോർട്ട് ആകും; പരാജയപ്പെട്ടാൽ യഥാർത്ഥ ഡാറ്റ തിരികെ വരും.|किसी भी पुराने संस्करण का बैकअप अपने-आप अपग्रेड होकर इम्पोर्ट होगा; विफल होने पर मूल डेटा बहाल हो जाएगा।
 wn_studyimp|Fixed: Studies data (subjects, notes, sessions) is now included when importing a backup.|சரிசெய்தது: backup import-ல் Studies தரவு (பாடங்கள், குறிப்புகள், அமர்வுகள்) இப்போது சேர்கிறது.|പരിഹരിച്ചു: ബാക്കപ്പ് ഇമ്പോർട്ടിൽ Studies ഡാറ്റ (വിഷയങ്ങൾ, കുറിപ്പുകൾ, സെഷനുകൾ) ഇപ്പോൾ ഉൾപ്പെടുന്നു.|ठीक किया: बैकअप इम्पोर्ट में अब Studies डेटा (विषय, नोट्स, सत्र) शामिल है।
+nav_goals|Goals|இலக்குகள்
+gl_goals|Goals|இலக்குகள்
+gl_analytics|Analytics|பகுப்பாய்வு
+gl_reviews|Reviews|மதிப்பாய்வுகள்
+gl_new|New goal|புதிய இலக்கு
+gl_edit|Edit goal|இலக்கைத் திருத்து
+gl_empty_t|Set your first goal|உங்கள் முதல் இலக்கை அமையுங்கள்
+gl_empty_s|Turn what you want into small steps: milestones, daily tasks and linked habits. Start from a ready plan or build your own.|நீங்கள் விரும்புவதை சிறு படிகளாக மாற்றுங்கள்: மைல்கற்கள், தினசரி பணிகள், இணைந்த பழக்கங்கள். தயார் திட்டத்தில் தொடங்கலாம் அல்லது நீங்களே உருவாக்கலாம்.
+gl_start_from|Start from a suggested plan (you can change everything) or a blank goal.|பரிந்துரைத் திட்டத்தில் தொடங்குங்கள் (எல்லாவற்றையும் மாற்றலாம்) அல்லது வெற்று இலக்கு.
+gl_blank|Blank goal|வெற்று இலக்கு
+gl_blank_s|Write your own goal and plan|உங்கள் சொந்த இலக்கும் திட்டமும்
+gl_form_intro|Be specific: what, by when, and why it matters to you. You can adjust anything later.|தெளிவாக: என்ன, எப்போது வரை, ஏன் முக்கியம். பின்னர் மாற்றலாம்.
+gl_f_title|Goal title|இலக்கின் தலைப்பு
+gl_f_term|Time frame|கால வரம்பு
+gl_f_target_date|Target completion date|இலக்கு முடிக்கும் தேதி
+gl_f_reason|Why does this matter to me?|இது எனக்கு ஏன் முக்கியம்?
+gl_reason_hint|Your personal reason – you will see it when motivation is low.|உங்கள் சொந்த காரணம் – ஊக்கம் குறையும்போது இதைப் பார்ப்பீர்கள்.
+gl_importance|Importance|முக்கியத்துவம்
+gl_custom_type|Custom type|தனிப்பயன் வகை
+gl_custom_hint|Only for the "Custom" category, e.g. Travel, Home, Spiritual.|"தனிப்பயன்" வகைக்கு மட்டும், எ.கா. பயணம், வீடு.
+gl_start_pt|Starting point|தொடக்க நிலை
+gl_target_pt|Measurable target|அளவிடக்கூடிய இலக்கு
+gl_now|Now|இப்போது
+gl_unit|Unit|அலகு
+gl_unit_hint|e.g. kg, ₹, videos, pages|எ.கா. கிலோ, ₹, வீடியோ, பக்கம்
+gl_metric_hint|Optional: only if your goal is a number (e.g. 78 → 70 kg). Fill both start and target.|விருப்பம்: இலக்கு எண்ணாக இருந்தால் மட்டும் (எ.கா. 78 → 70). தொடக்கம், இலக்கு இரண்டையும் நிரப்புங்கள்.
+gl_err_dates|Target date cannot be before the start date.|இலக்குத் தேதி தொடக்கத் தேதிக்கு முன் இருக்கக்கூடாது.
+gl_err_metric|Fill both the starting point and the target, or leave both empty.|தொடக்க நிலை, இலக்கு இரண்டையும் நிரப்பவும் அல்லது இரண்டையும் காலியாக விடவும்.
+gl_tracking|How to measure progress|முன்னேற்றத்தை அளவிடும் முறை
+gl_tracking_hint|Automatic combines milestones, tasks, your number and linked activities.|தானியங்கி முறை மைல்கற்கள், பணிகள், உங்கள் எண், இணைந்த செயல்பாடுகளைச் சேர்க்கும்.
+gl_plan_days|Days I plan to work on this|இதற்காக நான் வேலை செய்யும் நாட்கள்
+gl_me_auto|Automatic (recommended)|தானியங்கி (பரிந்துரை)
+gl_me_tasks|Tasks completed|முடிந்த பணிகள்
+gl_me_milestones|Milestones reached|அடைந்த மைல்கற்கள்
+gl_me_metric|My number (start → target)|என் எண் (தொடக்கம் → இலக்கு)
+gl_me_linked|Linked activities|இணைந்த செயல்பாடுகள்
+gl_me_manual|Manual percentage|கைமுறை சதவீதம்
+gl_cat_health|Health|ஆரோக்கியம்
+gl_cat_fitness|Fitness|உடற்பயிற்சி
+gl_cat_finance|Finance|நிதி
+gl_cat_learning|Learning|கற்றல்
+gl_cat_career|Career|தொழில்
+gl_cat_creator|Creator|கிரியேட்டர்
+gl_cat_personal|Personal|தனிப்பட்ட
+gl_cat_custom|Custom|தனிப்பயன்
+gl_term_short|Short-term|குறுகிய கால
+gl_term_medium|Medium-term|நடுத்தர கால
+gl_term_long|Long-term|நீண்ட கால
+gl_pri_high|High priority|உயர் முன்னுரிமை
+gl_pri_med|Medium priority|நடுத்தர முன்னுரிமை
+gl_pri_low|Low priority|குறைந்த முன்னுரிமை
+gl_st_active|Active|செயலில்
+gl_st_paused|Paused|இடைநிறுத்தம்
+gl_st_done|Achieved|அடைந்தது
+gl_pace_ahead|Ahead of plan|திட்டத்தை விட முன்னால்
+gl_pace_on|On track|சரியான பாதையில்
+gl_pace_behind|Behind plan|திட்டத்தை விட பின்னால்
+gl_pace_soon|Starts soon|விரைவில் தொடங்கும்
+gl_planned|Planned|திட்டமிட்டது
+gl_actual|Actual|உண்மையில்
+gl_active_goals|Active goals|செயலில் உள்ள இலக்குகள்
+gl_of_total|of {n} total|மொத்தம் {n}-ல்
+gl_overall|Overall progress|மொத்த முன்னேற்றம்
+gl_avg_active|average of active goals|செயலில் உள்ளவற்றின் சராசரி
+gl_today_done|Done today|இன்று முடிந்தது
+gl_tasks_today|tasks today|இன்றைய பணிகள்
+gl_time_week|Focus time|கவனநேரம்
+gl_this_week|this week|இந்த வாரம்
+gl_progress_note|Your progress|உங்கள் முன்னேற்றம்
+gl_progress|Progress|முன்னேற்றம்
+gl_today_tasks|Today's tasks|இன்றைய பணிகள்
+gl_see_all|See all|அனைத்தும்
+gl_more_n|+{n} more|+{n} மேலும்
+gl_none_today|Nothing scheduled for today.|இன்று எதுவும் திட்டமிடப்படவில்லை.
+gl_none_today_s|Add one small task for any goal – a few minutes is enough.|எந்த இலக்குக்கும் ஒரு சிறு பணியைச் சேருங்கள் – சில நிமிடங்கள் போதும்.
+gl_today_hint|Tick items as you finish them. Linked habits are the same habits as in the Habits tab – ticking one here ticks it there.|முடித்தவற்றை டிக் செய்யுங்கள். இணைந்த பழக்கங்கள் Habits பகுதியில் உள்ளவையே – இங்கு டிக் செய்தால் அங்கும் டிக் ஆகும்.
+gl_quick_task|Quick add a task for today|இன்றைக்கு விரைவாக பணி சேர்
+gl_upcoming_ms|Upcoming milestones|வரவிருக்கும் மைல்கற்கள்
+gl_no_ms|No dated milestones yet.|தேதியிட்ட மைல்கற்கள் இல்லை.
+gl_needs_attn|Needs attention|கவனம் தேவை
+gl_attn_sub|No pressure – these goals could use a small restart.|அழுத்தம் இல்லை – இந்த இலக்குகளுக்கு ஒரு சிறு மறுதொடக்கம் உதவும்.
+gl_restart_plan|Restart plan|மறுதொடக்கத் திட்டம்
+gl_my_goals|My goals|என் இலக்குகள்
+gl_ach_week|This week|இந்த வாரம்
+gl_ach_month|This month|இந்த மாதம்
+gl_tasks_done|Tasks done|முடிந்த பணிகள்
+gl_focus_time|Focus time|கவனநேரம்
+gl_milestones|Milestones|மைல்கற்கள்
+gl_active_d|Active days|செயலில் இருந்த நாட்கள்
+gl_recent_done|Recently achieved|சமீபத்தில் அடைந்தவை
+gl_active_days|{n}/{m} active days this week|இந்த வாரம் {n}/{m} செயல் நாட்கள்
+gl_nothing_here|No goals match this filter.|இந்த வடிகட்டிக்கு இலக்குகள் இல்லை.
+gl_days_late|{n} d late|{n} நாள் தாமதம்
+gl_in_days|in {n} d|{n} நாளில்
+gl_no_date|No date|தேதி இல்லை
+gl_tasks_n|{a}/{b} tasks|{a}/{b} பணிகள்
+gl_postponed_n|postponed {n}×|{n} முறை ஒத்திவைப்பு
+gl_postponed|Postponed|ஒத்திவைத்தவை
+gl_postpone|Move to tomorrow|நாளைக்கு மாற்று
+gl_postponed_toast|Moved to tomorrow – that's okay.|நாளைக்கு மாற்றப்பட்டது – பரவாயில்லை.
+gl_focus|Focus|கவனம்
+gl_add_ms|Add milestone|மைல்கல் சேர்
+gl_edit_ms|Edit milestone|மைல்கல் திருத்து
+gl_add_task|Add task|பணி சேர்
+gl_edit_task|Edit task|பணி திருத்து
+gl_no_ms_yet|Break your goal into 2–5 milestones – checkpoints you can celebrate.|இலக்கை 2–5 மைல்கற்களாகப் பிரியுங்கள் – கொண்டாடக்கூடிய சோதனைச் சாவடிகள்.
+gl_routine|Daily, weekly & monthly plan|தினசரி, வாராந்திர, மாதாந்திர திட்டம்
+gl_routine_hint|Repeating tasks appear in Today on their days.|மீண்டும் வரும் பணிகள் அந்தந்த நாளில் Today-ல் தோன்றும்.
+gl_no_routine|No repeating tasks yet. Add one with "Repeat" set to daily, weekly or monthly.|மீண்டும் வரும் பணிகள் இல்லை. "மீண்டும்" என்பதை தினசரி/வாராந்திர/மாதாந்திரமாக வைத்து சேருங்கள்.
+gl_other_tasks|Other tasks|மற்ற பணிகள்
+gl_no_tasks|No tasks yet.|பணிகள் இல்லை.
+gl_f_milestone|Milestone|மைல்கல்
+gl_no_milestone|No milestone|மைல்கல் இல்லை
+gl_f_repeat|Repeat|மீண்டும்
+gl_f_due|Deadline / start date|கெடு / தொடக்கத் தேதி
+gl_due_hint|For repeating tasks this is the first day.|மீண்டும் வரும் பணிக்கு இது முதல் நாள்.
+gl_f_deadline|Deadline|கெடு
+gl_f_est|Estimated minutes|மதிப்பிட்ட நிமிடங்கள்
+gl_f_days|Days (for daily / weekly)|நாட்கள் (தினசரி / வாராந்திரம்)
+gl_rp_none|One time|ஒரு முறை
+gl_rp_daily|Daily|தினமும்
+gl_rp_weekly|Weekly|வாரம்தோறும்
+gl_rp_monthly|Monthly|மாதம்தோறும்
+gl_del_msg|This deletes the goal with its milestones, tasks, time logs and reviews. Linked habits, workouts and savings are NOT deleted.|இது இலக்கையும் அதன் மைல்கற்கள், பணிகள், நேரப்பதிவுகள், மதிப்பாய்வுகளையும் நீக்கும். இணைந்த பழக்கங்கள், உடற்பயிற்சி, சேமிப்பு நீக்கப்படாது.
+gl_del_ms_msg|The milestone is deleted; its tasks stay as other tasks.|மைல்கல் நீக்கப்படும்; அதன் பணிகள் மற்ற பணிகளாக இருக்கும்.
+gl_ms_reached|Milestone reached: {t}|மைல்கல் அடைந்தது: {t}
+gl_full_prog|Progress is 100% – you can mark this goal as achieved.|முன்னேற்றம் 100% – இந்த இலக்கை அடைந்ததாகக் குறிக்கலாம்.
+gl_done_msg|Goal achieved. You did what you set out to do – well done.|இலக்கு அடைந்தது. நீங்கள் தொடங்கியதை முடித்தீர்கள் – சிறப்பு.
+gl_mark_done|Mark as achieved|அடைந்ததாகக் குறி
+gl_done_confirm|Progress is {p}%. Mark as achieved anyway?|முன்னேற்றம் {p}%. இருந்தாலும் அடைந்ததாகக் குறிக்கவா?
+gl_resume|Resume|தொடர்
+gl_review|Review|மதிப்பாய்வு
+gl_my_why|My why:|என் காரணம்:
+gl_plan|Plan|திட்டம்
+gl_time|Time|நேரம்
+gl_linked|Linked activities|இணைந்த செயல்பாடுகள்
+gl_metric|My number|என் எண்
+gl_manual|Manual|கைமுறை
+gl_auto_note|Automatic: average of milestones, other tasks, your number and linked activities that exist for this goal.|தானியங்கி: இந்த இலக்குக்கு உள்ள மைல்கற்கள், பணிகள், உங்கள் எண், இணைந்த செயல்பாடுகளின் சராசரி.
+gl_method_is|Tracking method: {m}|அளவிடும் முறை: {m}
+gl_update_prog|Update progress|முன்னேற்றத்தைப் புதுப்பி
+gl_update_intro|Update your number or set a percentage by hand when automatic tracking does not capture it.|தானியங்கி முறை பிடிக்காதபோது உங்கள் எண்ணை அல்லது சதவீதத்தை கையால் புதுப்பிக்கலாம்.
+gl_manual_pct|Manual progress (%)|கைமுறை முன்னேற்றம் (%)
+gl_manual_hint|Used when tracking is "Manual percentage" or "Automatic".|"கைமுறை சதவீதம்" அல்லது "தானியங்கி" முறையில் பயன்படும்.
+gl_tasks|Tasks|பணிகள்
+gl_completed|Completed|முடிந்தவை
+gl_on_time|On time|நேரத்தில்
+gl_delayed|Delayed|தாமதமாக
+gl_consistency|Consistency|தொடர்ச்சி
+gl_missed_d|Missed days|தவறிய நாட்கள்
+gl_streak|Day run|தொடர் நாட்கள்
+gl_cons_note|Your best run is {b} days. A streak is only one signal – showing up on most planned days matters more than a perfect chain.|உங்கள் சிறந்த தொடர் {b} நாட்கள். தொடர் என்பது ஒரு அடையாளம் மட்டுமே – திட்டமிட்ட பெரும்பாலான நாட்களில் வருவதே முக்கியம்.
+gl_heat|Last 12 weeks|கடந்த 12 வாரங்கள்
+gl_lg_active|Active|செயல்
+gl_lg_miss|Planned, no activity|திட்டமிட்டும் செயல் இல்லை
+gl_lg_rest|Rest day|ஓய்வு நாள்
+gl_fell_behind|You have slipped a little behind plan. That is normal – pick a gentle way to restart.|திட்டத்தை விட சற்று பின்னால் உள்ளீர்கள். இது இயல்பே – மெதுவாக மீண்டும் தொடங்க ஒரு வழியைத் தேர்ந்தெடுங்கள்.
+gl_value_trend|Number over time|காலப்போக்கில் எண்
+gl_focus_timer|Focus timer|கவன நேரமானி
+gl_countdown|Countdown|கீழ்எண்ணல்
+gl_save_stop|Save & stop|சேமித்து நிறுத்து
+gl_log_time|Log time|நேரம் பதி
+gl_est_actual|Estimated vs actual time|மதிப்பிட்டது vs உண்மை நேரம்
+gl_estimated|Estimated|மதிப்பீடு
+gl_actual_t|Actual|உண்மை
+gl_of_est|of estimate|மதிப்பீட்டில்
+gl_time_note|Actual time = focus sessions + time logs + linked workouts and study sessions (counted once).|உண்மை நேரம் = கவன அமர்வுகள் + நேரப்பதிவுகள் + இணைந்த உடற்பயிற்சி, படிப்பு அமர்வுகள் (ஒருமுறை மட்டும்).
+gl_weekly_time|Weekly time invested (hours)|வாராந்திர முதலீட்டு நேரம் (மணி)
+gl_hours|Hours|மணி
+gl_time_logs|Time logs|நேரப்பதிவுகள்
+gl_by_timer|timer|நேரமானி
+gl_too_short|Less than a minute – nothing saved.|ஒரு நிமிடத்துக்கும் குறைவு – சேமிக்கவில்லை.
+gl_time_saved|Saved {m} of focused time.|{m} கவன நேரம் சேமிக்கப்பட்டது.
+gl_focus_done|Focus session finished.|கவன அமர்வு முடிந்தது.
+gl_focusing|Focusing|கவனத்தில்
+gl_timer_busy|A timer is already running for another goal. Save or discard it first.|மற்றொரு இலக்குக்கு நேரமானி ஓடுகிறது. முதலில் சேமிக்கவும் அல்லது நிராகரிக்கவும்.
+gl_discard|Discard timer|நேரமானியை நிராகரி
+gl_discard_msg|The running time will not be saved.|ஓடிய நேரம் சேமிக்கப்படாது.
+gl_f_task|Task|பணி
+gl_no_task|No specific task|குறிப்பிட்ட பணி இல்லை
+gl_add_link|Link activity|செயல்பாட்டை இணை
+gl_link_hint|Links read your existing Habits, Workouts, Savings, Weight, Videos, Study and Medicines. Nothing is copied, so nothing is counted twice.|இணைப்புகள் உங்கள் பழக்கங்கள், உடற்பயிற்சி, சேமிப்பு, எடை, வீடியோ, படிப்பு, மருந்துகளை வாசிக்கும். எதுவும் நகலெடுக்கப்படாது; இரட்டிப்பு எண்ணிக்கை இல்லை.
+gl_link_what|Link to|இணைக்க
+gl_link_target|Target (optional)|இலக்கு (விருப்பம்)
+gl_link_target_hint|Days for habits, count for workouts/videos, hours for study, amount for savings.|பழக்கத்துக்கு நாட்கள், உடற்பயிற்சி/வீடியோவுக்கு எண்ணிக்கை, படிப்புக்கு மணி, சேமிப்புக்கு தொகை.
+gl_no_links|Nothing linked yet.|எதுவும் இணைக்கப்படவில்லை.
+gl_all_linked|Everything available is already linked.|கிடைப்பவை அனைத்தும் ஏற்கனவே இணைக்கப்பட்டுள்ளன.
+gl_missing|(missing)|(காணவில்லை)
+gl_all_subjects|all subjects|எல்லா பாடங்களும்
+gl_lk_habit|Habit|பழக்கம்
+gl_lk_workout|Workouts|உடற்பயிற்சிகள்
+gl_lk_jar|Savings jar|சேமிப்பு ஜார்
+gl_lk_weight|Weight|எடை
+gl_lk_video|Published videos|வெளியிட்ட வீடியோக்கள்
+gl_lk_study|Study|படிப்பு
+gl_lk_med|Medicine|மருந்து
+gl_lp_days|{a} of {b} days|{b}-ல் {a} நாட்கள்
+gl_lp_cons|{p}% consistency|{p}% தொடர்ச்சி
+gl_lp_workouts|{a} of {b} workouts|{b}-ல் {a} உடற்பயிற்சிகள்
+gl_lp_videos|{a} of {b} videos|{b}-ல் {a} வீடியோக்கள்
+gl_lp_noweight|Add weights and set a start and target|எடையைப் பதிந்து தொடக்கம், இலக்கை அமையுங்கள்
+gl_ms_rate|Milestone completion|மைல்கல் நிறைவு
+gl_ontime_rate|Tasks on time|நேரத்தில் பணிகள்
+gl_on_late|{a} on time · {b} late|{a} நேரத்தில் · {b} தாமதம்
+gl_completed_goals|Goals achieved|அடைந்த இலக்குகள்
+gl_reviews_done|Reviews written|எழுதிய மதிப்பாய்வுகள்
+gl_all_time|all time|மொத்தம்
+gl_daily_chart|Tasks completed – last 14 days|முடித்த பணிகள் – கடந்த 14 நாள்
+gl_weekly_chart|Tasks per week|வாரம் தோறும் பணிகள்
+gl_monthly_chart|Tasks per month|மாதம் தோறும் பணிகள்
+gl_cons_trend|Weekly consistency trend|வாராந்திர தொடர்ச்சிப் போக்கு
+gl_trend_note|Share of active days against planned days, per week.|ஒவ்வொரு வாரமும் திட்டமிட்ட நாட்களில் செயல் நாட்களின் பங்கு.
+gl_attention_share|Where your attention goes|உங்கள் கவனம் எங்கே செல்கிறது
+gl_attention_sub|Last 14 days: most and least attention first.|கடந்த 14 நாள்: அதிக, குறைந்த கவனம் முதலில்.
+gl_active_days14|{n} active days|{n} செயல் நாட்கள்
+gl_slow|Slow or inactive goals|மெதுவான அல்லது செயலற்ற இலக்குகள்
+gl_history|Goal completion history|இலக்கு நிறைவு வரலாறு
+gl_took_days|took {n} days|{n} நாட்கள் ஆனது
+gl_early|{n} d early|{n} நாள் முன்னதாக
+gl_late_by|{n} d late|{n} நாள் தாமதம்
+gl_no_done|Achieved goals will appear here.|அடைந்த இலக்குகள் இங்கு தோன்றும்.
+gl_w_idle|no activity for {n} days|{n} நாட்களாக செயல் இல்லை
+gl_w_behind|{n} points behind plan|திட்டத்தை விட {n} புள்ளி பின்னால்
+gl_w_overdue|{n} overdue tasks|{n} காலந்தாழ்ந்த பணிகள்
+gl_w_pastdue|target date has passed|இலக்குத் தேதி கடந்துவிட்டது
+gl_rv_intro|A short weekly or monthly review turns progress into decisions. There are no right or wrong answers.|குறுகிய வாராந்திர/மாதாந்திர மதிப்பாய்வு முன்னேற்றத்தை முடிவுகளாக மாற்றும். சரி/தவறு பதில்கள் இல்லை.
+gl_rv_week_all|Weekly review (all goals)|வாராந்திர மதிப்பாய்வு (எல்லா இலக்கும்)
+gl_rv_month_all|Monthly review (all goals)|மாதாந்திர மதிப்பாய்வு (எல்லா இலக்கும்)
+gl_rv_due_w|Time for your weekly review|வாராந்திர மதிப்பாய்வு நேரம்
+gl_rv_due_m|Time for your monthly review|மாதாந்திர மதிப்பாய்வு நேரம்
+gl_rv_due_s|Takes about 3 minutes.|சுமார் 3 நிமிடம்.
+gl_rv_start|Start|தொடங்கு
+gl_rv_history|Past reviews|முந்தைய மதிப்பாய்வுகள்
+gl_rv_all_goals|All goals|எல்லா இலக்குகளும்
+gl_rv_weekly|Weekly review|வாராந்திர மதிப்பாய்வு
+gl_rv_monthly|Monthly review|மாதாந்திர மதிப்பாய்வு
+gl_rv_none|No reviews yet|மதிப்பாய்வுகள் இல்லை
+gl_rv_none_s|Start with a weekly review – it takes a few minutes.|வாராந்திர மதிப்பாய்வுடன் தொடங்குங்கள் – சில நிமிடங்களே.
+gl_rv_form_intro|Answers are saved on your device and included in your backup. We pre-filled what the app already knows.|பதில்கள் உங்கள் சாதனத்தில் சேமிக்கப்பட்டு backup-ல் சேரும். ஆப் அறிந்தவற்றை முன்பே நிரப்பியுள்ளோம்.
+gl_rv_auto|{t} tasks done, {m} focused, active on {d} days.|{t} பணிகள் முடிந்தன, {m} கவனம், {d} நாட்கள் செயல்.
+gl_rv_q1|What progress did I make?|நான் என்ன முன்னேற்றம் அடைந்தேன்?
+gl_rv_q2|What did I complete?|நான் எவற்றை முடித்தேன்?
+gl_rv_q3|What stopped me?|என்னைத் தடுத்தது எது?
+gl_rv_q4|What needs improvement?|எதில் மேம்பாடு தேவை?
+gl_rv_q5|Should I change my plan or deadline?|திட்டம் அல்லது கெடுவை மாற்றவா?
+gl_rv_q6|What are my next actions?|என் அடுத்த செயல்கள் என்ன?
+gl_rv_next|Next|அடுத்து
+gl_rv_next_hint|One per line.|ஒரு வரிக்கு ஒன்று.
+gl_rv_addnext|Add these as tasks for tomorrow|இவற்றை நாளைக்கான பணிகளாகச் சேர்
+gl_rv_c_no|No change|மாற்றம் இல்லை
+gl_rv_c_plan|Adjust the plan|திட்டத்தை மாற்று
+gl_rv_c_deadline|Move the deadline|கெடுவை மாற்று
+gl_rv_c_both|Adjust plan and deadline|திட்டம், கெடு இரண்டும்
+gl_rv_feel|How did this period feel?|இந்தக் காலம் எப்படி இருந்தது?
+gl_rv_adjust_hint|Open the goal and tap Edit (or Restart plan) to change the plan or deadline.|இலக்கைத் திறந்து Edit (அல்லது Restart plan) தட்டி திட்டம்/கெடுவை மாற்றலாம்.
+gl_f1|Hard|கடினம்
+gl_f2|Tough|சிரமம்
+gl_f3|Okay|சரி
+gl_f4|Good|நன்று
+gl_f5|Great|மிகச் சிறப்பு
+gl_m_none|Set one goal that matters to you. Start small – one step is enough.|உங்களுக்கு முக்கியமான ஒரு இலக்கை அமையுங்கள். சிறிதாகத் தொடங்குங்கள் – ஒரு படி போதும்.
+gl_m_start|A fresh start counts. Pick one small task and give it 10 minutes today.|புதிய தொடக்கமும் மதிப்புள்ளதே. ஒரு சிறு பணியைத் தேர்ந்து இன்று 10 நிமிடம் கொடுங்கள்.
+gl_m_ms|You reached {n} milestone(s) this week, latest: {t}. That is real progress.|இந்த வாரம் {n} மைல்கல் அடைந்தீர்கள், சமீபத்தியது: {t}. இது உண்மையான முன்னேற்றம்.
+gl_m_back|You are back after {n} quiet days – that is what matters. Continue from today.|{n} அமைதியான நாட்களுக்குப் பின் திரும்பிவிட்டீர்கள் – அதுவே முக்கியம். இன்றிலிருந்து தொடருங்கள்.
+gl_m_tasks|You completed {n} goal task(s) over {d} active day(s) this week.|இந்த வாரம் {d} செயல் நாட்களில் {n} இலக்குப் பணிகளை முடித்தீர்கள்.
+gl_m_time|You invested {m} in your goals recently. It adds up.|சமீபத்தில் உங்கள் இலக்குகளுக்கு {m} செலவிட்டீர்கள். அது சேர்ந்து வளரும்.
+gl_m_days|You showed up on {d} day(s) this week. Keep the next step small.|இந்த வாரம் {d} நாட்கள் வந்தீர்கள். அடுத்த படியைச் சிறிதாக வையுங்கள்.
+gl_ns_task|Next step: {t}|அடுத்த படி: {t}
+gl_ns_break|Break “{t}” into a first small task.|“{t}”-ஐ முதல் சிறு பணியாகப் பிரியுங்கள்.
+gl_ns_ten|Next step: 10 focused minutes on this goal.|அடுத்த படி: இந்த இலக்குக்கு 10 கவன நிமிடங்கள்.
+gl_rec_intro|Falling behind happens to everyone. Choose what feels doable – nothing here deletes your data.|பின்தங்குவது அனைவருக்கும் நடக்கும். செய்யக்கூடியதைத் தேர்ந்தெடுங்கள் – இங்கு எதுவும் தரவை நீக்காது.
+gl_rec_tiny|Restart with a 5-minute task today|இன்று 5 நிமிடப் பணியுடன் மீண்டும் தொடங்கு
+gl_rec_tiny_s|Adds one tiny task so today still counts.|இன்றும் கணக்கில் வர ஒரு சிறு பணியைச் சேர்க்கும்.
+gl_rec_resched|Spread {n} overdue task(s) over the coming days|காலந்தாழ்ந்த {n} பணிகளை வரும் நாட்களில் பரப்பு
+gl_rec_resched_s|Two per day, only on your planned days.|நாளுக்கு இரண்டு, உங்கள் திட்ட நாட்களில் மட்டும்.
+gl_rec_light|Lighten the schedule to 3 days a week|அட்டவணையை வாரம் 3 நாட்களாகக் குறை
+gl_rec_light_s|Mon, Wed, Fri. You can change it any time in Edit.|திங்கள், புதன், வெள்ளி. Edit-ல் எப்போதும் மாற்றலாம்.
+gl_rec_extend|Move the deadline by {n} days|கெடுவை {n} நாட்கள் தள்ளு
+gl_rec_extend_s|New target date: {d}|புதிய இலக்குத் தேதி: {d}
+gl_rec_note|You can also edit any task, milestone or the goal itself.|எந்த பணி, மைல்கல், இலக்கையும் திருத்தலாம்.
+gl_rec_ok|Plan adjusted.|திட்டம் மாற்றப்பட்டது.
+gl_tiny_task|Do 5 minutes|5 நிமிடம் செய்
+gl_home_empty|Turn what you want into small daily steps.|நீங்கள் விரும்புவதை சிறு தினசரிப் படிகளாக மாற்றுங்கள்.
+gl_active_n|{n} active goals|{n} செயலில் உள்ள இலக்குகள்
+gl_attn_n|{n} need attention|{n}-க்கு கவனம் தேவை
+gt_routine_title|Build a daily routine|தினசரி வழக்கத்தை உருவாக்கு
+gt_routine_d|Practise one small action every day for 60 days.|60 நாட்கள் தினமும் ஒரு சிறு செயலைப் பயிலுங்கள்.
+gt_routine_m1|2 weeks of showing up|2 வாரம் தொடர்ந்து வருதல்
+gt_routine_m2|One month done|ஒரு மாதம் முடிந்தது
+gt_routine_m3|60 days – it is a habit now|60 நாட்கள் – இப்போது பழக்கம்
+gt_routine_t1|My daily action (15 min)|என் தினசரிச் செயல் (15 நிமி)
+gt_fitness_title|Get fitter|உடற்தகுதி பெறு
+gt_fitness_d|Three workouts a week for 90 days, tracked from your Fitness tab.|90 நாட்கள் வாரம் 3 உடற்பயிற்சி, Fitness பகுதியிலிருந்து கண்காணிப்பு.
+gt_fitness_m1|First 2 weeks completed|முதல் 2 வாரம் முடிந்தது
+gt_fitness_m2|Halfway there|பாதி தூரம்
+gt_fitness_m3|90 days of training|90 நாள் பயிற்சி
+gt_fitness_t1|Workout session|உடற்பயிற்சி அமர்வு
+gt_save_title|Save money|பணம் சேமி
+gt_save_d|Build a savings amount. Link a savings jar in the Links tab.|சேமிப்புத் தொகையை உருவாக்குங்கள். Links பகுதியில் சேமிப்பு ஜாரை இணையுங்கள்.
+gt_save_m1|First 25% saved|முதல் 25% சேமிப்பு
+gt_save_m2|Halfway saved|பாதி சேமிப்பு
+gt_save_m3|Savings target reached|சேமிப்பு இலக்கு எட்டியது
+gt_save_t1|Weekly money check-in (10 min)|வாராந்திர பணப் பார்வை (10 நிமி)
+gt_learn_title|Learn a new skill|புதிய திறனைக் கற்றுக்கொள்
+gt_learn_d|30 minutes on weekdays for 90 days; study sessions count automatically.|90 நாட்கள் வார நாட்களில் 30 நிமிடம்; படிப்பு அமர்வுகள் தானாக எண்ணப்படும்.
+gt_learn_m1|Basics understood|அடிப்படை புரிந்தது
+gt_learn_m2|First small project|முதல் சிறு திட்டம்
+gt_learn_m3|Confident enough to use it|பயன்படுத்தும் நம்பிக்கை
+gt_learn_t1|Study session (30 min)|படிப்பு அமர்வு (30 நிமி)
+gt_channel_title|Grow my channel|என் சேனலை வளர்
+gt_channel_d|Publish consistently for 90 days; published videos are counted automatically.|90 நாட்கள் தொடர்ந்து வெளியிடுங்கள்; வெளியிட்ட வீடியோக்கள் தானாக எண்ணப்படும்.
+gt_channel_m1|First 4 videos published|முதல் 4 வீடியோக்கள் வெளியீடு
+gt_channel_m2|8 videos published|8 வீடியோக்கள் வெளியீடு
+gt_channel_m3|12 videos published|12 வீடியோக்கள் வெளியீடு
+gt_channel_t1|Plan and script next video|அடுத்த வீடியோ திட்டம், ஸ்கிரிப்ட்
+gt_channel_t2|Edit and publish|எடிட் செய்து வெளியிடு
+wn_goals|New: Goals – plan milestones and daily tasks, link your habits, workouts and savings, track focus time, and do weekly reviews.|புதியது: இலக்குகள் – மைல்கற்கள், தினசரிப் பணிகள், பழக்கம்/உடற்பயிற்சி/சேமிப்பு இணைப்பு, கவன நேரம், வாராந்திர மதிப்பாய்வு.
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -3598,7 +3997,7 @@ function animBody() {
   <div class="anim-prev go" id="anim-prev" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="row"><button class="btn sm" data-act="animPreview">${ic('sparkle', 14)} ${t('anim_preview')}</button></div></div>`;
 }
 function secStyleCard() {
-  const SEC = ['home', 'finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes', 'studies'], SI = { studies: 'book', home: 'home', finance: 'wallet', health: 'health', fitness: 'fitness', habits: 'habits', purchases: 'cart', creator: 'video', notes: 'notes' };
+  const SEC = ['home', 'finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes', 'studies', 'goals'], SI = { goals: 'target', studies: 'book', home: 'home', finance: 'wallet', health: 'health', fitness: 'fitness', habits: 'habits', purchases: 'cart', creator: 'video', notes: 'notes' };
   const sel = (sec, k, opts, cur) => h`<label class="field"><span class="lbl">${t('sec_' + k)}</span><select data-change="secSel" data-sec="${sec}" data-k="${k}"><option value="">${t('sec_inherit')}</option>${opts.map(([v, l]) => h`<option value="${v}" ${cur === v ? 'selected' : ''}>${l}</option>`)}</select></label>`;
   return h`<p class="muted small">${t('sec_help')}</p><div class="row"><button class="btn sm" data-act="secClearAll">${t('sec_reset_all')}</button></div>
   <div class="secs">${SEC.map(sec => { const o = secUI(sec), set = Object.keys(o).length; return h`<details class="secd" ${set ? 'open' : ''}><summary><span class="dci">${ic(SI[sec], 16)}</span><b>${t('nav_' + sec)}</b>${set ? h`<i class="dot" style="background:${o.accent || 'var(--accent)'}"></i>` : ''}</summary>
@@ -5853,6 +6252,721 @@ ACT.stNoteNew = d => openStNote(null, d && d.id); ACT.stNoteEdit = d => openStNo
 ACT.stLogNew = () => openStLog();
 ACT.stSesDel = async d => { if (await confirmDialog({ title: t('delete_q'), msg: t('delete_msg'), ok: t('delete'), danger: true })) { await DB.del('studySessions', d.id); refresh(); } };
 
+/* 17c-goals.js */
+/* ================= GOALS: data model + progress / consistency / time engine =================
+   Stores: goals, goalMilestones, goalTasks, goalLogs, goalReviews.
+   Linked activities (habits, workouts, savings jars, weight, videos, study, medicines) are READ from the existing
+   modules – never copied – so completing a habit once counts once, everywhere. */
+const GL = { tab: 'overview', goal: '', gtab: 'plan', cat: '', st: 'active', q: '' };
+const GL_CATS = ['health', 'fitness', 'finance', 'learning', 'career', 'creator', 'personal', 'custom'];
+const GL_ICON = { health: 'health', fitness: 'fitness', finance: 'wallet', learning: 'book', career: 'award', creator: 'video', personal: 'heart', custom: 'target' };
+const GL_HUE = { health: '#ef4466', fitness: '#f97316', finance: '#10b981', learning: '#6366f1', career: '#0ea5a4', creator: '#ec4899', personal: '#a855f7', custom: '#64748b' };
+const GL_TERMS = ['short', 'medium', 'long'], GL_PRI = ['high', 'med', 'low'], GL_METHODS = ['auto', 'tasks', 'milestones', 'metric', 'linked', 'manual'];
+const glWeekStart = d => addDays(d, -((dow(d) + 6) % 7));            // Monday
+const glMonthStart = d => d.slice(0, 7) + '-01';
+const glGoals = () => DB.all('goals');
+const glGet = id => DB.get('goals', id);
+const glMs = id => DB.all('goalMilestones').filter(m => m.goalId === id).sort((a, b) => ((a.due || '9') < (b.due || '9') ? -1 : (a.due || '9') > (b.due || '9') ? 1 : (a.order || 0) - (b.order || 0)));
+const glTasks = id => DB.all('goalTasks').filter(x => x.goalId === id);
+const glLogs = id => DB.all('goalLogs').filter(x => x.goalId === id);
+const glCatName = g => g.category === 'custom' ? (g.customType || t('gl_cat_custom')) : t('gl_cat_' + g.category);
+const glIsRec = x => x.repeat && x.repeat !== 'none';
+const glActive = () => glGoals().filter(g => g.status === 'active' || !g.status);
+const glFmtMin = m => { m = Math.round(m || 0); return m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + pad(m % 60) + 'm' : '') : m + 'm'; };
+const glOccId = (task, d) => 'done|' + task + '|' + d;
+
+/* ---------- recurring tasks: does the task occur on day d? ---------- */
+function glOccurs(task, g, d) {
+  if (!glIsRec(task)) return false;
+  const from = task.due || (g && g.startDate) || d; if (d < from) return false;
+  if (g && g.targetDate && d > g.targetDate) return false;
+  if (g && g.completedAt && d > g.completedAt) return false;
+  if (task.repeat === 'daily') return (task.days && task.days.length ? task.days : ALLDAYS).includes(dow(d));
+  if (task.repeat === 'weekly') return (task.days && task.days.length ? task.days : [dow(from)]).includes(dow(d));
+  if (task.repeat === 'monthly') return +d.slice(8) === Math.min(+from.slice(8), 28) || (+from.slice(8) > 28 && +d.slice(8) === 28);
+  return false;
+}
+const glOccDone = (task, d) => DB.get('goalLogs', glOccId(task.id, d));
+
+/* ---------- linked activities (read-only views of other modules) ---------- */
+function glLinkKey(l) { return l.kind + ':' + (l.id || ''); }
+function glLinkName(l) {
+  if (l.kind === 'habit') return (DB.get('habits', l.id) || {}).name || t('gl_missing');
+  if (l.kind === 'med') return (DB.get('medicines', l.id) || {}).name || t('gl_missing');
+  if (l.kind === 'jar') return (DB.get('jars', l.id) || {}).name || t('gl_missing');
+  if (l.kind === 'study') return (DB.get('subjects', l.id) || {}).name || t('st_no_subject');
+  return t('gl_lk_' + l.kind);
+}
+function glLinkProg(g, l) {
+  const td = todayStr(), a = g.startDate || td, to = td;
+  if (l.kind === 'habit') {
+    const it = DB.get('habits', l.id); if (!it) return null;
+    let done = 0, missed = 0; for (const d of eachDay(a < it.startDate ? it.startDate : a, to)) { const s = dayStatus(it, 'habitLogs', d); if (s === 'done') done++; else if (s === 'missed') missed++; }
+    const pct = l.target ? done / l.target * 100 : (done + missed ? done / (done + missed) * 100 : 0);
+    return { pct: clamp(pct, 0, 100), sub: l.target ? t('gl_lp_days', { a: done, b: l.target }) : t('gl_lp_cons', { p: Math.round(pct) }), days: done, minutes: 0 };
+  }
+  if (l.kind === 'workout') {
+    const ws = DB.all('workouts').filter(w => w.date >= a && w.date <= to), n = ws.length, tg = l.target || 12;
+    return { pct: clamp(n / tg * 100, 0, 100), sub: t('gl_lp_workouts', { a: n, b: tg }), minutes: sum(ws, x => +x.duration || 0) };
+  }
+  if (l.kind === 'jar') {
+    const j = DB.get('jars', l.id); if (!j) return null; const bal = jarBalance(j), tg = l.target || j.target || 0;
+    return { pct: tg ? clamp(bal / tg * 100, 0, 100) : 0, sub: money(bal) + (tg ? ' / ' + money(tg) : ''), minutes: 0 };
+  }
+  if (l.kind === 'weight') {
+    const ws = weightsAsc(), cur = ws.length ? ws[ws.length - 1].kg : null, f = ws.find(w => w.date >= a), st = g.startValue != null ? g.startValue : (f ? f.kg : null);
+    if (cur == null || st == null || g.targetValue == null || g.targetValue === st) return { pct: 0, sub: t('gl_lp_noweight'), minutes: 0 };
+    return { pct: clamp((cur - st) / (g.targetValue - st) * 100, 0, 100), sub: cur + ' kg → ' + g.targetValue + ' kg', minutes: 0 };
+  }
+  if (l.kind === 'video') {
+    const n = DB.all('videos').filter(v => v.status === 'published' && v.publishedOn && v.publishedOn >= a && v.publishedOn <= to).length, tg = l.target || 4;
+    return { pct: clamp(n / tg * 100, 0, 100), sub: t('gl_lp_videos', { a: n, b: tg }), minutes: 0 };
+  }
+  if (l.kind === 'study') {
+    const ss = DB.all('studySessions').filter(x => x.date >= a && x.date <= to && (!l.id || x.subjectId === l.id)), m = sum(ss, x => +x.minutes || 0), tg = (l.target || 20) * 60;
+    return { pct: clamp(m / tg * 100, 0, 100), sub: glFmtMin(m) + ' / ' + glFmtMin(tg), minutes: m };
+  }
+  if (l.kind === 'med') {
+    const m = DB.get('medicines', l.id); if (!m) return null; let tk = 0, ms = 0;
+    for (const d of eachDay(a < m.startDate ? m.startDate : a, to)) for (const s of medDaySlots(m, d)) { if (s.state === 'taken') tk++; else if (s.state === 'missed') ms++; }
+    return { pct: tk + ms ? tk / (tk + ms) * 100 : 0, sub: t('gl_lp_cons', { p: tk + ms ? Math.round(tk / (tk + ms) * 100) : 0 }), minutes: 0 };
+  }
+  return null;
+}
+/* days on which linked activities happened (so they count as "active days" without being re-entered) */
+function glLinkDays(g) {
+  const out = new Set(), a = g.startDate || '0000-00-00';
+  (g.links || []).forEach(l => {
+    if (l.kind === 'habit') DB.all('habitLogs').forEach(x => { if (x.itemId === l.id && x.status !== 'skip' && x.date >= a) out.add(x.date); });
+    else if (l.kind === 'workout') DB.all('workouts').forEach(x => { if (x.date >= a) out.add(x.date); });
+    else if (l.kind === 'study') DB.all('studySessions').forEach(x => { if (x.date >= a && (!l.id || x.subjectId === l.id)) out.add(x.date); });
+    else if (l.kind === 'jar') DB.all('jarTx').forEach(x => { if (x.jarId === l.id && x.type === 'deposit' && x.date >= a) out.add(x.date); });
+    else if (l.kind === 'weight') DB.all('weights').forEach(x => { if (x.date >= a) out.add(x.date); });
+    else if (l.kind === 'video') DB.all('videos').forEach(x => { if (x.status === 'published' && x.publishedOn >= a) out.add(x.publishedOn); });
+    else if (l.kind === 'med') DB.all('medLogs').forEach(x => { if (x.medId === l.id && x.status !== 'skip' && x.date >= a) out.add(x.date); });
+  });
+  return out;
+}
+
+/* ---------- activity, consistency ---------- */
+function glActiveDays(g) {
+  const s = new Set();
+  glLogs(g.id).forEach(x => { if (x.type !== 'skip' && x.date) s.add(x.date); });
+  glTasks(g.id).forEach(x => { if (!glIsRec(x) && x.status === 'done' && x.doneAt) s.add(x.doneAt); });
+  glMs(g.id).forEach(m => { if (m.done && m.doneAt) s.add(m.doneAt); });
+  glLinkDays(g).forEach(d => s.add(d));
+  return s;
+}
+const glPlanDays = g => (g.days && g.days.length ? g.days : ALLDAYS);
+function glConsistency(g, upTo) {
+  const td = todayStr(), end = upTo || td, act = glActiveDays(g), pdays = glPlanDays(g), st = g.startDate || td;
+  const from = st > addDays(end, -83) ? st : addDays(end, -83);          // look back 12 weeks at most
+  let active = 0, missed = 0, run = 0, best = 0, wk = { p: 0, a: 0 }, planned = 0;
+  if (from <= end) for (const d of eachDay(from, end)) {
+    const isPlan = pdays.includes(dow(d)), on = act.has(d);
+    if (on) { active++; run++; best = Math.max(best, run); } else if (isPlan && d < td) { missed++; run = 0; }
+    if (isPlan) planned++;
+    if (d > addDays(end, -7) && d >= st) { if (isPlan || on) wk.p++; if (on) wk.a++; }
+  }
+  /* current streak is the run that is still alive (today may still be open) */
+  return { active, missed, planned, streak: run, best, wkPct: wk.p ? Math.round(Math.min(wk.a, wk.p) / wk.p * 100) : 0, wkA: wk.a, wkP: wk.p, act };
+}
+function glWeeklyTrend(g, n = 8) {
+  const td = todayStr(), act = g ? glActiveDays(g) : null, out = []; let w = glWeekStart(td);
+  for (let i = n - 1; i >= 0; i--) {
+    const a = addDays(w, -7 * i), b = addDays(a, 6); let p = 0, c = 0;
+    const gs = g ? [g] : glActive();
+    gs.forEach(x => { const A = x === g ? act : glActiveDays(x), pd2 = glPlanDays(x); for (const d of eachDay(a, b)) { if (d > td || d < (x.startDate || a)) continue; const pl = pd2.includes(dow(d)); if (pl) p++; if (A.has(d) && (pl || true)) c++; } });
+    out.push({ a, pct: p ? Math.round(Math.min(c, p) / p * 100) : null });
+  }
+  return out;
+}
+
+/* ---------- time ---------- */
+function glMinutes(g, a, b) {
+  a = a || '0000-00-00'; b = b || '9999-12-31';
+  let m = sum(glLogs(g.id).filter(x => x.type === 'time' && x.date >= a && x.date <= b), x => +x.minutes || 0);
+  (g.links || []).forEach(l => {
+    if (l.kind === 'workout') m += sum(DB.all('workouts').filter(w => w.date >= (g.startDate || a) && w.date >= a && w.date <= b), x => +x.duration || 0);
+    if (l.kind === 'study') m += sum(DB.all('studySessions').filter(x => x.date >= (g.startDate || a) && x.date >= a && x.date <= b && (!l.id || x.subjectId === l.id)), x => +x.minutes || 0);
+  });
+  return m;
+}
+function glEstimate(g) {
+  const td = todayStr(); let e = 0;
+  glTasks(g.id).forEach(x => {
+    if (!glIsRec(x)) { e += +x.estMin || 0; return; }
+    const from = x.due || g.startDate || td; let n = 0; const end = g.targetDate && g.targetDate < td ? g.targetDate : td;
+    if (from <= end) for (const d of eachDay(from < addDays(end, -120) ? addDays(end, -120) : from, end)) if (glOccurs(x, g, d)) n++;
+    e += (+x.estMin || 0) * n;
+  });
+  return e;
+}
+
+/* ---------- progress ---------- */
+const glMsFrac = m => {
+  if (m.done) return 1;
+  const ts = glTasks(m.goalId).filter(x => x.milestoneId === m.id && !glIsRec(x)); if (!ts.length) return 0;
+  return ts.filter(x => x.status === 'done').length / ts.length;
+};
+function glParts(g) {
+  const ms = glMs(g.id), ts = glTasks(g.id).filter(x => !glIsRec(x)), loose = ts.filter(x => !x.milestoneId || !DB.get('goalMilestones', x.milestoneId));
+  const p = {};
+  if (ms.length) p.milestones = sum(ms, glMsFrac) / ms.length * 100 / 1;
+  if (ts.length) p.tasks = ts.filter(x => x.status === 'done').length / ts.length * 100;
+  if (loose.length) p.loose = loose.filter(x => x.status === 'done').length / loose.length * 100;
+  if (g.startValue != null && g.targetValue != null && g.targetValue !== g.startValue) { const cur = g.currentValue != null ? g.currentValue : g.startValue; p.metric = clamp((cur - g.startValue) / (g.targetValue - g.startValue) * 100, 0, 100); }
+  const lk = (g.links || []).map(l => glLinkProg(g, l)).filter(Boolean); if (lk.length) p.linked = sum(lk, x => x.pct) / lk.length;
+  if (g.manualPct != null) p.manual = clamp(+g.manualPct, 0, 100);
+  return p;
+}
+function glProgress(g) {
+  if (g.status === 'done') return 100;
+  const p = glParts(g), m = g.method || 'auto';
+  if (m === 'manual') return Math.round(p.manual || 0);
+  if (m !== 'auto') return Math.round(p[m] || 0);
+  const comps = ['milestones', 'loose', 'metric', 'linked'].filter(k => p[k] != null).map(k => p[k]);
+  if (!comps.length) return Math.round(p.manual || 0);
+  return Math.round(sum(comps, x => x) / comps.length);
+}
+function glPlanned(g) {
+  const td = todayStr(); if (!g.startDate || !g.targetDate || g.targetDate <= g.startDate) return null;
+  if (td < g.startDate) return 0; return clamp(Math.round(diffDays(g.startDate, td) / diffDays(g.startDate, g.targetDate) * 100), 0, 100);
+}
+function glPace(g) {
+  const pl = glPlanned(g), ac = glProgress(g); if (pl == null) return { k: 'none', gap: 0 };
+  if (g.startDate > todayStr()) return { k: 'upcoming', gap: 0 };
+  const gap = ac - pl; return { k: gap >= 10 ? 'ahead' : gap <= -15 ? 'behind' : 'on', gap, pl, ac };
+}
+
+/* ---------- task buckets ---------- */
+function glTaskBuckets(g) {
+  const td = todayStr(), ts = glTasks(g.id).filter(x => !glIsRec(x));
+  return {
+    done: ts.filter(x => x.status === 'done'), open: ts.filter(x => x.status !== 'done'),
+    overdue: ts.filter(x => x.status !== 'done' && x.due && x.due < td), postponed: ts.filter(x => (x.postponed || 0) > 0 && x.status !== 'done'),
+    onTime: ts.filter(x => x.status === 'done' && x.due && x.doneAt <= x.due), late: ts.filter(x => x.status === 'done' && x.due && x.doneAt > x.due),
+  };
+}
+/* everything the user can act on for a date: one-off tasks (due/overdue), recurring occurrences, linked habits scheduled that day */
+function glToday(d) {
+  d = d || todayStr(); const td = todayStr(), out = [];
+  glActive().forEach(g => {
+    if (g.startDate && g.startDate > d) return;
+    glTasks(g.id).forEach(x => {
+      if (glIsRec(x)) { if (glOccurs(x, g, d)) { const lg = glOccDone(x, d); out.push({ kind: 'occ', g, x, done: !!lg && lg.type === 'done', skipped: false, due: d }); } }
+      else if (x.status === 'done') { if (x.doneAt === d) out.push({ kind: 'task', g, x, done: true, due: x.due }); }
+      else if (x.due && (x.due === d || (d === td && x.due < d))) out.push({ kind: 'task', g, x, done: false, overdue: x.due < td, due: x.due });
+    });
+    (g.links || []).filter(l => l.kind === 'habit').forEach(l => { const it = DB.get('habits', l.id); if (it && isScheduled(it, d)) out.push({ kind: 'habit', g, it, done: dayStatus(it, 'habitLogs', d) === 'done', due: d }); });
+  });
+  return out.sort((a, b) => (a.done - b.done) || ((b.overdue ? 1 : 0) - (a.overdue ? 1 : 0)) || String(a.g.title).localeCompare(b.g.title));
+}
+
+/* ---------- mutations ---------- */
+async function glSetMs(m, done) {
+  await DB.put('goalMilestones', { ...m, done, doneAt: done ? todayStr() : null, auto: false });
+  if (done) { celebrate(false); sound('success'); toast(t('gl_ms_reached', { t: m.title }), 'ok', 4200); }
+}
+async function glToggleTask(id, d) {
+  const x = DB.get('goalTasks', id); if (!x) return; const g = glGet(x.goalId);
+  if (glIsRec(x)) {
+    const k = glOccId(id, d), ex = DB.get('goalLogs', k);
+    if (ex) await DB.del('goalLogs', k); else { await DB.put('goalLogs', { id: k, goalId: x.goalId, taskId: id, type: 'done', date: d, minutes: 0 }); sound('success'); }
+    return;
+  }
+  if (x.status === 'done') {
+    await DB.put('goalTasks', { ...x, status: 'open', doneAt: null });
+    const m = x.milestoneId && DB.get('goalMilestones', x.milestoneId); if (m && m.done && m.auto) await DB.put('goalMilestones', { ...m, done: false, doneAt: null, auto: false });
+    return;
+  }
+  await DB.put('goalTasks', { ...x, status: 'done', doneAt: todayStr() }); sound('success');
+  const m = x.milestoneId && DB.get('goalMilestones', x.milestoneId);
+  if (m && !m.done) {
+    const sib = glTasks(x.goalId).filter(y => y.milestoneId === m.id && !glIsRec(y));
+    if (sib.every(y => y.id === id || y.status === 'done')) { await DB.put('goalMilestones', { ...m, done: true, doneAt: todayStr(), auto: true }); celebrate(false); toast(t('gl_ms_reached', { t: m.title }), 'ok', 4200); }
+  }
+  if (g && glProgress(g) >= 100 && g.status !== 'done') toast(t('gl_full_prog'), 'ok', 5000);
+}
+async function glPostpone(id, days) {
+  const x = DB.get('goalTasks', id); if (!x) return; const base = x.due && x.due > todayStr() ? x.due : todayStr();
+  await DB.put('goalTasks', { ...x, due: addDays(base, days || 1), postponed: (x.postponed || 0) + 1 });
+}
+async function glLogTime(goalId, minutes, taskId, note, date, source) {
+  minutes = Math.round(+minutes || 0); if (minutes < 1) return false;
+  await DB.put('goalLogs', { goalId, taskId: taskId || '', type: 'time', date: date || todayStr(), minutes, note: note || '', source: source || 'manual' }); return true;
+}
+async function glDeleteGoal(g) {
+  for (const s of ['goalMilestones', 'goalTasks', 'goalLogs']) for (const r of DB.all(s).filter(x => x.goalId === g.id)) await DB.del(s, r.id);
+  for (const r of DB.all('goalReviews').filter(x => x.goalId === g.id)) await DB.del('goalReviews', r.id);
+  await DB.del('goals', g.id);
+}
+async function glComplete(g) {
+  await DB.put('goals', { ...g, status: 'done', completedAt: todayStr(), progressAtDone: glProgress(g) });
+  celebrate(true); sound('success'); toast(t('gl_done_msg'), 'ok', 6000);
+}
+
+/* ---------- messages built from what actually happened (never shaming, never promising) ---------- */
+function glWeekStats(a, b) {
+  const gs = glGoals(); let tasks = 0, mins = 0, ms = 0, days = new Set(), lastMs = null;
+  gs.forEach(g => {
+    glTasks(g.id).forEach(x => { if (!glIsRec(x) && x.status === 'done' && x.doneAt >= a && x.doneAt <= b) { tasks++; } });
+    glLogs(g.id).forEach(x => { if (x.type === 'done' && x.date >= a && x.date <= b) tasks++; });
+    mins += glMinutes(g, a, b);
+    glMs(g.id).forEach(m => { if (m.done && m.doneAt >= a && m.doneAt <= b) { ms++; lastMs = m; } });
+    glActiveDays(g).forEach(d => { if (d >= a && d <= b) days.add(d); });
+  });
+  return { tasks, mins, ms, days: days.size, lastMs };
+}
+function glMessage() {
+  const td = todayStr(), w = glWeekStats(addDays(td, -6), td), act = glActive();
+  if (!glGoals().length) return t('gl_m_none');
+  if (w.ms) return t('gl_m_ms', { n: w.ms, t: w.lastMs ? w.lastMs.title : '' });
+  const todayN = glWeekStats(td, td);
+  let gap = 0; for (let i = 1; i <= 14; i++) { const x = glWeekStats(addDays(td, -i), addDays(td, -i)); if (x.days) break; gap++; }
+  if (todayN.days && gap >= 3) return t('gl_m_back', { n: gap });
+  if (w.tasks) return t('gl_m_tasks', { n: w.tasks, d: w.days });
+  if (w.mins) return t('gl_m_time', { m: glFmtMin(w.mins) });
+  if (w.days) return t('gl_m_days', { d: w.days });
+  return act.length ? t('gl_m_start') : t('gl_m_none');
+}
+function glNextStep(g) {
+  const td = todayStr(), ts = glTasks(g.id).filter(x => !glIsRec(x) && x.status !== 'done').sort(byAsc(x => x.due || '9999'));
+  if (ts.length) return { text: t('gl_ns_task', { t: ts[0].title }), task: ts[0] };
+  const rec = glTasks(g.id).find(x => glIsRec(x) && glOccurs(x, g, td) && !glOccDone(x, td)); if (rec) return { text: t('gl_ns_task', { t: rec.title }), task: rec };
+  const ms = glMs(g.id).find(m => !m.done); if (ms) return { text: t('gl_ns_break', { t: ms.title }), add: ms.id };
+  return { text: t('gl_ns_ten'), time: true };
+}
+/* goals needing attention: inactive for a week, clearly behind plan, or many overdue tasks – wording stays gentle */
+function glAttention() {
+  const td = todayStr(), out = [];
+  glActive().forEach(g => {
+    if (g.startDate && g.startDate > td) return;
+    const c = glConsistency(g), act = [...c.act].sort(), last = act.length ? act[act.length - 1] : null, idle = last ? diffDays(last, td) : (g.startDate ? diffDays(g.startDate, td) : 0);
+    const pace = glPace(g), od = glTaskBuckets(g).overdue.length, why = [];
+    if (idle >= 7) why.push(t('gl_w_idle', { n: idle }));
+    if (pace.k === 'behind') why.push(t('gl_w_behind', { n: Math.abs(Math.round(pace.gap)) }));
+    if (od >= 3) why.push(t('gl_w_overdue', { n: od }));
+    if (g.targetDate && g.targetDate < td) why.push(t('gl_w_pastdue'));
+    if (why.length) out.push({ g, why, idle });
+  });
+  return out.sort(byDesc(x => x.why.length));
+}
+
+/* 17d-goals-ui.js */
+/* ================= GOALS: screens, forms, focus timer, reviews ================= */
+const GF = { run: false, goal: '', task: '', start: 0, acc: 0, mode: 'up', mins: 25 };
+const gfMs = () => GF.acc + (GF.run ? Date.now() - GF.start : 0);
+const gfClock = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); };
+const gfShown = () => GF.mode === 'down' ? Math.max(0, GF.mins * 60000 - gfMs()) : gfMs();
+function gfPaint() { $$('.gf-disp').forEach(e => { e.textContent = gfClock(gfShown()); }); }
+setInterval(() => { if (!GF.run) return; if (GF.mode === 'down' && gfShown() <= 0) { gfSave(true); return; } gfPaint(); }, 500);
+async function gfSave(auto) {
+  const mins = Math.round(gfMs() / 60000); const g = glGet(GF.goal);
+  if (GF.run) { GF.acc = gfMs(); GF.run = false; }
+  if (mins < 1) { toast(t('gl_too_short'), 'warn'); return; }
+  if (g) await glLogTime(g.id, mins, GF.task, '', todayStr(), 'timer');
+  const id = GF.goal; GF.goal = ''; GF.task = ''; GF.acc = 0; sound('alert', !!auto); celebrate(false);
+  toast(t('gl_time_saved', { m: glFmtMin(mins) }), 'ok', 4500); if (auto) notify(t('app_name'), t('gl_focus_done'), 'goal'); if (curRoute() === 'goals' || curRoute() === 'home') refresh();
+}
+ACT.glFocus = d => {
+  if (GF.goal && GF.goal !== d.id && (GF.run || GF.acc)) { toast(t('gl_timer_busy'), 'warn'); return; }
+  GF.goal = d.id; GF.task = d.task || GF.task || ''; if (!GF.run) { GF.start = Date.now(); GF.run = true; } refresh();
+};
+ACT.glFocusPause = () => { if (GF.run) { GF.acc = gfMs(); GF.run = false; } else { GF.start = Date.now(); GF.run = true; } refresh(); };
+ACT.glFocusStop = () => gfSave(false);
+ACT.glFocusDrop = async () => { if (await confirmDialog({ title: t('gl_discard'), msg: t('gl_discard_msg'), ok: t('gl_discard') })) { GF.run = false; GF.goal = ''; GF.task = ''; GF.acc = 0; refresh(); } };
+ACT.glFocusMode = d => { if (GF.run || GF.acc) return; GF.mode = d.v; refresh(); };
+CHG.glFocusMins = v => { GF.mins = clamp(Math.round(+v) || 25, 1, 240); gfPaint(); };
+const gfChip = () => !GF.goal ? '' : h`<section class="card gl-focus"><div class="gl-fl"><span class="dci">${ic('clock', 18)}</span><span class="rmain"><b>${t('gl_focusing')}: ${(glGet(GF.goal) || {}).title || ''}</b>${GF.task && DB.get('goalTasks', GF.task) ? h`<small>${DB.get('goalTasks', GF.task).title}</small>` : ''}</span><b class="gf-disp gl-clock">${gfClock(gfShown())}</b></div>
+  <div class="row"><button class="btn primary sm" data-act="glFocusPause">${ic(GF.run ? 'pause' : 'play', 14)} ${GF.run ? t('tm_pause') : t('tm_start')}</button><button class="btn sm" data-act="glFocusStop">${ic('check', 14)} ${t('gl_save_stop')}</button><button class="btn sm" data-act="glFocusDrop">${ic('trash', 14)}</button></div></section>`;
+
+/* ---------- small building blocks ---------- */
+const glStars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+const glPaceBadge = g => { const p = glPace(g); if (g.status === 'done') return badge('ok', t('gl_st_done')); if (g.status === 'paused') return badge('mute', t('gl_st_paused')); if (p.k === 'ahead') return badge('ok', t('gl_pace_ahead')); if (p.k === 'behind') return badge('warn', t('gl_pace_behind')); if (p.k === 'on') return badge('info', t('gl_pace_on')); if (p.k === 'upcoming') return badge('mute', t('gl_pace_soon')); return ''; };
+function glBar(g, big) {
+  const pr = glProgress(g), pl = glPlanned(g);
+  return h`<div class="gl-barw ${big ? 'big' : ''}"><div class="prog gl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pr}"><i style="width:${pr}%;background:${GL_HUE[g.category] || 'var(--accent)'}"></i>${pl != null && g.status === 'active' ? h`<b class="gl-mark" style="left:${pl}%" title="${t('gl_planned')} ${pl}%"></b>` : ''}</div><span class="gl-pct">${pr}%</span></div>`;
+}
+const glDue = d => { if (!d) return ''; const n = diffDays(todayStr(), d); return fmtDate(d) + (n < 0 ? ' · ' + t('gl_days_late', { n: -n }) : n === 0 ? ' · ' + t('today') : n <= 14 ? ' · ' + t('gl_in_days', { n }) : ''); };
+function glRow(it) {
+  const td = todayStr(), g = it.g;
+  if (it.kind === 'habit') return h`<div class="gl-row ${it.done ? 'done' : ''}"><button class="gl-chk ${it.done ? 'on' : ''}" data-act="glHab" data-id="${it.it.id}" data-d="${td}" aria-label="${it.it.name}" aria-pressed="${it.done}">${it.done ? ic('check', 16) : ''}</button><span class="rmain"><b>${it.it.name}</b><small>${g.title} · ${t('nav_habits')}</small></span></div>`;
+  const x = it.x, rec = glIsRec(x);
+  return h`<div class="gl-row ${it.done ? 'done' : ''}"><button class="gl-chk ${it.done ? 'on' : ''}" data-act="glChk" data-id="${x.id}" data-d="${td}" aria-label="${x.title}" aria-pressed="${it.done}">${it.done ? ic('check', 16) : ''}</button>
+  <span class="rmain"><b>${x.title}</b><small>${g.title}${x.estMin ? ' · ' + glFmtMin(x.estMin) : ''}${rec ? ' · ' + t('gl_rp_' + x.repeat) : ''}${it.overdue ? h` · <em class="gl-late">${t('overdue')}</em>` : ''}</small></span>
+  ${!it.done ? h`<button class="btn-ic" data-act="glFocus" data-id="${g.id}" data-task="${x.id}" title="${t('gl_focus')}" aria-label="${t('gl_focus')}">${ic('play', 16)}</button>` : ''}${!it.done && !rec ? h`<button class="btn-ic" data-act="glPost" data-id="${x.id}" title="${t('gl_postpone')}" aria-label="${t('gl_postpone')}">${ic('right', 16)}</button>` : ''}</div>`;
+}
+function glCard(g) {
+  const pc = glConsistency(g), nx = glNextStep(g);
+  return h`<button class="card gl-card" data-act="glOpen" data-id="${g.id}" style="--gc:${GL_HUE[g.category] || 'var(--accent)'}">
+    <div class="gl-ch"><span class="dci">${ic(GL_ICON[g.category] || 'target', 18)}</span><span class="rmain"><b>${g.title}</b><small>${glCatName(g)} · ${t('gl_term_' + (g.term || 'medium'))}${g.targetDate ? ' · ' + glDue(g.targetDate) : ''}</small></span>${glPaceBadge(g)}</div>
+    ${glBar(g)}
+    <div class="gl-meta"><span>${t('gl_active_days', { n: pc.wkA, m: pc.wkP })}</span>${pc.streak > 1 ? h`<span>${ic('flame', 13)} ${pc.streak}</span>` : ''}${g.status === 'active' ? h`<span class="gl-next">${nx.text}</span>` : ''}</div></button>`;
+}
+const glEmpty = () => h`<section class="card gl-hero">${empty('target', t('gl_empty_t'), t('gl_empty_s'), h`<div class="row center"><button class="btn primary" data-act="glNew">${ic('plus', 16)} ${t('gl_new')}</button></div>`)}</section>`;
+
+/* ---------- OVERVIEW ---------- */
+function glOverview() {
+  const gs = glGoals(); if (!gs.length) return glEmpty();
+  const td = todayStr(), act = glActive(), wkA = glWeekStart(td), mA = glMonthStart(td), W = glWeekStats(wkA, td), M = glWeekStats(mA, td);
+  const today = glToday(td), doneN = today.filter(x => x.done).length;
+  const overall = act.length ? Math.round(sum(act, g => glProgress(g)) / act.length) : 0;
+  const att = glAttention(), ups = [];
+  act.forEach(g => glMs(g.id).filter(m => !m.done).forEach(m => ups.push({ g, m })));
+  ups.sort(byAsc(x => x.m.due || '9999')); const upc = ups.filter(x => x.m.due).slice(0, 5);
+  const rec = gs.filter(g => g.status === 'done').sort(byDesc(g => g.completedAt || '')).slice(0, 3);
+  const rv = glReviewDue();
+  return h`${gfChip()}
+  <div class="grid stats">${statCard(t('gl_active_goals'), act.length, t('gl_of_total', { n: gs.length }), 'acc')}${statCard(t('gl_overall'), overall + '%', t('gl_avg_active'))}${statCard(t('gl_today_done'), doneN + '/' + today.length, t('gl_tasks_today'))}${statCard(t('gl_time_week'), glFmtMin(W.mins), t('gl_this_week'))}</div>
+  <section class="card gl-msg"><div class="ch"><h3>${ic('award', 18)} ${t('gl_progress_note')}</h3></div><p class="gl-quote">${glMessage()}</p></section>
+  ${rv ? h`<section class="card gl-nudge"><div class="gl-fl"><span class="dci">${ic('notes', 18)}</span><span class="rmain"><b>${t(rv === 'month' ? 'gl_rv_due_m' : 'gl_rv_due_w')}</b><small>${t('gl_rv_due_s')}</small></span><button class="btn primary sm" data-act="glReviewNew" data-id="" data-k="${rv}">${t('gl_rv_start')}</button></div></section>` : ''}
+  <div class="grid two">
+    <section class="card"><div class="ch"><h3>${ic('check', 18)} ${t('gl_today_tasks')}</h3><button class="btn sm" data-act="glTab" data-v="today">${t('gl_see_all')}</button></div>
+      ${today.length ? h`<div class="gl-list">${today.slice(0, 6).map(glRow)}</div>${today.length > 6 ? h`<p class="muted small">${t('gl_more_n', { n: today.length - 6 })}</p>` : ''}` : h`<p class="muted">${t('gl_none_today')}</p>`}</section>
+    <section class="card"><div class="ch"><h3>${ic('flame', 18)} ${t('gl_upcoming_ms')}</h3></div>
+      ${upc.length ? h`<div class="list compact">${upc.map(x => h`<button class="row-item" data-act="glOpen" data-id="${x.g.id}"><span class="rmain"><b>${x.m.title}</b><small>${x.g.title} · ${glDue(x.m.due)}</small></span>${x.m.due < td ? badge('warn', t('overdue')) : ''}</button>`)}</div>` : h`<p class="muted">${t('gl_no_ms')}</p>`}</section>
+  </div>
+  ${att.length ? h`<section class="card gl-att"><div class="ch"><h3>${ic('alert', 18)} ${t('gl_needs_attn')}</h3></div><p class="muted small">${t('gl_attn_sub')}</p><div class="list">${att.map(a => h`<div class="row-item static"><span class="rmain"><b>${a.g.title}</b><small>${a.why.join(' · ')}</small></span><button class="btn sm" data-act="glRecover" data-id="${a.g.id}">${t('gl_restart_plan')}</button></div>`)}</div></section>` : ''}
+  <section class="card"><div class="ch"><h3>${ic('target', 18)} ${t('gl_my_goals')}</h3><button class="btn sm primary" data-act="glNew">${ic('plus', 14)} ${t('gl_new')}</button></div><div class="grid two stagger">${act.slice().sort(byDesc(g => ({ high: 3, med: 2, low: 1 })[g.priority] || 2)).slice(0, 6).map(glCard)}</div></section>
+  <div class="grid two">
+    <section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${t('gl_ach_week')}</h3></div><div class="mini-stats gl4"><span><b>${W.tasks}</b>${t('gl_tasks_done')}</span><span><b>${glFmtMin(W.mins)}</b>${t('gl_focus_time')}</span><span><b>${W.ms}</b>${t('gl_milestones')}</span><span><b>${W.days}</b>${t('gl_active_d')}</span></div></section>
+    <section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${t('gl_ach_month')}</h3></div><div class="mini-stats gl4"><span><b>${M.tasks}</b>${t('gl_tasks_done')}</span><span><b>${glFmtMin(M.mins)}</b>${t('gl_focus_time')}</span><span><b>${M.ms}</b>${t('gl_milestones')}</span><span><b>${M.days}</b>${t('gl_active_d')}</span></div></section>
+  </div>
+  ${rec.length ? h`<section class="card"><div class="ch"><h3>${ic('trophy', 18)} ${t('gl_recent_done')}</h3></div><div class="list compact">${rec.map(g => h`<button class="row-item" data-act="glOpen" data-id="${g.id}"><span class="rmain"><b>${g.title}</b><small>${fmtDate(g.completedAt, { day: 'numeric', month: 'short', year: 'numeric' })}</small></span>${badge('ok', t('gl_st_done'))}</button>`)}</div></section>` : ''}`;
+}
+/* ---------- TODAY ---------- */
+function glTodayTab() {
+  const td = todayStr(), items = glToday(td); if (!glActive().length) return glEmpty();
+  const by = {}; items.forEach(i => { (by[i.g.id] = by[i.g.id] || []).push(i); });
+  const done = items.filter(i => i.done).length;
+  return h`${gfChip()}<section class="card"><div class="ch"><h3>${ic('check', 18)} ${t('gl_today_tasks')} · ${fmtDate(td, { weekday: 'long', day: 'numeric', month: 'short' })}</h3><span class="pill">${done}/${items.length}</span></div>
+    ${items.length ? h`<div class="prog"><i style="width:${items.length ? done / items.length * 100 : 0}%"></i></div>` : ''}
+    <p class="muted small">${t('gl_today_hint')}</p></section>
+  ${Object.keys(by).length ? Object.keys(by).map(id => { const g = glGet(id); return h`<section class="card" style="border-left:4px solid ${GL_HUE[g.category] || 'var(--accent)'}"><div class="ch"><h3>${g.title}</h3><button class="btn sm" data-act="glTaskNew" data-id="${g.id}" data-due="${td}">${ic('plus', 14)} ${t('gl_add_task')}</button></div><div class="gl-list">${by[id].map(glRow)}</div></section>`; }) : h`<section class="card">${empty('check', t('gl_none_today'), t('gl_none_today_s'))}</section>`}
+  <section class="card"><div class="ch"><h3>${t('gl_quick_task')}</h3></div><div class="chips">${glActive().map(g => h`<button class="chip" data-act="glTaskNew" data-id="${g.id}" data-due="${td}">${ic('plus', 12)} ${g.title}</button>`)}</div></section>`;
+}
+/* ---------- GOALS LIST ---------- */
+function glListTab() {
+  const q = GL.q.toLowerCase(), all = glGoals();
+  const list = all.filter(g => (GL.st === 'all' || (g.status || 'active') === GL.st) && (!GL.cat || g.category === GL.cat) && (!q || (g.title + ' ' + (g.description || '')).toLowerCase().includes(q)))
+    .sort((a, b) => ({ high: 3, med: 2, low: 1 }[b.priority] || 2) - ({ high: 3, med: 2, low: 1 }[a.priority] || 2) || String(a.targetDate || '9').localeCompare(String(b.targetDate || '9')));
+  const cnt = s => all.filter(g => (g.status || 'active') === s).length;
+  return h`<div class="chips">${[['active', t('gl_st_active')], ['paused', t('gl_st_paused')], ['done', t('gl_st_done')], ['all', t('all')]].map(([k, l]) => h`<button class="chip ${GL.st === k ? 'on' : ''}" data-act="glSt" data-v="${k}">${l}${k !== 'all' ? h` <small>${cnt(k)}</small>` : ''}</button>`)}</div>
+  <div class="chips"><button class="chip ${!GL.cat ? 'on' : ''}" data-act="glCat" data-v="">${t('all')}</button>${GL_CATS.filter(c => all.some(g => g.category === c)).map(c => h`<button class="chip ${GL.cat === c ? 'on' : ''}" data-act="glCat" data-v="${c}">${ic(GL_ICON[c], 12)} ${t('gl_cat_' + c)}</button>`)}</div>
+  <div class="row"><button class="btn primary" data-act="glNew">${ic('plus', 16)} ${t('gl_new')}</button></div>
+  <div class="filters"><label class="search">${ic('search', 16)}<input data-input="glQ" value="${GL.q}" placeholder="${t('search')}" aria-label="${t('search')}"></label></div>
+  ${list.length ? h`<div class="grid two stagger">${list.map(glCard)}</div>` : (all.length ? h`<section class="card">${empty('target', t('gl_nothing_here'), '')}</section>` : glEmpty())}`;
+}
+/* ---------- DETAIL ---------- */
+function glMsBlock(g, m) {
+  const ts = glTasks(g.id).filter(x => x.milestoneId === m.id && !glIsRec(x)).sort(byAsc(x => (x.status === 'done' ? '1' : '0') + (x.due || '9')));
+  const fr = Math.round(glMsFrac(m) * 100), late = !m.done && m.due && m.due < todayStr();
+  return h`<div class="gl-ms ${m.done ? 'done' : ''}"><div class="gl-msh"><button class="gl-chk ${m.done ? 'on' : ''}" data-act="glMsChk" data-id="${m.id}" aria-label="${m.title}" aria-pressed="${!!m.done}">${m.done ? ic('check', 16) : ''}</button>
+    <span class="rmain"><b>${m.title}</b><small>${m.due ? glDue(m.due) : t('gl_no_date')}${ts.length ? ' · ' + t('gl_tasks_n', { a: ts.filter(x => x.status === 'done').length, b: ts.length }) : ''}${late ? h` · <em class="gl-late">${t('overdue')}</em>` : ''}</small></span>
+    <button class="btn-ic" data-act="glTaskNew" data-id="${g.id}" data-ms="${m.id}" title="${t('gl_add_task')}" aria-label="${t('gl_add_task')}">${ic('plus', 16)}</button><button class="btn-ic" data-act="glMsEdit" data-id="${m.id}" title="${t('edit')}" aria-label="${t('edit')}">${ic('edit', 16)}</button></div>
+    ${!m.done && ts.length ? h`<div class="prog sm"><i style="width:${fr}%"></i></div>` : ''}${ts.length ? h`<div class="gl-list in">${ts.map(x => glTaskLine(g, x))}</div>` : ''}</div>`;
+}
+function glTaskLine(g, x) {
+  const td = todayStr(), rec = glIsRec(x), done = rec ? !!glOccDone(x, td) : x.status === 'done', od = !rec && !done && x.due && x.due < td;
+  const canToday = !rec || glOccurs(x, g, td);
+  return h`<div class="gl-row ${done ? 'done' : ''}">${canToday ? h`<button class="gl-chk ${done ? 'on' : ''}" data-act="glChk" data-id="${x.id}" data-d="${td}" aria-label="${x.title}" aria-pressed="${done}">${done ? ic('check', 16) : ''}</button>` : h`<span class="gl-chk off" aria-hidden="true"></span>`}
+    <span class="rmain"><b>${x.title}</b><small>${rec ? t('gl_rp_' + x.repeat) + (x.repeat !== 'monthly' && x.days && x.days.length < 7 ? ' · ' + x.days.slice().sort().map(dowShort).join(' ') : '') : x.due ? glDue(x.due) : t('gl_no_date')}${x.estMin ? ' · ' + glFmtMin(x.estMin) : ''}${od ? h` · <em class="gl-late">${t('overdue')}</em>` : ''}${(x.postponed || 0) > 0 && !done ? ' · ' + t('gl_postponed_n', { n: x.postponed }) : ''}</small></span>
+    ${!done ? h`<button class="btn-ic" data-act="glFocus" data-id="${g.id}" data-task="${x.id}" title="${t('gl_focus')}" aria-label="${t('gl_focus')}">${ic('play', 16)}</button>` : ''}${!rec && !done ? h`<button class="btn-ic" data-act="glPost" data-id="${x.id}" title="${t('gl_postpone')}" aria-label="${t('gl_postpone')}">${ic('right', 16)}</button>` : ''}<button class="btn-ic" data-act="glTaskEdit" data-id="${x.id}" title="${t('edit')}" aria-label="${t('edit')}">${ic('edit', 16)}</button></div>`;
+}
+function glPlanTab(g) {
+  const ms = glMs(g.id), tasks = glTasks(g.id), loose = tasks.filter(x => !glIsRec(x) && (!x.milestoneId || !DB.get('goalMilestones', x.milestoneId))), rec = tasks.filter(glIsRec);
+  return h`<div class="row wrap"><button class="btn primary sm" data-act="glMsNew" data-id="${g.id}">${ic('plus', 14)} ${t('gl_add_ms')}</button><button class="btn sm" data-act="glTaskNew" data-id="${g.id}">${ic('plus', 14)} ${t('gl_add_task')}</button></div>
+  <section class="card"><div class="ch"><h3>${ic('flame', 18)} ${t('gl_milestones')}</h3>${ms.length ? h`<span class="pill">${ms.filter(m => m.done).length}/${ms.length}</span>` : ''}</div>${ms.length ? ms.map(m => glMsBlock(g, m)) : h`<p class="muted">${t('gl_no_ms_yet')}</p>`}</section>
+  <section class="card"><div class="ch"><h3>${ic('clock', 18)} ${t('gl_routine')}</h3></div><p class="muted small">${t('gl_routine_hint')}</p>${rec.length ? h`<div class="gl-list">${rec.map(x => glTaskLine(g, x))}</div>` : h`<p class="muted">${t('gl_no_routine')}</p>`}</section>
+  <section class="card"><div class="ch"><h3>${ic('check', 18)} ${t('gl_other_tasks')}</h3></div>${loose.length ? h`<div class="gl-list">${loose.sort(byAsc(x => (x.status === 'done' ? '1' : '0') + (x.due || '9'))).map(x => glTaskLine(g, x))}</div>` : h`<p class="muted">${t('gl_no_tasks')}</p>`}</section>`;
+}
+function glHeat(g) {
+  const td = todayStr(), c = glConsistency(g), pdays = glPlanDays(g), start = glWeekStart(addDays(td, -77));
+  const cells = []; for (let w = 0; w < 12; w++) for (let i = 0; i < 7; i++) { const d = addDays(start, w * 7 + i), on = c.act.has(d), pl = pdays.includes(dow(d)); const k = d > td || d < (g.startDate || '0') ? 'x' : on ? 'on' : pl ? (d === td ? 'now' : 'miss') : 'off'; cells.push([d, k]); }
+  return h`<div class="gl-heat" role="img" aria-label="${t('gl_heat')}">${cells.map(([d, k]) => h`<i class="${k}" data-tip="${fmtDate(d)}"></i>`)}</div><div class="gl-legend muted small"><i class="on"></i> ${t('gl_lg_active')} <i class="miss"></i> ${t('gl_lg_miss')} <i class="off"></i> ${t('gl_lg_rest')}</div>`;
+}
+function glProgressTab(g) {
+  const p = glParts(g), pr = glProgress(g), pace = glPace(g), c = glConsistency(g), b = glTaskBuckets(g), ms = glMs(g.id);
+  const rows = [['milestones', 'gl_milestones'], ['loose', 'gl_other_tasks'], ['metric', 'gl_metric'], ['linked', 'gl_linked'], ['manual', 'gl_manual']].filter(([k]) => p[k] != null);
+  const behind = pace.k === 'behind' || c.missed >= 3 && c.wkPct < 50;
+  const prog = glLogs(g.id).filter(x => x.type === 'progress' && x.value != null).sort(byAsc(x => x.date));
+  return h`<section class="card"><div class="ch"><h3>${t('gl_progress')}</h3><button class="btn sm" data-act="glUpdate" data-id="${g.id}">${ic('edit', 14)} ${t('gl_update_prog')}</button></div>
+    ${glBar(g, true)}<div class="gl-pva"><span>${t('gl_planned')}: <b>${pace.pl != null ? pace.pl + '%' : '—'}</b></span><span>${t('gl_actual')}: <b>${pr}%</b></span>${glPaceBadge(g)}</div>
+    ${(g.method || 'auto') === 'auto' ? h`<p class="muted small">${t('gl_auto_note')}</p>` : h`<p class="muted small">${t('gl_method_is', { m: t('gl_me_' + g.method) })}</p>`}
+    ${rows.length ? h`<div class="gl-parts">${rows.map(([k, l]) => h`<div><span>${t(l)}</span><div class="prog sm"><i style="width:${Math.round(p[k])}%"></i></div><b>${Math.round(p[k])}%</b></div>`)}</div>` : ''}
+    ${g.startValue != null && g.targetValue != null ? h`<div class="mini-stats three"><span><b>${g.startValue}${g.unit ? ' ' + g.unit : ''}</b>${t('gl_start_pt')}</span><span><b>${g.currentValue != null ? g.currentValue : g.startValue}${g.unit ? ' ' + g.unit : ''}</b>${t('gl_now')}</span><span><b>${g.targetValue}${g.unit ? ' ' + g.unit : ''}</b>${t('gl_target_pt')}</span></div>` : ''}</section>
+  <section class="card"><div class="ch"><h3>${ic('check', 18)} ${t('gl_tasks')}</h3></div><div class="mini-stats gl4"><span><b>${b.done.length}</b>${t('gl_completed')}</span><span><b>${b.open.length}</b>${t('pending')}</span><span><b>${b.overdue.length}</b>${t('overdue')}</span><span><b>${b.postponed.length}</b>${t('gl_postponed')}</span></div>
+    <div class="mini-stats two"><span><b>${b.onTime.length}</b>${t('gl_on_time')}</span><span><b>${b.late.length}</b>${t('gl_delayed')}</span></div></section>
+  <section class="card"><div class="ch"><h3>${ic('activity', 18)} ${t('gl_consistency')}</h3></div>
+    <div class="mini-stats gl4"><span><b>${c.wkPct}%</b>${t('gl_this_week')}</span><span><b>${c.active}</b>${t('gl_active_d')}</span><span><b>${c.missed}</b>${t('gl_missed_d')}</span><span><b>${c.streak}</b>${t('gl_streak')}</span></div>
+    <p class="muted small">${t('gl_cons_note', { b: c.best })}</p>${glHeat(g)}
+    ${behind && g.status === 'active' ? h`<div class="notice"><span>${ic('refresh', 18)} ${t('gl_fell_behind')}</span><button class="btn sm primary" data-act="glRecover" data-id="${g.id}">${t('gl_restart_plan')}</button></div>` : ''}</section>
+  ${prog.length > 1 ? h`<section class="card"><div class="ch"><h3>${t('gl_value_trend')}</h3></div>${lineChart({ labels: prog.map(x => fmtDate(x.date)), series: [{ name: g.title, vals: prog.map(x => x.value), color: GL_HUE[g.category] || '#12d8ea', area: true }], height: 190 })}</section>` : ''}`;
+}
+function glTimeTab(g) {
+  const td = todayStr(), est = glEstimate(g), act = glMinutes(g, '0000-00-00', td), mine = GF.goal === g.id;
+  const logs = glLogs(g.id).filter(x => x.type === 'time').sort(byDesc(x => x.date + (x.createdAt || 0))).slice(0, 15);
+  const wk = []; for (let i = 7; i >= 0; i--) { const a = addDays(glWeekStart(td), -7 * i); wk.push({ a, m: glMinutes(g, a, addDays(a, 6)) }); }
+  return h`<section class="card gl-timer"><div class="ch"><h3>${ic('clock', 18)} ${t('gl_focus_timer')}</h3>${seg([['up', t('tm_stopwatch')], ['down', t('gl_countdown')]], GF.mode, 'glFocusMode')}</div>
+    <div class="center"><div class="big gf-disp" style="font-size:3rem;font-variant-numeric:tabular-nums">${gfClock(mine || !GF.goal ? gfShown() : (GF.mode === 'down' ? GF.mins * 60000 : 0))}</div></div>
+    ${GF.mode === 'down' && !GF.run && !GF.acc ? h`<label class="field"><span class="lbl">${t('st_focus_min')}</span><input type="number" min="1" max="240" value="${GF.mins}" data-change="glFocusMins"></label>` : ''}
+    <div class="row center">${mine ? h`<button class="btn primary" data-act="glFocusPause">${ic(GF.run ? 'pause' : 'play', 16)} ${GF.run ? t('tm_pause') : t('tm_start')}</button><button class="btn" data-act="glFocusStop">${ic('check', 16)} ${t('gl_save_stop')}</button>` : h`<button class="btn primary" data-act="glFocus" data-id="${g.id}">${ic('play', 16)} ${t('tm_start')}</button>`}<button class="btn" data-act="glLogNew" data-id="${g.id}">${ic('plus', 16)} ${t('gl_log_time')}</button></div></section>
+  <section class="card"><div class="ch"><h3>${t('gl_est_actual')}</h3></div><div class="mini-stats three"><span><b>${glFmtMin(est)}</b>${t('gl_estimated')}</span><span><b>${glFmtMin(act)}</b>${t('gl_actual_t')}</span><span><b>${est ? Math.round(act / est * 100) + '%' : '—'}</b>${t('gl_of_est')}</span></div><p class="muted small">${t('gl_time_note')}</p></section>
+  <section class="card"><div class="ch"><h3>${t('gl_weekly_time')}</h3></div>${wk.some(x => x.m) ? barChart({ labels: wk.map(x => fmtDate(x.a)), series: [{ name: t('gl_hours'), vals: wk.map(x => Math.round(x.m / 6) / 10), color: GL_HUE[g.category] || '#12d8ea' }], height: 190, tipFmt: v => v + ' h' }) : chartEmpty()}</section>
+  ${logs.length ? h`<section class="card"><div class="ch"><h3>${t('gl_time_logs')}</h3></div><div class="list compact">${logs.map(x => h`<button class="row-item" data-act="glLogDel" data-id="${x.id}"><span class="rmain"><b>${glFmtMin(x.minutes)}</b><small>${fmtDate(x.date)}${x.taskId && DB.get('goalTasks', x.taskId) ? ' · ' + DB.get('goalTasks', x.taskId).title : ''}${x.note ? ' · ' + x.note : ''}${x.source === 'timer' ? ' · ' + t('gl_by_timer') : ''}</small></span>${ic('trash', 14)}</button>`)}</div></section>` : ''}`;
+}
+function glLinksTab(g) {
+  const ls = g.links || [];
+  return h`<section class="card"><div class="ch"><h3>${ic('refresh', 18)} ${t('gl_linked')}</h3><button class="btn sm primary" data-act="glLinkNew" data-id="${g.id}">${ic('plus', 14)} ${t('gl_add_link')}</button></div><p class="muted small">${t('gl_link_hint')}</p>
+    ${ls.length ? h`<div class="list">${ls.map((l, i) => { const p = glLinkProg(g, l); return h`<div class="row-item static"><span class="rmain"><b>${t('gl_lk_' + l.kind)} · ${l.kind === 'workout' || l.kind === 'weight' || l.kind === 'video' ? '' : glLinkName(l)}</b><small>${p ? p.sub : t('gl_missing')}</small>${p ? h`<div class="prog sm"><i style="width:${Math.round(p.pct)}%"></i></div>` : ''}</span><button class="btn-ic" data-act="glLinkDel" data-id="${g.id}" data-i="${i}" aria-label="${t('delete')}">${ic('trash', 16)}</button></div>`; })}</div>` : h`<p class="muted">${t('gl_no_links')}</p>`}</section>`;
+}
+function glDetail(g) {
+  const td = todayStr(), nx = glNextStep(g), tabsI = [['plan', t('gl_plan')], ['progress', t('gl_progress')], ['time', t('gl_time')], ['links', t('gl_linked')]];
+  return h`${gfChip()}<div class="row"><button class="btn sm" data-act="glBack">${ic('left', 14)} ${t('back')}</button></div>
+  <section class="card gl-head" style="--gc:${GL_HUE[g.category] || 'var(--accent)'}"><div class="gl-ch"><span class="dci">${ic(GL_ICON[g.category] || 'target', 20)}</span><span class="rmain"><h2 class="gl-title">${g.title}</h2><small>${glCatName(g)} · ${t('gl_term_' + (g.term || 'medium'))} · ${t('gl_pri_' + (g.priority || 'med'))} · <span title="${t('gl_importance')}">${glStars(g.importance || 3)}</span></small></span>${glPaceBadge(g)}</div>
+    ${g.description ? h`<p>${g.description}</p>` : ''}${glBar(g, true)}
+    <div class="gl-dates muted small">${fmtDate(g.startDate, { day: 'numeric', month: 'short', year: 'numeric' })} → ${g.targetDate ? fmtDate(g.targetDate, { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + glDue(g.targetDate) : t('gl_no_date')}</div>
+    ${g.reason ? h`<blockquote class="gl-why"><b>${t('gl_my_why')}</b> ${g.reason}</blockquote>` : ''}
+    ${g.status === 'active' ? h`<div class="gl-next-row"><span>${ic('right', 14)} ${nx.text}</span>${nx.add ? h`<button class="btn sm" data-act="glTaskNew" data-id="${g.id}" data-ms="${nx.add}">${t('gl_add_task')}</button>` : nx.task ? h`<button class="btn sm" data-act="glFocus" data-id="${g.id}" data-task="${nx.task.id}">${ic('play', 14)} ${t('gl_focus')}</button>` : h`<button class="btn sm" data-act="glFocus" data-id="${g.id}">${ic('play', 14)} ${t('gl_focus')}</button>`}</div>` : ''}
+    <div class="row wrap"><button class="btn sm" data-act="glEdit" data-id="${g.id}">${ic('edit', 14)} ${t('edit')}</button>${g.status === 'active' ? h`<button class="btn sm" data-act="glStatus" data-id="${g.id}" data-v="paused">${ic('pause', 14)} ${t('pause')}</button><button class="btn sm primary" data-act="glDone" data-id="${g.id}">${ic('trophy', 14)} ${t('gl_mark_done')}</button>` : h`<button class="btn sm primary" data-act="glStatus" data-id="${g.id}" data-v="active">${ic('play', 14)} ${t('gl_resume')}</button>`}<button class="btn sm" data-act="glReviewNew" data-id="${g.id}" data-k="week">${ic('notes', 14)} ${t('gl_review')}</button></div></section>
+  ${tabs(tabsI, GL.gtab, 'glGTab')}${GL.gtab === 'progress' ? glProgressTab(g) : GL.gtab === 'time' ? glTimeTab(g) : GL.gtab === 'links' ? glLinksTab(g) : glPlanTab(g)}`;
+}
+/* ---------- ANALYTICS ---------- */
+function glAnalyticsTab() {
+  const gs = glGoals(), td = todayStr(); if (!gs.length) return glEmpty();
+  const act = glActive(), days = []; for (let i = 13; i >= 0; i--) days.push(addDays(td, -i));
+  const per = days.map(d => glWeekStats(d, d));
+  const wk = []; for (let i = 7; i >= 0; i--) { const a = addDays(glWeekStart(td), -7 * i); wk.push({ a, ...glWeekStats(a, addDays(a, 6)) }); }
+  const mo = []; for (let i = 5; i >= 0; i--) { const d = pd(glMonthStart(td)); d.setMonth(d.getMonth() - i); const a = ymd(d); const e = new Date(d.getFullYear(), d.getMonth() + 1, 0); mo.push({ a, ...glWeekStats(a, ymd(e)) }); }
+  const trend = glWeeklyTrend(null, 8);
+  let msAll = 0, msDone = 0, onT = 0, late = 0; gs.forEach(g => { const m = glMs(g.id); msAll += m.length; msDone += m.filter(x => x.done).length; const b = glTaskBuckets(g); onT += b.onTime.length; late += b.late.length; });
+  const share = act.map(g => ({ g, m: glMinutes(g, addDays(td, -13), td), d: [...glActiveDays(g)].filter(x => x >= addDays(td, -13)).length })).sort(byDesc(x => x.m + x.d * .01));
+  const mxm = Math.max(1, ...share.map(x => x.m)), att = glAttention(), done = gs.filter(g => g.status === 'done').sort(byDesc(g => g.completedAt || ''));
+  const ds = DB.all('goalReviews').length;
+  return h`<div class="grid stats">${statCard(t('gl_ms_rate'), msAll ? Math.round(msDone / msAll * 100) + '%' : '—', msDone + '/' + msAll, 'acc')}${statCard(t('gl_ontime_rate'), onT + late ? Math.round(onT / (onT + late) * 100) + '%' : '—', t('gl_on_late', { a: onT, b: late }))}${statCard(t('gl_completed_goals'), done.length, t('gl_of_total', { n: gs.length }))}${statCard(t('gl_reviews_done'), ds, t('gl_all_time'))}</div>
+  <section class="card"><div class="ch"><h3>${t('gl_daily_chart')}</h3></div>${per.some(x => x.tasks || x.mins) ? barChart({ labels: days.map(d => fmtDate(d)), series: [{ name: t('gl_tasks_done'), vals: per.map(x => x.tasks), color: '#12d8ea' }], height: 190 }) : chartEmpty()}</section>
+  <div class="grid two"><section class="card"><div class="ch"><h3>${t('gl_weekly_chart')}</h3></div>${wk.some(x => x.tasks || x.mins) ? barChart({ labels: wk.map(x => fmtDate(x.a)), series: [{ name: t('gl_tasks_done'), vals: wk.map(x => x.tasks), color: '#12d8ea' }], height: 190 }) : chartEmpty()}</section>
+  <section class="card"><div class="ch"><h3>${t('gl_monthly_chart')}</h3></div>${mo.some(x => x.tasks || x.mins) ? barChart({ labels: mo.map(x => fmtDate(x.a, { month: 'short' })), series: [{ name: t('gl_tasks_done'), vals: mo.map(x => x.tasks), color: '#a855f7' }], height: 190 }) : chartEmpty()}</section></div>
+  <section class="card"><div class="ch"><h3>${t('gl_cons_trend')}</h3></div>${trend.some(x => x.pct != null) ? lineChart({ labels: trend.map(x => fmtDate(x.a)), series: [{ name: t('gl_consistency'), vals: trend.map(x => x.pct), color: '#10b981', area: true }], height: 190, min: 0, max: 100, tipFmt: v => v + '%' }) : chartEmpty()}<p class="muted small">${t('gl_trend_note')}</p></section>
+  <section class="card"><div class="ch"><h3>${t('gl_weekly_time')}</h3></div>${wk.some(x => x.mins) ? barChart({ labels: wk.map(x => fmtDate(x.a)), series: [{ name: t('gl_hours'), vals: wk.map(x => Math.round(x.mins / 6) / 10), color: '#f59e0b' }], height: 190, tipFmt: v => v + ' h' }) : chartEmpty()}</section>
+  <section class="card"><div class="ch"><h3>${t('gl_attention_share')}</h3></div><p class="muted small">${t('gl_attention_sub')}</p>${share.length ? h`<div class="list">${share.map(x => h`<div class="row-item static"><span class="rmain"><b>${x.g.title}</b><small>${glFmtMin(x.m)} · ${t('gl_active_days14', { n: x.d })}</small><div class="prog sm"><i style="width:${x.m / mxm * 100}%;background:${GL_HUE[x.g.category] || 'var(--accent)'}"></i></div></span></div>`)}</div>` : ''}</section>
+  ${att.length ? h`<section class="card gl-att"><div class="ch"><h3>${ic('alert', 18)} ${t('gl_slow')}</h3></div><div class="list">${att.map(a => h`<button class="row-item" data-act="glOpen" data-id="${a.g.id}"><span class="rmain"><b>${a.g.title}</b><small>${a.why.join(' · ')}</small></span>${ic('right', 14)}</button>`)}</div></section>` : ''}
+  <section class="card"><div class="ch"><h3>${ic('trophy', 18)} ${t('gl_history')}</h3></div>${done.length ? h`<div class="list compact">${done.map(g => { const d = g.completedAt && g.startDate ? diffDays(g.startDate, g.completedAt) : 0, v = g.targetDate && g.completedAt ? diffDays(g.completedAt, g.targetDate) : null; return h`<button class="row-item" data-act="glOpen" data-id="${g.id}"><span class="rmain"><b>${g.title}</b><small>${fmtDate(g.completedAt, { day: 'numeric', month: 'short', year: 'numeric' })} · ${t('gl_took_days', { n: d })}${v != null ? ' · ' + (v >= 0 ? t('gl_early', { n: v }) : t('gl_late_by', { n: -v })) : ''}</small></span>${badge('ok', t('gl_st_done'))}</button>`; })}</div>` : h`<p class="muted">${t('gl_no_done')}</p>`}</section>`;
+}
+/* ---------- REVIEWS ---------- */
+function glReviewDue() {
+  const gs = glActive().filter(g => g.startDate && diffDays(g.startDate, todayStr()) >= 3); if (!gs.length) return '';
+  const td = todayStr(), wp = glWeekStart(td), mp = td.slice(0, 7), rv = DB.all('goalReviews'), d = dow(td);
+  if (!rv.some(r => r.kind === 'month' && r.period === mp) && (+td.slice(8) >= 26 || +td.slice(8) <= 2)) return 'month';
+  if (!rv.some(r => r.kind === 'week' && r.period === wp) && (d === 0 || d >= 5)) return 'week';
+  return '';
+}
+function glReviewsTab() {
+  const rv = DB.all('goalReviews').slice().sort(byDesc(r => r.period + (r.updatedAt || 0))), td = todayStr(), due = glReviewDue();
+  return h`<section class="card"><div class="ch"><h3>${ic('notes', 18)} ${t('gl_reviews')}</h3></div><p class="muted small">${t('gl_rv_intro')}</p>
+    <div class="row wrap"><button class="btn primary" data-act="glReviewNew" data-id="" data-k="week">${t('gl_rv_week_all')}</button><button class="btn" data-act="glReviewNew" data-id="" data-k="month">${t('gl_rv_month_all')}</button></div>
+    ${due ? h`<div class="notice">${ic('notes', 18)} <span>${t(due === 'month' ? 'gl_rv_due_m' : 'gl_rv_due_w')}</span></div>` : ''}
+    ${glActive().length ? h`<div class="chips">${glActive().map(g => h`<button class="chip" data-act="glReviewNew" data-id="${g.id}" data-k="week">${ic('notes', 12)} ${g.title}</button>`)}</div>` : ''}</section>
+  ${rv.length ? h`<section class="card"><div class="ch"><h3>${t('gl_rv_history')}</h3></div><div class="list">${rv.map(r => { const g = r.goalId ? glGet(r.goalId) : null; return h`<button class="row-item" data-act="glReviewOpen" data-id="${r.id}"><span class="rmain"><b>${g ? g.title : t('gl_rv_all_goals')} · ${t(r.kind === 'month' ? 'gl_rv_monthly' : 'gl_rv_weekly')}</b><small>${r.kind === 'month' ? r.period : fmtDate(r.period) + ' → ' + fmtDate(addDays(r.period, 6))}${r.rating ? ' · ' + ['😟', '😕', '😐', '🙂', '😄'][r.rating - 1] : ''}</small>${r.next ? h`<small class="gl-clip">${t('gl_rv_next')}: ${String(r.next).split('\n')[0]}</small>` : ''}</span>${ic('right', 14)}</button>`; })}</div></section>` : h`<section class="card">${empty('notes', t('gl_rv_none'), t('gl_rv_none_s'))}</section>`}`;
+}
+function openReview(goalId, kind, id) {
+  const td = todayStr(), isM = kind === 'month', period = isM ? td.slice(0, 7) : glWeekStart(td), a = isM ? glMonthStart(td) : period, b = isM ? td : addDays(period, 6);
+  const rid = id || 'rev|' + goalId + '|' + kind + '|' + period, ex = DB.get('goalReviews', rid) || {};
+  const gs = goalId ? [glGet(goalId)].filter(Boolean) : glGoals(); if (goalId && !gs.length) return;
+  const doneL = []; gs.forEach(g => { glTasks(g.id).forEach(x => { if (!glIsRec(x) && x.status === 'done' && x.doneAt >= a && x.doneAt <= b) doneL.push('• ' + x.title); }); glMs(g.id).forEach(m => { if (m.done && m.doneAt >= a && m.doneAt <= b) doneL.push('★ ' + m.title); }); });
+  const W = glWeekStats(a, b), auto = t('gl_rv_auto', { t: W.tasks, m: glFmtMin(W.mins), d: W.days });
+  openForm({
+    title: (goalId ? gs[0].title + ' · ' : '') + t(isM ? 'gl_rv_monthly' : 'gl_rv_weekly'), wide: true, intro: t('gl_rv_form_intro'),
+    values: { progress: ex.progress ?? auto, completed: ex.completed ?? doneL.join('\n'), blocked: ex.blocked || '', improve: ex.improve || '', change: ex.change || 'no', next: ex.next || '', rating: String(ex.rating || 3), addNext: !ex.id && !!goalId },
+    fields: [
+      { name: 'progress', label: t('gl_rv_q1'), type: 'textarea', rows: 3, full: true },
+      { name: 'completed', label: t('gl_rv_q2'), type: 'textarea', rows: 4, full: true },
+      { name: 'blocked', label: t('gl_rv_q3'), type: 'textarea', rows: 3, full: true },
+      { name: 'improve', label: t('gl_rv_q4'), type: 'textarea', rows: 3, full: true },
+      { name: 'change', label: t('gl_rv_q5'), type: 'select', options: [['no', t('gl_rv_c_no')], ['plan', t('gl_rv_c_plan')], ['deadline', t('gl_rv_c_deadline')], ['both', t('gl_rv_c_both')]] },
+      { name: 'rating', label: t('gl_rv_feel'), type: 'select', options: [['1', '😟 ' + t('gl_f1')], ['2', '😕 ' + t('gl_f2')], ['3', '😐 ' + t('gl_f3')], ['4', '🙂 ' + t('gl_f4')], ['5', '😄 ' + t('gl_f5')]] },
+      { name: 'next', label: t('gl_rv_q6'), type: 'textarea', rows: 3, full: true, hint: t('gl_rv_next_hint') },
+      ...(goalId ? [{ name: 'addNext', label: t('gl_rv_addnext'), type: 'checkbox', full: true }] : []),
+    ],
+    onSave: async v => {
+      await DB.put('goalReviews', { ...ex, id: rid, goalId, kind, period, date: td, progress: v.progress || '', completed: v.completed || '', blocked: v.blocked || '', improve: v.improve || '', change: v.change, next: v.next || '', rating: +v.rating || 3 });
+      if (goalId && v.addNext && v.next) for (const line of String(v.next).split('\n').map(x => x.trim().replace(/^[-•*\d.\s]+/, '')).filter(Boolean).slice(0, 6)) await DB.put('goalTasks', { goalId, title: line, due: addDays(td, 1), status: 'open', repeat: 'none', estMin: 0 });
+      sound('success'); if (goalId && v.change !== 'no') setTimeout(() => toast(t('gl_rv_adjust_hint'), 'ok', 6000), 400);
+    },
+    onDelete: ex.id ? async () => { await DB.del('goalReviews', rid); } : null,
+  });
+}
+ACT.glReviewNew = d => openReview(d.id || '', d.k || 'week');
+ACT.glReviewOpen = d => { const r = DB.get('goalReviews', d.id); if (r) openReview(r.goalId, r.kind, r.id); };
+
+/* ---------- FORMS ---------- */
+const GL_TPL = {
+  routine: { cat: 'personal', term: 'short', len: 60, ms: [14, 30, 60], tasks: [{ repeat: 'daily', est: 15 }], links: [] },
+  fitness: { cat: 'fitness', term: 'medium', len: 90, ms: [14, 45, 90], tasks: [{ repeat: 'weekly', days: [1, 3, 5], est: 45 }], links: [{ kind: 'workout', target: 36 }] },
+  save: { cat: 'finance', term: 'medium', len: 120, ms: [30, 75, 120], tasks: [{ repeat: 'weekly', days: [0], est: 10 }], links: [] },
+  learn: { cat: 'learning', term: 'medium', len: 90, ms: [21, 60, 90], tasks: [{ repeat: 'daily', est: 30, days: [1, 2, 3, 4, 5] }], links: [{ kind: 'study', id: '', target: 30 }] },
+  channel: { cat: 'creator', term: 'medium', len: 90, ms: [30, 60, 90], tasks: [{ repeat: 'weekly', days: [2], est: 60 }, { repeat: 'weekly', days: [5], est: 90 }], links: [{ kind: 'video', target: 12 }] },
+};
+ACT.glNew = () => openModal(t('gl_new'), h`<p class="muted small">${t('gl_start_from')}</p><div class="list"><button class="row-item" data-act="glTpl" data-id=""><span class="rmain"><b>${t('gl_blank')}</b><small>${t('gl_blank_s')}</small></span>${ic('right', 14)}</button>${Object.keys(GL_TPL).map(k => h`<button class="row-item" data-act="glTpl" data-id="${k}"><span class="rmain"><b>${t('gt_' + k + '_title')}</b><small>${t('gt_' + k + '_d')}</small></span>${ic('right', 14)}</button>`)}</div>`);
+ACT.glTpl = d => { closeModal(); setTimeout(() => openGoal(null, d.id), 200); };
+function openGoal(rec, tpl) {
+  const r = rec || {}, T = tpl ? GL_TPL[tpl] : null, td = todayStr();
+  const customs = [...new Set(glGoals().filter(g => g.category === 'custom' && g.customType).map(g => g.customType))];
+  const vals = { category: 'personal', term: 'medium', priority: 'med', importance: '3', method: 'auto', startDate: td, days: ALLDAYS, ...r, importance: String(r.importance || 3) };
+  if (T) { vals.category = T.cat; vals.term = T.term; vals.title = t('gt_' + tpl + '_title'); vals.description = t('gt_' + tpl + '_d'); vals.targetDate = addDays(td, T.len); }
+  openForm({
+    title: rec ? t('gl_edit') : t('gl_new'), wide: true, values: vals, intro: rec ? '' : t('gl_form_intro'),
+    fields: [
+      { name: 'title', label: t('gl_f_title'), type: 'text', required: true, full: true },
+      { name: 'description', label: t('description'), type: 'textarea', rows: 2, full: true },
+      { name: 'category', label: t('category'), type: 'select', options: GL_CATS.map(c => [c, t('gl_cat_' + c)]) },
+      { name: 'customType', label: t('gl_custom_type'), type: 'text', list: customs, hint: t('gl_custom_hint') },
+      { name: 'term', label: t('gl_f_term'), type: 'select', options: GL_TERMS.map(x => [x, t('gl_term_' + x)]) },
+      { name: 'priority', label: t('priority'), type: 'select', options: GL_PRI.map(x => [x, t('gl_pri_' + x)]) },
+      { name: 'importance', label: t('gl_importance'), type: 'select', options: [1, 2, 3, 4, 5].map(n => [String(n), glStars(n)]) },
+      { name: 'startDate', label: t('start_date'), type: 'date', required: true },
+      { name: 'targetDate', label: t('gl_f_target_date'), type: 'date' },
+      { name: 'startValue', label: t('gl_start_pt'), type: 'number', step: 'any', hint: t('gl_metric_hint') },
+      { name: 'targetValue', label: t('gl_target_pt'), type: 'number', step: 'any' },
+      { name: 'unit', label: t('gl_unit'), type: 'text', hint: t('gl_unit_hint') },
+      { name: 'method', label: t('gl_tracking'), type: 'select', options: GL_METHODS.map(x => [x, t('gl_me_' + x)]), hint: t('gl_tracking_hint') },
+      { name: 'days', label: t('gl_plan_days'), type: 'days', full: true },
+      { name: 'reason', label: t('gl_f_reason'), type: 'textarea', rows: 2, full: true, hint: t('gl_reason_hint') },
+    ],
+    validate: v => v.targetDate && v.targetDate < v.startDate ? t('gl_err_dates') : (v.startValue != null) !== (v.targetValue != null) ? t('gl_err_metric') : '',
+    onSave: async v => {
+      const base = { ...r, ...v, importance: +v.importance || 3, status: r.status || 'active', links: r.links || (T ? (T.links || []).map(l => ({ ...l })) : []), customType: v.category === 'custom' ? (v.customType || '') : '' };
+      if (v.startValue != null && r.currentValue == null) base.currentValue = v.startValue;
+      const g = await DB.put('goals', base);
+      if (T && !rec) {
+        const start = g.startDate; let i = 0;
+        for (const off of T.ms) { i++; await DB.put('goalMilestones', { goalId: g.id, title: t('gt_' + tpl + '_m' + i), due: addDays(start, off), done: false, order: i }); }
+        let j = 0; for (const tk of T.tasks) { j++; await DB.put('goalTasks', { goalId: g.id, title: t('gt_' + tpl + '_t' + j), repeat: tk.repeat, days: tk.days || null, due: start, estMin: tk.est || 0, status: 'open' }); }
+      }
+      sound('success'); if (!rec) { GL.goal = g.id; GL.gtab = 'plan'; GL.tab = 'goals'; }
+    },
+    onDelete: rec ? async () => { if (!(await confirmDialog({ title: t('delete_q'), msg: t('gl_del_msg'), ok: t('delete'), danger: true }))) return false; await glDeleteGoal(rec); GL.goal = ''; } : null,
+  });
+}
+ACT.glEdit = d => openGoal(glGet(d.id));
+function openMs(rec, goalId) {
+  const r = rec || {};
+  openForm({
+    title: rec ? t('gl_edit_ms') : t('gl_add_ms'), values: { ...r }, fields: [
+      { name: 'title', label: t('gl_f_title'), type: 'text', required: true, full: true },
+      { name: 'due', label: t('gl_f_deadline'), type: 'date' }, { name: 'note', label: t('notes'), type: 'text', full: true },
+    ],
+    onSave: async v => { const g = glGet(goalId || r.goalId); await DB.put('goalMilestones', { ...r, ...v, goalId: goalId || r.goalId, done: !!r.done, order: r.order || (glMs(goalId || r.goalId).length + 1) }); sound('success'); },
+    onDelete: rec ? async () => { for (const x of DB.all('goalTasks').filter(x => x.milestoneId === rec.id)) await DB.put('goalTasks', { ...x, milestoneId: '' }); await DB.del('goalMilestones', rec.id); } : null, deleteMsg: t('gl_del_ms_msg'),
+  });
+}
+ACT.glMsNew = d => openMs(null, d.id); ACT.glMsEdit = d => openMs(DB.get('goalMilestones', d.id));
+ACT.glMsChk = async d => { const m = DB.get('goalMilestones', d.id); if (m) { await glSetMs(m, !m.done); refresh(); } };
+function openTask(rec, goalId, msId, due) {
+  const r = rec || {}, gid = goalId || r.goalId, ms = glMs(gid);
+  openForm({
+    title: rec ? t('gl_edit_task') : t('gl_add_task'), values: { repeat: 'none', ...r, milestoneId: r.milestoneId || msId || '', due: r.due || due || '', estMin: r.estMin || '' }, fields: [
+      { name: 'title', label: t('gl_f_title'), type: 'text', required: true, full: true },
+      { name: 'milestoneId', label: t('gl_f_milestone'), type: 'select', options: [['', t('gl_no_milestone')], ...ms.map(m => [m.id, m.title])] },
+      { name: 'repeat', label: t('gl_f_repeat'), type: 'select', options: ['none', 'daily', 'weekly', 'monthly'].map(x => [x, t('gl_rp_' + x)]) },
+      { name: 'due', label: t('gl_f_due'), type: 'date', hint: t('gl_due_hint') },
+      { name: 'estMin', label: t('gl_f_est'), type: 'number', min: 0, step: '5', inputmode: 'numeric' },
+      { name: 'days', label: t('gl_f_days'), type: 'days', full: true, def: r.days && r.days.length ? r.days : ALLDAYS },
+    ],
+    onSave: async v => { await DB.put('goalTasks', { ...r, ...v, goalId: gid, estMin: +v.estMin || 0, status: r.status || 'open', days: v.repeat === 'none' ? null : v.days, doneAt: r.doneAt || null }); sound('success'); },
+    onDelete: rec ? async () => { for (const l of DB.all('goalLogs').filter(x => x.taskId === rec.id && x.type === 'done')) await DB.del('goalLogs', l.id); await DB.del('goalTasks', rec.id); } : null,
+  });
+}
+ACT.glTaskNew = d => openTask(null, d.id, d.ms, d.due); ACT.glTaskEdit = d => openTask(DB.get('goalTasks', d.id));
+ACT.glChk = async d => { await glToggleTask(d.id, d.d || todayStr()); refresh(); };
+ACT.glHab = async d => { await toggleLog('habitLogs', d.id, d.d); refresh(); };
+ACT.glPost = async d => { await glPostpone(d.id, 1); toast(t('gl_postponed_toast')); refresh(); };
+ACT.glLogNew = d => openForm({
+  title: t('gl_log_time'), values: { date: todayStr(), minutes: 30, taskId: '' }, fields: [
+    { name: 'minutes', label: t('st_minutes'), type: 'number', min: 1, step: '1', required: true, inputmode: 'numeric' }, { name: 'date', label: t('date'), type: 'date', required: true },
+    { name: 'taskId', label: t('gl_f_task'), type: 'select', options: [['', t('gl_no_task')], ...glTasks(d.id).map(x => [x.id, x.title])] }, { name: 'note', label: t('notes'), type: 'text', full: true },
+  ], onSave: async v => { await glLogTime(d.id, v.minutes, v.taskId, v.note, v.date, 'manual'); sound('success'); },
+});
+ACT.glLogDel = async d => { if (await confirmDialog({ title: t('delete_q'), msg: t('delete_msg'), ok: t('delete'), danger: true })) { await DB.del('goalLogs', d.id); refresh(); } };
+ACT.glUpdate = d => {
+  const g = glGet(d.id), hasM = g.startValue != null && g.targetValue != null;
+  openForm({
+    title: t('gl_update_prog'), intro: t('gl_update_intro'), values: { value: g.currentValue ?? '', pct: g.manualPct ?? '', note: '', date: todayStr() }, fields: [
+      ...(hasM ? [{ name: 'value', label: t('gl_now') + (g.unit ? ' (' + g.unit + ')' : ''), type: 'number', step: 'any' }] : []),
+      { name: 'pct', label: t('gl_manual_pct'), type: 'number', min: 0, max: 100, step: '1', hint: t('gl_manual_hint') },
+      { name: 'date', label: t('date'), type: 'date', required: true }, { name: 'note', label: t('notes'), type: 'text', full: true },
+    ],
+    onSave: async v => {
+      const n = { ...g }; if (hasM && v.value != null) n.currentValue = v.value; if (v.pct != null) n.manualPct = clamp(v.pct, 0, 100);
+      await DB.put('goals', n);
+      if ((hasM && v.value != null) || v.pct != null) await DB.put('goalLogs', { goalId: g.id, type: 'progress', date: v.date, value: hasM && v.value != null ? v.value : null, pct: v.pct, note: v.note || '' });
+      sound('success');
+    },
+  });
+};
+ACT.glLinkNew = d => {
+  const g = glGet(d.id), have = new Set((g.links || []).map(glLinkKey));
+  const opts = [['workout:', t('gl_lk_workout') + ' (' + t('nav_fitness') + ')'], ['weight:', t('gl_lk_weight') + ' (' + t('nav_fitness') + ')'], ['video:', t('gl_lk_video') + ' (' + t('nav_creator') + ')'], ['study:', t('gl_lk_study') + ' · ' + t('gl_all_subjects')],
+    ...activeHabits().map(x => ['habit:' + x.id, t('gl_lk_habit') + ' · ' + x.name]), ...DB.all('jars').map(x => ['jar:' + x.id, t('gl_lk_jar') + ' · ' + x.name]), ...DB.all('subjects').map(x => ['study:' + x.id, t('gl_lk_study') + ' · ' + x.name]), ...DB.all('medicines').map(x => ['med:' + x.id, t('gl_lk_med') + ' · ' + x.name])].filter(o => !have.has(o[0]));
+  if (!opts.length) { toast(t('gl_all_linked'), 'warn'); return; }
+  openForm({
+    title: t('gl_add_link'), intro: t('gl_link_hint'), values: {}, fields: [
+      { name: 'what', label: t('gl_link_what'), type: 'select', options: opts, full: true },
+      { name: 'target', label: t('gl_link_target'), type: 'number', min: 1, step: 'any', hint: t('gl_link_target_hint') },
+    ],
+    onSave: async v => { const [kind, id] = String(v.what).split(':'); await DB.put('goals', { ...g, links: [...(g.links || []), { kind, id: id || '', target: v.target || 0 }] }); sound('success'); },
+  });
+};
+ACT.glLinkDel = async d => { const g = glGet(d.id), ls = (g.links || []).slice(); ls.splice(+d.i, 1); await DB.put('goals', { ...g, links: ls }); refresh(); };
+
+/* ---------- recovery plan: gentle, always optional ---------- */
+ACT.glRecover = d => {
+  const g = glGet(d.id), pace = glPace(g), od = glTaskBuckets(g).overdue.length, extra = pace.pl != null ? Math.max(7, Math.round(diffDays(g.startDate, g.targetDate) * Math.max(0, pace.pl - pace.ac) / 100)) : 14;
+  openModal(t('gl_restart_plan'), h`<p>${t('gl_rec_intro')}</p><div class="list">
+    <button class="row-item" data-act="glRecTiny" data-id="${g.id}"><span class="rmain"><b>${t('gl_rec_tiny')}</b><small>${t('gl_rec_tiny_s')}</small></span>${ic('right', 14)}</button>
+    ${od ? h`<button class="row-item" data-act="glRecResched" data-id="${g.id}"><span class="rmain"><b>${t('gl_rec_resched', { n: od })}</b><small>${t('gl_rec_resched_s')}</small></span>${ic('right', 14)}</button>` : ''}
+    <button class="row-item" data-act="glRecLight" data-id="${g.id}"><span class="rmain"><b>${t('gl_rec_light')}</b><small>${t('gl_rec_light_s')}</small></span>${ic('right', 14)}</button>
+    ${g.targetDate ? h`<button class="row-item" data-act="glRecExtend" data-id="${g.id}" data-n="${extra}"><span class="rmain"><b>${t('gl_rec_extend', { n: extra })}</b><small>${t('gl_rec_extend_s', { d: fmtDate(addDays(g.targetDate, extra), { day: 'numeric', month: 'short', year: 'numeric' }) })}</small></span>${ic('right', 14)}</button>` : ''}</div><p class="muted small">${t('gl_rec_note')}</p>`);
+};
+ACT.glRecTiny = async d => { await DB.put('goalTasks', { goalId: d.id, title: t('gl_tiny_task'), due: todayStr(), estMin: 5, status: 'open', repeat: 'none' }); closeModal(); toast(t('gl_rec_ok')); refresh(); };
+ACT.glRecResched = async d => {
+  const g = glGet(d.id), od = glTaskBuckets(g).overdue.sort(byAsc(x => x.due)), pl = glPlanDays(g); let day = addDays(todayStr(), 1), n = 0;
+  for (const x of od) { while (!pl.includes(dow(day))) day = addDays(day, 1); await DB.put('goalTasks', { ...x, due: day, postponed: (x.postponed || 0) + 1 }); if (++n % 2 === 0) day = addDays(day, 1); }
+  closeModal(); toast(t('gl_rec_ok')); refresh();
+};
+ACT.glRecLight = async d => { const g = glGet(d.id); await DB.put('goals', { ...g, days: [1, 3, 5] }); closeModal(); toast(t('gl_rec_ok')); refresh(); };
+ACT.glRecExtend = async d => { const g = glGet(d.id); await DB.put('goals', { ...g, targetDate: addDays(g.targetDate, +d.n || 14) }); closeModal(); toast(t('gl_rec_ok')); refresh(); };
+
+/* ---------- navigation + status ---------- */
+ACT.goTab = d => { GL.tab = d.v; GL.goal = ''; refresh(); };
+ACT.glTab = d => { GL.tab = d.v; GL.goal = ''; refresh(); };
+ACT.glOpen = d => { GL.goal = d.id; GL.gtab = 'plan'; GL.tab = 'goals'; if (curRoute() !== 'goals') go('goals'); else refresh(); };
+ACT.glBack = () => { GL.goal = ''; refresh(); };
+ACT.glGTab = d => { GL.gtab = d.v; refresh(); };
+ACT.glSt = d => { GL.st = d.v; refresh(); }; ACT.glCat = d => { GL.cat = d.v; refresh(); }; INP.glQ = v => { GL.q = v; refresh(); };
+ACT.glStatus = async d => { const g = glGet(d.id); await DB.put('goals', { ...g, status: d.v, completedAt: null }); refresh(); };
+ACT.glDone = async d => {
+  const g = glGet(d.id), pr = glProgress(g);
+  if (pr < 100 && !(await confirmDialog({ title: t('gl_mark_done'), msg: t('gl_done_confirm', { p: pr }), ok: t('gl_mark_done'), danger: false }))) return;
+  await glComplete(g); refresh();
+};
+VIEWS.goals = {
+  render() {
+    const g = GL.goal && glGet(GL.goal); if (GL.goal && !g) GL.goal = '';
+    const items = [['overview', t('overview')], ['today', t('today')], ['goals', t('gl_goals')], ['analytics', t('gl_analytics')], ['reviews', t('gl_reviews')]];
+    return h`${pageHead(t('nav_goals'), h`<button class="btn primary" data-act="glNew">${ic('plus', 16)} ${t('gl_new')}</button>`)}${g ? '' : tabs(items, GL.tab, 'goTab')}${g ? glDetail(g) : GL.tab === 'today' ? glTodayTab() : GL.tab === 'goals' ? glListTab() : GL.tab === 'analytics' ? glAnalyticsTab() : GL.tab === 'reviews' ? glReviewsTab() : glOverview()}`;
+  },
+};
+/* ---------- Home dashboard card ---------- */
+function goalsHomeCard() {
+  const act = glActive(), td = todayStr(); if (!glGoals().length) return dashCard('goals', t('nav_goals'), 'target', h`<p class="muted small">${t('gl_home_empty')}</p><div class="row"><button class="btn sm primary" data-act="glNew">${ic('plus', 14)} ${t('gl_new')}</button></div>`);
+  const today = glToday(td), done = today.filter(x => x.done).length, overall = act.length ? Math.round(sum(act, g => glProgress(g)) / act.length) : 0, att = glAttention().length;
+  return dashCard('goals', t('nav_goals'), 'target', h`<div class="hero-row">${ring(overall, 78)}<div><div class="big sm">${done}/${today.length}</div><div class="muted small">${t('gl_tasks_today')}</div></div></div>
+    ${today.filter(x => !x.done).slice(0, 3).length ? h`<div class="gl-list">${today.filter(x => !x.done).slice(0, 3).map(glRow)}</div>` : ''}
+    <div class="muted small">${t('gl_active_n', { n: act.length })}${att ? ' · ' + t('gl_attn_n', { n: att }) : ''}</div>${GF.goal ? h`<div class="muted small">${ic('clock', 12)} ${t('gl_focusing')}: <b class="gf-disp">${gfClock(gfShown())}</b></div>` : ''}`);
+}
+
 /* 18-more.js */
 /* ================= MORE GRAPHS: Life score (Home), Habit insights, Purchase insights ================= */
 const hbOverall = d => { const hs = activeHabits(), r = rangeStats(hs, 'habitLogs', d, d), s = r.byDay[d]; return s && s.sched ? s.done / s.sched : -1; };
@@ -5992,8 +7106,8 @@ function dashCard(route, title, icon, body, cls = '') {
   return h`<section class="card dc ${cls}"><button class="dch" data-act="go" data-r="${route}" aria-label="${title}"><span class="dci">${ic(icon, 18)}</span><h3>${title}</h3><span class="go">${ic('right', 16)}</span></button>${body}</section>`;
 }
 
-const DASH_SECTIONS = ['focus', 'motivation', 'lifescore', 'quick', 'water', 'habits', 'meds', 'money', 'weight', 'creator', 'purchases', 'studies', 'missed', 'trends'];
-const DASH_LABEL = { focus: 'pri_focus_sec', studies: 'nav_studies', motivation: 'motivation', lifescore: 'life_score', water: 'water', quick: 'quick_add', habits: 'nav_habits', meds: 'medicines', money: 'nav_finance', weight: 'nav_fitness', creator: 'nav_creator', purchases: 'nav_purchases', missed: 'missed_activities', trends: 'home_trends' };
+const DASH_SECTIONS = ['focus', 'motivation', 'lifescore', 'quick', 'water', 'habits', 'meds', 'money', 'weight', 'creator', 'purchases', 'studies', 'goals', 'missed', 'trends'];
+const DASH_LABEL = { focus: 'pri_focus_sec', studies: 'nav_studies', goals: 'nav_goals', motivation: 'motivation', lifescore: 'life_score', water: 'water', quick: 'quick_add', habits: 'nav_habits', meds: 'medicines', money: 'nav_finance', weight: 'nav_fitness', creator: 'nav_creator', purchases: 'nav_purchases', missed: 'missed_activities', trends: 'home_trends' };
 const dashOrder = () => { const o = (S.dash && S.dash.order || []).filter(x => DASH_SECTIONS.includes(x)); DASH_SECTIONS.forEach(x => { if (!o.includes(x)) { if (x === 'focus') o.unshift(x); else o.push(x); } }); return o; };
 const dashHidden = () => new Set((S.dash && S.dash.hidden) || []);
 const HOME_SIMPLE = ['focus', 'motivation', 'quick', 'habits', 'meds', 'money', 'missed'];
@@ -6014,6 +7128,7 @@ VIEWS.home = {
     const SEC = {
       focus: () => focusCard(),
       studies: () => dashCard('studies', t('nav_studies'), 'book', h`<div class="mini-stats two"><span><b>${stFmtMin(stMinIn(td, td))}</b>${t('st_today')}</span><span><b>${stFmtMin(stMinIn(addDays(td, -6), td))}</b>${t('st_week')}</span></div><div class="muted small">${t('st_streak')}: ${stStreak()} ${t('days_short')}</div>`),
+      goals: () => goalsHomeCard(),
       motivation: () => motivationCard(),
       water: () => waterCard(),
       trends: () => homeTrends(),
@@ -6056,6 +7171,7 @@ const TAB_SETS = () => ({
   hTab: { title: 'nav_health', icon: 'health', items: [['overview', 'overview'], ['meds', 'medicines'], ['care', 'personal_care']] },
   fitTab: { title: 'nav_fitness', icon: 'fitness', items: FIT_TABS().map(([k, l]) => [k, null, l]) },
   hbTab: { title: 'nav_habits', icon: 'habits', items: [['today', 'today'], ['all', 'my_habits'], ['report', 'reports'], ['insights', 'insights']] },
+  goTab: { title: 'nav_goals', icon: 'target', items: [['overview', 'overview'], ['today', 'today'], ['goals', 'gl_goals'], ['analytics', 'gl_analytics'], ['reviews', 'gl_reviews']] },
   stTab: { title: 'nav_studies', icon: 'book', items: [['overview', 'overview'], ['timer', 'st_timer'], ['subjects', 'st_subjects'], ['notes', 'nav_notes']] },
   psTab: { title: 'nav_purchases', icon: 'cart', items: [['all', 'all'], ['waiting', 'waiting_items'], ['ready', 'ready_review'], ['decided', 'decided'], ['owned', 'ow_tab'], ['insights', 'insights']] },
   crTab: { title: 'nav_creator', icon: 'video', items: [['dashboard', 'dashboard'], ['audience', 'audience'], ['pipeline', 'videos'], ['ideas', 'ideas'], ['calendar', 'calendar'], ['summary', 'summary'], ['deals', 'deals'], ['library', 'library'], ['toolkit', 'toolkit']] },
@@ -6312,13 +7428,13 @@ ACT.iconW = async d => { S.iconW = d.v; await saveS({}); applyFont(); refresh();
 
 /* 22-data.js */
 /* ================= IMPORT / EXPORT (backup, migration, safe merge) ================= */
-const MODULE_GROUPS = { finance: ['incomes', 'expenses', 'jars', 'jarTx', 'loans'], health: ['medicines', 'medLogs', 'careRoutines', 'careLogs'], fitness: ['weights', 'workouts', 'fitPlans', 'fitSessions', 'tracks'], habits: ['habits', 'habitLogs'], purchases: ['wishlist'], creator: ['ideas', 'videos', 'audience', 'deals', 'snippets'], notes: ['notes'], studies: ['subjects', 'studyNotes', 'studySessions'], categories: ['categories'] };
+const MODULE_GROUPS = { finance: ['incomes', 'expenses', 'jars', 'jarTx', 'loans'], health: ['medicines', 'medLogs', 'careRoutines', 'careLogs'], fitness: ['weights', 'workouts', 'fitPlans', 'fitSessions', 'tracks'], habits: ['habits', 'habitLogs'], purchases: ['wishlist'], creator: ['ideas', 'videos', 'audience', 'deals', 'snippets'], notes: ['notes'], studies: ['subjects', 'studyNotes', 'studySessions'], goals: ['goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews'], categories: ['categories'] };
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const REQ = { incomes: [['amount', 'num'], ['date', 'date']], expenses: [['amount', 'num'], ['date', 'date']], jars: [['name', 'str']], loans: [['amount', 'num'], ['person', 'str'], ['date', 'date']], deals: [['brand', 'str']], subjects: [['name', 'str']], studyNotes: [['title', 'str']], studySessions: [['date', 'date'], ['minutes', 'num']], snippets: [['text', 'str']], jarTx: [['amount', 'num'], ['date', 'date'], ['jarId', 'str']], medicines: [['name', 'str'], ['startDate', 'date']], medLogs: [['medId', 'str'], ['date', 'date']], careRoutines: [['name', 'str'], ['startDate', 'date']], careLogs: [['itemId', 'str'], ['date', 'date']], weights: [['kg', 'num'], ['date', 'date']], workouts: [['name', 'str'], ['date', 'date']], fitPlans: [['id', 'str']], fitSessions: [['date', 'date']], tracks: [['name', 'str']], habits: [['name', 'str'], ['startDate', 'date']], habitLogs: [['itemId', 'str'], ['date', 'date']], wishlist: [['name', 'str']], ideas: [['title', 'str']], videos: [['title', 'str']], audience: [['platform', 'str'], ['date', 'date'], ['followers', 'num']], notes: [['id', 'str']], categories: [['type', 'str']], tombstones: [['store', 'str'], ['rid', 'str']] };
-const PARENT = { jarTx: ['jarId', 'jars'], medLogs: ['medId', 'medicines'], habitLogs: ['itemId', 'habits'], careLogs: ['itemId', 'careRoutines'] };
+const REQ = { incomes: [['amount', 'num'], ['date', 'date']], expenses: [['amount', 'num'], ['date', 'date']], jars: [['name', 'str']], loans: [['amount', 'num'], ['person', 'str'], ['date', 'date']], deals: [['brand', 'str']], subjects: [['name', 'str']], studyNotes: [['title', 'str']], studySessions: [['date', 'date'], ['minutes', 'num']], snippets: [['text', 'str']], jarTx: [['amount', 'num'], ['date', 'date'], ['jarId', 'str']], medicines: [['name', 'str'], ['startDate', 'date']], medLogs: [['medId', 'str'], ['date', 'date']], careRoutines: [['name', 'str'], ['startDate', 'date']], careLogs: [['itemId', 'str'], ['date', 'date']], weights: [['kg', 'num'], ['date', 'date']], workouts: [['name', 'str'], ['date', 'date']], fitPlans: [['id', 'str']], fitSessions: [['date', 'date']], tracks: [['name', 'str']], habits: [['name', 'str'], ['startDate', 'date']], habitLogs: [['itemId', 'str'], ['date', 'date']], wishlist: [['name', 'str']], ideas: [['title', 'str']], videos: [['title', 'str']], audience: [['platform', 'str'], ['date', 'date'], ['followers', 'num']], notes: [['id', 'str']], categories: [['type', 'str']], goals: [['title', 'str'], ['startDate', 'date']], goalMilestones: [['goalId', 'str'], ['title', 'str']], goalTasks: [['goalId', 'str'], ['title', 'str']], goalLogs: [['goalId', 'str'], ['date', 'date']], tombstones: [['store', 'str'], ['rid', 'str']] };
+const PARENT = { jarTx: ['jarId', 'jars'], medLogs: ['medId', 'medicines'], habitLogs: ['itemId', 'habits'], careLogs: ['itemId', 'careRoutines'], goalMilestones: ['goalId', 'goals'], goalTasks: ['goalId', 'goals'], goalLogs: ['goalId', 'goals'] };
 const FP = {
   expenses: r => [r.date, r.amount, r.categoryId, r.purpose, r.payment, r.debit, r.credit, r.party].join('|'), incomes: r => [r.date, r.amount, r.source].join('|'),
-  workouts: r => [r.date, r.name, r.duration].join('|'), notes: r => [r.title, plain(r.body)].join('|'), loans: r => [r.dir, r.person, r.amount, r.date].join('|'), deals: r => [r.brand, r.amount, r.deadline].join('|'), snippets: r => [r.kind, r.text].join('|'), subjects: r => r.name, studyNotes: r => [r.title, r.body].join('|'), studySessions: r => [r.date, r.subjectId, r.minutes, r.topic].join('|'), videos: r => r.title, ideas: r => r.title, wishlist: r => [r.name, r.addedDate].join('|'),
+  workouts: r => [r.date, r.name, r.duration].join('|'), notes: r => [r.title, plain(r.body)].join('|'), loans: r => [r.dir, r.person, r.amount, r.date].join('|'), deals: r => [r.brand, r.amount, r.deadline].join('|'), snippets: r => [r.kind, r.text].join('|'), subjects: r => r.name, goals: r => [r.title, r.startDate].join('|'), goalMilestones: r => [r.goalId, r.title].join('|'), goalTasks: r => [r.goalId, r.title, r.due, r.repeat].join('|'), goalReviews: r => [r.goalId, r.kind, r.period].join('|'), studyNotes: r => [r.title, r.body].join('|'), studySessions: r => [r.date, r.subjectId, r.minutes, r.topic].join('|'), videos: r => r.title, ideas: r => r.title, wishlist: r => [r.name, r.addedDate].join('|'),
 };
 const stable = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => (a[x] = v[x], a), {}) : v);
 const BE = (code, extra) => Object.assign(new Error(code), { code, extra });
@@ -6375,7 +7491,7 @@ const DIAG = { log: [] };
 function diag(stage, info) { const e = { at: new Date().toISOString(), stage, info: String(info == null ? '' : info).slice(0, 300) }; DIAG.log.push(e); if (DIAG.log.length > 40) DIAG.log.shift(); try { localStorage.setItem('lifeos_diag', JSON.stringify(DIAG.log.slice(-25))); } catch (x) { } }
 const diagText = () => `Life OS ${APP_VERSION} backup-schema ${BACKUP_SCHEMA} db ${SCHEMA_VERSION}\nUA: ${navigator.userAgent}\nIndexedDB: ${DB.ok ? 'ok' : 'UNAVAILABLE'} secure:${window.isSecureContext} standalone:${window.matchMedia && matchMedia('(display-mode: standalone)').matches}\n` + DIAG.log.map(e => `${e.at} ${e.stage} ${e.info}`).join('\n');
 const errStage = (e, stage) => (e && e.name ? e.name + ': ' : '') + (e && e.message || e) + ' [' + stage + ']';
-const IMP_GROUPS = ['finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes', 'studies'];
+const IMP_GROUPS = ['finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes', 'studies', 'goals'];
 /* stores that will really be imported: selected modules (+ categories whenever a module that uses them is selected) */
 function impStores() {
   const sel = IMP.sel || {}, out = new Set();
@@ -6418,6 +7534,7 @@ const EXPORTS = {
   fitness: { stores: ['weights', 'workouts', 'fitPlans', 'fitSessions', 'tracks', 'habits', 'habitLogs'], icon: 'fitness', file: 'fitness-habits' },
   creator: { stores: ['ideas', 'videos', 'audience', 'deals', 'snippets'], icon: 'video', file: 'creator-studio' },
   notes: { stores: ['notes', 'wishlist', 'categories', 'subjects', 'studyNotes', 'studySessions'], icon: 'notes', file: 'notes-purchases' },
+  goals: { stores: ['goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews'], icon: 'target', file: 'goals' },
   quick: { stores: DATA_STORES, settings: 'notheme', icon: 'download', file: 'backup' },
   settings: { stores: [], settings: true, icon: 'palette', file: 'settings-themes' },
 };
@@ -6695,6 +7812,7 @@ const STORE_ALIAS = (() => {
     weight: 'weights', weightlogs: 'weights', weightlog: 'weights', workout: 'workouts', habit: 'habits', habitlog: 'habitLogs', habitchecks: 'habitLogs', checkins: 'habitLogs',
     wish: 'wishlist', wishes: 'wishlist', wishlists: 'wishlist', purchases: 'wishlist', idea: 'ideas', video: 'videos', audiences: 'audience', deal: 'deals', branddeals: 'deals', snippet: 'snippets', library: 'snippets',
     note: 'notes', fitplan: 'fitPlans', plans: 'fitPlans', fitsession: 'fitSessions', sessions: 'fitSessions', track: 'tracks', music: 'tracks', playlist: 'tracks', loan: 'loans', lending: 'loans',
+    goal: 'goals', milestone: 'goalMilestones', milestones: 'goalMilestones', goaltask: 'goalTasks', goaltasks: 'goalTasks', goallog: 'goalLogs', goalreview: 'goalReviews', reviews: 'goalReviews',
     subject: 'subjects', studynote: 'studyNotes', studysession: 'studySessions', tombstone: 'tombstones', deleted: 'tombstones',
   }).forEach(([k, v]) => { if (!m[k]) m[k] = v; });
   return m;
@@ -6755,6 +7873,18 @@ function legacyShape(d) {
   const D = ['food', 'travel', 'shopping', 'education', 'health', 'entertainment', 'bills', 'personal', 'other'];
   d.categories = Array.isArray(d.categories) ? d.categories : [];
   (d.weights || []).forEach(w => { if (isObj(w) && w.kg === undefined && w.weight !== undefined) w.kg = w.weight; });
+  /* sibling/older prototypes (LifeManager, life-manager): category links by id (`cat`/`category` = 'exp:food' | 'ec_food'), `weekdays` instead of `days` */
+  const incoming = new Map((d.categories || []).filter(c => isObj(c) && c.id !== undefined).map(c => [String(c.id), c]));
+  const refToCat = (ref, type) => {
+    const raw = String(ref).trim(); if (!raw) return null;
+    if (incoming.has(raw)) return raw; // parseBackup later merges it into the matching local category by type+name and remaps this link
+    const n = raw.replace(/^(exp|ec|note|nc|cat)[:_-]/i, '').toLowerCase(), hit = [...incoming.values()].find(c => (!type || c.type === type) && (String(c.key || '').toLowerCase() === n || String(c.name || '').toLowerCase() === n));
+    if (hit) return String(hit.id);
+    if (type === 'expense' && D.includes(n)) return 'cat-exp-' + n;
+    if (type === 'expense') { const id = 'cat-exp-c-' + fnv(n); if (!d.categories.some(c => isObj(c) && c.id === id)) d.categories.push({ id, type: 'expense', name: raw.replace(/^(exp|ec)[:_-]/i, ''), createdAt: 0, updatedAt: 0 }); return id; }
+    return null;
+  };
+  (d.expenses || []).forEach(e => { if (isObj(e) && !e.categoryId) { const ref = e.cat !== undefined && e.cat !== null && e.cat !== '' ? e.cat : e.category; if (ref !== undefined && ref !== null && ref !== '' && incoming.has(String(ref).trim())) e.categoryId = String(ref).trim(); else if (e.cat !== undefined && e.cat !== null && e.cat !== '') { const id = refToCat(e.cat, 'expense'); if (id) e.categoryId = id; } } });
   (d.expenses || []).forEach(e => {
     if (!isObj(e)) return;
     if (e.note !== undefined && e.purpose === undefined) e.purpose = e.note;
@@ -6765,6 +7895,9 @@ function legacyShape(d) {
       else { const id = 'cat-exp-c-' + fnv(n); e.categoryId = id; if (!d.categories.some(c => isObj(c) && c.id === id)) d.categories.push({ id, type: 'expense', name: String(e.category).trim(), createdAt: 0, updatedAt: 0 }); }
     }
   });
+  (d.notes || []).forEach(n => { if (isObj(n) && !n.categoryId && n.cat) { const id = refToCat(n.cat, 'note'); if (id) n.categoryId = id; } });
+  (d.wishlist || []).forEach(w => { if (isObj(w) && !w.categoryId && w.cat) { const id = refToCat(w.cat, null); if (id) w.categoryId = id; } });
+  [d.habits, d.careRoutines].forEach(arr => (arr || []).forEach(x => { if (isObj(x) && !Array.isArray(x.days)) { if (Array.isArray(x.weekdays) && x.weekdays.length) x.days = x.weekdays.map(Number).filter(n => n >= 0 && n <= 6); else if (x.scheduleType === 'daily' || x.schedule === 'daily') x.days = [...ALLDAYS]; } }));
   (d.habits || []).forEach(x => { if (isObj(x) && x.frequency !== undefined && !x.days) x.days = x.frequency === 'daily' ? [...ALLDAYS] : (Array.isArray(x.frequency) ? x.frequency : [...ALLDAYS]); });
 }
 /* ----- version migrations: MIGRATIONS[n] upgrades the data shape from schema n to n+1 (each is idempotent and only ADDS) ----- */
@@ -6774,6 +7907,7 @@ const MIGRATIONS = {
   3(b) { ['fitPlans', 'fitSessions', 'tracks'].forEach(k => { b.data[k] = b.data[k] || []; }); }, // 3 → 4: weekly plan, sessions, music playlist
   4(b) { ['loans', 'deals', 'snippets'].forEach(k => { b.data[k] = b.data[k] || []; }); },        // 4 → 5: lending, brand deals, library
   5(b) { ['subjects', 'studyNotes', 'studySessions'].forEach(k => { b.data[k] = b.data[k] || []; }); }, // 5 → 6: studies
+  6(b) { ['goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews'].forEach(k => { b.data[k] = b.data[k] || []; }); }, // 6 → 7: goal tracking
 };
 /* ---- 1. find the data container, map store names, detect/infer the schema ---- */
 function unwrapBackup(raw) {
@@ -6800,6 +7934,7 @@ function inferSchema(o, st) {
   const av = String(o.appVersion || o.version || ''), major = /^(\d+)\./.exec(av);
   if (major && +major[1] === 0) return { v: 1, inferred: true };
   const has = k => (st[k] || []).length > 0 || k in st;
+  if (has('goals') || has('goalTasks') || has('goalMilestones') || has('goalLogs') || has('goalReviews')) return { v: 7, inferred: true };
   if (has('subjects') || has('studyNotes') || has('studySessions')) return { v: 6, inferred: true };
   if (has('loans') || has('deals') || has('snippets')) return { v: 5, inferred: true };
   if (has('fitPlans') || has('fitSessions') || has('tracks')) return { v: 4, inferred: true };
@@ -6963,9 +8098,9 @@ ACT.quickBackup = async () => {
 /* ================= GLOBAL SEARCH: full-screen, category chips, opens the exact item (Ctrl/⌘+K or the Home search bar) ================= */
 const BG_STYLES = ['plain', 'soft', 'dots', 'grid', 'aurora'];
 const SR = { q: '', cat: 'all', items: [] };
-const SR_CATS = [['all', 'grid', 'all'], ['notes', 'notes', 'nav_notes'], ['finance', 'wallet', 'nav_finance'], ['fitness', 'fitness', 'nav_fitness'], ['health', 'health', 'nav_health'], ['habits', 'habits', 'nav_habits'], ['purchases', 'cart', 'nav_purchases'], ['creator', 'video', 'nav_creator'], ['studies', 'book', 'nav_studies'], ['settings', 'settings', 'nav_settings']];
-const SR_STATE = { finTab: () => FS, hTab: () => HS, fitTab: () => FIT, hbTab: () => HB, psTab: () => PS, crTab: () => CR, stTab: () => ST, setTab: () => SET };
-const SR_ROUTE = { finTab: 'finance', hTab: 'health', fitTab: 'fitness', hbTab: 'habits', psTab: 'purchases', crTab: 'creator', stTab: 'studies', setTab: 'settings' };
+const SR_CATS = [['all', 'grid', 'all'], ['notes', 'notes', 'nav_notes'], ['finance', 'wallet', 'nav_finance'], ['fitness', 'fitness', 'nav_fitness'], ['health', 'health', 'nav_health'], ['habits', 'habits', 'nav_habits'], ['purchases', 'cart', 'nav_purchases'], ['creator', 'video', 'nav_creator'], ['studies', 'book', 'nav_studies'], ['goals', 'target', 'nav_goals'], ['settings', 'settings', 'nav_settings']];
+const SR_STATE = { finTab: () => FS, hTab: () => HS, fitTab: () => FIT, hbTab: () => HB, psTab: () => PS, crTab: () => CR, stTab: () => ST, goTab: () => GL, setTab: () => SET };
+const SR_ROUTE = { finTab: 'finance', hTab: 'health', fitTab: 'fitness', hbTab: 'habits', psTab: 'purchases', crTab: 'creator', stTab: 'studies', goTab: 'goals', setTab: 'settings' };
 function srHl(text, q) {
   const s = String(text ?? ''), qs = q.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!qs.length) return raw(esc(s));
   const low = s.toLowerCase(); let at = -1, len = 0;
@@ -7080,6 +8215,7 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-l', v: '1.7.2', date: '2026-12-09', items: ['wn_goals'] },
   { id: '2026-12-k', v: '1.6.2', date: '2026-12-08', items: ['wn_compat', 'wn_studyimp'] },
   { id: '2026-12-j', v: '1.6.1', date: '2026-12-08', items: ['wn_homepc', 'wn_defmusic', 'wn_animfix'] },
   { id: '2026-12-i', v: '1.6.0', date: '2026-12-07', items: ['wn_set2', 'wn_glass1', 'wn_skip', 'wn_ownmusic'] },
@@ -7198,7 +8334,7 @@ function perfApply() { document.documentElement.dataset.perf = perfTier(); }
 
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
-const NAV = [['home', 'home'], ['finance', 'wallet'], ['health', 'health'], ['fitness', 'fitness'], ['habits', 'habits'], ['purchases', 'cart'], ['creator', 'video'], ['notes', 'notes'], ['studies', 'book'], ['data', 'data'], ['settings', 'settings']];
+const NAV = [['home', 'home'], ['finance', 'wallet'], ['health', 'health'], ['fitness', 'fitness'], ['habits', 'habits'], ['purchases', 'cart'], ['creator', 'video'], ['notes', 'notes'], ['studies', 'book'], ['goals', 'target'], ['data', 'data'], ['settings', 'settings']];
 let MOBILE_L = ['home', 'finance', 'habits'], MOBILE_R = ['health', 'fitness'], MOBILE_NAV = [...MOBILE_L, ...MOBILE_R];
 const curRoute = () => { const r = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0]; return VIEWS[r] ? r : 'home'; };
 let _lastRoute = null;
@@ -7237,7 +8373,7 @@ function bgMusicUi() {
   $$('.mini-nx,#ab-next').forEach(e => { e.hidden = !on; });
 }
 function updateMiniMusic() { bgMusicUi(); }
-const MORE_HUE = { studies: '#6366f1', health: '#ef4466', fitness: '#f97316', habits: '#22c55e', purchases: '#f59e0b', creator: '#ec4899', notes: '#eab308', data: '#06b6d4', settings: '#8b5cf6', finance: '#10b981', home: '#3b82f6' };
+const MORE_HUE = { goals: '#0ea5a4', studies: '#6366f1', health: '#ef4466', fitness: '#f97316', habits: '#22c55e', purchases: '#f59e0b', creator: '#ec4899', notes: '#eab308', data: '#06b6d4', settings: '#8b5cf6', finance: '#10b981', home: '#3b82f6' };
 ACT.moreMenu = () => { openModal(t('more'), h`<div class="moregrid">${navOrdered().filter(n => !MOBILE_NAV.includes(n[0])).map(([k, i], x) => h`<a class="more-item" href="#/${k}" data-act="closeModal" style="--k:${x};--hue:var(--accent)"><span class="mi-ico">${ic(i, 24)}</span><span class="mi-t">${t('nav_' + k)}</span></a>`)}</div>`); $('#modal .modal')?.classList.add('more-sheet'); };
 
 const SEEN = new Set(); let _navAt = 0, _navCls = '';
