@@ -1111,13 +1111,14 @@ h1,h2,h3{letter-spacing:-.015em}
 }
 @media(min-width:900px){ main{padding:26px 28px 80px} }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+.mf.wrap{flex-wrap:wrap;justify-content:center}.mf.wrap .btn{flex:1 1 140px}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION = '1.7.2', SCHEMA_VERSION = 7 /* IndexedDB version */, BACKUP_SCHEMA = 7 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION = '1.7.3', SCHEMA_VERSION = 7 /* IndexedDB version */, BACKUP_SCHEMA = 7 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -2136,7 +2137,7 @@ exp_creator|Creator Studio backup|கிரியேட்டர் ஸ்டூ
 exp_notes|Notes & purchases backup|குறிப்புகள் & வாங்கல் காப்பு|കുറിപ്പുകൾ & വാങ്ങൽ ബാക്കപ്പ്|नोट्स और खरीद बैकअप
 exp_settings|Settings & themes backup|அமைப்புகள் & தீம் காப்பு|ക്രമീകരണങ്ങൾ & തീം ബാക്കപ്പ്|सेटिंग्स और थीम बैकअप
 exp_settings_s|Themes, colours, layouts, language|தீம், நிறம், லேஅவுட், மொழி|തീം, നിറം, ലേഔട്ട്, ഭാഷ|थीम, रंग, लेआउट, भाषा
-export_manual|Backup ready|காப்புப்பிரதி தயார்|ബാക്കപ്പ് തയ്യാർ|बैकअप तैयार
+export_manual|Backup ready – not saved yet|காப்புப்பிரதி தயார்|ബാക്കപ്പ് തയ്യാർ|बैकअप तैयार
 copy_backup|Copy backup text|காப்பு உரையை நகலெடு|ബാക്കപ്പ് ടെക്സ്റ്റ് പകർത്തുക|बैकअप टेक्स्ट कॉपी करें
 paste_json|Paste backup text|காப்பு உரையை ஒட்டு|ബാക്കപ്പ് ടെക്സ്റ്റ് ഒട്ടിക്കുക|बैकअप टेक्स्ट पेस्ट करें
 paste_help|Paste the contents of a backup .json file here.|காப்பு .json கோப்பின் உள்ளடக்கத்தை இங்கே ஒட்டவும்.|ബാക്കപ്പ് .json ഫയലിലെ ഉള്ളടക്കം ഇവിടെ ഒട്ടിക്കുക.|बैकअप .json फ़ाइल की सामग्री यहाँ पेस्ट करें।
@@ -3109,6 +3110,9 @@ gt_channel_m3|12 videos published|12 வீடியோக்கள் வெள
 gt_channel_t1|Plan and script next video|அடுத்த வீடியோ திட்டம், ஸ்கிரிப்ட்
 gt_channel_t2|Edit and publish|எடிட் செய்து வெளியிடு
 wn_goals|New: Goals – plan milestones and daily tasks, link your habits, workouts and savings, track focus time, and do weekly reviews.|புதியது: இலக்குகள் – மைல்கற்கள், தினசரிப் பணிகள், பழக்கம்/உடற்பயிற்சி/சேமிப்பு இணைப்பு, கவன நேரம், வாராந்திர மதிப்பாய்வு.
+export_not_saved|This device blocked the automatic file download, so the file was NOT saved. Use Share, Copy, or Show text below to move your data.|இந்த சாதனம் தானியங்கி கோப்பு பதிவிறக்கத்தைத் தடுத்தது, எனவே கோப்பு சேமிக்கப்படவில்லை. கீழே உள்ள Share, Copy அல்லது Show text மூலம் தரவை மாற்றவும்.
+show_text|Show text|உரையைக் காட்டு
+picker_hint|File picker not opening or the file is not accepted? Open the backup file, copy all its text, then tap Paste.|கோப்பு தேர்வி திறக்கவில்லையா? backup கோப்பைத் திறந்து அனைத்து உரையையும் நகலெடுத்து Paste தட்டவும்.
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -7489,7 +7493,8 @@ function parseBackup(text) {
 /* ---- diagnostics: every import stage is recorded so a failure names the exact step (shown in the UI, copyable) ---- */
 const DIAG = { log: [] };
 function diag(stage, info) { const e = { at: new Date().toISOString(), stage, info: String(info == null ? '' : info).slice(0, 300) }; DIAG.log.push(e); if (DIAG.log.length > 40) DIAG.log.shift(); try { localStorage.setItem('lifeos_diag', JSON.stringify(DIAG.log.slice(-25))); } catch (x) { } }
-const diagText = () => `Life OS ${APP_VERSION} backup-schema ${BACKUP_SCHEMA} db ${SCHEMA_VERSION}\nUA: ${navigator.userAgent}\nIndexedDB: ${DB.ok ? 'ok' : 'UNAVAILABLE'} secure:${window.isSecureContext} standalone:${window.matchMedia && matchMedia('(display-mode: standalone)').matches}\n` + DIAG.log.map(e => `${e.at} ${e.stage} ${e.info}`).join('\n');
+const diagEnv = () => { let c = 'n/a'; try { c = window.claude && window.claude.use ? 'present' : 'absent'; } catch (e) { } return `framed:${sandboxed()} claude-api:${c} share:${!!navigator.share} shareFiles:${!!(navigator.canShare && navigator.canShare({ files: [new File(['{}'], 'a.json', { type: 'application/json' })] }))} clipboardRead:${!!(navigator.clipboard && navigator.clipboard.readText)} clipboardWrite:${!!(navigator.clipboard && navigator.clipboard.writeText)} FileReader:${typeof FileReader} touch:${navigator.maxTouchPoints}\n`; };
+const diagText = () => `Life OS ${APP_VERSION} backup-schema ${BACKUP_SCHEMA} db ${SCHEMA_VERSION}\nUA: ${navigator.userAgent}\nIndexedDB: ${DB.ok ? 'ok' : 'UNAVAILABLE'} secure:${window.isSecureContext} standalone:${window.matchMedia && matchMedia('(display-mode: standalone)').matches}\n` + diagEnv() + DIAG.log.map(e => `${e.at} ${e.stage} ${e.info}`).join('\n');
 const errStage = (e, stage) => (e && e.name ? e.name + ': ' : '') + (e && e.message || e) + ' [' + stage + ']';
 const IMP_GROUPS = ['finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes', 'studies', 'goals'];
 /* stores that will really be imported: selected modules (+ categories whenever a module that uses them is selected) */
@@ -7548,9 +7553,12 @@ function buildBackup(scope = 'all') {
 }
 function download(name, text, mime) { const url = URL.createObjectURL(new Blob([text], { type: mime || 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); }
 /* The Claude artifact viewer blocks plain <a download>; use its `downloads` capability when present, else the normal browser download. */
+/* A scripted <a download> is silently ignored inside the app's sandboxed viewer / Android WebView, so it is only trusted at top level. */
+const sandboxed = () => { try { return window.self !== window.top; } catch (e) { return true; } };
 async function saveFile(name, text, mime) {
   try { const d = window.claude && window.claude.use ? await window.claude.use('downloads') : null; if (d) { await d.save({ filename: name, data: text }); return 'saved'; } }
-  catch (e) { if (e && e.code === 'declined') return 'declined'; if (e && e.code === 'host_unavailable') return 'unsupported'; }
+  catch (e) { if (e && e.code === 'declined') return 'declined'; diag('downloads-cap', e && (e.code || e.message)); }
+  if (sandboxed()) return 'unsupported';
   try { download(name, text, mime); return 'saved'; } catch (e) { return 'unsupported'; }
 }
 const backupName = (scope = 'all') => { const n = new Date(); return `lifeos-${EXPORTS[scope].file}-${todayStr()}-${pad(n.getHours())}${pad(n.getMinutes())}.json`; };
@@ -7574,7 +7582,7 @@ async function doExport({ silent, scope = 'all' } = {}) {
   const r = silent ? (download(name, text), 'saved') : await saveFile(name, text);
   if (!silent && r !== 'declined') {
     await saveS({ lastExport: Date.now() }); const total = Object.entries(b.counts).filter(([k]) => k !== 'tombstones').reduce((x, y) => x + y[1], 0);
-    openModal(t(r === 'saved' ? 'export_done' : 'export_manual'), h`<div class="cico ok">${ic('check', 26)}</div><p class="center"><b>${name}</b></p><p class="muted center">${t('export_done_msg', { n: total, kb: Math.max(1, Math.round(text.length / 1024)) })}</p><p class="muted small center">${t('export_transfer_tip')}</p><div class="mf center">${fbLink(name, text)}<button class="btn" data-act="copyBackup">${ic('copy', 16)} ${t('copy_backup')}</button><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`); refresh();
+    openModal(t(r === 'saved' ? 'export_done' : 'export_manual'), h`<div class="cico ok">${ic('check', 26)}</div><p class="center"><b>${name}</b></p><p class="muted center">${t('export_done_msg', { n: total, kb: Math.max(1, Math.round(text.length / 1024)) })}</p><p class="muted small center">${t('export_transfer_tip')}</p>${r !== 'saved' ? h`<div class="notice warn">${ic('alert', 18)} <span>${t('export_not_saved')}</span></div>` : ''}<div class="mf center wrap">${r !== 'saved' && navigator.canShare && navigator.share ? h`<button class="btn primary" data-act="doShare">${ic('share', 16)} ${t('share_backup')}</button>` : ''}${fbLink(name, text)}<button class="btn" data-act="copyBackup">${ic('copy', 16)} ${t('copy_backup')}</button><button class="btn" data-act="showBackupText">${ic('data', 16)} ${t('show_text')}</button><button class="btn ${r === 'saved' ? 'primary' : ''}" data-act="closeModal">${t('ok')}</button></div>`); refresh();
   }
   return name;
 }
@@ -7584,6 +7592,7 @@ async function copyText(text) {
   let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } ta.remove(); return ok;
 }
 ACT.copyBackup = async d => { const bb = buildBackup('all'), text = (d && d.fresh) || !LASTTXT ? JSON.stringify(bb) : LASTTXT; if ((d && d.fresh || !LASTTXT) && !verifyBackupText(text, bb).ok) return exportFailed(); if (d && d.fresh || !LASTTXT) LASTTXT = text; if (await copyText(text)) toast(t('copied') + ' · ' + text.length + ' chars'); else openModal(t('copy_backup'), h`<p class="muted small">${t('copy_manual')}</p><textarea id="cpbox" rows="8" readonly style="width:100%">${text}</textarea><div class="mf"><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`); setTimeout(() => { const b = $('#cpbox'); if (b) { b.focus(); b.select(); } }, 60); };
+ACT.showBackupText = () => { const text = LASTTXT || JSON.stringify(buildBackup('all')); openModal(t('show_text'), h`<p class="muted small">${t('copy_manual')}</p><textarea id="cpbox" rows="10" readonly style="width:100%" spellcheck="false">${text}</textarea><div class="mf"><button class="btn" data-act="copyBackup">${ic('copy', 14)} ${t('copy_backup')}</button><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`); setTimeout(() => { const b = $('#cpbox'); if (b) { b.focus(); b.select(); } }, 80); };
 const countsHtml = counts => h`<div class="kv wide">${Object.entries(MODULE_GROUPS).map(([g, ss]) => h`<span>${t('grp_' + g)}</span><b>${ss.reduce((a, s) => a + (counts[s] || 0), 0)}</b>`)}</div>`;
 
 
@@ -7616,7 +7625,7 @@ VIEWS.data = {
       <details class="secd"><summary>${t('one_module')}</summary><div class="exgrid">${Object.keys(EXPORTS).filter(k => k !== 'all' && k !== 'quick').map(k => h`<button class="exbtn" data-act="doExport" data-v="${k}">${ic(EXPORTS[k].icon, 22)}<span><b>${t('exp_' + k)}</b><small>${k === 'settings' ? t('exp_settings_s') : t('n_records', { n: EXPORTS[k].stores.filter(x => x !== 'tombstones').reduce((a, x) => a + (cur[x] || 0), 0) })}</small></span></button>`)}</div></details>
       <p class="muted small">${t('export_transfer_tip')}</p></section>
     <section class="card"><div class="ch"><h3>${ic('download', 18)} ${t('restore_title')}</h3></div><p class="muted">${t('import_help')}</p>
-      <div class="drop" id="dropzone">${ic('upload', 28)}<b>${t('drop_here')}</b><span class="btn primary filebtn">${ic('upload', 16)} ${t('choose_json')}<input type="file" id="impfile" data-change="impFile" aria-label="${t('choose_json')}"></span></div><div class="row"><button class="btn sm" data-act="pasteImport">${ic('copy', 14)} ${t('paste_json')}</button></div>
+      <div class="drop" id="dropzone">${ic('upload', 28)}<b>${t('drop_here')}</b><span class="btn primary filebtn">${ic('upload', 16)} ${t('choose_json')}<input type="file" id="impfile" data-change="impFile" aria-label="${t('choose_json')}"></span></div><div class="row"><button class="btn" data-act="pasteImport">${ic('copy', 16)} ${t('paste_json')}</button></div><p class="muted small">${t('picker_hint')}</p>
       ${IMP.err ? h`<div class="notice bad">${ic('alert', 18)} <span>${IMP.err}</span></div>` : ''}${IMP.done ? h`<div class="notice good">${ic('check', 18)} <span>${IMP.done}</span></div>` : ''}</section></div>
     ${IMP.p ? impPreview() : ''}
     <section class="card hist"><div class="ch"><h3>${ic('refresh', 18)} ${t('history_title')}</h3><button class="btn sm" data-act="snapNow">${ic('plus', 14)} ${t('backup_now_btn')}</button></div><p class="muted small">${t('history_help', { n: SNAP_KEEP })}</p>${sn.length ? h`<div class="list">${sn.map(x => h`<div class="row-item static hrow"><span class="rmain"><b>${dtl(x.at)}</b><small><span class="pill">${snapLabel(x.reason)}</span> ${t('n_records', { n: Object.entries(x.counts).filter(e => e[0] !== 'tombstones').reduce((a, e) => a + e[1], 0) })} · ${fmtSize(x.size)}</small></span><button class="btn sm" data-act="snapRestore" data-id="${x.id}">${t('restore')}</button>${iconBtn('snapDownload', 'download', t('download_file'), { id: x.id })}${iconBtn('snapDel', 'trash', t('delete'), { id: x.id })}</div>`)}</div>` : h`<p class="muted">${t('no_restore_points')}</p>`}<p class="small center"><button class="linkish" data-act="impDiag">${t('diag_btn')}</button></p></section>
@@ -8215,7 +8224,7 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
-  { id: '2026-12-l', v: '1.7.2', date: '2026-12-09', items: ['wn_goals'] },
+  { id: '2026-12-l', v: '1.7.3', date: '2026-12-09', items: ['wn_goals'] },
   { id: '2026-12-k', v: '1.6.2', date: '2026-12-08', items: ['wn_compat', 'wn_studyimp'] },
   { id: '2026-12-j', v: '1.6.1', date: '2026-12-08', items: ['wn_homepc', 'wn_defmusic', 'wn_animfix'] },
   { id: '2026-12-i', v: '1.6.0', date: '2026-12-07', items: ['wn_set2', 'wn_glass1', 'wn_skip', 'wn_ownmusic'] },
