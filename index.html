@@ -1112,13 +1112,27 @@ h1,h2,h3{letter-spacing:-.015em}
 @media(min-width:900px){ main{padding:26px 28px 80px} }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 .mf.wrap{flex-wrap:wrap;justify-content:center}.mf.wrap .btn{flex:1 1 140px}
+/* purchases: filter row + category history */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.filters .search{flex:1 1 200px}.filters select{flex:0 1 160px;min-width:0;max-width:100%}
+details.pcat summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}details.pcat summary::-webkit-details-marker{display:none}details.pcat[open] summary{margin-bottom:10px}
+@media(max-width:560px){.filters select,.filters .btn{flex:1 1 100%}}
+/* shortcuts sheet: same clean look as the More sheet (gradient icon badge on a tinted tile) */
+.more-sheet .more-item.sc{padding:14px 4px 10px;gap:8px;font-size:.74rem;border-radius:20px;min-width:0}
+.more-sheet .more-item.sc .mi-ico{width:44px;height:44px;border-radius:15px}
+.more-sheet .more-item.sc .mi-t{font-size:.76rem;overflow-wrap:anywhere;max-width:100%}
+.more-sheet .sc-grid{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
+/* founder photo: gentle smooth pop-up when the pointer comes near (touch: while pressed) */
+.fp-photo{transition:transform .45s cubic-bezier(.34,1.45,.64,1),box-shadow .45s ease;will-change:transform}
+@media(hover:hover){.fp-photo:hover{transform:scale(1.09);box-shadow:0 16px 42px color-mix(in srgb,var(--accent) 45%,transparent)}}
+.fp-photo:active{transform:scale(1.06)}
+html[data-anim=off] .fp-photo{transition:none}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION = '1.7.3', SCHEMA_VERSION = 7 /* IndexedDB version */, BACKUP_SCHEMA = 7 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION = '1.8.5', SCHEMA_VERSION = 7 /* IndexedDB version */, BACKUP_SCHEMA = 7 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -1245,7 +1259,7 @@ const DEFAULT_S = {
   ui: { density: 'comfortable', radius: 'soft', cards: 'shadow', anim: true, width: 'normal', glass: true, blur: 16, glassA: 74, glow: true }, secUI: {}, mot: { img: '', blend: 60, mode: 'quote', week: {} }, weekGoal: 3, audGoal: { youtube: 0, instagram: 0 }, hashSets: [], ckl: {}, myThemes: [], startPage: 'home', time24: false, habitAt: '20:00', water: {}, waterGoal: 8, avatar: '',
   sound: { on: true, vol: 0.5 },
   music: { on: false, vol: 0.3, map: {} },
-  font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', medGrace: 60,
+  font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', linkFetch: 'ask', ocrMode: 'ask', fetchProxy: '', medGrace: 60,
   notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
   welcomed: false, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
 };
@@ -1768,7 +1782,7 @@ decision|Decision|முடிவு|തീരുമാനം|निर्णय
 save_decision|Save decision|முடிவைச் சேமி|തീരുമാനം സേവ് ചെയ്യുക|निर्णय सहेजें
 decision_intro|Do you genuinely need this? If you bought it, it is added to your expenses once.|இது உண்மையில் தேவையா? வாங்கியிருந்தால் செலவில் ஒரு முறை சேர்க்கப்படும்.|ഇത് ശരിക്കും വേണോ? വാങ്ങിയെങ്കിൽ ചെലവിൽ ഒരു തവണ ചേർക്കും.|क्या यह सच में जरूरी है? खरीदने पर खर्च में एक बार जुड़ेगा।
 wl_purchased|Purchased|வாங்கினேன்|വാങ്ങി|खरीदा
-wl_not_needed|Not needed|தேவையில்லை|ആവശ്യമില്ല|जरूरत नहीं
+wl_not_needed|Cancelled|ரத்து செய்தது|റദ്ദാക്കി|रद्द
 wl_postponed|Postponed|ஒத்திவைப்பு|മാറ്റിവച്ചു|स्थगित
 wl_considering|Still considering|யோசிக்கிறேன்|ആലോചിക്കുന്നു|अभी सोच रहा हूं
 wl_ready|Ready for review|மறுஆய்வுக்குத் தயார்|അവലോകനത്തിന് തയ്യാർ|समीक्षा के लिए तैयार
@@ -3113,6 +3127,74 @@ wn_goals|New: Goals – plan milestones and daily tasks, link your habits, worko
 export_not_saved|This device blocked the automatic file download, so the file was NOT saved. Use Share, Copy, or Show text below to move your data.|இந்த சாதனம் தானியங்கி கோப்பு பதிவிறக்கத்தைத் தடுத்தது, எனவே கோப்பு சேமிக்கப்படவில்லை. கீழே உள்ள Share, Copy அல்லது Show text மூலம் தரவை மாற்றவும்.
 show_text|Show text|உரையைக் காட்டு
 picker_hint|File picker not opening or the file is not accepted? Open the backup file, copy all its text, then tap Paste.|கோப்பு தேர்வி திறக்கவில்லையா? backup கோப்பைத் திறந்து அனைத்து உரையையும் நகலெடுத்து Paste தட்டவும்.
+stg_wishlist|Wishlist|விருப்பப்பட்டியல்
+stg_planned|Planned|திட்டமிட்டது
+stg_purchased|Purchased|வாங்கியது
+stg_cancelled|Cancelled|ரத்து செய்தது
+pur_uncat|Uncategorised|வகையில்லை
+product_name_short|Product name (short)|பொருள் பெயர் (சுருக்கம்)
+product_name_full|Full product name|முழு பொருள் பெயர்
+price_currency|Currency, if not {c}|நாணயம் ({c} இல்லையெனில்)
+price_currency_hint|Leave empty for your app currency. A price in another currency is shown with its code and not added to totals.|உங்கள் நாணயமெனில் காலியாக விடுங்கள். வேறு நாணய விலை குறியீட்டுடன் காட்டப்படும்; மொத்தத்தில் சேராது.
+pur_category|Purchase category|வாங்கல் வகை
+pur_status_f|Status|நிலை
+merchant|Store / merchant|கடை / விற்பனையாளர்
+prod_desc|Description|விளக்கம்
+dup_found|Already in your list: "{n}" ({s}). Press Save again to add it anyway.|ஏற்கனவே பட்டியலில் உள்ளது: "{n}" ({s}). அப்படியே சேர்க்க மீண்டும் Save அழுத்தவும்.
+pur_add_title|Add a product|பொருளைச் சேர்
+lk_intro|Paste a product link (or the text a shop's Share button gives). Details are filled in only when the page really provides them; you can edit everything before saving.|பொருள் இணைப்பை (அல்லது கடையின் Share உரையை) ஒட்டவும். பக்கம் உண்மையில் தரும் தகவல் மட்டுமே நிரப்பப்படும்; சேமிக்கும் முன் எல்லாவற்றையும் திருத்தலாம்.
+lk_already|Already purchased|ஏற்கனவே வாங்கியது
+lk_fetch|Fetch details|விவரங்களைப் பெறு
+lk_manual|Enter manually|கையால் உள்ளிடு
+lk_err_nourl|No link found. Paste a link starting with http(s)://|இணைப்பு இல்லை. http(s):// உடன் தொடங்கும் இணைப்பை ஒட்டவும்.
+lk_consent_t|Read this product page online?|இந்த பொருள் பக்கத்தை இணையத்தில் படிக்கவா?
+lk_consent_m|Browsers cannot read other websites directly, so the link is sent once to a free public reader service to get the page. Only the link is sent, nothing from your data. You can turn this off in Settings.|உலாவிகள் பிற இணையதளங்களை நேரடியாகப் படிக்க முடியாது; எனவே பக்கத்தைப் பெற இணைப்பு ஒரு இலவச பொது சேவைக்கு அனுப்பப்படும். இணைப்பு மட்டுமே; உங்கள் தரவு எதுவும் அல்ல. அமைப்புகளில் நிறுத்தலாம்.
+lk_allow|Allow|அனுமதி
+lk_reading|Reading the page…|பக்கத்தைப் படிக்கிறது…
+lk_ok|Details read from {m}. Please check them, then save.|{m} இலிருந்து விவரங்கள் எடுக்கப்பட்டன. சரிபார்த்து சேமிக்கவும்.
+lk_partial|Only some details were available. Missing fields are left empty; fill them in yourself.|சில விவரங்கள் மட்டுமே கிடைத்தன. இல்லாதவை காலியாக உள்ளன; நீங்களே நிரப்பவும்.
+lk_blocked|This shop blocked automatic reading. The link was kept; please fill in the details yourself.|இந்த கடை தானியங்கி வாசிப்பைத் தடுத்தது. இணைப்பு சேமிக்கப்பட்டது; விவரங்களை நீங்களே நிரப்பவும்.
+lk_fail_offline|You are offline. The link was kept; fill in the details or try again later.|ஆஃப்லைனில் உள்ளீர்கள். இணைப்பு சேமிக்கப்பட்டது; விவரங்களை நிரப்பவும் அல்லது பிறகு முயலவும்.
+lk_fail_consent|Online reading is turned off. The link was kept; fill in the details yourself.|இணைய வாசிப்பு நிறுத்தப்பட்டுள்ளது. இணைப்பு சேமிக்கப்பட்டது; விவரங்களை நிரப்பவும்.
+lk_fail_network|Could not reach the page (network or the site refused). The link was kept; fill in the details yourself.|பக்கத்தை அடைய முடியவில்லை. இணைப்பு சேமிக்கப்பட்டது; விவரங்களை நிரப்பவும்.
+lk_fail_nourl|No link found.|இணைப்பு இல்லை.
+lk_fail_empty|The page had no product details. The link was kept; fill in the details yourself.|பக்கத்தில் பொருள் விவரங்கள் இல்லை. இணைப்பு சேமிக்கப்பட்டது; நீங்களே நிரப்பவும்.
+pur_all_status|All statuses|அனைத்து நிலைகள்
+pur_cats|Categories|வகைகள்
+pur_cat_empty_t|No products yet|இன்னும் பொருட்கள் இல்லை
+pur_cat_empty_s|Add products and give them a category to see history and spending per category.|பொருட்களைச் சேர்த்து வகை கொடுத்தால் ஒவ்வொரு வகையின் வரலாறும் செலவும் தெரியும்.
+pur_top_cat|Top category|முன்னணி வகை
+pur_spend_by_cat|Spending by category|வகைவாரி செலவு
+pur_none_bought|Nothing purchased in this category yet.|இந்த வகையில் இன்னும் வாங்கவில்லை.
+pur_planned_here|Planned / wishlist here|இங்கு திட்டம் / விருப்பம்
+lk_set|Product link import|பொருள் இணைப்பு இறக்குமதி
+lk_set_ask|Ask before using the online reader|ஆன்லைன் வாசிப்புக்கு முன் கேள்
+lk_set_on|Allowed|அனுமதிக்கப்பட்டது
+lk_set_off|Off (direct only, may fail)|நிறுத்தம் (நேரடி மட்டும்)
+lk_set_hint|Product pages are read through a free public service because browsers block direct access. Only the link is sent.|உலாவிகள் நேரடி அணுகலைத் தடுப்பதால் இலவச பொது சேவை வழியாகப் படிக்கப்படுகிறது. இணைப்பு மட்டுமே அனுப்பப்படும்.
+lk_proxy|Own reader address (optional)|சொந்த வாசிப்பு முகவரி (விருப்பம்)
+lk_proxy_hint|Must be https and contain {url}, for example https://my-proxy.example/?url={url}|https ஆக இருக்க வேண்டும்; {url} இருக்க வேண்டும்.
+lk_proxy_bad|Address must start with https:// and contain {url}|முகவரி https:// உடன் தொடங்கி {url} கொண்டிருக்க வேண்டும்
+wn_purch2|Purchases: paste a product link to fill in name, price, picture and store (editable), your own purchase categories, Wishlist/Planned/Purchased/Cancelled status, duplicate check and spending by category.|வாங்கல்கள்: பொருள் இணைப்பை ஒட்டினால் பெயர், விலை, படம், கடை நிரம்பும் (திருத்தலாம்); சொந்த வகைகள்; நிலைகள்; நகல் சோதனை; வகைவாரி செலவு.
+ocr_hint|Pick a photo of the product, its box or label. Name, price and details printed on it are read and filled in – only if clearly readable. Please check them.|பொருளின் புகைப்படம் (பெட்டி/லேபிள்) தேர்ந்தெடுங்கள். அதில் தெளிவாக அச்சிடப்பட்ட பெயர், விலை, விவரங்கள் நிரப்பப்படும். சரிபார்க்கவும்.
+ocr_reading|Reading text from the photo…|புகைப்படத்தில் உள்ள எழுத்தை படிக்கிறது…
+ocr_done|Filled from the photo: {f}. Please check and edit.|புகைப்படத்தில் இருந்து நிரப்பப்பட்டது: {f}. சரிபார்த்து திருத்துங்கள்.
+ocr_kept|Text was read, but the fields already have your entries, so nothing was changed.|எழுத்து படிக்கப்பட்டது, ஆனால் புலங்களில் ஏற்கனவே உங்கள் உள்ளீடு இருப்பதால் மாற்றவில்லை.
+ocr_none|No readable text found in this photo. Please type the details manually (a clear photo of the label or box works best).|இந்த புகைப்படத்தில் படிக்கக்கூடிய எழுத்து இல்லை. விவரங்களை கைமுறையாக உள்ளிடவும் (லேபிள்/பெட்டியின் தெளிவான படம் சிறந்தது).
+ocr_fail|Could not read the photo. Please enter the details manually.|புகைப்படத்தை படிக்க முடியவில்லை. கைமுறையாக உள்ளிடவும்.
+ocr_offline|Photo reading needs internet the first time (or a browser with built-in text detection). Please enter the details manually.|முதல் முறை புகைப்பட வாசிப்புக்கு இணையம் தேவை. கைமுறையாக உள்ளிடவும்.
+ocr_declined|Photo reading was not allowed. Please enter the details manually.|புகைப்பட வாசிப்பு அனுமதிக்கப்படவில்லை. கைமுறையாக உள்ளிடவும்.
+ocr_off|Photo reading is turned off in Settings. Please enter the details manually.|புகைப்பட வாசிப்பு அமைப்புகளில் நிறுத்தப்பட்டுள்ளது. கைமுறையாக உள்ளிடவும்.
+ocr_engine|The free reading engine could not be loaded. Please enter the details manually.|இலவச வாசிப்பு இயந்திரத்தை ஏற்ற முடியவில்லை. கைமுறையாக உள்ளிடவும்.
+ocr_consent_t|Read text from photo?|புகைப்படத்தில் எழுத்தை படிக்கவா?
+ocr_consent|To read the text, a free open-source reader (Tesseract.js) is downloaded once from cdnjs. Your photo is NOT uploaded – it is read on this device.|எழுத்தை படிக்க இலவச Tesseract.js ஒருமுறை cdnjs இலிருந்து பதிவிறக்கப்படும். உங்கள் படம் பதிவேற்றப்படாது – சாதனத்திலேயே படிக்கப்படும்.
+ocr_allow|Allow|அனுமதி
+ocr_set|Photo recognition (product photos)|புகைப்பட அறிதல் (பொருள் படங்கள்)
+ocr_set_hint|Reads printed text on product photos. Needs a one-time download of a free reader unless your browser has built-in text detection. The photo never leaves your device.|பொருள் படத்தில் உள்ள எழுத்தை படிக்கும். உலாவியில் உள்ளமைந்த வசதி இல்லையெனில் ஒருமுறை பதிவிறக்கம் தேவை. படம் சாதனத்தை விட்டு வெளியே போகாது.
+wn_ocr|Purchases: choosing a product photo now reads the printed name, price (only if clearly shown) and details and fills them in for you to review.|பொருள் புகைப்படம் தேர்ந்தெடுத்தால் அதில் அச்சிடப்பட்ட பெயர், விலை (தெளிவாக இருந்தால்), விவரங்கள் நிரப்பப்படும்.
+wn_sciconhue|Shortcuts menu icons now use your theme colour.|Shortcuts மெனு ஐகான்கள் இப்போது உங்கள் theme நிறத்தில் தெரியும்.
+wn_scclean|Shortcuts menu redesigned to match the clean More menu: theme-colour icon badges.|Shortcuts மெனு, சுத்தமான More மெனு போல மாற்றப்பட்டது: theme நிற ஐகான் பேட்ஜ்கள்.
+wn_fphoto|Founder photo gives a light, smooth pop-up when you hover over it.|Founder புகைப்படத்தின் அருகே சென்றால் மென்மையாக சிறிய pop-up ஆகும்.
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -3478,7 +3560,8 @@ function readImage(file, max = 900, q = 0.82) {
 }
 CHG.img = async (v, el) => {
   const f = el.files && el.files[0]; if (!f) return; const box = el.closest('.imgfield');
-  try { const url = await readImage(f); $('input[type=hidden]', box).value = url; $('.imgprev', box).innerHTML = `<img src="${url}" alt="">`; } catch (e) { toast(t('err_image'), 'error'); }
+  try { const url = await readImage(f); $('input[type=hidden]', box).value = url; $('.imgprev', box).innerHTML = `<img src="${url}" alt="">`; } catch (e) { toast(t('err_image'), 'error'); return; }
+  if (box.dataset.ocr && typeof ocrFill === 'function') ocrFill(box, f);
 };
 ACT.imgClear = (d, el) => { const box = el.closest('.imgfield'); $('input[type=hidden]', box).value = ''; $('.imgprev', box).innerHTML = ''; $('input[type=file]', box).value = ''; };
 ACT.timeAdd = (d, el) => { const l = el.closest('.field').querySelector('.timelist'); l.insertAdjacentHTML('beforeend', `<div class="trow"><input type="time" value="12:00"><button type="button" class="btn-ic" data-act="timeDel" aria-label="${esc(t('delete'))}">${ic('x', 15)}</button></div>`); };
@@ -3495,7 +3578,7 @@ function fieldHtml(f, v) {
     case 'checkbox': return h`<label class="${cls} chk"><input type="checkbox" name="${f.name}" id="${id}" ${v ?? f.def ? 'checked' : ''}><span>${f.label}</span></label>`;
     case 'days': { const cur = v ?? f.def ?? [0, 1, 2, 3, 4, 5, 6]; return h`<div class="${cls}">${lab}<div class="dayrow">${[1, 2, 3, 4, 5, 6, 0].map(d => h`<label class="daychip"><input type="checkbox" name="${f.name}" value="${d}" ${cur.includes(d) ? 'checked' : ''}><span>${dowShort(d)}</span></label>`)}</div>${hint}</div>`; }
     case 'times': { const cur = (v && v.length) ? v : (f.def || ['08:00']); return h`<div class="${cls}">${lab}<div class="timelist" data-name="${f.name}">${cur.map(tm => h`<div class="trow"><input type="time" value="${tm}"><button type="button" class="btn-ic" data-act="timeDel" aria-label="${t('delete')}">${ic('x', 15)}</button></div>`)}</div><button type="button" class="btn sm" data-act="timeAdd">${ic('plus', 14)} ${t('add_time')}</button>${hint}</div>`; }
-    case 'image': return h`<div class="${cls} imgfield">${lab}<div class="imgprev">${v ? h`<img src="${v}" alt="">` : ''}</div><input type="hidden" name="${f.name}" value="${v || ''}"><div class="row"><input type="file" accept="image/*" data-change="img" aria-label="${f.label}"><button type="button" class="btn sm" data-act="imgClear">${t('remove')}</button></div>${hint}</div>`;
+    case 'image': return h`<div class="${cls} imgfield" ${f.ocr ? 'data-ocr="1"' : ''}>${lab}<div class="imgprev">${v ? h`<img src="${v}" alt="">` : ''}</div><input type="hidden" name="${f.name}" value="${v || ''}"><div class="row"><input type="file" accept="image/*" data-change="img" aria-label="${f.label}"><button type="button" class="btn sm" data-act="imgClear">${t('remove')}</button></div>${hint}</div>`;
     default: return h`<label class="${cls}">${lab}<input class="inp" type="${f.type || 'text'}" name="${f.name}" id="${id}" value="${v ?? f.def ?? ''}" ${f.min != null ? raw(`min="${f.min}"`) : ''} ${f.max != null ? raw(`max="${f.max}"`) : ''} ${f.step ? raw(`step="${f.step}"`) : ''} ${f.list ? raw(`list="dl_${f.name}"`) : ''} ${f.ph ? raw(`placeholder="${esc(f.ph)}"`) : ''} ${f.inputmode ? raw(`inputmode="${f.inputmode}"`) : ''}>${dl}${hint}</label>`;
   }
 }
@@ -3678,10 +3761,12 @@ const NOTE_DEFAULTS = ['general', 'ideas', 'personal', 'work'];
 const PAY = ['cash', 'upi', 'card', 'bank', 'other'];
 const ALLDAYS = [0, 1, 2, 3, 4, 5, 6];
 
+const PUR_DEFAULTS = [['pc', 'For PC', '💻'], ['room', 'For Room', '🏠'], ['personal', 'Personal Use', '🙂'], ['work', 'Work', '💼'], ['education', 'Education', '🎓'], ['home', 'Home', '🛋️']];
 async function seedDefaults() {
   const have = new Set(DB.all('categories').map(c => c.id));
   const dead = new Set(DB.all('tombstones').filter(x => x.store === 'categories').map(x => x.rid));
   for (const k of EXP_DEFAULTS) { const id = 'cat-exp-' + k; if (!have.has(id) && !dead.has(id)) await DB.put('categories', { id, type: 'expense', key: k, name: k, createdAt: 1, updatedAt: 1 }, { touch: false }); }
+  for (const [k, nm, ic] of PUR_DEFAULTS) { const id = 'cat-pur-' + k; if (!have.has(id) && !dead.has(id)) await DB.put('categories', { id, type: 'purchase', name: nm, icon: ic, createdAt: 1, updatedAt: 1 }, { touch: false }); }
   for (const k of NOTE_DEFAULTS) { const id = 'cat-note-' + k; if (!have.has(id) && !dead.has(id)) await DB.put('categories', { id, type: 'note', key: k, name: k, createdAt: 1, updatedAt: 1 }, { touch: false }); }
 }
 const catsOf = type => DB.all('categories').filter(c => c.type === type).sort((a, b) => (a.key === 'other' ? 1 : 0) - (b.key === 'other' ? 1 : 0) || catName(a).localeCompare(catName(b)));
@@ -4389,6 +4474,7 @@ ACT.catDel = async (d) => {
   const c = DB.get('categories', d.id); if (!c) return;
   if (!(await confirmDialog({ title: t('delete_q'), msg: t('cat_delete_msg', { n: catName(c) }), ok: t('delete') }))) return;
   if (c.type === 'expense') { for (const e of DB.all('expenses').filter(e => e.categoryId === c.id)) await DB.put('expenses', { ...e, categoryId: 'cat-exp-other' }); for (const w of DB.all('wishlist').filter(w => w.categoryId === c.id)) await DB.put('wishlist', { ...w, categoryId: 'cat-exp-other' }); }
+  else if (c.type === 'purchase') { for (const w of DB.all('wishlist').filter(w => w.pcatId === c.id)) await DB.put('wishlist', { ...w, pcatId: null }); }
   else for (const n of DB.all('notes').filter(n => n.categoryId === c.id)) await DB.put('notes', { ...n, categoryId: null });
   await DB.del('categories', c.id); redrawCats();
 };
@@ -5545,7 +5631,16 @@ ACT.hbRefN = d => { HB.ref = d.v === '0' ? todayStr() : shiftRef(HB.rep, HB.ref,
 
 /* 14-purchases.js */
 /* ================= PURCHASES: wishlist + 7-day rule ================= */
-const PS = { tab: 'all', q: '' };
+const PS = { tab: 'all', q: '', st: '', cat: '' };
+const STAGES = ['wishlist', 'planned', 'purchased', 'cancelled'];
+const wlStage = w => w.status === 'purchased' ? 'purchased' : w.status === 'not_needed' ? 'cancelled' : (w.stage === 'planned' ? 'planned' : 'wishlist');
+const stageName = s => t('stg_' + s);
+const wlImg = w => w.image || (/^https?:\/\//i.test(w.imageUrl || '') ? w.imageUrl : '');
+/* a price typed in another currency (e.g. a USD shop) is shown with its code and never added to totals in the app's currency */
+const inAppCur = w => !w.priceCurrency || w.priceCurrency === S.currency || CUR_SYM[S.currency] === w.priceCurrency;
+const pcatOf = w => w.pcatId && DB.get('categories', w.pcatId) ? DB.get('categories', w.pcatId) : null;
+const pcatLabel = w => { const c = pcatOf(w); return c ? catIcon(c) + ' ' + catName(c) : t('pur_uncat'); };
+const priceTxt = w => { const v = w.status === 'purchased' ? (w.actualPrice ?? w.price) : w.price; return inAppCur(w) ? money(v) : (v + ' ' + w.priceCurrency); };
 const NECESS = ['low', 'medium', 'high', 'essential'];
 const necBadge = n => badge(n === 'essential' ? 'bad' : n === 'high' ? 'warn' : n === 'medium' ? 'info' : 'mute', t('nec_' + n));
 function wlState(w) {
@@ -5554,26 +5649,49 @@ function wlState(w) {
 }
 const wlBadge = s => ({ purchased: badge('ok', t('wl_purchased')), not_needed: badge('mute', t('wl_not_needed')), ready: badge('warn', t('wl_ready')), waiting: badge('info', t('wl_waiting')), considering: badge('info', t('wl_considering')), postponed: badge('mute', t('wl_postponed')) }[s]);
 
-function openWish(rec) {
-  const r = rec || {};
+/* fields shared by "add to wishlist/planned" and "already purchased" */
+function prodExtra(src) { const o = {}; ['imageUrl', 'brand'].forEach(k => { if (src && src[k]) o[k] = src[k]; }); return o; }
+function prodFields(kind) {
+  const pc = catOptions('purchase'); pc.unshift(['', t('pur_uncat')]);
+  return [
+    { name: 'name', label: t('product_name_short'), type: 'text', required: true, full: true },
+    { name: 'fullName', label: t('product_name_full'), type: 'text', full: true },
+    kind === 'purchased' ? { name: 'amount', label: t('ow_amount'), type: 'number', min: 0, step: '0.01', required: true, inputmode: 'decimal' } : { name: 'price', label: t('expected_price'), type: 'number', min: 0, step: '0.01', required: true, inputmode: 'decimal' },
+    { name: 'priceCurrency', label: t('price_currency', { c: S.currency }), type: 'text', ph: 'USD', hint: t('price_currency_hint') },
+    { name: 'pcatId', label: t('pur_category'), type: 'select', options: pc },
+    kind === 'purchased' ? { name: 'purchaseDate', label: t('ow_date'), type: 'date', required: true } : { name: 'stage', label: t('pur_status_f'), type: 'select', options: [['wishlist', stageName('wishlist')], ['planned', stageName('planned')]] },
+    { name: 'merchant', label: t('merchant'), type: 'text' },
+    kind === 'purchased' ? { name: 'categoryId', label: t('product_category'), type: 'select', options: catOptions('expense') } : { name: 'necessity', label: t('necessity'), type: 'select', options: NECESS.map(n => [n, t('nec_' + n)]) },
+    kind === 'purchased' ? null : { name: 'addedDate', label: t('date_added'), type: 'date', required: true },
+    { name: 'link', label: t('product_link'), type: 'url', full: true, ph: 'https://' },
+    { name: 'image', label: t('product_image'), type: 'image', ocr: true, hint: t('ocr_hint') },
+    { name: 'description', label: t('prod_desc'), type: 'textarea', rows: 3, full: true },
+    kind === 'purchased' ? null : { name: 'reason', label: t('reason'), type: 'textarea', rows: 2 },
+    { name: 'notes', label: t('personal_notes'), type: 'textarea', rows: 2 },
+  ].filter(Boolean);
+}
+/* duplicate guard: the first Save explains, a second Save on purpose keeps both (e.g. you really want two) */
+function dupGuard(rec) {
+  let ack = false;
+  return v => {
+    if (v.link && !/^https?:\/\//i.test(v.link)) return t('err_url');
+    const d = lkFindDuplicate(v, rec && rec.id);
+    if (d && !ack) { ack = true; return t('dup_found', { n: d.name, s: stageName(wlStage(d)) }); }
+    return null;
+  };
+}
+function openWish(rec, pre) {
+  const r = rec || {}, p = pre || {};
   openForm({
-    title: rec ? t('edit_wish') : t('add_wish'), wide: true, values: { addedDate: todayStr(), necessity: 'medium', categoryId: 'cat-exp-shopping', ...r },
-    intro: rec ? '' : t('wait_rule_intro', { n: S.waitDays }),
-    fields: [
-      { name: 'name', label: t('product_name'), type: 'text', required: true, full: true },
-      { name: 'price', label: t('expected_price'), type: 'number', min: 0, step: '0.01', required: true, inputmode: 'decimal' },
-      { name: 'categoryId', label: t('product_category'), type: 'select', options: catOptions('expense') },
-      { name: 'necessity', label: t('necessity'), type: 'select', options: NECESS.map(n => [n, t('nec_' + n)]) },
-      { name: 'addedDate', label: t('date_added'), type: 'date', required: true },
-      { name: 'reason', label: t('reason'), type: 'textarea', rows: 2 },
-      { name: 'link', label: t('product_link'), type: 'url', full: true, ph: 'https://' },
-      { name: 'image', label: t('product_image'), type: 'image' },
-      { name: 'notes', label: t('personal_notes'), type: 'textarea', rows: 2 },
-    ],
-    validate: v => v.link && !/^https?:\/\//i.test(v.link) ? t('err_url') : null,
+    title: rec ? t('edit_wish') : t('add_wish'), wide: true, values: { addedDate: todayStr(), necessity: 'medium', stage: 'wishlist', ...p, ...r },
+    intro: p.__intro || (rec ? '' : t('wait_rule_intro', { n: S.waitDays })),
+    fields: prodFields('wish'),
+    validate: dupGuard(rec),
     onSave: async v => {
       const base = rec ? { ...r } : { status: 'waiting', waitDays: S.waitDays };
-      const n = { ...base, ...v }; if (!rec || v.addedDate !== r.addedDate) n.reviewDate = addDays(v.addedDate, n.waitDays ?? S.waitDays);
+      const n = { ...base, ...prodExtra(p), ...v, pcatId: v.pcatId || null, priceCurrency: (v.priceCurrency || '').toUpperCase().trim() || null };
+      if (!n.categoryId) n.categoryId = 'cat-exp-shopping';
+      if (!rec || v.addedDate !== r.addedDate) n.reviewDate = addDays(v.addedDate, n.waitDays ?? S.waitDays);
       await DB.put('wishlist', n);
     },
     onDelete: rec ? async () => {
@@ -5583,6 +5701,38 @@ function openWish(rec) {
     deleteMsg: rec && rec.status === 'purchased' ? t('delete_wish_purchased') : t('delete_msg'),
   });
 }
+/* ---- add flow: paste a product link (or share text) → editable preview, or enter manually ---- */
+const LKS = { kind: 'wishlist', busy: false };
+function openProductStart(kind) {
+  LKS.kind = kind || 'wishlist'; LKS.busy = false;
+  openModal(t('pur_add_title'), h`<p class="muted small">${t('lk_intro')}</p>
+    <div class="seg" role="group">${[['wishlist', t('stg_wishlist')], ['planned', t('stg_planned')], ['purchased', t('lk_already')]].map(([k, l]) => h`<button type="button" class="${LKS.kind === k ? 'on' : ''}" data-act="lkKind" data-v="${k}">${l}</button>`)}</div>
+    <label class="field"><span class="lbl">${t('product_link')}</span><textarea class="inp" id="lkurl" rows="2" placeholder="https://" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></label>
+    <p class="muted small" id="lkstat" role="status"></p>
+    <div class="mf wrap"><button class="btn primary" id="lkgo" data-act="lkGo">${ic('link', 16)} ${t('lk_fetch')}</button><button class="btn" data-act="lkManual">${ic('edit', 16)} ${t('lk_manual')}</button></div>`);
+}
+ACT.lkKind = d => { LKS.kind = d.v; document.querySelectorAll('#modal .seg button').forEach(b => b.classList.toggle('on', b.dataset.v === d.v)); };
+const lkOpenForm = pre => { closeModal(); if (LKS.kind === 'purchased') openOwned(null, pre); else openWish(null, { ...pre, stage: LKS.kind }); };
+ACT.lkManual = () => { const u = lkExtractUrl(($('#lkurl') || {}).value); lkOpenForm(u ? { link: u, merchant: lkHost(u) } : {}); };
+ACT.lkGo = async () => {
+  if (LKS.busy) return; const raw = ($('#lkurl') || {}).value || '', st = $('#lkstat'), btn0 = $('#lkgo');
+  if (!lkExtractUrl(raw)) { st.textContent = t('lk_err_nourl'); return; }
+  let consent = S.linkFetch === 'off' ? 'off' : 'on';
+  if (S.linkFetch === 'ask') {
+    const okc = await confirmDialog({ title: t('lk_consent_t'), msg: t('lk_consent_m'), ok: t('lk_allow'), danger: false });
+    if (okc) { S.linkFetch = 'on'; await saveS({}); } else consent = 'off';
+  }
+  LKS.busy = true; if (btn0) btn0.disabled = true; st.textContent = t('lk_reading');
+  let r; try { r = await lkImport(raw, { consent }); } catch (e) { r = { status: 'failed', reason: 'network', url: lkExtractUrl(raw), merchant: lkHost(lkExtractUrl(raw)) }; }
+  LKS.busy = false;
+  const pre = { link: r.url || lkExtractUrl(raw), merchant: r.merchant || '' };
+  ['name', 'fullName', 'description', 'image', 'imageUrl', 'brand'].forEach(k => { if (r[k]) pre[k] = r[k]; });
+  if (r.price !== null && r.price !== undefined) pre.price = r.price, pre.amount = r.price;
+  if (r.currency && !inAppCurCode(r.currency)) pre.priceCurrency = r.currency;
+  pre.__intro = r.status === 'ok' ? t('lk_ok', { m: pre.merchant }) : r.status === 'partial' ? t('lk_partial') : r.status === 'blocked' ? t('lk_blocked') : t('lk_fail_' + (String(r.reason).split('|')[0] || 'network'));
+  lkOpenForm(pre);
+};
+const inAppCurCode = c => !c || c === S.currency || CUR_SYM[S.currency] === c;
 function openDecision(id) {
   const w = DB.get('wishlist', id); if (!w) return;
   openForm({
@@ -5600,7 +5750,7 @@ function openDecision(id) {
     onSave: async v => {
       const n = { ...w, status: v.decision, decidedDate: todayStr() };
       if (v.decision === 'purchased') {
-        n.actualPrice = round2(v.actualPrice); n.purchaseDate = v.purchaseDate; n.expenseId = 'exp-wl-' + w.id;
+        n.actualPrice = round2(v.actualPrice); n.purchaseDate = v.purchaseDate; n.priceCurrency = null; n.expenseId = 'exp-wl-' + w.id;
         const ex = DB.get('expenses', n.expenseId) || {};
         await DB.put('expenses', { ...ex, id: n.expenseId, amount: n.actualPrice, date: v.purchaseDate, categoryId: w.categoryId || 'cat-exp-shopping', payment: v.payment, purpose: w.name, sourceType: 'wishlist', sourceId: w.id });
       } else {
@@ -5615,9 +5765,9 @@ function wishCard(w) {
   const s = wlState(w), rv = wlReview(w), left = wlDaysLeft(w), total = Math.max(1, diffDays(w.addedDate, rv)), el = clamp(diffDays(w.addedDate, todayStr()), 0, total);
   const open = wlIsOpen(w);
   return h`<section class="card wish ${s === 'ready' ? 'hl' : ''}">
-    ${w.image ? h`<img class="wimg" src="${w.image}" alt="${w.name}">` : h`<div class="wimg ph">${ic('image', 28)}</div>`}
+    ${wlImg(w) ? h`<img class="wimg" src="${wlImg(w)}" alt="${w.name}" loading="lazy" referrerpolicy="no-referrer">` : h`<div class="wimg ph">${ic('image', 28)}</div>`}
     <div class="wbody"><div class="ch"><h3>${w.name}</h3>${wlBadge(s)}</div>
-      <div class="row wrap"><b class="big sm">${money(w.status === 'purchased' ? w.actualPrice : w.price)}</b>${necBadge(w.necessity)}<span class="muted small">${catName(DB.get('categories', w.categoryId))}</span></div>
+      <div class="row wrap"><b class="big sm">${priceTxt(w)}</b>${necBadge(w.necessity)}${badge('info', stageName(wlStage(w)))}<span class="muted small">${pcatLabel(w)}${w.merchant ? ' · ' + w.merchant : ''}</span></div>
       ${w.reason ? h`<div class="muted small">${w.reason}</div>` : ''}
       ${open ? h`${prog(el / total * 100, s === 'ready' ? 'var(--warn)' : undefined)}<div class="row between small"><span class="muted">${t('added_on', { d: fmtDate(w.addedDate, { day: 'numeric', month: 'short' }) })}</span><span class="muted">${t('review_on', { d: fmtDate(rv, { day: 'numeric', month: 'short' }) })}</span><b class="${s === 'ready' ? 'warn' : ''}">${s === 'ready' ? t('ready_review') : t('days_remaining', { n: left })}</b></div>` : h`<div class="muted small">${w.status === 'purchased' ? t('bought_on', { d: fmtDate(w.purchaseDate, { day: 'numeric', month: 'short', year: 'numeric' }), p: money(w.actualPrice) }) : t('decided_on', { d: fmtDate(w.decidedDate || w.addedDate, { day: 'numeric', month: 'short', year: 'numeric' }) })}${w.status === 'purchased' && w.actualPrice !== w.price ? ' · ' + t('expected_was', { p: money(w.price) }) : ''}</div>`}
       <div class="row">${open ? h`<button class="btn sm ${s === 'ready' ? 'primary' : ''}" data-act="wlDecide" data-id="${w.id}">${s === 'ready' ? t('review_now') : t('decide')}</button>` : h`<button class="btn sm" data-act="wlDecide" data-id="${w.id}">${t('change_decision')}</button>`}${w.link ? h`<a class="btn sm" href="${w.link}" target="_blank" rel="noopener noreferrer">${ic('link', 14)} ${t('open_link')}</a>` : ''}<button class="btn sm" data-act="wlEdit" data-id="${w.id}">${ic('edit', 14)}</button></div></div></section>`;
@@ -5625,40 +5775,47 @@ function wishCard(w) {
 VIEWS.purchases = {
   render() {
     const q = PS.q.toLowerCase(), all = DB.all('wishlist'), st = w => wlState(w);
-    const list = all.filter(w => (PS.tab === 'all' || (PS.tab === 'waiting' && wlIsOpen(w) && st(w) !== 'ready') || (PS.tab === 'ready' && st(w) === 'ready') || (PS.tab === 'decided' && !wlIsOpen(w))) && (!q || w.name.toLowerCase().includes(q))).sort((a, b) => (st(a) === 'ready' ? 0 : 1) - (st(b) === 'ready' ? 0 : 1) || wlReview(a).localeCompare(wlReview(b)));
+    const stOk = w => !PS.st || wlStage(w) === PS.st, catOk = w => !PS.cat || (PS.cat === 'none' ? !pcatOf(w) : w.pcatId === PS.cat);
+    const list = all.filter(w => stOk(w) && catOk(w) && (PS.tab === 'all' || (PS.tab === 'waiting' && wlIsOpen(w) && st(w) !== 'ready') || (PS.tab === 'ready' && st(w) === 'ready') || (PS.tab === 'decided' && !wlIsOpen(w))) && (!q || (w.name + ' ' + (w.fullName || '') + ' ' + (w.merchant || '')).toLowerCase().includes(q))).sort((a, b) => (st(a) === 'ready' ? 0 : 1) - (st(b) === 'ready' ? 0 : 1) || wlReview(a).localeCompare(wlReview(b)));
     const open = all.filter(wlIsOpen), ready = open.filter(wlReady), skipped = all.filter(w => w.status === 'not_needed');
-    return h`${pageHead(t('nav_purchases'), btn('wlNew', t('add_wish'), 'primary', {}, 'plus'))}
-    <div class="grid stats">${statCard(t('waiting_items'), open.length - ready.length, t('wait_rule_n', { n: S.waitDays }))}${statCard(t('ready_review'), ready.length, '', ready.length ? 'warn' : '')}${statCard(t('wishlist_value'), money(sum(open, 'price')), t('open_items'))}${statCard(t('ow_total'), money(ownedTotal()), ownedList().length + ' ' + t('ow_items'), 'ok', 'psTab', { v: 'owned' })}${statCard(t('money_saved'), money(sum(skipped, 'price')), t('by_not_buying'), 'ok')}</div>
-    ${tabs([['all', t('all')], ['waiting', t('waiting_items')], ['ready', t('ready_review')], ['decided', t('decided')], ['owned', t('ow_tab')], ['insights', t('insights')]], PS.tab, 'psTab')}
-    ${PS.tab === 'owned' ? ownedTab() : PS.tab === 'insights' ? purchaseInsights() : h`<div class="filters"><label class="search">${ic('search', 16)}<input id="fq" data-input="psQ" value="${PS.q}" placeholder="${t('search')}" aria-label="${t('search')}"></label></div>
+    return h`${pageHead(t('nav_purchases'), btn('wlNew', t('pur_add_title'), 'primary', {}, 'plus'))}
+    <div class="grid stats">${statCard(t('waiting_items'), open.length - ready.length, t('wait_rule_n', { n: S.waitDays }))}${statCard(t('ready_review'), ready.length, '', ready.length ? 'warn' : '')}${statCard(t('wishlist_value'), money(sum(open.filter(inAppCur), 'price')), t('open_items'))}${statCard(t('ow_total'), money(ownedTotal()), ownedList().length + ' ' + t('ow_items'), 'ok', 'psTab', { v: 'owned' })}${statCard(t('money_saved'), money(sum(skipped, 'price')), t('by_not_buying'), 'ok')}</div>
+    ${tabs([['all', t('all')], ['waiting', t('waiting_items')], ['ready', t('ready_review')], ['decided', t('decided')], ['owned', t('ow_tab')], ['cats', t('pur_cats')], ['insights', t('insights')]], PS.tab, 'psTab')}
+    ${PS.tab === 'owned' ? ownedTab() : PS.tab === 'cats' ? pcatTab() : PS.tab === 'insights' ? purchaseInsights() : h`<div class="filters"><label class="search">${ic('search', 16)}<input id="fq" data-input="psQ" value="${PS.q}" placeholder="${t('search')}" aria-label="${t('search')}"></label>
+    <select data-change="psSt" aria-label="${t('pur_status_f')}"><option value="">${t('pur_all_status')}</option>${STAGES.map(s => h`<option value="${s}" ${PS.st === s ? 'selected' : ''}>${stageName(s)}</option>`)}</select>
+    <select data-change="psCat" aria-label="${t('pur_category')}"><option value="">${t('all_categories')}</option>${catsOf('purchase').map(c => h`<option value="${c.id}" ${PS.cat === c.id ? 'selected' : ''}>${catIcon(c)} ${catName(c)}</option>`)}<option value="none" ${PS.cat === 'none' ? 'selected' : ''}>${t('pur_uncat')}</option></select>
+    <button class="btn" data-act="openCats" data-type="purchase">${ic('edit', 15)} ${t('categories')}</button></div>
     ${list.length ? h`<div class="grid two">${list.map(wishCard)}</div>` : empty('cart', t('empty_wish_t'), t('empty_wish_s', { n: S.waitDays }), btn('wlNew', t('add_wish'), 'primary', {}, 'plus'))}`}`;
   },
 };
 ACT.psTab = d => { PS.tab = d.v; refresh(); }; INP.psQ = v => { PS.q = v; refresh(); };
-ACT.wlNew = () => openWish(); ACT.wlEdit = d => openWish(DB.get('wishlist', d.id)); ACT.wlDecide = d => openDecision(d.id);
+ACT.wlNew = () => openProductStart('wishlist'); CHG.psSt = v => { PS.st = v; refresh(); }; CHG.psCat = v => { PS.cat = v; refresh(); };
+/* ---- category-wise purchase history + spending summary ---- */
+function pcatTab() {
+  const all = DB.all('wishlist'), groups = [...catsOf('purchase').map(c => ({ id: c.id, label: catIcon(c) + ' ' + catName(c) })), { id: '', label: t('pur_uncat') }];
+  const rows = groups.map(g => { const ws = all.filter(w => (w.pcatId && DB.get('categories', w.pcatId) ? w.pcatId : '') === g.id), bought = ws.filter(w => w.status === 'purchased').sort(byDesc(w => w.purchaseDate || w.addedDate || '')), open = ws.filter(wlIsOpen), canc = ws.filter(w => w.status === 'not_needed'); return { ...g, ws, bought, open, canc, spent: sum(bought.filter(inAppCur), ownedAmt), plan: sum(open.filter(inAppCur), 'price') }; }).filter(r => r.ws.length);
+  const total = sum(rows, 'spent'), top = rows.slice().sort((a, b) => b.spent - a.spent)[0], pal = ['var(--accent)', 'var(--info)', 'var(--ok)', 'var(--warn)', 'var(--bad)', 'var(--muted)'];
+  if (!rows.length) return empty('cart', t('pur_cat_empty_t'), t('pur_cat_empty_s'), h`<button class="btn" data-act="openCats" data-type="purchase">${ic('edit', 15)} ${t('categories')}</button>`);
+  return h`<div class="grid stats">${statCard(t('ow_total'), money(total), rows.reduce((a, r) => a + r.bought.length, 0) + ' ' + t('ow_items'), 'ok')}${statCard(t('wishlist_value'), money(sum(rows, 'plan')), t('open_items'))}${statCard(t('pur_top_cat'), top && top.spent ? top.label : '—', top && top.spent ? money(top.spent) : '')}</div>
+  <section class="card"><div class="ch"><h3>${t('pur_spend_by_cat')}</h3><button class="btn sm" data-act="openCats" data-type="purchase">${ic('edit', 14)} ${t('categories')}</button></div>${hbars(rows.filter(r => r.spent > 0).map((r, i) => ({ label: r.label, value: Math.round(r.spent), color: pal[i % pal.length] })), v => money(v))}</section>
+  ${rows.map(r => h`<details class="card pcat"><summary><b>${r.label}</b> <span class="muted small">${r.bought.length} ${t('wl_purchased')} · ${money(r.spent)} · ${r.open.length} ${t('stg_planned')}/${t('stg_wishlist')}${r.canc.length ? ' · ' + r.canc.length + ' ' + t('stg_cancelled') : ''}</span></summary>${r.bought.length ? h`<div class="list">${r.bought.map(w => h`<div class="row-item static"><span class="rmain"><b>${w.name}</b><small>${fmtDate(w.purchaseDate || w.addedDate, { day: 'numeric', month: 'short', year: 'numeric' })}${w.merchant ? ' · ' + w.merchant : ''}</small></span><b>${money(ownedAmt(w))}</b><button class="btn sm" data-act="${w.owned ? 'owEdit' : 'wlEdit'}" data-id="${w.id}">${ic('edit', 14)}</button></div>`)}</div>` : h`<p class="muted small">${t('pur_none_bought')}</p>`}${r.open.length ? h`<p class="muted small">${t('pur_planned_here')}: ${r.open.map(w => w.name).join(', ')}</p>` : ''}</details>`)}`;
+}
+ACT.wlNew0 = () => openWish(); ACT.wlEdit = d => openWish(DB.get('wishlist', d.id)); ACT.wlDecide = d => openDecision(d.id);
 
 /* 14b-owned.js */
 /* ================= PURCHASES: products I already bought / invested in (with link, amount & photo) ================= */
 const ownedList = () => DB.all('wishlist').filter(w => w.status === 'purchased');
 const ownedAmt = w => +(w.actualPrice ?? w.price) || 0;
 const ownedTotal = () => sum(ownedList(), ownedAmt);
-function openOwned(rec) {
-  const r = rec || {};
+function openOwned(rec, pre) {
+  const r = rec || {}, p = pre || {};
   openForm({
-    title: rec ? t('ow_edit') : t('ow_add'), wide: true, intro: rec ? '' : t('ow_intro'),
-    values: { purchaseDate: todayStr(), categoryId: 'cat-exp-shopping', ...r, amount: r.actualPrice ?? r.price ?? '' },
-    fields: [
-      { name: 'name', label: t('product_name'), type: 'text', required: true, full: true },
-      { name: 'amount', label: t('ow_amount'), type: 'number', min: 0, step: '0.01', required: true, inputmode: 'decimal' },
-      { name: 'purchaseDate', label: t('ow_date'), type: 'date', required: true },
-      { name: 'categoryId', label: t('product_category'), type: 'select', options: catOptions('expense') },
-      { name: 'link', label: t('product_link'), type: 'url', full: true, ph: 'https://' },
-      { name: 'image', label: t('product_image'), type: 'image' },
-      { name: 'notes', label: t('personal_notes'), type: 'textarea', rows: 2 },
-    ],
-    validate: v => v.link && !/^https?:\/\//i.test(v.link) ? t('err_url') : null,
+    title: rec ? t('ow_edit') : t('ow_add'), wide: true, intro: p.__intro || (rec ? '' : t('ow_intro')),
+    values: { purchaseDate: todayStr(), categoryId: 'cat-exp-shopping', ...p, ...r, amount: r.actualPrice ?? r.price ?? p.amount ?? '' },
+    fields: prodFields('purchased'),
+    validate: dupGuard(rec),
     onSave: async v => {
-      const amt = round2(+v.amount || 0), n = { status: 'purchased', necessity: 'medium', waitDays: 0, owned: true, ...r, ...v, price: amt, actualPrice: amt, addedDate: r.addedDate || v.purchaseDate };
+      const amt = round2(+v.amount || 0), n = { status: 'purchased', necessity: 'medium', waitDays: 0, owned: true, ...r, ...prodExtra(p), ...v, pcatId: v.pcatId || null, price: amt, actualPrice: amt, priceCurrency: null, addedDate: r.addedDate || v.purchaseDate };
       delete n.amount; n.reviewDate = n.reviewDate || n.addedDate; await DB.put('wishlist', n); sound('success');
     },
     onDelete: rec ? async () => { if (rec.expenseId) { const e = DB.get('expenses', rec.expenseId); if (e) await DB.put('expenses', { ...e, sourceType: null, sourceId: null }); } await DB.del('wishlist', rec.id); } : null,
@@ -5667,9 +5824,9 @@ function openOwned(rec) {
 function ownedCard(w) {
   const link = /^https?:\/\//i.test(w.link || '') ? w.link : '';
   return h`<section class="card wish owned">
-    ${w.image ? h`<img class="wimg" src="${w.image}" alt="${w.name}">` : h`<div class="wimg ph">${ic('image', 28)}</div>`}
+    ${wlImg(w) ? h`<img class="wimg" src="${wlImg(w)}" alt="${w.name}" loading="lazy" referrerpolicy="no-referrer">` : h`<div class="wimg ph">${ic('image', 28)}</div>`}
     <div class="wbody"><div class="ch"><h3>${w.name}</h3>${badge('ok', t('wl_purchased'))}</div>
-      <div class="row wrap"><b class="big sm">${money(ownedAmt(w))}</b><span class="muted small">${catName(DB.get('categories', w.categoryId))}</span></div>
+      <div class="row wrap"><b class="big sm">${money(ownedAmt(w))}</b><span class="muted small">${pcatLabel(w)}${w.merchant ? ' · ' + w.merchant : ''}</span></div>
       <div class="muted small">${fmtDate(w.purchaseDate || w.addedDate, { day: 'numeric', month: 'short', year: 'numeric' })}${w.notes ? ' · ' + w.notes : ''}</div>
       <div class="row">${link ? h`<a class="btn sm" href="${link}" target="_blank" rel="noopener noreferrer">${ic('link', 14)} ${t('ow_open_link')}</a>` : ''}<button class="btn sm" data-act="${w.owned ? 'owEdit' : 'wlEdit'}" data-id="${w.id}">${ic('edit', 14)} ${t('edit')}</button></div></div></section>`;
 }
@@ -5682,7 +5839,261 @@ function ownedTab() {
   <div class="filters"><label class="search">${ic('search', 16)}<input id="fq" data-input="psQ" value="${PS.q}" placeholder="${t('search')}" aria-label="${t('search')}"></label></div>
   ${list.length ? h`<div class="grid two stagger">${list.map(ownedCard)}</div>` : empty('cart', t('ow_empty_t'), t('ow_empty_s'), btn('owNew', t('ow_add'), 'primary', {}, 'plus'))}`;
 }
-ACT.owNew = () => openOwned(); ACT.owEdit = d => openOwned(DB.get('wishlist', d.id));
+ACT.owNew = () => openProductStart('purchased'); ACT.owEdit = d => openOwned(DB.get('wishlist', d.id));
+
+/* 14c-linkimport.js */
+/* ================= PURCHASES: product link import =================
+   Reads the public metadata a shop publishes for its own product page (schema.org JSON-LD, Open Graph, meta tags).
+   Nothing is ever invented: a field that is not in the page stays empty and the user fills it in the editable preview.
+   Browsers block reading other websites (CORS), so the page is fetched (1) directly, then (2) – only with the user's consent –
+   through a free public "reader" proxy. The proxy list can be replaced in Settings. No paid API, no key, no account. */
+const LK_PROXIES = [
+  u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+  u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+  u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
+];
+const CUR_SYM = { '₹': 'INR', '$': 'USD', '€': 'EUR', '£': 'GBP', '¥': 'JPY', 'Rs': 'INR', 'Rs.': 'INR' };
+const TRACK_PARAMS = /^(utm_|fbclid|gclid|igshid|ref$|ref_|tag$|th$|psc$|spm$|pf_rd|pd_rd|content-id|dib|crid|sprefix|keywords$|qid$|sr$|_encoding|linkcode|smid|source$|campaign|affid|affid$|cmpid|ascsubtag|mc_)/i;
+
+/* ---- URL helpers ---- */
+const lkExtractUrl = text => { const m = String(text || '').match(/https?:\/\/[^\s<>"'`]+/i); return m ? m[0].replace(/[).,;!?]+$/, '') : ''; };
+const lkHost = u => { try { return new URL(u).hostname.replace(/^(www|m|smile|dl)\./i, ''); } catch (e) { return ''; } };
+/* the same product opened from two share links must compare equal: drop tracking parameters, fragments, www and trailing slashes */
+function lkCanon(u) {
+  try {
+    const x = new URL(u); x.hash = ''; const keep = [];
+    x.searchParams.forEach((v, k) => { if (!TRACK_PARAMS.test(k)) keep.push([k, v]); });
+    keep.sort((a, b) => a[0].localeCompare(b[0]));
+    const host = x.hostname.replace(/^(www|m)\./i, '').toLowerCase(); let path = x.pathname.replace(/\/+$/, '');
+    const az = /\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})/i.exec(path); if (az) path = '/dp/' + az[1].toUpperCase();      // Amazon: the product code is the identity
+    const fk = /\/p\/(itm[a-z0-9]+)/i.exec(path); if (fk) { path = '/p/' + fk[1].toLowerCase(); return host + path + (x.searchParams.get('pid') ? '?pid=' + x.searchParams.get('pid') : ''); } // Flipkart
+    return host + path + (keep.length ? '?' + keep.map(p => p.join('=')).join('&') : '');
+  } catch (e) { return String(u || '').trim().toLowerCase(); }
+}
+const lkNameKey = s => String(s || '').toLowerCase().replace(/[^a-z0-9஀-௿ഀ-ൿऀ-ॿ]+/g, '');
+/* an existing product that is probably the same one (same canonical link, or same name) */
+function lkFindDuplicate(c, ignoreId) {
+  const cu = c.link ? lkCanon(c.link) : '', nk = lkNameKey(c.fullName || c.name), nk2 = lkNameKey(c.name);
+  return DB.all('wishlist').find(w => w.id !== ignoreId && ((cu && w.link && lkCanon(w.link) === cu) || (nk && (lkNameKey(w.name) === nk || lkNameKey(w.fullName) === nk)) || (nk2 && (lkNameKey(w.name) === nk2)))) || null;
+}
+
+/* ---- parsing (pure: html text in, found fields out) ---- */
+function lkPrice(v) {
+  if (v === null || v === undefined || v === '') return null;
+  if (typeof v === 'number') return isFinite(v) && v >= 0 ? v : null;
+  let s = String(v).replace(/[^\d.,]/g, ''); if (!s) return null;
+  const lc = s.lastIndexOf(','), ld = s.lastIndexOf('.');
+  if (lc > -1 && ld > -1) s = lc > ld ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  else if (lc > -1) s = /,\d{1,2}$/.test(s) && (s.match(/,/g) || []).length === 1 ? s.replace(',', '.') : s.replace(/,/g, '');
+  const n = parseFloat(s); return isFinite(n) && n >= 0 ? n : null;
+}
+const lkText = v => { if (v === null || v === undefined) return ''; if (Array.isArray(v)) return lkText(v[0]); if (typeof v === 'object') return lkText(v.name || v['@value'] || v.url || ''); return String(v).replace(/\s+/g, ' ').trim(); };
+const lkImg = v => { if (!v) return ''; if (Array.isArray(v)) return lkImg(v[0]); if (typeof v === 'object') return lkImg(v.url || v.contentUrl || v['@id']); return String(v).trim(); };
+function lkWalk(node, out) {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) { node.forEach(n => lkWalk(n, out)); return; }
+  const ty = [].concat(node['@type'] || []).map(String);
+  if (ty.some(x => /^(Product|ProductGroup|IndividualProduct|Car|Vehicle)$/i.test(x))) out.push(node);
+  if (node['@graph']) lkWalk(node['@graph'], out);
+  if (node.mainEntity) lkWalk(node.mainEntity, out);
+  if (node.itemListElement) lkWalk(node.itemListElement, out);
+}
+const lkOffer = p => {
+  let o = p.offers; if (Array.isArray(o)) o = o.find(x => x && (x.price !== undefined || x.lowPrice !== undefined)) || o[0]; if (!o || typeof o !== 'object') return {};
+  if (o.offers) return lkOffer({ offers: o.offers });
+  const price = lkPrice(o.price ?? o.lowPrice ?? (o.priceSpecification && (Array.isArray(o.priceSpecification) ? o.priceSpecification[0] : o.priceSpecification).price));
+  const cur = lkText(o.priceCurrency || (o.priceSpecification && (Array.isArray(o.priceSpecification) ? o.priceSpecification[0] : o.priceSpecification).priceCurrency));
+  return { price, currency: cur.toUpperCase().slice(0, 3) };
+};
+/* title cleaned for a short display name: cut the shop's tail (" - Amazon.in", " | Flipkart") and marketing suffixes after a comma/dash/paren */
+function lkShortName(full) {
+  let s = String(full || '').replace(/\s+/g, ' ').trim(); if (!s) return '';
+  s = s.split(/\s[|–—]\s|\s-\s|:\s/)[0].split(/\s*[,(\[]/)[0].trim();
+  const w = s.split(' '); if (w.length > 6) s = w.slice(0, 6).join(' ');
+  return s.length >= 3 ? s : String(full).trim().slice(0, 60);
+}
+const LK_BLOCKED = /robot check|captcha|are you a (human|robot)|not a robot|access denied|just a moment|attention required|unusual traffic|request blocked|verify you are human|enable javascript and cookies|forbidden|temporarily blocked|security check/i;
+function lkParse(html, url) {
+  const res = { name: '', fullName: '', price: null, currency: '', image: '', description: '', merchant: '', url: url || '', signals: [], blocked: false };
+  if (!html || typeof html !== 'string') return res;
+  let doc; try { doc = new DOMParser().parseFromString(html, 'text/html'); } catch (e) { return res; }
+  const meta = k => { const el = doc.querySelector(`meta[property="${k}"],meta[name="${k}"],meta[itemprop="${k}"]`); return el ? (el.getAttribute('content') || '').trim() : ''; };
+  const title = (doc.querySelector('title') || {}).textContent || '';
+  if (LK_BLOCKED.test(title) || (html.length < 6000 && LK_BLOCKED.test(doc.body ? doc.body.textContent.slice(0, 1500) : ''))) res.blocked = true;
+  /* 1. schema.org JSON-LD (most reliable) */
+  const prods = [];
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach(s => { try { lkWalk(JSON.parse(s.textContent.replace(/^\s*<!--|-->\s*$/g, '')), prods); } catch (e) { } });
+  const p = prods[0];
+  if (p) {
+    res.signals.push('json-ld'); res.fullName = lkText(p.name); res.description = lkText(p.description); res.image = lkImg(p.image);
+    const o = lkOffer(p); if (o.price !== null && o.price !== undefined) { res.price = o.price; res.currency = o.currency || ''; }
+    const br = lkText(p.brand); if (br && res.fullName && !res.fullName.toLowerCase().includes(br.toLowerCase())) res.brand = br;
+  }
+  /* 2. Open Graph / product meta / twitter cards (only fill what JSON-LD did not give) */
+  const og = k => meta('og:' + k) || meta('twitter:' + k);
+  if (!res.fullName) { const v = og('title'); if (v) { res.fullName = v; res.signals.push('og'); } }
+  if (!res.description) res.description = og('description') || meta('description');
+  if (!res.image) res.image = og('image') || meta('twitter:image:src') || meta('image');
+  if (res.price === null) {
+    const ip = doc.querySelector('[itemprop="price"]'), v = meta('product:price:amount') || meta('og:price:amount') || meta('twitter:data1') || meta('price') || (ip ? (ip.getAttribute('content') || ip.textContent) : '');
+    const n = lkPrice(v); if (n !== null) { res.price = n; res.signals.push('meta-price'); }
+    if (!res.currency) res.currency = (meta('product:price:currency') || meta('og:price:currency') || meta('priceCurrency') || ((doc.querySelector('[itemprop="priceCurrency"]') || {}).content || '')).toUpperCase().slice(0, 3);
+  }
+  if (!res.fullName && title.trim() && !res.blocked) { res.fullName = title.replace(/\s+/g, ' ').trim(); res.signals.push('title'); }
+  res.merchant = meta('og:site_name') || meta('application-name') || '';
+  let base = url; try { const bt = doc.querySelector('base[href]'); if (bt) base = new URL(bt.getAttribute('href'), url).href; } catch (e) { }
+  if (res.image) { try { res.image = new URL(res.image, base || undefined).href; } catch (e) { res.image = ''; } if (!/^https?:/i.test(res.image)) res.image = ''; }
+  res.fullName = res.fullName.replace(/\s+/g, ' ').trim().slice(0, 300); res.description = res.description.replace(/\s+/g, ' ').trim().slice(0, 600);
+  res.name = lkShortName(res.fullName);
+  if (!/^[A-Z]{3}$/.test(res.currency || '')) res.currency = '';
+  return res;
+}
+
+/* ---- fetching ---- */
+async function lkGet(url, as, ms = 12000) {
+  const ac = typeof AbortController !== 'undefined' ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), ms);
+  try { const r = await fetch(url, { signal: ac && ac.signal, redirect: 'follow', credentials: 'omit', referrerPolicy: 'no-referrer' }); if (!r.ok) throw new Error('http ' + r.status); return as === 'blob' ? await r.blob() : await r.text(); }
+  finally { clearTimeout(to); }
+}
+const lkProxyList = () => { const c = String(S.fetchProxy || '').trim(), mine = c && /\{url\}/.test(c) ? [u => c.replace('{url}', encodeURIComponent(u))] : []; return [...mine, ...LK_PROXIES]; };
+/* returns { text, via } or throws an Error whose message is: offline | consent | network */
+async function lkFetchPage(url, consent) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new Error('offline');
+  try { const tx = await lkGet(url, 'text', 8000); if (tx && tx.length > 60 && /</.test(tx)) return { text: tx, via: 'direct' }; } catch (e) { }
+  if (consent === 'off') throw new Error('consent');
+  for (const px of lkProxyList()) { try { const tx = await lkGet(px(url), 'text'); if (tx && tx.length > 60 && /</.test(tx)) return { text: tx, via: 'proxy' }; } catch (e) { } }
+  throw new Error('network');
+}
+/* the product picture is saved INTO the app (small JPEG) so it still shows offline and never depends on the shop's server */
+async function lkLocalImage(imgUrl, consent) {
+  try {
+    let blob = null; try { blob = await lkGet(imgUrl, 'blob', 9000); } catch (e) { }
+    if (!blob && consent !== 'off') for (const px of lkProxyList()) { try { blob = await lkGet(px(imgUrl), 'blob', 12000); if (blob && blob.size > 500) break; blob = null; } catch (e) { } }
+    if (!blob || blob.size < 500 || blob.size > 6e6 || !/^image\//.test(blob.type || 'image/')) return '';
+    const bmp = await createImageBitmap(blob), k = Math.min(1, 520 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(bmp.width * k)); cv.height = Math.max(1, Math.round(bmp.height * k));
+    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+    return cv.toDataURL('image/jpeg', 0.8);
+  } catch (e) { return ''; }
+}
+/* Full import of one pasted text/link. Always resolves: { url, merchant, fields..., status: 'ok'|'partial'|'blocked'|'failed', reason } */
+async function lkImport(input, { consent } = {}) {
+  const url = lkExtractUrl(input);
+  if (!url) return { status: 'failed', reason: 'nourl' };
+  const shared = String(input).replace(url, '').replace(/\s+/g, ' ').trim();            // text a shop's "Share" button adds next to the link
+  const out = { url, merchant: lkHost(url), name: '', fullName: '', price: null, currency: '', image: '', imageUrl: '', description: '', status: 'failed', reason: '' };
+  let page;
+  try { page = await lkFetchPage(url, consent); }
+  catch (e) { out.reason = e.message || 'network'; if (shared && shared.length > 3) { out.fullName = shared.slice(0, 300); out.name = lkShortName(shared); out.status = 'partial'; out.reason += '|shared'; } return out; }
+  const r = lkParse(page.text, url);
+  if (r.blocked) { out.status = 'blocked'; out.reason = 'blocked'; if (shared && shared.length > 3) { out.fullName = shared.slice(0, 300); out.name = lkShortName(shared); } return out; }
+  Object.assign(out, { name: r.name, fullName: r.fullName, price: r.price, currency: r.currency, description: r.description, imageUrl: r.image, brand: r.brand });
+  if (r.merchant) out.merchant = r.merchant;
+  if (!out.fullName && shared) { out.fullName = shared.slice(0, 300); out.name = lkShortName(shared); }
+  out.status = out.fullName && out.price !== null ? 'ok' : (out.fullName || out.price !== null || out.imageUrl) ? 'partial' : 'failed';
+  if (out.status === 'failed') out.reason = 'empty';
+  if (out.imageUrl) out.image = await lkLocalImage(out.imageUrl, consent);
+  return out;
+}
+
+/* 14d-ocr.js */
+/* ---------- product photo recognition (OCR) ----------
+   Reads the TEXT printed on a product photo (label, box, price tag) and proposes Name / Price / Description.
+   Never invents: only text that was really read is used, price only with a currency marker, fields you already typed are never overwritten.
+   Engines (free, no key): 1) the browser's built-in TextDetector (offline) 2) Tesseract.js from cdnjs (needs internet once, consent-gated, Settings > Photo recognition). */
+const OCR_NOISE = /^(www\.|http|https|made in|mfd|exp|batch|lot|barcode|ean|upc|sku|hsn|gst|customer care|toll|email|e-mail|tel|phone|contact|manufactured|marketed|imported|net (wt|qty|weight)|qty|warning|caution|keep |store |best before|use by|made by)/i;
+const OCR_PRICE_LABEL = /(mrp|m\.r\.p|price|offer|deal|now|sale|only|special)/i;
+function ocrClean(s) { return String(s || '').replace(/[|_~`^]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function ocrAlpha(s) { return (s.match(/[A-Za-z஀-௿ഀ-ൿऀ-ॿ]/g) || []).length; }
+/* price: needs a currency marker next to the number; ambiguous (several different unlabelled amounts) => nothing */
+function ocrPrice(lines) {
+  const found = []; let bad = 0;
+  /* a thousands group must be complete (1,499 / 12,99,999); "1,49" means a digit was lost => unreliable */
+  const okNum = x => !x.includes(',') || /^[0-9]{1,3}(,[0-9]{2})*,[0-9]{3}(\.[0-9]{1,2})?$|^[0-9]{1,3}(,[0-9]{3})+(\.[0-9]{1,2})?$/.test(x);
+  const re = /(?:(₹|Rs\.?|INR|\$|USD|€|EUR|£|GBP)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)|([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(?:\/-|₹|Rs\b|INR\b|USD\b|EUR\b|€|£))/gi;
+  lines.forEach((ln, i) => {
+    let m; re.lastIndex = 0;
+    while ((m = re.exec(ln.text))) {
+      const sym = (m[1] || '').trim(), raw = m[2] || m[3]; const val = parseFloat(raw.replace(/,/g, ''));
+      if (!okNum(raw) || !isFinite(val) || val <= 0 || val > 10000000) { bad++; continue; }
+      const cur = /₹|rs|inr/i.test(sym || m[0]) ? 'INR' : /\$|usd/i.test(sym || m[0]) ? 'USD' : /€|eur/i.test(sym || m[0]) ? 'EUR' : /£|gbp/i.test(sym || m[0]) ? 'GBP' : '';
+      const labelled = OCR_PRICE_LABEL.test(ln.text) || (i > 0 && OCR_PRICE_LABEL.test(lines[i - 1].text) && ln.text.length < 25);
+      found.push({ val, cur, labelled, h: ln.h || 0, mrp: /mrp|m\.r\.p/i.test(ln.text) });
+    }
+  });
+  if (!found.length || bad) return null; /* an unreadable price next to a readable one: do not guess */
+  const distinct = [...new Set(found.map(f => f.val))];
+  if (distinct.length === 1) return found[0];
+  const lab = found.filter(f => f.labelled && !f.mrp); if (lab.length && new Set(lab.map(f => f.val)).size === 1) return lab[0];
+  const mrp = found.filter(f => f.mrp); if (mrp.length && !lab.length && new Set(mrp.map(f => f.val)).size === 1 && distinct.length === 1) return mrp[0];
+  return null; /* conflicting amounts: do not guess */
+}
+function ocrParse(raw) {
+  const lines = (raw || []).map(l => ({ text: ocrClean(l.text), h: l.h || 0, conf: l.conf == null ? 100 : l.conf })).filter(l => l.text && l.conf >= 35);
+  const price = ocrPrice(lines);
+  const isPriceLine = l => /(₹|\bRs\.?|\bINR\b|\$|€|£|\/-)\s*[0-9]|[0-9]\s*(\/-|₹)/i.test(l.text);
+  const cand = lines.filter(l => !isPriceLine(l) && !OCR_NOISE.test(l.text) && ocrAlpha(l.text) >= 3 && ocrAlpha(l.text) / l.text.length >= 0.5 && !/^[0-9\s\-.:/]+$/.test(l.text));
+  let name = '', used = new Set();
+  if (cand.length) {
+    const hs = cand.map(l => l.h), hasH = Math.max(...hs) > 0;
+    let best = cand[0];
+    if (hasH) { const top = Math.max(...hs); best = cand.filter(l => l.h >= top * 0.8)[0]; }
+    name = best.text; used.add(best);
+    /* join an immediately following line of similar size (wrapped title) */
+    const i = lines.indexOf(best), nx = lines[i + 1];
+    if (nx && cand.includes(nx) && (!hasH || nx.h >= best.h * 0.8) && (name + ' ' + nx.text).length <= 70) { name += ' ' + nx.text; used.add(nx); }
+  }
+  const desc = cand.filter(l => !used.has(l) && ocrAlpha(l.text) >= 4).map(l => l.text).slice(0, 8);
+  const mpart = lines.filter(l => !used.has(l) && !desc.includes(l.text) && /(\d+\s?(gb|tb|mb|mah|w|mp|hz|inch|"|ml|l|g|kg|cm|mm))\b/i.test(l.text) && !isPriceLine(l)).map(l => l.text);
+  const description = [...new Set([...desc, ...mpart])].join('\n').slice(0, 600);
+  return { name: name.slice(0, 90), price: price ? price.val : null, currency: price ? price.cur : '', description, lineCount: lines.length };
+}
+/* ---- engines ---- */
+function ocrLoadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = () => no(new Error('load')); document.head.appendChild(s); }); }
+async function ocrEngineRun(canvas) {
+  if (typeof window.__ocrEngine === 'function') return window.__ocrEngine(canvas); /* test hook */
+  if ('TextDetector' in window) {
+    try { const r = await new window.TextDetector().detect(canvas); if (r && r.length) return r.map(x => ({ text: x.rawValue, h: x.boundingBox ? x.boundingBox.height : 0, conf: 100 })); } catch (e) { /* fall through */ }
+  }
+  if (S.ocrMode === 'off') { const e = new Error('off'); e.code = 'off'; throw e; }
+  if (!window.Tesseract) {
+    if (S.ocrMode !== 'on' && !(await confirmDialog({ title: t('ocr_consent_t'), msg: t('ocr_consent'), ok: t('ocr_allow'), danger: false }))) { const e = new Error('declined'); e.code = 'declined'; throw e; }
+    if (!navigator.onLine) { const e = new Error('offline'); e.code = 'offline'; throw e; }
+    try { await ocrLoadScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js'); } catch (e) { const x = new Error('engine'); x.code = 'engine'; throw x; }
+  }
+  const { data } = await window.Tesseract.recognize(canvas, 'eng');
+  const ls = (data.lines || []).map(l => ({ text: l.text, h: l.bbox ? l.bbox.y1 - l.bbox.y0 : 0, conf: l.confidence }));
+  return ls.length ? ls : String(data.text || '').split('\n').map(x => ({ text: x, h: 0, conf: 100 }));
+}
+function ocrCanvas(file, max = 1600) {
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('img')); }; im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); try { const d = g.getImageData(0, 0, c.width, c.height), a = d.data; let lo = 255, hi = 0; for (let i = 0; i < a.length; i += 4) { const y = (a[i] * 299 + a[i + 1] * 587 + a[i + 2] * 114) / 1000; a[i] = y; if (y < lo) lo = y; if (y > hi) hi = y; } const k = hi - lo > 20 ? 255 / (hi - lo) : 1; for (let i = 0; i < a.length; i += 4) { const v = Math.max(0, Math.min(255, (a[i] - lo) * k)); a[i] = a[i + 1] = a[i + 2] = v; } g.putImageData(d, 0, 0); } catch (e) { /* keep colour */ } res(c); }; im.src = u; });
+}
+/* run on a freshly chosen photo and fill EMPTY fields of the open form; status line under the photo */
+async function ocrFill(box, file) {
+  const form = box.closest('form') || document, st = box.querySelector('.ocrst') || box.appendChild(Object.assign(document.createElement('div'), { className: 'ocrst hint' }));
+  const set = (msg, kind) => { st.textContent = msg; st.dataset.k = kind || ''; st.setAttribute('role', 'status'); };
+  const tok = box.dataset.ocrTok = String(Date.now() + Math.random());
+  set(t('ocr_reading'), 'busy');
+  try {
+    const cv = await ocrCanvas(file), lines = await ocrEngineRun(cv);
+    if (box.dataset.ocrTok !== tok) return; /* a newer photo replaced this one */
+    const r = ocrParse(lines), put = (n, val) => { const el = form.querySelector(`[name="${n}"]`); if (!el || !val || String(el.value).trim()) return false; el.value = val; el.dataset.ocr = '1'; el.dispatchEvent(new Event('input', { bubbles: true })); return true; };
+    const got = [];
+    if (put('name', r.name)) got.push(t('product_name_short'));
+    const pn = form.querySelector('[name="price"]') ? 'price' : 'amount';
+    if (r.price != null) {
+      const sym = { INR: '₹', USD: '$', EUR: '€', GBP: '£' }[r.currency], inApp = !r.currency || (sym && sym === S.currency);
+      if (inApp) { if (put(pn, String(r.price))) got.push(t(pn === 'price' ? 'expected_price' : 'ow_amount')); }
+      else { const pc = form.querySelector('[name="priceCurrency"]'); if (pc && !String(pc.value).trim() && put(pn, String(r.price))) { pc.value = r.currency; got.push(t('expected_price') + ' (' + r.currency + ')'); } }
+    }
+    if (put('description', r.description)) got.push(t('prod_desc'));
+    if (got.length) set(t('ocr_done', { f: got.join(', ') }), 'ok');
+    else if (r.name || r.description || r.price != null) set(t('ocr_kept'), 'warn');
+    else set(t('ocr_none'), 'warn');
+  } catch (e) {
+    set(t(e && e.code === 'offline' ? 'ocr_offline' : e && e.code === 'declined' ? 'ocr_declined' : e && e.code === 'off' ? 'ocr_off' : e && e.code === 'engine' ? 'ocr_engine' : 'ocr_fail'), 'warn');
+  }
+}
 
 /* 15-creator.js */
 /* ================= CREATOR STUDIO ================= */
@@ -6104,12 +6515,12 @@ ACT.crOpen = () => { CR.tab = 'dashboard'; };
 /* ---------- Shortcut menu (three-dot) ---------- */
 ACT.menuGo = d => { closeModal(); if (d.r === 'creator') CR.tab = d.tab || 'dashboard'; if (d.tab && d.r === 'finance') FS.tab = d.tab; if (d.tab && d.r === 'fitness') FIT.tab = d.tab; if (curRoute() === d.r) refresh(); else go(d.r); };
 ACT.openMenu = () => {
-  const item = (r, i, label, tab) => h`<button class="more-item sc" data-act="menuGo" data-r="${r}" ${tab ? raw(`data-tab="${tab}"`) : ''}>${ic(i, 22)}<span>${label}</span></button>`;
+  const item = (r, i, label, tab) => h`<button class="more-item sc" style="--hue:var(--accent)" data-act="menuGo" data-r="${r}" ${tab ? raw(`data-tab="${tab}"`) : ''}><span class="mi-ico">${ic(i, 24)}</span><span class="mi-t">${label}</span></button>`;
   const grp = (title, items) => h`<div class="sc-h">${title}</div><div class="moregrid sc-grid">${items}</div>`;
   openModal(t('shortcuts'), h`<button class="studio-tile" data-act="menuGo" data-r="creator" data-tab="dashboard"><span class="st-ic">${ic('video', 26)}</span><span class="st-t"><b>${t('nav_creator')}</b><small>${t('studio_tile_sub')}</small></span>${ic('right', 20)}</button>
   ${grp(t('sc_apps'), h`${item('finance', 'wallet', t('nav_finance'))}${item('health', 'heartpulse', t('nav_health'))}${item('fitness', 'fitness', t('nav_fitness'))}${item('habits', 'habits', t('nav_habits'))}${item('purchases', 'cart', t('nav_purchases'))}${item('studies', 'book', t('nav_studies'))}${item('notes', 'notes', t('nav_notes'))}${item('hub', 'grid', t('all_dashboards'))}`)}
   ${grp(t('sc_tools'), h`${item('fitness', 'timer', t('timer'), 'timer')}${item('finance', 'calc', t('calculator'), 'calc')}${item('creator', 'chart', t('analytics'), 'audience')}`)}
-  ${grp(t('sc_more'), h`${item('data', 'data', t('nav_data'))}${item('settings', 'settings', t('nav_settings'))}${item('whatsnew', 'sparkle', t('wn_title'))}`)}`);
+  ${grp(t('sc_more'), h`${item('data', 'data', t('nav_data'))}${item('settings', 'settings', t('nav_settings'))}${item('whatsnew', 'sparkle', t('wn_title'))}`)}`); $('#modal .modal')?.classList.add('more-sheet');
 };
 
 /* 17b-studies.js */
@@ -7339,6 +7750,9 @@ function setGeneral() {
     ${(S.lang === 'ta' || S.lang === 'ml') ? h`<label class="field"><span class="lbl">${t('writing_format')}</span><select data-change="setFmt"><option value="native" ${S.fmt !== 'latin' ? 'selected' : ''}>${S.lang === 'ta' ? 'தமிழ் (Tamil script)' : 'മലയാളം (Malayalam script)'}</option><option value="latin" ${S.fmt === 'latin' ? 'selected' : ''}>${S.lang === 'ta' ? 'Tanglish (English letters)' : 'Manglish (English letters)'}</option></select></label>` : ''}</div><p class="muted small">${t('lang_note')}</p>`;
   const prefs = () => h`<div class="fgrid">
     <label class="field"><span class="lbl">${t('wait_days_setting')}</span><input class="inp" type="number" min="1" max="90" value="${S.waitDays}" data-change="setWait"><small class="hint">${t('wait_days_hint')}</small></label>
+    <label class="field"><span class="lbl">${t('lk_set')}</span><select data-change="setLinkFetch"><option value="ask" ${S.linkFetch === 'ask' ? 'selected' : ''}>${t('lk_set_ask')}</option><option value="on" ${S.linkFetch === 'on' ? 'selected' : ''}>${t('lk_set_on')}</option><option value="off" ${S.linkFetch === 'off' ? 'selected' : ''}>${t('lk_set_off')}</option></select><small class="hint">${t('lk_set_hint')}</small></label>
+    <label class="field"><span class="lbl">${t('ocr_set')}</span><select data-change="setOcr"><option value="ask" ${S.ocrMode === 'ask' ? 'selected' : ''}>${t('lk_set_ask')}</option><option value="on" ${S.ocrMode === 'on' ? 'selected' : ''}>${t('lk_set_on')}</option><option value="off" ${S.ocrMode === 'off' ? 'selected' : ''}>${t('lk_set_off')}</option></select><small class="hint">${t('ocr_set_hint')}</small></label>
+    <label class="field"><span class="lbl">${t('lk_proxy')}</span><input class="inp" value="${S.fetchProxy || ''}" placeholder="https://my-proxy.example/?url={url}" data-change="setFetchProxy" autocapitalize="off" spellcheck="false"><small class="hint">${t('lk_proxy_hint')}</small></label>
     <label class="field"><span class="lbl">${t('med_grace')}</span><input class="inp" type="number" min="0" max="360" step="5" value="${S.medGrace}" data-change="setGrace"><small class="hint">${t('med_grace_hint')}</small></label>
     <label class="field"><span class="lbl">${t('currency_symbol')}</span><input class="inp" maxlength="3" value="${S.currency}" data-change="setCur"></label><label class="field"><span class="lbl">${t('num_format')}</span><select data-change="setNumFmt">${[['in', '1,23,456.78'], ['intl', '123,456.78'], ['eu', '123.456,78']].map(([k, l]) => h`<option value="${k}" ${(S.numFmt || 'in') === k ? 'selected' : ''}>${l}</option>`)}</select></label></div>${setPrefsMore()}`;
   const notif = () => h`${perm === 'unsupported' ? h`<p class="muted">${t('notif_unsupported')}</p>` : h`<div class="row between wrap"><span>${t('notif_permission')}: <b>${t('perm_' + perm)}</b></span>${perm !== 'granted' ? h`<button class="btn sm primary" data-act="notifAsk">${ic('bell', 14)} ${t('enable_notifications')}</button>` : h`<button class="btn sm" data-act="notifTest">${t('test_notification')}</button>`}</div>`}
@@ -7394,6 +7808,9 @@ VIEWS.settings = {
 };
 ACT.setTab = d => { if (SET.tab === 'appearance') revertTheme(); SET.tab = d.v; SET.acc = ''; refresh(); };
 INP.setName = v => { S.name = v.trim(); sv(); };
+CHG.setLinkFetch = async v => { S.linkFetch = ['ask', 'on', 'off'].includes(v) ? v : 'ask'; await saveS({}); toast(t('saved')); };
+CHG.setOcr = async v => { S.ocrMode = ['ask', 'on', 'off'].includes(v) ? v : 'ask'; await saveS({}); toast(t('saved')); };
+CHG.setFetchProxy = async v => { v = v.trim(); if (v && !(/^https:\/\//i.test(v) && /\{url\}/.test(v))) { toast(t('lk_proxy_bad'), 'warn'); refresh(); return; } S.fetchProxy = v; await saveS({}); toast(t('saved')); };
 CHG.setWait = async v => { S.waitDays = clamp(Math.round(+v) || 7, 1, 90); await saveS({}); toast(t('saved')); refresh(); };
 CHG.setGrace = async v => { S.medGrace = clamp(Math.round(+v) || 0, 0, 360); await saveS({}); toast(t('saved')); refresh(); };
 CHG.setNumFmt = async v => { S.numFmt = v; setNumFmt(v); await saveS({}); refresh(); };
@@ -7484,7 +7901,7 @@ function parseBackup(text) {
   /* merge duplicate categories by (type|name) and remap references */
   const remap = {}; const localCats = DB.all('categories');
   clean.categories = clean.categories.filter(c => { const l = localCats.find(x => x.id !== c.id && x.type === c.type && String(catName(x)).toLowerCase() === String(c.key ? t('cat_' + c.key) : (c.name || '')).toLowerCase()); if (l && !DB.get('categories', c.id)) { remap[c.id] = l.id; return false; } return true; });
-  Object.keys(remap).length && [['expenses', 'categoryId'], ['wishlist', 'categoryId'], ['notes', 'categoryId']].forEach(([s, f]) => clean[s].forEach(r => { if (remap[r[f]]) r[f] = remap[r[f]]; }));
+  Object.keys(remap).length && [['expenses', 'categoryId'], ['wishlist', 'categoryId'], ['wishlist', 'pcatId'], ['notes', 'categoryId']].forEach(([s, f]) => clean[s].forEach(r => { if (remap[r[f]]) r[f] = remap[r[f]]; }));
   /* orphans */
   const ids = {}; for (const p of Object.values(PARENT)) ids[p[1]] = new Set([...DB.all(p[1]).map(x => x.id), ...clean[p[1]].map(x => x.id)]);
   for (const [s, [f, ps]] of Object.entries(PARENT)) clean[s] = clean[s].filter(r => { if (ids[ps].has(r[f])) return true; rejected.push({ store: s, reason: 'missing parent', rec: r }); return false; });
@@ -8224,7 +8641,12 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
-  { id: '2026-12-l', v: '1.7.3', date: '2026-12-09', items: ['wn_goals'] },
+  { id: '2026-12-q', v: '1.8.5', date: '2026-12-10', items: ['wn_fphoto'] },
+  { id: '2026-12-p', v: '1.8.3', date: '2026-12-10', items: ['wn_scclean'] },
+  { id: '2026-12-o', v: '1.8.2', date: '2026-12-10', items: ['wn_sciconhue'] },
+  { id: '2026-12-n', v: '1.8.1', date: '2026-12-10', items: ['wn_ocr'] },
+  { id: '2026-12-m', v: '1.8.0', date: '2026-12-10', items: ['wn_purch2'] },
+  { id: '2026-12-l', v: '1.7.0', date: '2026-12-09', items: ['wn_goals'] },
   { id: '2026-12-k', v: '1.6.2', date: '2026-12-08', items: ['wn_compat', 'wn_studyimp'] },
   { id: '2026-12-j', v: '1.6.1', date: '2026-12-08', items: ['wn_homepc', 'wn_defmusic', 'wn_animfix'] },
   { id: '2026-12-i', v: '1.6.0', date: '2026-12-07', items: ['wn_set2', 'wn_glass1', 'wn_skip', 'wn_ownmusic'] },
