@@ -1197,13 +1197,56 @@ html .card.mot .mot-q,html .card.mot .mot-foot b,html .card.mot .mot-tag{text-sh
 .field[hidden]{display:none!important}
 /* v1.10.1 bolder type: every weight above now maps to a heavier real face (see font.css); main titles use the Black face */
 h1,.phead h1,.hero h1,.abt b,.pri-hero h2{font-weight:900!important}
+/* v1.11 habit month grid */
+.hg-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.hg-sum{display:flex;gap:16px;align-items:center}
+.hg-week{display:flex;gap:10px;flex:1;min-width:0;overflow-x:auto;justify-content:space-around;padding:2px}
+.hg-wd{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:8px 6px;border-radius:14px}.hg-wd small{color:var(--muted);font-size:.7rem}.hg-wd.td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.hg-card{padding:0!important;overflow:hidden}.hg-card>p{padding:0 16px 12px;margin:8px 0 0}
+.hg-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.hg{border-collapse:separate;border-spacing:0;width:100%;font-size:.8rem}
+.hg th,.hg td{border-right:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;padding:0;background:var(--surface)}
+.hg thead th{background:color-mix(in srgb,var(--accent) 22%,var(--surface2));color:var(--text);font-weight:800;padding:5px 2px}
+.hg th.hw{background:color-mix(in srgb,var(--accent) 78%,#000);color:#fff;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;padding:7px 4px}
+.hg th.hd{min-width:27px;font-size:.72rem}.hg th.hd.td{background:var(--accent);color:var(--accent-ink,#fff)}
+.hg th.hn{position:sticky;left:0;z-index:2;text-align:left;min-width:140px;max-width:200px;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--surface);font-weight:800;box-shadow:2px 0 0 var(--border)}
+.hg thead th.hn{background:color-mix(in srgb,var(--accent) 22%,var(--surface2));z-index:3}
+.hg th.hn .linkish{font-weight:800;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.hg td.hc{height:34px;min-width:27px}.hg td.hc.td,.hg td.hf.td{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.hg td.hc.off{background:repeating-linear-gradient(135deg,var(--surface2),var(--surface2) 4px,var(--surface) 4px,var(--surface) 8px);opacity:.7}
+.hcb{width:20px;height:20px;border-radius:6px;border:2px solid color-mix(in srgb,var(--muted) 55%,transparent);background:var(--surface);display:inline-grid;place-items:center;cursor:pointer;padding:0;color:#fff;transition:transform .12s,background .15s}
+.hcb:hover:not(:disabled){transform:scale(1.12);border-color:var(--accent)}.hcb:disabled{opacity:.35;cursor:default}
+.hc.done .hcb{background:var(--accent);border-color:var(--accent)}.hc.missed .hcb{border-color:color-mix(in srgb,var(--bad) 60%,transparent)}.hcb i{font-style:normal;color:var(--muted);font-weight:900}
+.hg td.hf{font-weight:800;height:28px;font-size:.74rem;color:var(--text)}.hg tfoot th.hn{font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hg .hs{min-width:44px;padding:0 5px;font-weight:700;white-space:nowrap}.hg thead th.hs{font-size:.72rem}
+@media(max-width:899px){.hg th.hn{min-width:110px;max-width:130px}.hg td.hc{height:32px}}
+.hg td.hf{font-size:.66rem;letter-spacing:-.02em}
+/* v1.11.2 nothing may be wider than the screen, whatever the density / width setting */
+html,body{max-width:100%;overflow-x:clip}
+@media(max-width:760px){.grid.two,.grid.dash,.grid.jars,.grid.notes{grid-template-columns:minmax(0,1fr)}}
+.grid>*,.card,.row-item,.list>*,.stat{min-width:0;max-width:100%}
+.mini-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}.mini-stats span{min-width:0;overflow-wrap:normal;word-break:normal}.mini-stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#view{min-width:0}
+/* layout style picker */
+.ls-row{width:100%;text-align:left}
+.ls-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+@media(max-width:560px){.ls-opts{grid-template-columns:minmax(0,1fr)}}
+.ls-opt{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px;border-radius:16px;border:2px solid var(--border);background:var(--surface);cursor:pointer;color:var(--text);font:inherit}
+.ls-opt.on{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.ls-opt small{color:var(--muted);font-weight:600;line-height:1.35}
+.ls-img{display:block;border-radius:10px;overflow:hidden;background:var(--surface2)}
+.ls-svg{display:block;width:100%;height:auto}
+.ls-bg{fill:var(--surface2)}.ls-card{fill:var(--surface)}.ls-ac{fill:var(--accent);opacity:.85}.ls-ac2{fill:var(--accent);opacity:.35}
+.ls-ln{fill:var(--muted);opacity:.28}.ls-ln2{fill:var(--muted);opacity:.18}
+.ls-on{fill:var(--accent)}.ls-box{fill:var(--surface);stroke:var(--muted);stroke-opacity:.45;stroke-width:1.2}.ls-off{fill:var(--muted);opacity:.14}
+.ls-on2{fill:var(--accent)}.ls-box2{fill:var(--surface);stroke:var(--muted);stroke-opacity:.5;stroke-width:1.5}
+.ls-tick{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink,#fff);display:grid;place-items:center}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION = '1.10.1', SCHEMA_VERSION = 8 /* IndexedDB version */, BACKUP_SCHEMA = 8 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION = '1.11.2', SCHEMA_VERSION = 8 /* IndexedDB version */, BACKUP_SCHEMA = 8 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -1331,7 +1374,7 @@ const DEFAULT_S = {
   sound: { on: true, vol: 0.5 },
   music: { on: false, vol: 0.3, map: {} },
   font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', linkFetch: 'ask', ocrMode: 'ask', groupApps: false, fetchProxy: '', medGrace: 60,
-  notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
+  hbStyle: { pc: 'new', mobile: 'old' }, notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
   welcomed: false, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
 };
 let S = JSON.parse(JSON.stringify(DEFAULT_S));
@@ -3416,6 +3459,34 @@ fl_views|Views|பார்வைகள்
 wn_freelance|New Freelancing module: clients, projects, payments, social media accounts and analytics.|புதிய ஃப்ரீலான்சிங்: வாடிக்கையாளர்கள், திட்டங்கள், பணம், சமூக ஊடகக் கணக்குகள், பகுப்பாய்வு.
 wn_buysave|Purchases are simpler now, with a Savings tracker (current price − purchase price) and free currency.|வாங்கல் படிவம் எளிதாகி, சேமிப்புக் கணக்கு (தற்போதைய விலை − வாங்கிய விலை) மற்றும் விருப்ப நாணயம் சேர்ந்தது.
 wn_boldtype|All text is now bolder and clearer, and main titles use an extra-bold font.|எல்லா எழுத்துகளும் இப்போது தடிமனாகவும் தெளிவாகவும்; முக்கிய தலைப்புகள் மிகத் தடிமனான எழுத்தில்.
+hb_grid|Month grid|மாத அட்டவணை
+hb_num|Number of habits|பழக்கங்களின் எண்ணிக்கை
+hb_week|Week {n}|வாரம் {n}
+hb_done_col|Done|முடிந்தது
+hb_notdone|Not done|முடிக்கவில்லை
+hb_grid_help|Tap a box to tick it. Greyed boxes are days the habit is not scheduled.|பெட்டியைத் தட்டினால் டிக் ஆகும். சாம்பல் பெட்டிகள் அந்தப் பழக்கம் திட்டமிடாத நாட்கள்.
+wn_hbgrid|Habits now has a monthly grid tracker: habits down the side, days in weeks, tick boxes, daily progress. It opens by default on PC.|Habits-ல் மாத அட்டவணை: பழக்கங்கள் பக்கவாட்டில், நாட்கள் வாரங்களாக, டிக் பெட்டிகள், தினசரி முன்னேற்றம். PC-ல் இது முதலில் திறக்கும்.
+sec_width|Layout width|லேஅவுட் அகலம்
+sec_bgs|Background style|பின்னணி பாணி
+hb_style_pc|Habits page style on PC|PC-ல் Habits பக்க பாணி
+hb_style_mobile|Habits page style on phone|போனில் Habits பக்க பாணி
+hb_style_new|New (month grid)|புதிய (மாத அட்டவணை)
+hb_style_old|Old (classic list)|பழைய (வழக்கமான பட்டியல்)
+hb_style_help|Only the look changes. Your habits and ticks are the same in both styles.|தோற்றம் மட்டுமே மாறும். இரண்டிலும் உங்கள் habits மற்றும் டிக்குகள் அப்படியே இருக்கும்.
+wn_flhb|Freelancing now has its own Customize options (layout, background, cards…). Habits style (new grid / old list) can be chosen for PC and phone in Settings → Customize.|Freelancing-க்கு தனி Customize (லேஅவுட், பின்னணி, கார்டு…) வந்துள்ளது. Habits பாணியை (புதிய அட்டவணை / பழைய பட்டியல்) PC, போன் இரண்டுக்கும் Settings → Customize-ல் தேர்வு செய்யலாம்.
+ls_title|Layout styles|பக்க வடிவமைப்பு பாணிகள்
+ls_help|Choose how a page looks. Pick a style, see the preview, then press Apply.|ஒரு பக்கம் எப்படித் தெரிய வேண்டும் என்று தேர்வு செய்யுங்கள். பாணியைத் தேர்ந்து, முன்னோட்டம் பார்த்து, Apply அழுத்துங்கள்.
+ls_habits_t|Habits layout|Habits வடிவமைப்பு
+ls_habits_q|Which Habits style do you want?|எந்த Habits பாணி வேண்டும்?
+ls_desc_new|Month grid: every day is a box, tick the squares day by day, with progress per day.|மாத அட்டவணை: ஒவ்வொரு நாளும் ஒரு பெட்டி; தினமும் பெட்டியை டிக் செய்யலாம்; நாள் வாரியாக முன்னேற்றம்.
+ls_desc_old|Classic list: one tick button per habit for the day, with streaks and progress bars.|வழக்கமான பட்டியல்: ஒவ்வொரு habit-க்கும் அன்றைய டிக் பொத்தான், streak மற்றும் progress bar.
+ls_apply_to|Apply to|எதற்குப் பொருந்தும்
+ls_pc|PC|PC
+ls_phone|Phone|போன்
+ls_both|Both|இரண்டும்
+ls_apply|Apply|பயன்படுத்து
+ls_applied|Layout applied|பாணி பயன்படுத்தப்பட்டது
+wn_layouts|New Settings → Appearance → Layout styles (choose Habits look with previews, for PC / Phone), and every page now fits the screen width with a small gap at the edges in all spacing modes.|புதிய Settings → Appearance → Layout styles (முன்னோட்டத்துடன் Habits தோற்றம், PC / போன்), மேலும் எல்லா spacing முறைகளிலும் பக்கங்கள் திரை அகலத்துக்குள் ஓரத்தில் சிறிய இடைவெளியுடன் பொருந்தும்.
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -4241,10 +4312,10 @@ function hueShift(hex, deg) {
 function applyUI() {
   const g = { ...UI_DEFAULT, ...(S.ui || {}) }, r = (typeof curRoute === 'function') ? curRoute() : 'home', o = secUI(r);
   const d = document.documentElement.dataset, st = document.documentElement.style;
-  d.density = o.density || g.density; d.radius = o.radius || g.radius; d.cards = o.cards || g.cards; d.anim = g.anim ? 'on' : 'off'; d.width = g.width;
+  d.density = o.density || g.density; d.radius = o.radius || g.radius; d.cards = o.cards || g.cards; d.anim = g.anim ? 'on' : 'off'; d.width = o.width || g.width;
   const glass = o.glass ? o.glass === 'on' : g.glass !== false; d.glass = glass ? 'on' : 'off'; d.glow = g.glow !== false ? 'on' : 'off';
   const spd = clamp(+g.animSpeed || 100, 50, 200) / 100, it = clamp(g.animInt == null ? 60 : +g.animInt, 0, 100);
-  d.bgs = ['plain', 'soft', 'dots', 'grid', 'aurora'].includes(g.bgStyle) ? g.bgStyle : 'soft'; d.astyle = ['fade', 'slide', 'scale', 'pop', 'reveal'].includes(g.animStyle) ? g.animStyle : 'reveal';
+  d.bgs = ['plain', 'soft', 'dots', 'grid', 'aurora'].includes(o.bgs || g.bgStyle) ? (o.bgs || g.bgStyle) : 'soft'; d.astyle = ['fade', 'slide', 'scale', 'pop', 'reveal'].includes(g.animStyle) ? g.animStyle : 'reveal';
   st.setProperty('--am-t', (1 / spd).toFixed(3)); st.setProperty('--am-d', (4 + it * 0.3).toFixed(1)); st.setProperty('--am-s', (1 - it * 0.0013).toFixed(3)); st.setProperty('--am-b', (it * 0.05).toFixed(2));
   st.setProperty('--gb', clamp(+g.blur || 0, 0, 30) + 'px'); st.setProperty('--ga', clamp(+g.glassA || 74, 50, 100) + '%');
   const th = themeDraft || S.theme, acc = /^#[0-9a-f]{6}$/i.test(o.accent || '') ? o.accent : th.accent;
@@ -4322,12 +4393,12 @@ function animBody() {
   <div class="anim-prev go" id="anim-prev" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="row"><button class="btn sm" data-act="animPreview">${ic('sparkle', 14)} ${t('anim_preview')}</button></div></div>`;
 }
 function secStyleCard() {
-  const SEC = ['home', 'finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'notes', 'studies', 'goals'], SI = { goals: 'target', studies: 'book', home: 'home', finance: 'wallet', health: 'health', fitness: 'fitness', habits: 'habits', purchases: 'cart', creator: 'video', notes: 'notes' };
+  const SEC = ['home', 'finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'freelance', 'notes', 'studies', 'goals'], SI = { goals: 'target', studies: 'book', home: 'home', finance: 'wallet', health: 'health', fitness: 'fitness', habits: 'habits', purchases: 'cart', creator: 'video', freelance: 'briefcase', notes: 'notes' };
   const sel = (sec, k, opts, cur) => h`<label class="field"><span class="lbl">${t('sec_' + k)}</span><select data-change="secSel" data-sec="${sec}" data-k="${k}"><option value="">${t('sec_inherit')}</option>${opts.map(([v, l]) => h`<option value="${v}" ${cur === v ? 'selected' : ''}>${l}</option>`)}</select></label>`;
   return h`<p class="muted small">${t('sec_help')}</p><div class="row"><button class="btn sm" data-act="secClearAll">${t('sec_reset_all')}</button></div>
   <div class="secs">${SEC.map(sec => { const o = secUI(sec), set = Object.keys(o).length; return h`<details class="secd" ${set ? 'open' : ''}><summary><span class="dci">${ic(SI[sec], 16)}</span><b>${t('nav_' + sec)}</b>${set ? h`<i class="dot" style="background:${o.accent || 'var(--accent)'}"></i>` : ''}</summary>
     <div class="fgrid"><label class="field"><span class="lbl">${t('sec_accent')}</span><span class="row"><input type="color" value="${o.accent || (S.theme && S.theme.accent) || '#12d8ea'}" data-change="secAccent" data-sec="${sec}" aria-label="${t('sec_accent')}"><button class="btn sm" data-act="secSet" data-sec="${sec}" data-k="accent" data-v="">${t('sec_inherit')}</button></span></label>
-    ${sel(sec, 'cards', [['flat', t('ui_flat')], ['shadow', t('ui_shadow')], ['outline', t('ui_outline')]], o.cards)}${sel(sec, 'density', [['compact', t('ui_compact')], ['comfortable', t('ui_comfortable')], ['spacious', t('ui_spacious')]], o.density)}${sel(sec, 'radius', [['sharp', t('ui_sharp')], ['soft', t('ui_soft')], ['round', t('ui_round')]], o.radius)}${sel(sec, 'glass', [['on', t('glass_on_s')], ['off', t('glass_off_s')]], o.glass)}</div>
+    ${sel(sec, 'cards', [['flat', t('ui_flat')], ['shadow', t('ui_shadow')], ['outline', t('ui_outline')]], o.cards)}${sel(sec, 'density', [['compact', t('ui_compact')], ['comfortable', t('ui_comfortable')], ['spacious', t('ui_spacious')]], o.density)}${sel(sec, 'radius', [['sharp', t('ui_sharp')], ['soft', t('ui_soft')], ['round', t('ui_round')]], o.radius)}${sel(sec, 'glass', [['on', t('glass_on_s')], ['off', t('glass_off_s')]], o.glass)}${sel(sec, 'width', [['narrow', t('ui_narrow')], ['normal', t('ui_normal')], ['wide', t('ui_wide')]], o.width)}${sel(sec, 'bgs', BG_STYLES.map(k => [k, t('bgs_' + k)]), o.bgs)}</div>
     ${set ? h`<button class="btn sm" data-act="secClear" data-sec="${sec}">${t('sec_reset')}</button>` : ''}</details>`; })}</div>`;
 }
 
@@ -5798,7 +5869,7 @@ ACT.mpClear = async () => {
 
 /* 13-habits.js */
 /* ================= HABITS ================= */
-const HB = { tab: 'today', day: todayStr(), rep: 'week', ref: todayStr(), sel: null, month: monthStart(todayStr()), mday: todayStr() };
+const HB = { tab: '', day: todayStr(), rep: 'week', ref: todayStr(), sel: null, month: monthStart(todayStr()), mday: todayStr() };
 
 function openHabit(rec) {
   const r = rec || {}, all = !r.days || r.days.length === 7;
@@ -5856,7 +5927,7 @@ function habitsReport() {
   <section class="card"><div class="ch"><h3>${t('daily_completion')}</h3></div>${barChart({ labels: days.map(d => HB.rep === 'week' ? dowShort(dow(d)) : String(+d.slice(8))), series: [{ name: t('completion') + ' %', color: 'var(--accent)', vals: days.map(d => rs.byDay[d].sched ? Math.round(rs.byDay[d].done / rs.byDay[d].sched * 100) : 0) }], fmt: v => Math.round(v) + '%', height: 200 })}</section>
   <section class="card"><div class="ch"><h3>${t('per_habit')}</h3></div><div class="list">${hs.map(x => { const r = rangeStats([x], 'habitLogs', a, b); return h`<button class="row-item" data-act="hbOpen" data-id="${x.id}"><span class="rmain"><b>${x.name}</b><small>${r.done}/${r.sched} ${t('completed')}</small>${prog(r.pct)}</span><span class="amt">${r.sched ? r.pct + '%' : '—'}</span></button>`; })}</div></section>` : empty('chart', t('empty_habit_t'), t('empty_habit_s'), btn('hbNew', t('add_habit'), 'primary', {}, 'plus'))}`;
 }
-VIEWS.habits = { render() { return h`${pageHead(t('nav_habits'), h`<button class="btn primary" data-act="hbNew">${ic('plus', 16)} ${t('habit')}</button>`)}${tabs([['today', t('today')], ['all', t('my_habits')], ['report', t('reports')], ['insights', t('insights')]], HB.tab, 'hbTab')}${HB.tab === 'today' ? habitsToday() : HB.tab === 'all' ? habitsAll() : HB.tab === 'insights' ? habitsInsights() : habitsReport()}`; } };
+VIEWS.habits = { render() { const tab = hbTab(); return h`${pageHead(t('nav_habits'), h`<button class="btn primary" data-act="hbNew">${ic('plus', 16)} ${t('habit')}</button>`)}${tabs([...(hbNew() ? [['grid', t('hb_grid')]] : []), ['today', t('today')], ['all', t('my_habits')], ['report', t('reports')], ['insights', t('insights')]], tab, 'hbTab')}${tab === 'grid' ? habitsGrid() : tab === 'today' ? habitsToday() : tab === 'all' ? habitsAll() : tab === 'insights' ? habitsInsights() : habitsReport()}`; } };
 ACT.hbTab = d => { HB.tab = d.v; HB.sel = null; refresh(); };
 ACT.hbDay = d => { HB.day = d.v === '0' ? todayStr() : addDays(HB.day, +d.v); refresh(); };
 ACT.hbNew = () => openHabit(); ACT.hbEdit = d => openHabit(DB.get('habits', d.id));
@@ -5867,6 +5938,53 @@ ACT.hbSkip = async d => { await skipLog('habitLogs', d.id, d.d); refresh(); };
 ACT.hbToggle = async d => { await toggleLog('habitLogs', d.id, d.d); refresh(); };
 ACT.hbRep = d => { HB.rep = d.v; refresh(); };
 ACT.hbRefN = d => { HB.ref = d.v === '0' ? todayStr() : shiftRef(HB.rep, HB.ref, +d.v); refresh(); };
+
+/* 13b-habit-grid.js */
+/* ================= HABITS: monthly tracker grid (spreadsheet style; default on PC, optional tab on phone) =================
+   Rows = habits, columns = days grouped by week, boxes tick on tap/click. Footer shows progress %, done and not-done per day. */
+/* Habits page style: 'new' = month grid, 'old' = the classic list. Chosen separately for PC and phone (Settings → Customize → Habits). Same data either way. */
+const hbIsPc = () => typeof matchMedia === 'function' && matchMedia('(min-width: 900px)').matches;
+const hbNew = () => ((S.hbStyle || {})[hbIsPc() ? 'pc' : 'mobile'] ?? (hbIsPc() ? 'new' : 'old')) === 'new';
+const hbTab = () => { const t0 = HB.tab || (hbNew() ? 'grid' : 'today'); return t0 === 'grid' && !hbNew() ? 'today' : t0; };
+function hbMonthDays(ms) { const n = new Date(pd(ms).getFullYear(), pd(ms).getMonth() + 1, 0).getDate(); return Array.from({ length: n }, (_, i) => addDays(ms, i)); }
+function habitsGrid() {
+  const ms = HB.month = monthStart(HB.month || todayStr()), days = hbMonthDays(ms), me = days[days.length - 1], td = todayStr();
+  const hs = activeHabits().filter(x => x.startDate <= me && (!x.endDate || x.endDate >= ms)).sort(byAsc(x => x.name));
+  /* weeks (Mon-Sun) inside this month */
+  const weeks = []; days.forEach(d => { if (!weeks.length || dow(d) === 1) weeks.push([]); weeks[weeks.length - 1].push(d); });
+  const st = {}; hs.forEach(x => days.forEach(d => { st[x.id + d] = dayStatus(x, 'habitLogs', d); }));
+  const dayAgg = d => { let s = 0, dn = 0, sk = 0; hs.forEach(x => { const v = st[x.id + d]; if (v === 'off') return; if (v === 'skip') { sk++; return; } s++; if (v === 'done') dn++; }); return { s, dn, nd: d < td ? s - dn : 0 }; };
+  const rowStat = x => { let s = 0, dn = 0; days.forEach(d => { const v = st[x.id + d]; if (v === 'off' || v === 'skip' || d > td) return; s++; if (v === 'done') dn++; }); return { s, dn, pct: s ? Math.round(dn / s * 100) : 0 }; };
+  const tot = days.filter(d => d <= td).reduce((a, d) => { const g = dayAgg(d); a.s += g.s; a.dn += g.dn; return a; }, { s: 0, dn: 0 }), monthPct = tot.s ? Math.round(tot.dn / tot.s * 100) : 0;
+  /* the week strip: the week of today when viewing this month, else the first week */
+  const wk = weeks.find(w => w.includes(td)) || weeks[0];
+  const cell = (x, d) => {
+    const v = st[x.id + d], tdc = d === td ? ' td' : '';
+    if (v === 'off') return h`<td class="hc off${tdc}"></td>`;
+    const fut = d > td, label = `${x.name} · ${fmtDate(d, { day: 'numeric', month: 'short' })}`;
+    return h`<td class="hc ${v}${tdc}"><button type="button" class="hcb" data-act="hbGT" data-nosound="1" data-id="${x.id}" data-d="${d}" ${fut ? 'disabled' : ''} aria-label="${label}" aria-pressed="${v === 'done'}">${v === 'done' ? ic('check', 14) : v === 'skip' ? raw('<i>–</i>') : ''}</button></td>`;
+  };
+  return h`<div class="pbar"><div class="pnav"><button class="btn-ic" data-act="hbGM" data-v="-1" aria-label="${t('prev')}">${ic('left', 16)}</button><span class="plabel">${fmtDate(ms, { month: 'long', year: 'numeric' })}</span><button class="btn-ic" data-act="hbGM" data-v="1" aria-label="${t('next')}">${ic('right', 16)}</button><button class="btn sm" data-act="hbGM" data-v="0">${t('today')}</button></div></div>
+  ${hs.length ? h`
+  <section class="card hg-top"><div class="hg-sum">${ring(monthPct, 84)}<div><div class="big">${monthPct}%</div><div class="muted small">${fmtDate(ms, { month: 'long' })} · ${tot.dn}/${tot.s}</div><div class="muted small">${t('hb_num')}: <b>${hs.length}</b></div></div></div>
+    <div class="hg-week">${wk.map(d => { const g = dayAgg(d), p = g.s ? Math.round(g.dn / g.s * 100) : 0; return h`<div class="hg-wd ${d === td ? 'td' : ''}"><b>${fmtDate(d, { weekday: 'short' })}</b><small>${fmtDate(d, { day: 'numeric', month: 'short' })}</small>${ring(d > td ? 0 : p, 58)}</div>`; })}</div></section>
+  <section class="card hg-card"><div class="hg-wrap" id="hgwrap"><table class="hg"><thead>
+    <tr><th class="hn" rowspan="3">${t('nav_habits')}</th>${weeks.map((w, i) => h`<th class="hw" colspan="${w.length}">${t('hb_week', { n: i + 1 })}</th>`)}<th class="hs" rowspan="3">${t('hb_done_col')}</th><th class="hs" rowspan="3">%</th></tr>
+    <tr>${days.map(d => h`<th class="hd ${d === td ? 'td' : ''}">${fmtDate(d, { weekday: 'narrow' })}</th>`)}</tr>
+    <tr>${days.map(d => h`<th class="hd ${d === td ? 'td' : ''}">${pd(d).getDate()}</th>`)}</tr></thead>
+    <tbody>${hs.map(x => { const r = rowStat(x); return h`<tr><th class="hn"><button class="linkish" data-act="hbOpen" data-id="${x.id}">${x.icon || ''} ${x.name}</button></th>${days.map(d => cell(x, d))}<td class="hs">${r.dn}/${r.s}</td><td class="hs"><b>${r.pct}%</b></td></tr>`; })}</tbody>
+    <tfoot><tr><th class="hn">${t('progress')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${g.s && d <= td ? Math.round(g.dn / g.s * 100) + '%' : ''}</td>`; })}<td class="hs"></td><td class="hs"></td></tr>
+    <tr><th class="hn">${t('done')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${d <= td && g.s ? g.dn : ''}</td>`; })}<td class="hs"></td><td class="hs"></td></tr>
+    <tr><th class="hn">${t('hb_notdone')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${g.s && d < td ? g.nd : ''}</td>`; })}<td class="hs"></td><td class="hs"></td></tr></tfoot></table></div>
+    <p class="muted small">${t('hb_grid_help')}</p></section>`
+  : empty('habits', t('empty_habit_t'), t('empty_habit_s'), btn('hbNew', t('add_habit'), 'primary', {}, 'plus'))}`;
+}
+ACT.hbGM = d => { HB.month = d.v === '0' ? monthStart(todayStr()) : addMonths(HB.month, +d.v); refresh(); };
+ACT.hbGT = async d => {
+  const w = document.getElementById('hgwrap'), sl = w ? w.scrollLeft : 0, st = window.scrollY;
+  await toggleLog('habitLogs', d.id, d.d); refresh();
+  const w2 = document.getElementById('hgwrap'); if (w2) w2.scrollLeft = sl; window.scrollTo(0, st);
+};
 
 /* 14-purchases.js */
 /* ================= PURCHASES: wishlist + 7-day rule ================= */
@@ -8354,7 +8472,7 @@ function setAppearance() {
   const bg = () => h`${seg(BG_STYLES.map(k => [k, t('bgs_' + k)]), (S.ui && S.ui.bgStyle) || 'soft', 'uiBgs')}<p class="muted small">${t('bg_style_help')}</p>`;
   const pointer = () => cursorBlock({ ...UI_DEFAULT, ...(S.ui || {}) });
   return h`${dirty ? h`<div class="notice sticky">${ic('info', 18)} <span>${t('previewing')}</span><button class="btn sm primary" data-act="themeApply">${t('apply')}</button><button class="btn sm" data-act="themeRevert">${t('revert')}</button></div>` : ''}
-  ${accSec('theme', 'palette', t('set_theme'), theme)}${accSec('type', 'edit', t('set_typeicons'), typeIcons)}${accSec('bg', 'grid', t('bg_style'), bg)}${accSec('glass', 'sparkle', t('glass_title'), glassBody)}${accSec('anim', 'play', t('anim_title'), animBody)}${accSec('pointer', 'cursor', t('cur_title'), pointer)}${accSec('layout', 'dash', t('set_layout'), layoutBody)}${accSec('secs', 'home', t('sec_title'), secStyleCard)}${accSec('mot', 'sparkle', t('motivation'), setMotivation)}${accSec('mythemes', 'star', t('my_themes'), myThemesCard)}`;
+  ${accSec('theme', 'palette', t('set_theme'), theme)}${accSec('type', 'edit', t('set_typeicons'), typeIcons)}${accSec('bg', 'grid', t('bg_style'), bg)}${accSec('glass', 'sparkle', t('glass_title'), glassBody)}${accSec('anim', 'play', t('anim_title'), animBody)}${accSec('pointer', 'cursor', t('cur_title'), pointer)}${accSec('layout', 'dash', t('set_layout'), layoutBody)}${accSec('layouts', 'dash', t('ls_title'), layoutStylesCard)}${accSec('secs', 'home', t('sec_title'), secStyleCard)}${accSec('mot', 'sparkle', t('motivation'), setMotivation)}${accSec('mythemes', 'star', t('my_themes'), myThemesCard)}`;
 }
 function setAudio() {
   const m = S.music; try { musicInit(); } catch (e) { }
@@ -8424,6 +8542,37 @@ CHG.fontFam = async v => { S.font = { ...S.font, family: v }; await saveS({}); a
 ACT.fontSize = async d => { S.font = { ...S.font, size: d.v }; await saveS({}); applyFont(); refresh(); };
 
 ACT.iconW = async d => { S.iconW = d.v; await saveS({}); applyFont(); refresh(); };
+
+/* 21b-layout-styles.js */
+/* ================= Settings → Appearance → Layout styles =================
+   Pick how a page looks (with a preview), choose PC / Phone / Both and press Apply. Only the look changes – data is shared by every style. */
+const LS = { id: 'habits', style: 'new', dev: 'pc' };
+const lsCur = dev => ((S.hbStyle || {})[dev] ?? (dev === 'pc' ? 'new' : 'old'));
+/* small illustrations (drawn in the current accent colour) */
+const lsPreview = {
+  new: () => raw(`<svg viewBox="0 0 220 130" class="ls-svg" role="img" aria-label="${esc(t('hb_style_new'))}"><rect width="220" height="130" rx="10" class="ls-bg"/><rect x="8" y="8" width="58" height="12" rx="3" class="ls-ac2"/><rect x="70" y="8" width="70" height="12" rx="3" class="ls-ac"/><rect x="144" y="8" width="68" height="12" rx="3" class="ls-ac"/>${[0, 1, 2, 3].map(r => `<rect x="8" y="${28 + r * 20}" width="58" height="12" rx="3" class="ls-ln"/>` + Array.from({ length: 12 }, (_, c) => `<rect x="${72 + c * 12}" y="${28 + r * 20}" width="9" height="12" rx="2.5" class="${(r * 5 + c * 3) % 4 === 1 ? 'ls-off' : (r + c) % 3 ? 'ls-on' : 'ls-box'}"/>`).join('')).join('')}${Array.from({ length: 12 }, (_, c) => `<rect x="${72 + c * 12}" y="112" width="9" height="9" rx="2" class="ls-ln"/>`).join('')}<rect x="8" y="112" width="58" height="9" rx="3" class="ls-ln"/></svg>`),
+  old: () => raw(`<svg viewBox="0 0 220 130" class="ls-svg" role="img" aria-label="${esc(t('hb_style_old'))}"><rect width="220" height="130" rx="10" class="ls-bg"/>${[0, 1, 2].map(r => `<rect x="10" y="${10 + r * 40}" width="200" height="32" rx="9" class="ls-card"/><circle cx="28" cy="${26 + r * 40}" r="9" class="${r === 1 ? 'ls-box2' : 'ls-on2'}"/><rect x="46" y="${17 + r * 40}" width="${70 + r * 14}" height="7" rx="3" class="ls-ln"/><rect x="46" y="${28 + r * 40}" width="${44 + r * 10}" height="5" rx="2.5" class="ls-ln2"/><rect x="150" y="${21 + r * 40}" width="50" height="9" rx="4.5" class="ls-ac2"/>`).join('')}</svg>`),
+};
+const LS_PAGES = [['habits', 'habits', 'nav_habits']];
+function layoutStylesCard() {
+  return h`<p class="muted small">${t('ls_help')}</p><div class="list">${LS_PAGES.map(([id, i, nk]) => h`<button class="row-item ls-row" data-act="lsOpen" data-id="${id}"><span class="dci">${ic(i, 18)}</span><span class="rmain"><b>${t(nk)}</b><small>${t('ls_pc')}: ${t('hb_style_' + lsCur('pc'))} · ${t('ls_phone')}: ${t('hb_style_' + lsCur('mobile'))}</small></span>${ic('right', 18)}</button>`)}</div>`;
+}
+function lsModal() {
+  const opt = k => h`<button type="button" class="ls-opt ${LS.style === k ? 'on' : ''}" data-act="lsPick" data-v="${k}" aria-pressed="${LS.style === k}"><span class="ls-img">${lsPreview[k]()}</span><b>${t('hb_style_' + k)}</b><small>${t('ls_desc_' + k)}</small>${LS.style === k ? h`<i class="ls-tick">${ic('check', 14)}</i>` : ''}</button>`;
+  return h`<p class="muted small">${t('ls_habits_q')}</p><div class="ls-opts">${opt('new')}${opt('old')}</div>
+  <div class="field"><span class="lbl">${t('ls_apply_to')}</span>${seg([['pc', t('ls_pc')], ['mobile', t('ls_phone')], ['both', t('ls_both')]], LS.dev, 'lsDev')}</div>
+  <p class="muted small">${t('hb_style_help')}</p>
+  <div class="mf"><span class="sp"></span><button class="btn" data-act="closeModal">${t('cancel')}</button><button class="btn primary" data-act="lsApply">${ic('check', 16)} ${t('ls_apply')}</button></div>`;
+}
+const lsRedraw = () => { const b = $('#modal .mb'); if (b) b.innerHTML = lsModal().s; };
+ACT.lsOpen = d => { LS.id = d.id; LS.dev = hbIsPc() ? 'pc' : 'mobile'; LS.style = lsCur(LS.dev); openModal(t('ls_habits_t'), lsModal(), { wide: true }); };
+ACT.lsPick = d => { LS.style = d.v; lsRedraw(); };
+ACT.lsDev = d => { LS.dev = d.v; if (d.v !== 'both') LS.style = lsCur(d.v); lsRedraw(); };
+ACT.lsApply = async () => {
+  const n = { pc: 'new', mobile: 'old', ...(S.hbStyle || {}) };
+  if (LS.dev === 'both') { n.pc = LS.style; n.mobile = LS.style; } else n[LS.dev] = LS.style;
+  S.hbStyle = n; HB.tab = ''; await saveS({}); closeModal(); toast(t('ls_applied')); sound('success'); refresh();
+};
 
 /* 22-data.js */
 /* ================= IMPORT / EXPORT (backup, migration, safe merge) ================= */
@@ -9224,6 +9373,9 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-z', v: '1.11.2', date: '2026-12-12', items: ['wn_layouts'] },
+  { id: '2026-12-y', v: '1.11.1', date: '2026-12-12', items: ['wn_flhb'] },
+  { id: '2026-12-x', v: '1.11.0', date: '2026-12-12', items: ['wn_hbgrid'] },
   { id: '2026-12-w', v: '1.10.1', date: '2026-12-12', items: ['wn_boldtype'] },
   { id: '2026-12-v', v: '1.10.0', date: '2026-12-12', items: ['wn_freelance', 'wn_buysave'] },
   { id: '2026-12-u', v: '1.9.4', date: '2026-12-11', items: ['wn_readfix'] },
