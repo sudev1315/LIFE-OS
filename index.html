@@ -1240,13 +1240,38 @@ html,body{max-width:100%;overflow-x:clip}
 .ls-on{fill:var(--accent)}.ls-box{fill:var(--surface);stroke:var(--muted);stroke-opacity:.45;stroke-width:1.2}.ls-off{fill:var(--muted);opacity:.14}
 .ls-on2{fill:var(--accent)}.ls-box2{fill:var(--surface);stroke:var(--muted);stroke-opacity:.5;stroke-width:1.5}
 .ls-tick{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink,#fff);display:grid;place-items:center}
+
+.hg-wrap{contain:layout paint}.hg td,.hg th{transition:none}
+.hg{--hcb-b:color-mix(in srgb,var(--muted) 55%,transparent);--hcb-m:color-mix(in srgb,var(--bad) 60%,transparent)}
+.hcb{border-color:var(--hcb-b);transition:none;will-change:auto}.hc.missed .hcb{border-color:var(--hcb-m)}.hc.done .hcb{border-color:var(--accent)}.hcb:hover:not(:disabled){transform:none;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+
+.cc-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:12px 0}
+.cc-mgrid{grid-template-columns:repeat(7,minmax(0,1fr))}.cc-wh{text-align:center;font-weight:800;color:var(--muted);font-size:.8rem}
+.cc-day{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0;padding:10px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;min-height:104px}
+.cc-day b{font-weight:900;font-size:.9rem;text-transform:uppercase}.cc-day small{color:var(--muted);flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.cc-day.td{outline:2px solid var(--accent)}.cc-day.dn{background:color-mix(in srgb,var(--ok,#22c55e) 8%,var(--surface))}
+.cc-pill{display:inline-block;color:#fff;font-weight:800;font-size:.68rem;text-transform:uppercase;letter-spacing:.03em;padding:4px 8px;border-radius:8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cc-pill.cc-none{background:var(--surface2);color:var(--muted)}
+.cc-ok{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--ok,#22c55e);color:#fff;display:grid;place-items:center}
+.cc-nav{flex-wrap:wrap;align-items:center}.cc-leg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}.cc-leg span{display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:.85rem}.cc-leg i,.cc-sw{width:14px;height:14px;border-radius:5px;display:inline-block}
+.cc-year{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin:12px 0}.cc-mo{text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}.cc-dots{display:flex;flex-wrap:wrap;gap:4px}
+.cc-logo{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--border)}
+@media(max-width:900px){.cc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cc-mgrid{grid-template-columns:repeat(7,minmax(0,1fr))}.cc-mgrid .cc-day{min-height:72px;padding:6px}.cc-mgrid .cc-day small{display:none}.cc-mgrid .cc-pill{font-size:.55rem;padding:2px 3px}}
+@media(max-width:520px){.cc-grid:not(.cc-mgrid){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.flw .rmain{min-width:0}.flw-bars{display:grid;gap:4px;margin-top:6px}.flw-act{display:flex;gap:6px;flex-shrink:0}.mp-card{margin-bottom:12px}.mp-meta{justify-content:space-between}.mp-bar{margin-top:10px}.mp-bar .prog.bad i{background:var(--bad)}.mp-bar .prog.warn i{background:var(--warn,#f59e0b)}
+.no-hid{opacity:.55}
+/* v1.13.2: solid danger/confirm buttons must stay solid under Liquid glass (white text was landing on a white glass fill) */
+html[data-liquid=on] .btn.danger.solid,html[data-liquid=on][data-theme=light] .btn.danger.solid{background:linear-gradient(145deg,color-mix(in srgb,var(--bad) 88%,#fff),var(--bad))!important;color:#fff!important;border:1px solid color-mix(in srgb,var(--bad) 70%,#000)!important;box-shadow:0 8px 18px -8px var(--bad)!important}
+.nemo{display:inline-grid;place-items:center;width:20px;line-height:1}.icsel.inp{width:64px!important;text-align:center;font-size:1.15rem}
+@media(max-width:900px){.cc-mgrid .cc-pill{font-size:0;height:9px;padding:0;border-radius:6px;min-width:100%}.cc-mgrid .cc-pill.cc-none{height:auto;font-size:.8rem;padding:0 2px;background:none}}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION = '1.11.2', SCHEMA_VERSION = 8 /* IndexedDB version */, BACKUP_SCHEMA = 8 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION = '1.14.0', SCHEMA_VERSION = 8 /* IndexedDB version */, BACKUP_SCHEMA = 8 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -1374,7 +1399,7 @@ const DEFAULT_S = {
   sound: { on: true, vol: 0.5 },
   music: { on: false, vol: 0.3, map: {} },
   font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', linkFetch: 'ask', ocrMode: 'ask', groupApps: false, fetchProxy: '', medGrace: 60,
-  hbStyle: { pc: 'new', mobile: 'old' }, notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
+  hbStyle: { pc: 'new', mobile: 'old' }, flAgency: null, navOrder: [], navHidden: [], navNames: {}, moneyPlan: null, consults: [], notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
   welcomed: false, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
 };
 let S = JSON.parse(JSON.stringify(DEFAULT_S));
@@ -1468,6 +1493,7 @@ let LANG = 'en', LATIN = false;
 const _tl = new Map();
 function setLang(lang, fmt) { LANG = LANG_INDEX[lang] !== undefined ? lang : 'en'; LATIN = (fmt === 'latin') && (LANG === 'ta' || LANG === 'ml'); document.documentElement.lang = LANG === 'en' ? 'en' : LANG + (LATIN ? '-Latn' : ''); }
 function t(key, p) {
+  if (key.charCodeAt(0) === 110 && key.startsWith('nav_') && typeof S !== 'undefined' && S && S.navNames) { const nn = S.navNames[key.slice(4)]; if (nn && nn.name) return nn.name; }
   const row = TR[key];
   if (!row) return key;
   const idx = LANG_INDEX[LANG];
@@ -3487,6 +3513,148 @@ ls_both|Both|இரண்டும்
 ls_apply|Apply|பயன்படுத்து
 ls_applied|Layout applied|பாணி பயன்படுத்தப்பட்டது
 wn_layouts|New Settings → Appearance → Layout styles (choose Habits look with previews, for PC / Phone), and every page now fits the screen width with a small gap at the edges in all spacing modes.|புதிய Settings → Appearance → Layout styles (முன்னோட்டத்துடன் Habits தோற்றம், PC / போன்), மேலும் எல்லா spacing முறைகளிலும் பக்கங்கள் திரை அகலத்துக்குள் ஓரத்தில் சிறிய இடைவெளியுடன் பொருந்தும்.
+wn_curfix|Fixed: the arrow mouse pointer sometimes turning invisible after changing the pointer setting; smoother pointer on the Habits grid.|சரிசெய்தது: pointer அமைப்பை மாற்றிய பின் arrow mouse pointer சில நேரம் மறைந்துவிடும் பிரச்சனை; Habits grid-ல் pointer மென்மையாக.
+cc_title|Content calendar|Content calendar|||
+cc_open|Open calendar|Calendar திற|||
+cc_card_help|Plan daily posts (Poster / Reels / No content) with topics, mark them posted, and export a client-ready image.|தினசரி post-களை (Poster / Reels / No content) topic-உடன் திட்டமிட்டு, posted என்று குறித்து, client-க்கு அனுப்பும் படமாக export செய்யலாம்.|||
+cc_logo|Client logo|Client logo|||
+cc_week|Week|வாரம்|||
+cc_30|30 days|30 நாட்கள்|||
+cc_month|Month|மாதம்|||
+cc_year|Year|வருடம்|||
+cc_prev|Previous|முந்தையது|||
+cc_next|Next|அடுத்தது|||
+cc_start|Start|தொடக்கம்|||
+cc_topic|Topic|Topic|||
+cc_type|Content type|Content type|||
+cc_note|Notes|குறிப்பு|||
+cc_posted|Posted / done|Post செய்தாச்சு|||
+cc_del_day|Clear this day?|இந்த நாளை அழிக்கவா?|||
+cc_types|Content types|Content types|||
+cc_type_name|New type name|புதிய type பெயர்|||
+cc_agency|Agency details|Agency விவரம்|||
+cc_agency_name|Agency name|Agency பெயர்|||
+cc_agency_help|Shown on the exported calendar. Founder is always Sudev.|Export செய்த calendar-ல் தெரியும். Founder எப்போதும் Sudev.|||
+cc_fill|Auto-fill pattern|Pattern தானாக நிரப்பு|||
+cc_fill_help|Repeats a pattern over the empty days of the visible range. Days that already have a type are kept.|தெரியும் காலத்தின் காலி நாட்களில் pattern-ஐ மீண்டும் நிரப்பும். ஏற்கனவே type உள்ள நாட்கள் மாறாது.|||
+cc_pattern|Pattern (type ids, comma separated)|Pattern (type ids, கமாவால் பிரித்து)|||
+cc_pat_bad|No valid type in the pattern|Pattern-ல் சரியான type இல்லை|||
+cc_clear|Clear this range|இந்த காலத்தை அழி|||
+cc_clear_msg|Remove all planned days in the visible range?|தெரியும் காலத்தின் எல்லா திட்டங்களையும் நீக்கவா?|||
+cc_export|Export image|Image export|||
+cc_making|Making the image…|Image உருவாகிறது…|||
+cc_fail|Could not make the image|Image உருவாக்க முடியவில்லை|||
+cc_done_of|{a} of {b} posted|{b}-ல் {a} posted|||
+cc_empty_m|Nothing planned|திட்டம் இல்லை|||
+no_title|Menu order|Menu வரிசை|||
+no_help|Move apps up or down in the side menu. Home stays usable anywhere; reset returns the default order.|Side menu-ல் apps-ஐ மேலே/கீழே நகர்த்துங்கள். Reset செய்தால் default வரிசை.|||
+wn_cal|Freelancing: client content calendar (logo, 30-day / week / month / year, topics, posted ticks, auto-fill, export as image) and a new Menu order option.|Freelancing: client content calendar (logo, 30 நாள் / வாரம் / மாதம் / வருடம், topic, posted tick, auto-fill, image export) மற்றும் புதிய Menu order.|||
+wn_demo2|Demo data now covers Freelancing (clients with logos, projects, a filled content calendar), Purchases, Studies, Goals, Lending and Creator deals – load it from Settings → Demo data and remove it any time.|Demo data இப்போது Freelancing (logo உள்ள clients, projects, நிரப்பிய content calendar), Purchases, Studies, Goals, Lending, Creator deals எல்லாவற்றுக்கும் உள்ளது – Settings → Demo data-ல் ஏற்றலாம், எப்போது வேண்டுமானாலும் நீக்கலாம்.|||
+mp_title|My money & spending plan|என் பணம் & செலவு திட்டம்|||
+mp_set|Set plan|திட்டம் அமை|||
+mp_total|Total money I have|என்னிடம் உள்ள மொத்த பணம்|||
+mp_total_sub|Starting money + all income − all expenses|தொடக்க பணம் + மொத்த வருமானம் − மொத்த செலவு|||
+mp_free|Free to spend|செலவழிக்க கிடைப்பது|||
+mp_free_sub|After {s} kept in savings|சேமிப்பில் உள்ள {s} போக|||
+mp_left|Left for this month|இந்த மாதம் மீதம்|||
+mp_left_sub|Spent {a} of {b}|{b}-ல் {a} செலவு|||
+mp_spent_m|Spent this month|இந்த மாத செலவு|||
+mp_no_limit|Tap to set a monthly limit|மாத வரம்பு அமைக்க தட்டவும்|||
+mp_today_left|Today you can spend|இன்று செலவழிக்கலாம்|||
+mp_today_sub|Spent {a} today · daily allowance {b}|இன்று {a} செலவு · தினசரி அளவு {b}|||
+mp_today|Spent today|இன்றைய செலவு|||
+mp_avg|Daily average {v}|தினசரி சராசரி {v}|||
+mp_days_left|{n} days left in this month|இந்த மாதத்தில் {n} நாட்கள் மீதம்|||
+mp_proj|At this pace: {v} by month end|இதே வேகத்தில்: மாத இறுதியில் {v}|||
+mp_over|You are {v} over this month's limit.|இந்த மாத வரம்பை {v} தாண்டிவிட்டீர்கள்.|||
+mp_pace|At this pace you will cross the limit by {v}. Slow down a little.|இதே வேகத்தில் போனால் வரம்பை {v} தாண்டுவீர்கள். கொஞ்சம் குறையுங்கள்.|||
+mp_ok|You are on track. Stay under {v} per day.|சரியான பாதையில் இருக்கிறீர்கள். தினம் {v}-க்குள் இருங்கள்.|||
+mp_help|Set how much you can spend this month and the app will show your daily allowance and warn you early.|இந்த மாதம் எவ்வளவு செலவழிக்கலாம் என்று அமைத்தால், தினசரி அளவையும் முன்கூட்டிய எச்சரிக்கையையும் காட்டும்.|||
+mp_form_help|Both are optional. Savings jars are counted separately.|இரண்டும் விருப்பம். சேமிப்பு jars தனியாக கணக்கிடப்படும்.|||
+mp_opening|Money I already had (before using the app)|ஆப் பயன்படுத்தும் முன் இருந்த பணம்|||
+mp_opening_h|Cash + bank balance today minus what the app already shows|இன்றைய cash + bank இருப்பு, ஆப் ஏற்கனவே காட்டுவதை கழித்து|||
+mp_limit|Monthly spending limit|மாத செலவு வரம்பு|||
+mp_limit_h|The money you keep aside for spending this month|இந்த மாத செலவுக்கு ஒதுக்கிய தொகை|||
+flp_title|Monthly work plan|மாத வேலை திட்டம்|||
+flp_clients|Clients|Clients|||
+flp_clients_s|{n} with monthly work|{n} பேருக்கு மாத வேலை|||
+flp_vid_left|Videos pending|மீதம் உள்ள videos|||
+flp_post_left|Posts pending|மீதம் உள்ள posts|||
+flp_this_month|this month|இந்த மாதம்|||
+flp_today|Due today|இன்று செய்ய வேண்டியவை|||
+flp_today_s|posts to publish|post செய்ய|||
+flp_videos|Videos|Videos|||
+flp_posts|Posts|Posts|||
+flp_empty|Add a social media client and set a monthly target to see the plan.|Social media client சேர்த்து மாத இலக்கு அமைத்தால் திட்டம் தெரியும்.|||
+flp_today_list|Today's posts|இன்றைய posts|||
+flp_money|Money by client|Client வாரியாக பணம்|||
+flp_billed|Billed|மொத்த தொகை|||
+flp_billed_s|all projects|எல்லா projects|||
+flp_got|Received|கிடைத்தது|||
+flp_got_s|advance + paid|advance + செலுத்தியது|||
+flp_pending|Still to receive|இன்னும் வர வேண்டியது|||
+flp_pending_s|across clients|எல்லா clients|||
+flp_owes|owes {v}|{v} தர வேண்டும்|||
+flp_target_help|Monthly target for this client. Leave 0 to use what is planned in the calendar. Use +video / +post for work done outside the calendar.|இந்த client-க்கான மாத இலக்கு. 0 என்றால் calendar-ல் திட்டமிட்டதை எடுக்கும். Calendar-க்கு வெளியே செய்த வேலைக்கு +video / +post பயன்படுத்துங்கள்.|||
+flp_q_videos|Videos per month|மாதம் videos|||
+flp_q_posts|Posts per month|மாதம் posts|||
+cs_tab|Consultancy|Consultancy|||
+cs_new|New consultation|புதிய consultation|||
+cs_edit|Edit consultation|Consultation திருத்து|||
+cs_client|Creator / client|Creator / client|||
+cs_topic|Topic|தலைப்பு|||
+cs_topic_ph|e.g. Reel review, channel plan|எ.கா. Reel review, channel திட்டம்|||
+cs_fee|Fee|கட்டணம்|||
+cs_link|Video link|Video link|||
+cs_feedback|Feedback & suggestions given|கொடுத்த feedback & ஆலோசனை|||
+cs_feedback_h|Hooks, edit pace, thumbnail, titles – what you told them|Hook, edit வேகம், thumbnail, title – என்ன சொன்னீர்கள்|||
+cs_requested|Requested|கேட்டார்|||
+cs_working|Working|நடக்கிறது|||
+cs_delivered|Delivered|கொடுத்தாச்சு|||
+cs_paid|Paid|பணம் வந்தது|||
+cs_open|Open consultations|திறந்த consultations|||
+cs_open_s|not yet paid|இன்னும் பணம் வரவில்லை|||
+cs_earned|Earned|சம்பாதித்தது|||
+cs_earned_s|paid consultations|பணம் வந்தவை|||
+cs_pending|Pending fees|நிலுவை கட்டணம்|||
+cs_pending_s|to collect|வசூலிக்க|||
+cs_empty_t|No consultations yet|Consultation இன்னும் இல்லை|||
+cs_empty_s|Track video-support work for other creators: topic, feedback, fee and payment.|மற்ற creators-க்கு video support வேலை: topic, feedback, கட்டணம், பணம்.|||
+cs_income_src|Consultancy: {c}|Consultancy: {c}|||
+wn_plan|Finance: 'My money & spending plan' (total money, free to spend, daily allowance, month-end forecast). Freelancing: monthly videos/posts per client, today's posts, money billed/received/pending per client. Creator Studio: new Consultancy tab.|Finance: 'என் பணம் & செலவு திட்டம்' (மொத்த பணம், செலவழிக்கக் கிடைப்பது, தினசரி அளவு, மாத இறுதி கணிப்பு). Freelancing: client வாரியாக மாத videos/posts, இன்றைய posts, client வாரியாக பணம். Creator Studio: புதிய Consultancy tab.|||
+no_help2|Shuffle the side menu with ▲ ▼ (⤒ = move to top) and hide the apps you don't use. Hidden apps are still there – tap Show any time. Settings always stays.|▲ ▼ மூலம் side menu-வை மாற்றி அடுக்குங்கள் (⤒ = மேலே கொண்டுவா), தேவையில்லாத apps-ஐ மறையுங்கள். மறைத்தவை நீக்கப்படாது – எப்போது வேண்டுமானாலும் Show அழுத்தலாம். Settings எப்போதும் இருக்கும்.|||
+no_hide|Hide|மறை|||
+no_show|Show|காட்டு|||
+no_hidden|Hidden from the menu|Menu-ல் மறைக்கப்பட்டது|||
+wn_menu|Settings → Appearance → Menu order: shuffle the side menu and hide or show any app.|Settings → Appearance → Menu order: side menu-வை மாற்றி அடுக்கலாம், எந்த app-ஐயும் மறைக்கலாம்/காட்டலாம்.|||
+pk_title|Monthly social media package|மாத social media package|||
+pk_new|Monthly package|மாத package|||
+pk_edit|Edit package|Package திருத்து|||
+pk_help|Full social media management for one month: set the fee and how many videos, shorts, reels and posters this client gets. The schedule is created for you and the app tracks what is pending.|ஒரு மாத முழு social media management: கட்டணம், எத்தனை videos, shorts, reels, posters என்று அமையுங்கள். Schedule தானாக உருவாகும், மீதம் உள்ளவற்றை ஆப் கணக்கிடும்.|||
+pk_month|Month|மாதம்|||
+pk_fee|Monthly fee|மாத கட்டணம்|||
+pk_fee_s|charged for this month|இந்த மாதத்துக்கு|||
+pk_balance|balance to receive|வர வேண்டிய மீதம்|||
+pk_per_month|per month|மாதம்|||
+pk_gen|Create the month's schedule now (fills empty days; remaining days become No content)|இந்த மாத schedule-ஐ இப்போதே உருவாக்கு (காலி நாட்களை நிரப்பும்; மீதம் உள்ள நாட்கள் No content)|||
+pk_name|Full social media management|முழு Social media management|||
+pk_need_client|Add a client first|முதலில் ஒரு client சேர்க்கவும்|||
+pk_over|{n} items did not fit in the month – increase days or reduce the count|{n} items மாதத்தில் பொருந்தவில்லை – எண்ணிக்கையை குறைக்கவும்|||
+pk_del|Delete this package?|இந்த package-ஐ நீக்கவா?|||
+pk_none|No package for this month yet. Create one to set the fee, the number of videos/shorts/posters and get an automatic schedule.|இந்த மாதத்துக்கு package இல்லை. உருவாக்கினால் கட்டணம், videos/shorts/posters எண்ணிக்கை, தானியங்கி schedule கிடைக்கும்.|||
+pk_work_left|Work pending|மீதம் உள்ள வேலை|||
+pk_work_left_s|{v} videos · {p} posts|{v} videos · {p} posts|||
+pk_row|Package {t} · scheduled {s} · posted {d}|Package {t} · schedule {s} · posted {d}|||
+pk_left|{n} left|{n} மீதம்|||
+pk_regen|Re-create schedule|Schedule மீண்டும் உருவாக்கு|||
+pk_regen_msg|This replaces the plan for this month with a fresh schedule from the package (topics and posted ticks of that month are cleared).|இந்த மாத திட்டத்தை package-ன் புதிய schedule-ஆல் மாற்றும் (அந்த மாத topics, posted tick நீங்கும்).|||
+no_rename|Rename menu item|Menu பெயர் மாற்று|||
+no_rename_help|Use your own name and emoji for this app everywhere in the menu. Leave both empty to go back to the default.|Menu-வில் இந்த app-க்கு உங்கள் பெயர் + emoji. இரண்டையும் காலியாக விட்டால் பழையபடி.|||
+no_name|Name|பெயர்|||
+no_emoji|Emoji|Emoji|||
+no_emoji_h|Type or paste any emoji (use your phone's emoji keyboard)|எந்த emoji-யும் type/paste செய்யலாம் (phone emoji keyboard)|||
+cat_emoji_help|Tap the emoji box and type or paste any emoji you like.|Emoji கட்டத்தை தட்டி உங்களுக்கு பிடித்த எந்த emoji-யையும் போடலாம்.|||
+wn_pkg|Freelancing: Monthly social media package (fee + videos/shorts/reels/posters/off days, auto schedule, pending work and payment). Rename any menu app with your own emoji, any category emoji, and the confirm button fix.|Freelancing: மாத social media package (கட்டணம் + videos/shorts/reels/posters/off days, தானியங்கி schedule, மீதம் உள்ள வேலை & பணம்). Menu apps-ஐ உங்கள் பெயர்/emoji-யுடன் மாற்றலாம், category emoji, confirm button சரிசெய்தல்.|||
 customize|Customize|தனிப்பயனாக்கு|ഇഷ്ടാനുസൃതമാക്കുക|कस्टमाइज़ करें
 customize_dashboard|Customize dashboard|டாஷ்போர்டைத் தனிப்பயனாக்கு|ഡാഷ്‌ബോർഡ് ഇഷ്ടാനുസൃതമാക്കുക|डैशबोर्ड कस्टमाइज़ करें
 layout_help|Move sections up or down and choose which ones to show.|பிரிவுகளை மேலே/கீழே நகர்த்தி, காட்ட வேண்டியவற்றைத் தேர்ந்தெடுக்கவும்.|വിഭാഗങ്ങൾ മുകളിലേക്കോ താഴേക്കോ നീക്കി കാണിക്കേണ്ടവ തിരഞ്ഞെടുക്കുക.|अनुभागों को ऊपर/नीचे करें और चुनें कौन से दिखें।
@@ -4080,6 +4248,7 @@ const catsOf = type => DB.all('categories').filter(c => c.type === type).sort((a
 const catName = c => c ? (c.key ? t('cat_' + c.key) : (c.name || t('cat_other'))) : t('cat_other');
 const CAT_ICONS = { food: '🍽️', travel: '🚌', shopping: '🛍️', education: '🎓', health: '💊', entertainment: '🎬', bills: '🧾', personal: '🙂', other: '📦', general: '📝', ideas: '💡', work: '💼' };
 const ICONSET = ['🍽️', '☕', '🚌', '🚗', '✈️', '🛍️', '🎓', '💊', '🏥', '🎬', '🎮', '🧾', '🏠', '💡', '📱', '💻', '🎧', '👕', '🙂', '🎁', '💰', '🏦', '📈', '🧘', '🏋️', '🏃', '🥗', '💧', '📚', '✍️', '🌙', '⏰', '🧴', '🪥', '💇', '📝', '💼', '🎯', '⭐', '📦', '🏷️', '🐶', '🎵', '🔧'];
+const firstEmoji = v => { v = String(v || '').trim(); if (!v) return ''; try { const it = new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(v)[Symbol.iterator]().next(); return it.value ? it.value.segment : ''; } catch (e) { return [...v][0] || ''; } };
 const catIcon = c => (c && (c.icon || CAT_ICONS[c.key])) || '🏷️';
 const iconOptions = cur => [...new Set([cur, ...ICONSET].filter(Boolean))].map(e => [e, e]);
 const catOptions = type => catsOf(type).map(c => [c.id, catIcon(c) + ' ' + catName(c)]);
@@ -4764,7 +4933,7 @@ function openJarTx(jarId, type, rec) {
 let _catType = 'expense';
 function catsHtml(type) {
   const list = catsOf(type);
-  return h`<p class="muted small">${t('cats_help')}</p><div class="catlist">${list.map(c => h`<div class="catrow"><select class="icsel" data-change="catIcon" data-id="${c.id}" aria-label="${t('icon')}">${iconOptions(catIcon(c)).map(o => h`<option value="${o[0]}" ${o[0] === catIcon(c) ? 'selected' : ''}>${o[1]}</option>`)}</select><input class="inp" value="${catName(c)}" data-change="catRen" data-id="${c.id}" aria-label="${t('rename')}">${(type === 'expense' && c.key === 'other') ? h`<span class="muted small">${t('default_cat')}</span>` : iconBtn('catDel', 'trash', t('delete'), { id: c.id })}</div>`)}</div><div class="catadd"><input class="inp" id="newcat" placeholder="${t('new_category')}" maxlength="40"><button class="btn primary" data-act="catAdd">${ic('plus', 16)} ${t('add')}</button></div>`;
+  return h`<p class="muted small">${t('cats_help')} ${t('cat_emoji_help')}</p><datalist id="emoPresets">${ICONSET.map(e => h`<option value="${e}"></option>`)}</datalist><div class="catlist">${list.map(c => h`<div class="catrow"><input class="icsel inp" data-change="catIcon" data-id="${c.id}" value="${catIcon(c)}" list="emoPresets" maxlength="8" inputmode="text" aria-label="${t('icon')}" placeholder="🏷️"><input class="inp" value="${catName(c)}" data-change="catRen" data-id="${c.id}" aria-label="${t('rename')}">${(type === 'expense' && c.key === 'other') ? h`<span class="muted small">${t('default_cat')}</span>` : iconBtn('catDel', 'trash', t('delete'), { id: c.id })}</div>`)}</div><div class="catadd"><input class="icsel inp" id="newcatic" list="emoPresets" maxlength="8" placeholder="🏷️" aria-label="${t('icon')}"><input class="inp" id="newcat" placeholder="${t('new_category')}" maxlength="40"><button class="btn primary" data-act="catAdd">${ic('plus', 16)} ${t('add')}</button></div>`;
 }
 function openCats(type) { _catType = type; openModal(t('manage_categories'), catsHtml(type)); }
 const redrawCats = () => { const b = $('#modal .mb'); if (b) b.innerHTML = catsHtml(_catType).s; refresh(); };
@@ -4772,9 +4941,9 @@ ACT.openCats = d => openCats(d.type);
 ACT.catAdd = async () => {
   const el = $('#newcat'), name = el.value.trim(); if (!name) { toast(t('err_required', { f: t('category') }), 'warn'); return; }
   if (catsOf(_catType).some(c => catName(c).toLowerCase() === name.toLowerCase())) { toast(t('err_duplicate'), 'warn'); return; }
-  await DB.put('categories', { type: _catType, name }); redrawCats();
+  const em = firstEmoji(($('#newcatic') || {}).value); await DB.put('categories', { type: _catType, name, ...(em ? { icon: em } : {}) }); redrawCats();
 };
-CHG.catIcon = async (v, el) => { const c = DB.get('categories', el.dataset.id); if (c) { await DB.put('categories', { ...c, icon: v }); redrawCats(); } };
+CHG.catIcon = async (v, el) => { const c = DB.get('categories', el.dataset.id), em = firstEmoji(v); if (c) { await DB.put('categories', { ...c, icon: em || null }); redrawCats(); } };
 CHG.catRen = async (v, el) => {
   const c = DB.get('categories', el.dataset.id), name = v.trim(); if (!c || !name || name === catName(c)) { el.value = catName(c); return; }
   await DB.put('categories', { ...c, name, key: null }); redrawCats();
@@ -4814,6 +4983,7 @@ function finOverview() {
   const top = [...exps].sort(byDesc(e => e.amount))[0];
   const hasAny = DB.all('expenses').length + DB.all('incomes').length > 0;
   return h`
+  ${moneyPlanCard()}
   <div class="grid stats">
     ${statCard(t('total_income'), money(inc), t('scope_' + FS.period), 'ok')}
     ${statCard(t('total_expenses'), money(exp), t('scope_' + FS.period), 'bad')}
@@ -5097,6 +5267,38 @@ ACT.csvExport = async d => {
   const r = await saveFile(`lifeos-${d.v}-${todayStr()}.csv`, f(), 'text/csv'); if (r === 'saved') toast(t('saved'));
 };
 const csvCard = () => h`<section class="card"><div class="ch"><h3>${ic('download', 18)} ${t('csv_title')}</h3></div><p class="muted small">${t('csv_help')}</p><div class="row">${['expenses', 'incomes', 'loans', 'notes'].map(k => h`<button class="btn" data-act="csvExport" data-v="${k}">${ic('download', 16)} ${t('csv_' + k)}</button>`)}</div></section>`;
+
+/* 10d-money-plan.js */
+/* ================= v1.13: Finance "My money" + monthly spending plan (stored in settings → in every backup) ================= */
+const mpPlan = () => ({ opening: 0, spend: 0, ...(S.moneyPlan || {}) });
+const mpDim = d => { const x = pd(d); return new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); };
+function moneyPlanData() {
+  const pl = mpPlan(), td = todayStr(), ms = monthStart(td), dim = mpDim(td), dayNo = +td.slice(8), daysLeft = dim - dayNo + 1;
+  const total = round2(pl.opening + allTimeNet()), sav = totalSavings(), free = round2(total - sav);
+  const spentAll = sum(expensesIn(ms, td), 'amount'), spentToday = sum(expensesIn(td, td), 'amount'), spentBefore = round2(spentAll - spentToday);
+  const incomeM = sum(incomesIn(ms, td), 'amount');
+  const o = { pl, total, sav, free, spentAll: round2(spentAll), spentToday: round2(spentToday), incomeM: round2(incomeM), dim, dayNo, daysLeft, avg: dayNo ? round2(spentAll / dayNo) : 0, proj: dayNo ? Math.round(spentAll / dayNo * dim) : 0 };
+  if (pl.spend > 0) { o.left = round2(pl.spend - spentAll); o.allow = Math.max(0, round2((pl.spend - spentBefore) / daysLeft)); o.todayLeft = round2(o.allow - spentToday); o.pct = Math.min(100, Math.round(spentAll / pl.spend * 100)); o.over = spentAll > pl.spend; o.projOver = o.proj > pl.spend; }
+  return o;
+}
+function moneyPlanCard() {
+  const d = moneyPlanData(), pl = d.pl, tone = d.over ? 'bad' : d.pct >= 80 ? 'warn' : 'ok';
+  return h`<section class="card mp-card"><div class="ch"><h3>${ic('wallet', 18)} ${t('mp_title')}</h3><button class="btn sm" data-act="mpEdit">${ic('edit', 13)} ${t('mp_set')}</button></div>
+  <div class="grid stats">
+    ${statCard(t('mp_total'), money(d.total), t('mp_total_sub'), d.total < 0 ? 'bad' : 'acc')}
+    ${statCard(t('mp_free'), money(d.free), t('mp_free_sub', { s: money(d.sav) }), d.free < 0 ? 'bad' : 'ok')}
+    ${pl.spend > 0 ? statCard(t('mp_left'), money(d.left), t('mp_left_sub', { a: money(d.spentAll), b: money(pl.spend) }), d.over ? 'bad' : '') : statCard(t('mp_spent_m'), money(d.spentAll), t('mp_no_limit'), '', 'mpEdit')}
+    ${pl.spend > 0 ? statCard(t('mp_today_left'), money(d.todayLeft), t('mp_today_sub', { a: money(d.spentToday), b: money(d.allow) }), d.todayLeft < 0 ? 'bad' : 'ok') : statCard(t('mp_today'), money(d.spentToday), t('mp_avg', { v: money(d.avg) }), '')}
+  </div>
+  ${pl.spend > 0 ? h`<div class="mp-bar"><div class="prog ${tone}"><i style="width:${d.pct}%"></i></div><div class="row mp-meta"><span class="small muted">${t('mp_days_left', { n: d.daysLeft })}</span><span class="small ${d.projOver ? 'bad' : 'muted'}">${t('mp_proj', { v: money(d.proj) })}</span></div>
+  ${d.over ? h`<p class="insight bad">${ic('bell', 15)} ${t('mp_over', { v: money(-d.left) })}</p>` : d.projOver ? h`<p class="insight">${ic('sparkle', 15)} ${t('mp_pace', { v: money(d.proj - pl.spend) })}</p>` : h`<p class="insight">${ic('sparkle', 15)} ${t('mp_ok', { v: money(d.allow) })}</p>`}</div>` : h`<p class="muted small">${t('mp_help')}</p>`}
+  </section>`;
+}
+ACT.mpEdit = () => { const p = mpPlan();
+  openForm({ title: t('mp_set'), intro: t('mp_form_help'), values: { opening: p.opening || '', spend: p.spend || '' },
+    fields: [{ name: 'opening', label: t('mp_opening'), type: 'number', step: '0.01', inputmode: 'decimal', hint: t('mp_opening_h'), full: true }, { name: 'spend', label: t('mp_limit'), type: 'number', min: 0, step: '0.01', inputmode: 'decimal', hint: t('mp_limit_h'), full: true }],
+    onSave: async v => { await saveS({ moneyPlan: { opening: round2(+v.opening || 0), spend: round2(+v.spend || 0) } }); sound('success'); } });
+};
 
 /* 11-health.js */
 /* ================= HEALTH: medicines + personal care ================= */
@@ -6587,8 +6789,8 @@ function summaryTab() {
 VIEWS.creator = {
   render() {
     return h`${pageHead(t('nav_creator'), h`<button class="btn primary" data-act="vNew">${ic('plus', 16)} ${t('video')}</button><button class="btn" data-act="ideaNew">${ic('idea', 16)} ${t('idea')}</button>`)}
-    ${tabs([['dashboard', h`${ic('grid', 16)} ${t('dashboard')}`], ['audience', h`${ic('users', 16)} ${t('audience')}`], ['pipeline', h`${ic('video', 16)} ${t('videos')}`], ['ideas', h`${ic('idea', 16)} ${t('ideas')}`], ['calendar', h`${ic('cal', 16)} ${t('calendar')}`], ['summary', h`${ic('chart', 16)} ${t('summary')}`], ['deals', h`${ic('wallet', 16)} ${t('deals')}`], ['library', h`${ic('copy', 16)} ${t('library')}`], ['toolkit', h`${ic('sparkle', 16)} ${t('toolkit')}`]], CR.tab, 'crTab')}
-    ${CR.tab === 'dashboard' ? studioDash() : CR.tab === 'audience' ? audienceTab() : CR.tab === 'toolkit' ? toolkitTab() : CR.tab === 'deals' ? dealsTab() : CR.tab === 'library' ? libraryTab() : CR.tab === 'pipeline' ? pipelineTab() : CR.tab === 'ideas' ? ideasTab() : CR.tab === 'calendar' ? calendarTab() : summaryTab()}`;
+    ${tabs([['dashboard', h`${ic('grid', 16)} ${t('dashboard')}`], ['audience', h`${ic('users', 16)} ${t('audience')}`], ['pipeline', h`${ic('video', 16)} ${t('videos')}`], ['ideas', h`${ic('idea', 16)} ${t('ideas')}`], ['calendar', h`${ic('cal', 16)} ${t('calendar')}`], ['summary', h`${ic('chart', 16)} ${t('summary')}`], ['deals', h`${ic('wallet', 16)} ${t('deals')}`], ['consult', h`${ic('video', 16)} ${t('cs_tab')}`], ['library', h`${ic('copy', 16)} ${t('library')}`], ['toolkit', h`${ic('sparkle', 16)} ${t('toolkit')}`]], CR.tab, 'crTab')}
+    ${CR.tab === 'dashboard' ? studioDash() : CR.tab === 'audience' ? audienceTab() : CR.tab === 'toolkit' ? toolkitTab() : CR.tab === 'deals' ? dealsTab() : CR.tab === 'consult' ? consultTab() : CR.tab === 'library' ? libraryTab() : CR.tab === 'pipeline' ? pipelineTab() : CR.tab === 'ideas' ? ideasTab() : CR.tab === 'calendar' ? calendarTab() : summaryTab()}`;
   },
 };
 ACT.crTab = d => { CR.tab = d.v; CR.q = ''; refresh(); };
@@ -6765,6 +6967,7 @@ function openClient(rec) {
       { name: 'name', label: t('fl_client_name'), type: 'text', required: true, full: true },
       { name: 'kind', label: t('fl_client_type'), type: 'select', options: [['regular', t('fl_k_regular')], ['social', t('fl_k_social')]], change: 'flKind' },
       { name: 'contact', label: t('fl_contact'), type: 'text' },
+      { name: 'logo', label: t('cc_logo'), type: 'image' },
       { name: 'accountName', label: t('fl_acc_name'), type: 'text' },
       { name: 'platform', label: t('fl_platform'), type: 'select', options: FL_PLAT.map(p => [p, t('fl_pl_' + p)]) },
       { name: 'profileLink', label: t('fl_profile_link'), type: 'url', full: true, ph: 'https://' },
@@ -6850,7 +7053,7 @@ function flDash() {
   const pend = all.filter(p => p.status !== 'cancelled' && flPay(p).left > 0).sort((a, b) => flPay(b).left - flPay(a).left).slice(0, 5);
   const due = all.filter(p => (p.status === 'active' || p.status === 'review') && p.deadline).sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, 5);
   const cnt = s => all.filter(p => p.status === s).length;
-  return h`<div class="grid stats">${statCard(t('fl_total_clients'), clients.length, clients.filter(c => c.kind === 'social').length + ' ' + t('fl_k_social'), '', 'flTab', { v: 'clients' })}${statCard(t('fl_active'), tt.active, t('fl_in_progress'), '', 'flTab', { v: 'projects' })}${statCard(t('fl_completed'), tt.done, all.length + ' ' + t('fl_projects'), 'ok')}${statCard(t('fl_total_earn'), money(tt.earned), t('fl_received_only'), 'ok')}${statCard(t('fl_pending'), money(tt.pending), tt.advDue ? t('fl_adv_due', { a: money(tt.advDue) }) : t('fl_to_collect'), tt.pending ? 'warn' : '')}</div>
+  return h`${flPlanCards()}<div class="grid stats">${statCard(t('fl_total_clients'), clients.length, clients.filter(c => c.kind === 'social').length + ' ' + t('fl_k_social'), '', 'flTab', { v: 'clients' })}${statCard(t('fl_active'), tt.active, t('fl_in_progress'), '', 'flTab', { v: 'projects' })}${statCard(t('fl_completed'), tt.done, all.length + ' ' + t('fl_projects'), 'ok')}${statCard(t('fl_total_earn'), money(tt.earned), t('fl_received_only'), 'ok')}${statCard(t('fl_pending'), money(tt.pending), tt.advDue ? t('fl_adv_due', { a: money(tt.advDue) }) : t('fl_to_collect'), tt.pending ? 'warn' : '')}</div>
   ${!all.length && !clients.length ? empty('briefcase', t('fl_empty_t'), t('fl_empty_s'), h`${btn('flNewProject', t('fl_new_project'), 'primary', {}, 'plus')}${btn('flNewClient', t('fl_new_client'), '', {}, 'plus')}`) : h`
   <div class="grid two">
     <section class="card"><div class="ch"><h3>${t('fl_by_cat')}</h3></div>${rows(byCat).length ? hbars(rows(byCat), v => money(v)) : h`<p class="muted small">${t('fl_no_earn')}</p>`}</section>
@@ -6900,12 +7103,15 @@ function flDetail(c) {
     <div class="grid stats">${statCard(t('fl_followers'), c.followers ?? '—', grow == null ? '' : (grow >= 0 ? '+' : '') + grow + ' ' + t('fl_since_first'), grow > 0 ? 'ok' : '')}${statCard(t('fl_views'), c.views ?? '—')}${statCard(t('fl_engagement'), c.engagement != null ? c.engagement + '%' : '—')}</div>
     ${c.growthGoal || c.goalFollowers ? h`<div class="small"><b>${t('fl_growth_goal')}:</b> ${c.growthGoal || ''}${c.goalFollowers ? ' · ' + t('fl_goal_followers') + ': ' + c.goalFollowers : ''}</div>${pct != null ? prog(pct) : ''}` : ''}
     ${ms.length > 1 ? h`<details><summary class="small">${t('fl_history')} (${ms.length})</summary><div class="list compact">${ms.slice().reverse().map(m => h`<div class="row-item static"><span class="rmain"><b>${fmtDate(m.date, { day: 'numeric', month: 'short', year: 'numeric' })}</b><small>${t('fl_followers')}: ${m.followers ?? '—'} · ${t('fl_views')}: ${m.views ?? '—'} · ${t('fl_engagement')}: ${m.engagement != null ? m.engagement + '%' : '—'}</small></span></div>`)}</div></details>` : ''}</section>
+  ${flPkgCard(c)}
+  <section class="card"><div class="ch"><h3>${ic('cal', 17)} ${t('cc_title')}</h3><button class="btn sm primary" data-act="ccOpen" data-id="${c.id}">${ic('right', 14)} ${t('cc_open')}</button></div><div class="row">${c.logo ? h`<img class="cc-logo" src="${c.logo}" alt="">` : ''}<span class="muted small">${t('cc_card_help')}</span></div></section>
   <section class="card"><div class="ch"><h3>${t('fl_content')}</h3><button class="btn sm" data-act="flPostNew" data-id="${c.id}">${ic('plus', 14)} ${t('fl_add_post')}</button></div>
     ${posts.length ? h`<div class="grid two">${posts.map(p => h`<div class="card flpost">${p.image ? h`<img class="wimg" src="${p.image}" alt="" loading="lazy">` : ''}<b>${p.title}</b><small class="muted">${p.date ? fmtDate(p.date, { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</small>${p.note ? h`<small class="muted clamp2">${p.note}</small>` : ''}<div class="row">${okUrl(p.link) ? h`<a class="btn sm" href="${p.link}" target="_blank" rel="noopener noreferrer">${ic('link', 13)} ${t('ow_open_link')}</a>` : ''}<button class="btn sm" data-act="flPostEdit" data-id="${c.id}" data-pid="${p.id}">${ic('edit', 13)}</button></div></div>`)}</div>` : h`<p class="muted small">${t('fl_no_posts')}</p>`}</section>` : ''}
   <h3>${t('fl_projects')}</h3>${ps.length ? h`<div class="grid two">${ps.map(flProjCard)}</div>` : h`<p class="muted">${t('fl_nop_s')}</p>`}`;
 }
 VIEWS.freelance = {
   render() {
+    if (CC.open) { const cc = flClient(CC.open); if (cc) return h`${ccView(cc)}`; CC.open = ''; }
     const c = FL.open ? flClient(FL.open) : null; if (FL.open && !c) FL.open = '';
     const head = pageHead(t('nav_freelance'), h`${btn('flNewProject', t('fl_new_project'), 'primary', {}, 'plus')}${btn('flNewClient', t('fl_new_client'), '', {}, 'plus')}`);
     if (c) return h`${head}${flDetail(c)}`;
@@ -6923,6 +7129,289 @@ ACT.flCatGo = d => { FL.tab = 'projects'; FL.cat = d.id; FL.st = ''; FL.cl = '';
 ACT.flImg = d => { const p = DB.get('flProjects', d.id), u = p && (p.images || [])[+d.i]; if (u) openModal(p.name, h`<img class="flbig" src="${u}" alt="${p.name}">`); };
 ACT.flAdv = async d => { const p = DB.get('flProjects', d.id); if (p) { await DB.put('flProjects', { ...p, advanceReceived: 'yes' }); sound('success'); toast(t('saved')); } };
 ACT.flPaid = async d => { const p = DB.get('flProjects', d.id); if (p) { await DB.put('flProjects', { ...p, balancePaid: true, paidOn: todayStr() }); sound('complete'); toast(t('saved')); } };
+
+/* 15d-contentcal.js */
+/* ================= v1.12: Social media agency – client content calendar (stored inside the client record, so it rides in the normal backup) ================= */
+const CC = { view: '30', start: '', open: '' };
+const CC_DEF_TYPES = [{ id: 'video', name: 'Video', color: '#ef4444' }, { id: 'shorts', name: 'Shorts', color: '#ec4899' }, { id: 'reels', name: 'Reels', color: '#14b8c8' }, { id: 'poster', name: 'Poster', color: '#f59e0b' }, { id: 'none', name: 'No content', color: '#8b5cf6' }];
+const ccTypes = c => (c.ctypes && c.ctypes.length ? c.ctypes : CC_DEF_TYPES);
+const ccType = (c, id) => ccTypes(c).find(x => x.id === id) || null;
+const ccAgency = () => ({ name: 'Specky Media', phone: '', ...(S.flAgency || {}) });
+const ccMon = s => { const d = pd(s), w = (d.getDay() + 6) % 7; return addDays(s, -w); };
+const ccMonthStart = s => s.slice(0, 7) + '-01';
+const ccDim = s => { const d = pd(s); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); };
+function ccRange() {
+  const td = todayStr(); let s = CC.start || td, n;
+  if (CC.view === 'week') { s = ccMon(s); n = 7; }
+  else if (CC.view === 'month') { s = ccMonthStart(s); n = ccDim(s); }
+  else if (CC.view === 'year') { s = s.slice(0, 4) + '-01-01'; n = 365 + (+s.slice(0, 4) % 4 === 0 ? 1 : 0); }
+  else n = 30;
+  return { s, e: addDays(s, n - 1), n };
+}
+const ccDays = (s, n) => Array.from({ length: n }, (_, i) => addDays(s, i));
+const ccEntry = (c, d) => (c.cal || {})[d] || null;
+function ccStats(c, s, e) {
+  const o = { planned: 0, done: 0, by: {} };
+  Object.entries(c.cal || {}).forEach(([d, x]) => { if (d < s || d > e || !x) return; if (x.type) { o.by[x.type] = (o.by[x.type] || 0) + 1; if (x.type !== 'none') { o.planned++; if (x.done) o.done++; } } });
+  return o;
+}
+function ccDayCard(c, d) {
+  const x = ccEntry(c, d) || {}, ty = x.type && ccType(c, x.type), td = d === todayStr();
+  return h`<button class="cc-day ${td ? 'td' : ''} ${x.done ? 'dn' : ''}" data-act="ccDay" data-d="${d}"><b>${fmtDate(d, { day: '2-digit', month: 'short' })}</b>${x.done ? h`<i class="cc-ok">${ic('check', 12)}</i>` : ''}<small>${x.topic || t('cc_topic')}</small>${ty ? h`<span class="cc-pill" style="background:${ty.color}">${ty.name}</span>` : h`<span class="cc-pill cc-none">+</span>`}</button>`;
+}
+function ccYear(c, s) {
+  const y = s.slice(0, 4), ts = ccTypes(c);
+  return h`<div class="cc-year">${Array.from({ length: 12 }, (_, m) => { const ms = y + '-' + String(m + 1).padStart(2, '0') + '-01', st = ccStats(c, ms, addDays(ms, ccDim(ms) - 1));
+    return h`<button class="card cc-mo" data-act="ccGoMonth" data-d="${ms}"><b>${fmtDate(ms, { month: 'long' })}</b><div class="cc-dots">${ts.map(x => st.by[x.id] ? h`<span class="cc-pill" style="background:${x.color}">${x.name} ${st.by[x.id]}</span>` : '')}</div><small class="muted">${st.planned ? t('cc_done_of', { a: st.done, b: st.planned }) : t('cc_empty_m')}</small></button>`; })}</div>`;
+}
+function ccView(c) {
+  const r = ccRange(), st = ccStats(c, r.s, r.e), ts = ccTypes(c);
+  const lbl = CC.view === 'year' ? r.s.slice(0, 4) : fmtDate(r.s, { day: 'numeric', month: 'short', year: 'numeric' }) + ' – ' + fmtDate(r.e, { day: 'numeric', month: 'short', year: 'numeric' });
+  let grid;
+  if (CC.view === 'year') grid = ccYear(c, r.s);
+  else if (CC.view === 'month') { const lead = (pd(r.s).getDay() + 6) % 7; grid = h`<div class="cc-grid cc-mgrid">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => h`<div class="cc-wh">${x}</div>`)}${Array.from({ length: lead }, () => h`<div></div>`)}${ccDays(r.s, r.n).map(d => ccDayCard(c, d))}</div>`; }
+  else grid = h`<div class="cc-grid">${ccDays(r.s, r.n).map(d => ccDayCard(c, d))}</div>`;
+  return h`<div class="row"><button class="btn" data-act="ccBack">${ic('left', 16)} ${t('back')}</button><h2 class="h3" style="margin:0">${c.name}</h2></div>
+  <section class="card"><div class="ch"><h3>${ic('cal', 18)} ${t('cc_title')}</h3></div>
+    ${seg([['week', t('cc_week')], ['30', t('cc_30')], ['month', t('cc_month')], ['year', t('cc_year')]], CC.view, 'ccView')}
+    <div class="row cc-nav"><button class="btn sm" data-act="ccShift" data-n="-1" aria-label="${t('cc_prev')}">${ic('left', 15)}</button><b>${lbl}</b><button class="btn sm" data-act="ccShift" data-n="1" aria-label="${t('cc_next')}">${ic('right', 15)}</button><button class="btn sm" data-act="ccToday">${t('today')}</button><label class="small muted">${t('cc_start')} <input class="inp" type="date" value="${CC.start || todayStr()}" data-change="ccStart"></label></div>
+    <div class="cc-leg">${ts.map(x => h`<span><i style="background:${x.color}"></i>${x.name}${st.by[x.id] ? ' · ' + st.by[x.id] : ''}</span>`)}<button class="btn sm" data-act="ccTypes">${ic('edit', 13)} ${t('cc_types')}</button></div>
+    ${CC.view !== 'year' ? h`<div class="small muted">${t('cc_done_of', { a: st.done, b: st.planned })}</div>` : ''}
+  </section>
+  ${grid}
+  <div class="row"><button class="btn primary" data-act="ccExport">${ic('download', 15)} ${t('cc_export')}</button><button class="btn" data-act="ccAgency">${ic('edit', 15)} ${t('cc_agency')}</button><button class="btn" data-act="ccFill">${ic('sparkle', 15)} ${t('cc_fill')}</button><button class="btn danger" data-act="ccClear">${ic('trash', 15)} ${t('cc_clear')}</button></div>`;
+}
+async function ccSave(c, d, x) { const cal = { ...(c.cal || {}) }; if (!x || (!x.type && !x.topic && !x.note && !x.done)) delete cal[d]; else cal[d] = x; await DB.put('flClients', { ...c, cal }); }
+const ccCl = () => DB.get('flClients', CC.open);
+ACT.ccOpen = d => { CC.open = d.id; CC.start = ''; FL.open = ''; refresh(); window.scrollTo(0, 0); };
+ACT.ccBack = () => { FL.open = CC.open; CC.open = ''; refresh(); };
+ACT.ccView = d => { CC.view = d.v; refresh(); };
+ACT.ccShift = d => { const r = ccRange(), n = +d.n; CC.start = CC.view === 'week' ? addDays(r.s, 7 * n) : CC.view === '30' ? addDays(r.s, 30 * n) : addDays(r.s, n > 0 ? r.n : -1); refresh(); };
+ACT.ccToday = () => { CC.start = ''; refresh(); };
+CHG.ccStart = v => { CC.start = v || ''; refresh(); };
+ACT.ccGoMonth = d => { CC.view = 'month'; CC.start = d.d; refresh(); };
+ACT.ccDay = d => {
+  const c = ccCl(); if (!c) return; const x = ccEntry(c, d.d) || {}, ts = ccTypes(c);
+  openForm({
+    title: fmtDate(d.d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), values: { type: x.type || '', topic: x.topic || '', note: x.note || '', done: !!x.done },
+    fields: [
+      { name: 'type', label: t('cc_type'), type: 'select', options: [['', '—'], ...ts.map(y => [y.id, y.name])], full: true },
+      { name: 'topic', label: t('cc_topic'), type: 'text', full: true },
+      { name: 'note', label: t('cc_note'), type: 'textarea', rows: 2, full: true },
+      { name: 'done', label: t('cc_posted'), type: 'checkbox' },
+    ],
+    onSave: async v => { await ccSave(ccCl(), d.d, { type: v.type || '', topic: v.topic || '', note: v.note || '', done: !!v.done }); sound('success'); },
+    onDelete: x.type || x.topic || x.note ? async () => { await ccSave(ccCl(), d.d, null); } : null, deleteMsg: t('cc_del_day'),
+  });
+};
+ACT.ccTypes = () => {
+  const c = ccCl(); if (!c) return; const ts = ccTypes(c);
+  openModal(t('cc_types'), h`<div class="list compact">${ts.map(x => h`<div class="row-item static"><span class="cc-sw" style="background:${x.color}"></span><span class="rmain"><b>${x.name}</b></span><button class="btn sm" data-act="ccTypeDel" data-id="${x.id}">${ic('trash', 13)}</button></div>`)}</div>
+  <form id="cctf" class="row" onsubmit="return false"><input class="inp" name="n" placeholder="${t('cc_type_name')}" maxlength="24" style="flex:1"><input type="color" name="c" value="#ef4444" aria-label="colour"><button class="btn primary" type="button" data-act="ccTypeAdd">${ic('plus', 14)} ${t('add')}</button></form>`);
+};
+const ccTypePut = async list => { const c = ccCl(); await DB.put('flClients', { ...c, ctypes: list }); closeModal(); setTimeout(() => { ACT.ccTypes(); refresh(); }, 260); };
+ACT.ccTypeAdd = () => { const f = $('#cctf'), n = f.elements.n.value.trim(); if (!n) return; const c = ccCl(); ccTypePut([...ccTypes(c), { id: 't' + Date.now().toString(36), name: n, color: f.elements.c.value }]); };
+ACT.ccTypeDel = d => { const c = ccCl(); if (ccTypes(c).length <= 1) return; ccTypePut(ccTypes(c).filter(x => x.id !== d.id)); };
+ACT.ccAgency = () => {
+  const a = ccAgency();
+  openForm({ title: t('cc_agency'), values: a, fields: [{ name: 'name', label: t('cc_agency_name'), type: 'text', required: true, full: true }, { name: 'phone', label: t('fl_contact'), type: 'text', full: true }], intro: t('cc_agency_help'),
+    onSave: async v => { await saveS({ flAgency: { name: v.name, phone: v.phone || '' } }); sound('success'); refresh(); } });
+};
+/* auto-fill: repeat a pattern over empty days in the visible range, e.g. reels, poster, none */
+ACT.ccFill = () => {
+  const c = ccCl(); if (!c) return;
+  openForm({ title: t('cc_fill'), intro: t('cc_fill_help'), values: { pat: 'reels,poster,reels,poster,reels,poster,none' },
+    fields: [{ name: 'pat', label: t('cc_pattern'), type: 'text', full: true, hint: ccTypes(c).map(x => x.id + ' = ' + x.name).join(', ') }],
+    onSave: async v => { const ids = ccTypes(c).map(x => x.id), seq = String(v.pat).split(',').map(x => x.trim().toLowerCase()).filter(x => ids.includes(x)); if (!seq.length) return toast(t('cc_pat_bad'), 'warn');
+      const cc = ccCl(), r = ccRange(), cal = { ...(cc.cal || {}) }; let i = 0;
+      ccDays(r.s, Math.min(r.n, 366)).forEach(d => { if (!(cal[d] && cal[d].type)) cal[d] = { ...(cal[d] || {}), type: seq[i % seq.length], topic: (cal[d] || {}).topic || '', done: false }; i++; });
+      await DB.put('flClients', { ...cc, cal }); sound('success'); } });
+};
+ACT.ccClear = async () => {
+  const c = ccCl(), r = ccRange(); if (!await confirmDialog({ title: t('cc_clear'), msg: t('cc_clear_msg'), ok: t('delete') })) return;
+  const cal = { ...(c.cal || {}) }; Object.keys(cal).forEach(d => { if (d >= r.s && d <= r.e) delete cal[d]; }); await DB.put('flClients', { ...c, cal }); refresh();
+};
+/* ---------- export the visible range as a clean PNG (client-ready) ---------- */
+const ccLoadImg = u => new Promise(res => { if (!u) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = u; });
+function ccRR(g, x, y, w, hh, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hh, r); g.arcTo(x + w, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function ccFit(g, text, maxW) { let s = String(text || ''); if (g.measureText(s).width <= maxW) return s; while (s.length > 1 && g.measureText(s + '…').width > maxW) s = s.slice(0, -1); return s + '…'; }
+async function ccPng(c) {
+  const r = ccRange(), view = CC.view === 'year' ? 'month' : CC.view, ag = ccAgency(), ts = ccTypes(c);
+  let s = r.s, n = r.n; if (CC.view === 'year') { s = (CC.start || todayStr()).slice(0, 7) + '-01'; n = ccDim(s); }
+  const days = ccDays(s, n), cols = view === 'week' ? 4 : 6, rows = Math.ceil(n / cols), W = 2048, pad = 80, gap = 18, cw = (W - pad * 2 - gap * (cols - 1)) / cols, chh = 180;
+  const top = 470, H = top + rows * (chh + gap) + 110, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const logo = await ccLoadImg(c.logo), F = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  g.fillStyle = '#f4f5f7'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#232d42'; g.font = `900 58px ${F}`; g.textBaseline = 'alphabetic'; g.fillText(view === 'week' ? 'WEEKLY CONTENT CALENDAR' : n === 30 ? '30-DAY CONTENT CALENDAR' : 'MONTHLY CONTENT CALENDAR', pad, 100);
+  g.fillStyle = '#747f93'; g.font = `700 26px ${F}`; g.fillText((fmtDate(s, { day: 'numeric', month: 'long', year: 'numeric' }) + '  —  ' + fmtDate(days[n - 1], { day: 'numeric', month: 'long', year: 'numeric' })).toUpperCase(), pad, 146);
+  const box = (x, y, w, hh) => { g.fillStyle = '#fff'; ccRR(g, x, y, w, hh, 18); g.fill(); g.strokeStyle = '#dfe3ea'; g.lineWidth = 2; g.stroke(); };
+  box(pad, 180, 250, 186);
+  if (logo) { const k = Math.min(210 / logo.width, 150 / logo.height); g.drawImage(logo, pad + 125 - logo.width * k / 2, 273 - logo.height * k / 2, logo.width * k, logo.height * k); } else { g.fillStyle = '#9aa3b2'; g.font = `700 20px ${F}`; g.textAlign = 'center'; g.fillText('CLIENT LOGO', pad + 125, 278); g.textAlign = 'left'; }
+  box(pad + 276, 180, 840, 186); g.fillStyle = '#747f93'; g.font = `800 22px ${F}`; g.fillText('BUSINESS NAME', pad + 310, 224); g.fillStyle = '#232d42'; g.font = `800 34px ${F}`; g.fillText(ccFit(g, c.name, 760), pad + 310, 275);
+  g.fillStyle = '#747f93'; g.font = `800 22px ${F}`; g.fillText('CONTACT NUMBER', pad + 310, 316); g.fillStyle = '#232d42'; g.font = `700 28px ${F}`; g.fillText(ccFit(g, c.contact || '', 760), pad + 310, 352);
+  const ax = pad + 276 + 840 + 26, aw = W - pad - ax; box(ax, 180, aw, 186);
+  g.fillStyle = '#747f93'; g.font = `800 22px ${F}`; g.fillText(ccFit(g, 'AGENCY: ' + ag.name.toUpperCase(), aw - 60), ax + 34, 224); g.fillStyle = '#232d42'; g.font = `800 26px ${F}`; g.fillText('FOUNDER: SUDEV', ax + 34, 268);
+  g.fillStyle = '#747f93'; g.font = `800 22px ${F}`; g.fillText('CONTACT NUMBER', ax + 34, 316); g.fillStyle = '#232d42'; g.font = `700 28px ${F}`; g.fillText(ccFit(g, ag.phone || '', aw - 70), ax + 34, 352);
+  g.fillStyle = '#232d42'; g.font = `800 24px ${F}`; g.fillText('CONTENT TYPE', pad + 4, 424); let lx = pad + 250;
+  ts.forEach(x => { g.fillStyle = x.color; ccRR(g, lx, 402, 30, 30, 8); g.fill(); g.fillStyle = '#232d42'; g.font = `800 22px ${F}`; g.fillText(x.name.toUpperCase(), lx + 42, 425); lx += 70 + g.measureText(x.name.toUpperCase()).width + 40; });
+  days.forEach((d, i) => {
+    const col = i % cols, row = Math.floor(i / cols), x = pad + col * (cw + gap), y = top + row * (chh + gap), e = ccEntry(c, d) || {}, ty = e.type && ccType(c, e.type);
+    box(x, y, cw, chh); g.fillStyle = '#232d42'; g.font = `900 28px ${F}`; g.fillText(fmtDate(d, { day: '2-digit', month: 'short' }).toUpperCase(), x + 16, y + 40);
+    g.fillStyle = '#747f93'; g.font = `800 15px ${F}`; g.fillText('TOPIC', x + 16, y + 72);
+    g.strokeStyle = '#c4cad4'; g.setLineDash([2, 6]); g.lineWidth = 2; [100, 128].forEach(o => { g.beginPath(); g.moveTo(x + 16, y + o); g.lineTo(x + cw - 16, y + o); g.stroke(); }); g.setLineDash([]);
+    if (e.topic) { g.fillStyle = '#232d42'; g.font = `700 20px ${F}`; const words = e.topic.split(/\s+/); let l1 = '', k = 0; for (; k < words.length; k++) { const tt = (l1 + ' ' + words[k]).trim(); if (g.measureText(tt).width > cw - 32) break; l1 = tt; } const l2 = words.slice(k).join(' '); g.fillText(ccFit(g, l1 || e.topic, cw - 32), x + 16, y + 96); if (l2) g.fillText(ccFit(g, l2, cw - 32), x + 16, y + 124); }
+    if (ty) { g.fillStyle = ty.color; ccRR(g, x + 12, y + chh - 50, cw - 24, 38, 10); g.fill(); g.fillStyle = '#fff'; g.font = `800 18px ${F}`; g.textAlign = 'center'; g.fillText((e.done ? '✓ ' : '') + ty.name.toUpperCase(), x + cw / 2, y + chh - 25); g.textAlign = 'left'; }
+  });
+  const fy = H - 60; g.strokeStyle = '#dfe3ea'; g.lineWidth = 2; g.beginPath(); g.moveTo(pad, fy - 24); g.lineTo(W - pad, fy - 24); g.stroke(); g.fillStyle = '#232d42'; g.font = `800 22px ${F}`; g.fillText('CONTENT CALENDAR  •  BY SUDEV', pad, fy + 8);
+  return new Promise(res => cv.toBlob(res, 'image/png'));
+}
+ACT.ccExport = async () => {
+  const c = ccCl(); if (!c) return; toast(t('cc_making'));
+  try { const b = await ccPng(c); if (!b) throw 0; const url = URL.createObjectURL(b), a = document.createElement('a'); a.href = url; a.download = (c.name || 'client').replace(/[^\w\-]+/g, '_') + '-content-calendar-' + ccRange().s + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); sound('success'); } catch (e) { toast(t('cc_fail'), 'error'); }
+};
+
+/* 15e-freelance-plus.js */
+/* ================= v1.13: Freelancing planner (monthly videos/posts per client, today's posts, money per client) + Creator consultancy ================= */
+const FLM = { mo: '' };
+const flMo = () => FLM.mo || todayStr().slice(0, 7);
+const flMoShift = n => { const [y, m] = flMo().split('-').map(Number), d = new Date(y, m - 1 + n, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+const flIsVid = (c, id) => { if (['reels', 'video', 'shorts'].includes(id)) return true; const ty = c && ccType(c, id); return !!(ty && /video|short|reel/i.test(ty.name)); };
+const flPkgOf = (cid, mo) => DB.all('flProjects').find(p => p.clientId === cid && p.pkgMonth === mo && p.status !== 'cancelled');
+/* planned / posted counts for a client in a month. A monthly package (project) gives the targets per type; otherwise the calendar / quota is used. */
+function flMonthStat(c, mo) {
+  const o = { pv: 0, pp: 0, dv: 0, dp: 0, rows: [] }, by = {};
+  Object.entries(c.cal || {}).forEach(([d, x]) => { if (!x || !x.type || d.slice(0, 7) !== mo) return; const r = by[x.type] ||= { sch: 0, done: 0 }; r.sch++; if (x.done) r.done++; if (x.type === 'none') return; if (flIsVid(c, x.type)) { o.pv++; if (x.done) o.dv++; } else { o.pp++; if (x.done) o.dp++; } });
+  const m = (c.dn || {})[mo] || {}; o.dv += +m.v || 0; o.dp += +m.p || 0;
+  const pk = flPkgOf(c.id, mo); o.pkg = pk || null;
+  if (pk && pk.pkg) {
+    o.tv = 0; o.tp = 0;
+    ccTypes(c).forEach(ty => { const n = +pk.pkg[ty.id] || 0, r = by[ty.id] || { sch: 0, done: 0 }; if (!n && !r.sch) return; o.rows.push({ ty, target: n, sch: r.sch, done: r.done, left: Math.max(0, n - r.done) }); if (ty.id !== 'none') { if (flIsVid(c, ty.id)) o.tv += n; else o.tp += n; } });
+  } else { o.tv = +c.qVideos || o.pv; o.tp = +c.qPosts || o.pp; }
+  o.lv = Math.max(0, o.tv - o.dv); o.lp = Math.max(0, o.tp - o.dp);
+  return o;
+}
+const flClientsWork = mo => DB.all('flClients').map(c => ({ c, s: flMonthStat(c, mo) })).filter(x => x.c.kind === 'social' || x.s.tv || x.s.tp || x.s.pkg).sort((a, b) => a.c.name.localeCompare(b.c.name));
+function flMoney() {
+  const g = {}; DB.all('flProjects').filter(p => p.status !== 'cancelled').forEach(p => { const pay = flPay(p), c = flClient(p.clientId), k = c ? c.id : '', x = g[k] ||= { id: k, name: c ? c.name : t('fl_no_client'), billed: 0, got: 0, left: 0 }; x.billed += pay.price; x.got += pay.got; x.left += pay.left; });
+  const rows = Object.values(g).sort((a, b) => b.left - a.left || b.billed - a.billed);
+  return { rows, billed: round2(sum(rows, 'billed')), got: round2(sum(rows, 'got')), left: round2(sum(rows, 'left')) };
+}
+function flPlanCards() {
+  const mo = flMo(), work = flClientsWork(mo), td = todayStr(), M = flMoney();
+  const tv = sum(work, x => x.s.lv), tp = sum(work, x => x.s.lp);
+  const today = []; DB.all('flClients').forEach(c => { const x = (c.cal || {})[td]; if (x && x.type && x.type !== 'none' && !x.done) today.push({ c, x }); });
+  const lbl = fmtDate(mo + '-01', { month: 'long', year: 'numeric' });
+  return h`<section class="card"><div class="ch"><h3>${ic('cal', 18)} ${t('flp_title')}</h3><div class="row"><button class="btn sm" data-act="flpMo" data-n="-1" aria-label="prev">${ic('left', 14)}</button><b>${lbl}</b><button class="btn sm" data-act="flpMo" data-n="1" aria-label="next">${ic('right', 14)}</button><button class="btn sm primary" data-act="pkgNew">${ic('plus', 13)} ${t('pk_new')}</button></div></div>
+    <div class="grid stats">${statCard(t('flp_clients'), DB.all('flClients').length, t('flp_clients_s', { n: work.length }), '')}${statCard(t('flp_vid_left'), tv, t('flp_this_month'), tv ? 'warn' : 'ok')}${statCard(t('flp_post_left'), tp, t('flp_this_month'), tp ? 'warn' : 'ok')}${statCard(t('flp_today'), today.length, t('flp_today_s'), today.length ? 'acc' : '')}</div>
+    ${work.length ? h`<div class="list">${work.map(({ c, s }) => h`<div class="row-item static flw"><span class="rmain"><b>${c.name}</b>
+      <small>${t('flp_videos')}: ${s.dv}/${s.tv || '—'} · ${t('flp_posts')}: ${s.dp}/${s.tp || '—'}</small>
+      <div class="flw-bars"><div class="prog"><i style="width:${s.tv ? Math.min(100, Math.round(s.dv / s.tv * 100)) : 0}%"></i></div><div class="prog"><i style="width:${s.tp ? Math.min(100, Math.round(s.dp / s.tp * 100)) : 0}%;background:var(--warn,#f59e0b)"></i></div></div></span>
+      <span class="flw-act"><button class="btn sm" data-act="flpInc" data-id="${c.id}" data-k="v" aria-label="+video">+${ic('video', 13)}</button><button class="btn sm" data-act="flpInc" data-id="${c.id}" data-k="p" aria-label="+post">+${ic('image', 13)}</button><button class="btn sm" data-act="flpTarget" data-id="${c.id}" aria-label="target">${ic('edit', 13)}</button></span></div>`)}</div>` : h`<p class="muted small">${t('flp_empty')}</p>`}
+    ${today.length ? h`<h4 class="h4">${t('flp_today_list')}</h4><div class="list">${today.map(({ c, x }) => { const ty = ccType(c, x.type); return h`<div class="row-item static"><span class="cc-sw" style="background:${ty ? ty.color : '#888'}"></span><span class="rmain"><b>${c.name}</b><small>${ty ? ty.name : ''}${x.topic ? ' · ' + x.topic : ''}</small></span><button class="btn sm primary" data-act="flpPosted" data-id="${c.id}">${ic('check', 13)} ${t('cc_posted')}</button></div>`; })}</div>` : ''}
+  </section>
+  <section class="card"><div class="ch"><h3>${ic('wallet', 18)} ${t('flp_money')}</h3></div>
+    <div class="grid stats">${statCard(t('flp_billed'), money(M.billed), t('flp_billed_s'), '')}${statCard(t('flp_got'), money(M.got), t('flp_got_s'), 'ok')}${statCard(t('flp_pending'), money(M.left), t('flp_pending_s'), M.left ? 'warn' : 'ok')}</div>
+    ${M.rows.length ? h`<div class="list">${M.rows.map(r => h`<button class="row-item" ${r.id ? h`data-act="flOpen" data-id="${r.id}"` : ''}><span class="rmain"><b>${r.name}</b><small>${t('flp_billed')} ${money(r.billed)} · ${t('flp_got')} ${money(r.got)}</small></span><b class="${r.left > 0 ? 'bad' : 'ok'}">${r.left > 0 ? t('flp_owes', { v: money(r.left) }) : t('fl_pay_paid')}</b></button>`)}</div>` : ''}
+  </section>`;
+}
+ACT.flpMo = d => { FLM.mo = flMoShift(+d.n); refresh(); };
+ACT.flpPosted = async d => { const c = flClient(d.id), td = todayStr(); if (!c) return; const cal = { ...(c.cal || {}) }; cal[td] = { ...(cal[td] || {}), done: true }; await DB.put('flClients', { ...c, cal }); sound('success'); };
+ACT.flpInc = async d => { const c = flClient(d.id); if (!c) return; const mo = flMo(), dn = { ...(c.dn || {}) }, m = { v: 0, p: 0, ...(dn[mo] || {}) }; m[d.k] = (+m[d.k] || 0) + 1; dn[mo] = m; await DB.put('flClients', { ...c, dn }); sound('success'); };
+ACT.flpTarget = d => { const c = flClient(d.id); if (!c) return;
+  openForm({ title: c.name, intro: t('flp_target_help'), values: { qVideos: c.qVideos || '', qPosts: c.qPosts || '' },
+    fields: [{ name: 'qVideos', label: t('flp_q_videos'), type: 'number', min: 0, step: '1', inputmode: 'numeric' }, { name: 'qPosts', label: t('flp_q_posts'), type: 'number', min: 0, step: '1', inputmode: 'numeric' }],
+    onSave: async v => { await DB.put('flClients', { ...flClient(d.id), qVideos: +v.qVideos || 0, qPosts: +v.qPosts || 0 }); sound('success'); } });
+};
+
+/* ---------------- Creator Studio → Consultancy (video support for other creators). Stored in settings → every backup. ---------------- */
+const CONS_ST = ['requested', 'working', 'delivered', 'paid'];
+const consList = () => (S.consults || []).slice().sort((a, b) => (CONS_ST.indexOf(a.status) === 3 ? 1 : 0) - (CONS_ST.indexOf(b.status) === 3 ? 1 : 0) || (b.date || '').localeCompare(a.date || ''));
+const consBadge = s => badge(s === 'paid' ? 'ok' : s === 'delivered' ? 'info' : s === 'working' ? 'warn' : 'mute', t('cs_' + s));
+function consultTab() {
+  const l = consList(), open = l.filter(x => x.status !== 'paid'), fee = x => +x.fee || 0;
+  return h`<div class="grid stats">${statCard(t('cs_open'), open.length, t('cs_open_s'), open.length ? 'warn' : '')}${statCard(t('cs_earned'), money(sum(l.filter(x => x.status === 'paid'), fee)), t('cs_earned_s'), 'ok')}${statCard(t('cs_pending'), money(sum(open, fee)), t('cs_pending_s'), open.length ? 'warn' : '')}</div>
+  <div class="row"><button class="btn primary" data-act="csNew">${ic('plus', 15)} ${t('cs_new')}</button></div>
+  ${l.length ? h`<div class="list">${l.map(x => h`<button class="row-item" data-act="csEdit" data-id="${x.id}"><span class="rmain"><b>${x.client || '—'} · ${x.topic || t('cs_topic')}</b><small>${x.date ? fmtDate(x.date, { day: 'numeric', month: 'short' }) : ''}${x.feedback ? ' · ' + x.feedback.slice(0, 60) : ''}</small></span>${fee(x) ? h`<b>${money(fee(x))}</b>` : ''}${consBadge(x.status)}</button>`)}</div>` : empty('video', t('cs_empty_t'), t('cs_empty_s'), btn('csNew', t('cs_new'), 'primary', {}, 'plus'))}`;
+}
+function openConsult(rec) {
+  const r = rec || {};
+  openForm({ title: rec ? t('cs_edit') : t('cs_new'), wide: true, values: { status: 'requested', date: todayStr(), ...r },
+    fields: [
+      { name: 'client', label: t('cs_client'), type: 'text', required: true, list: [...new Set((S.consults || []).map(x => x.client))], full: true },
+      { name: 'topic', label: t('cs_topic'), type: 'text', full: true, ph: t('cs_topic_ph') },
+      { name: 'date', label: t('date'), type: 'date' },
+      { name: 'fee', label: t('cs_fee'), type: 'number', min: 0, step: '0.01', inputmode: 'decimal' },
+      { name: 'status', label: t('workflow_status'), type: 'select', options: CONS_ST.map(s => [s, t('cs_' + s)]) },
+      { name: 'link', label: t('cs_link'), type: 'url', ph: 'https://' },
+      { name: 'feedback', label: t('cs_feedback'), type: 'textarea', rows: 4, full: true, hint: t('cs_feedback_h') },
+      { name: 'notes', label: t('notes'), type: 'textarea', rows: 2, full: true },
+    ],
+    validate: v => v.link && !okUrl(v.link) ? t('err_url') : null,
+    onSave: async v => {
+      const id = r.id || uid(), n = { ...r, ...v, id, fee: round2(+v.fee || 0) }, list = (S.consults || []).filter(x => x.id !== id); list.push(n);
+      const iid = 'cons-' + id;
+      if (n.status === 'paid' && n.fee > 0) await DB.put('incomes', { id: iid, amount: n.fee, date: n.paidOn || todayStr(), source: t('cs_income_src', { c: n.client }), description: n.topic || '' }), n.paidOn = n.paidOn || todayStr();
+      else if (DB.get('incomes', iid)) await DB.del('incomes', iid);
+      await saveS({ consults: list.map(x => x.id === id ? n : x) }); sound(n.status === 'paid' ? 'complete' : 'success');
+    },
+    onDelete: rec ? async () => { if (DB.get('incomes', 'cons-' + rec.id)) await DB.del('incomes', 'cons-' + rec.id); await saveS({ consults: (S.consults || []).filter(x => x.id !== rec.id) }); } : null });
+}
+ACT.csNew = () => openConsult(); ACT.csEdit = d => openConsult((S.consults || []).find(x => x.id === d.id));
+
+/* ---------------- Monthly social-media package: fee + how many videos / shorts / reels / posters / off-days, auto schedule, pending ---------------- */
+const pkgMonths = () => { const out = [], b = todayStr().slice(0, 7); for (let i = -2; i < 12; i++) { const [y, m] = b.split('-').map(Number), d = new Date(y, m - 1 + i, 1), k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); out.push([k, fmtDate(k + '-01', { month: 'long', year: 'numeric' })]); } return out; };
+function pkgGenerate(c, mo, counts, replace) {
+  const cal = { ...(c.cal || {}) }, n = ccDim(mo + '-01'), days = ccDays(mo + '-01', n), have = {};
+  if (replace) days.forEach(d => { delete cal[d]; });
+  days.forEach(d => { const x = cal[d]; if (x && x.type) have[x.type] = (have[x.type] || 0) + 1; });
+  const free = days.filter(d => !(cal[d] && cal[d].type)), items = [];
+  ccTypes(c).filter(ty => ty.id !== 'none').forEach((ty, ti) => { const k = Math.max(0, (+counts[ty.id] || 0) - (have[ty.id] || 0)); for (let i = 0; i < k; i++) items.push({ id: ty.id, f: (i + .5) / k, ti }); });
+  items.sort((a, b) => a.f - b.f || a.ti - b.ti);
+  const m = Math.min(items.length, free.length); let placed = 0;
+  for (let j = 0; j < m; j++) { const d = free[Math.floor((j + .5) * free.length / m)]; if (cal[d] && cal[d].type) continue; cal[d] = { ...(cal[d] || {}), type: items[j].id, topic: (cal[d] || {}).topic || '', done: false }; placed++; }
+  if (ccType(c, 'none')) days.forEach(d => { if (!(cal[d] && cal[d].type)) cal[d] = { ...(cal[d] || {}), type: 'none', topic: '', done: false }; });
+  return { cal, placed, over: items.length - m };
+}
+ACT.pkgNew = d => openPkg(d && d.id ? d.id : '', FLM.mo || todayStr().slice(0, 7));
+ACT.pkgEdit = d => openPkg(d.id, d.mo || flMo());
+function openPkg(cid, mo) {
+  const clients = DB.all('flClients').slice().sort((a, b) => a.name.localeCompare(b.name)); if (!clients.length) { toast(t('pk_need_client'), 'warn'); return; }
+  const cl = cid ? flClient(cid) : null, c0 = cl || clients.find(x => x.kind === 'social') || clients[0], ts = ccTypes(c0).filter(x => x.id !== 'none');
+  const pk = flPkgOf(c0.id, mo), counts = (pk && pk.pkg) || { video: 2, shorts: 4, reels: 8, poster: 8 };
+  const vals = { clientId: c0.id, month: mo, price: pk ? pk.price : '', advance: pk ? pk.advance : '', advanceReceived: pk ? pk.advanceReceived : 'no', gen: !pk };
+  ts.forEach(ty => { vals['n_' + ty.id] = counts[ty.id] ?? ''; });
+  openForm({ title: pk ? t('pk_edit') : t('pk_new'), wide: true, intro: t('pk_help'), values: vals,
+    fields: [
+      { name: 'clientId', label: t('fl_client'), type: 'select', options: clients.map(x => [x.id, x.name]), required: true },
+      { name: 'month', label: t('pk_month'), type: 'select', options: pkgMonths() },
+      { name: 'price', label: t('pk_fee'), type: 'number', min: 0, step: '0.01', required: true, inputmode: 'decimal' },
+      { name: 'advance', label: t('fl_advance'), type: 'number', min: 0, step: '0.01', inputmode: 'decimal' },
+      { name: 'advanceReceived', label: t('fl_adv_status'), type: 'select', options: [['no', t('fl_not_received')], ['yes', t('fl_received')]] },
+      ...ts.map(ty => ({ name: 'n_' + ty.id, label: ty.name + ' / ' + t('pk_per_month'), type: 'number', min: 0, step: '1', inputmode: 'numeric' })),
+      { name: 'gen', label: t('pk_gen'), type: 'checkbox', full: true },
+    ],
+    onSave: async v => {
+      const c = flClient(v.clientId), ex = flPkgOf(c.id, v.month), cnt = {}; ccTypes(c).filter(x => x.id !== 'none').forEach(ty => { const n = +v['n_' + ty.id] || 0; if (n > 0) cnt[ty.id] = n; });
+      const mo2 = v.month, lbl = fmtDate(mo2 + '-01', { month: 'long', year: 'numeric' });
+      const rec = { status: 'active', balancePaid: false, images: [], videos: [], ...(ex || {}), name: t('pk_name') + ' · ' + lbl, clientId: c.id, catId: 'cat-svc-smm', startDate: mo2 + '-01', deadline: addDays(mo2 + '-01', ccDim(mo2 + '-01') - 1), price: round2(+v.price || 0), advance: round2(+v.advance || 0), advanceReceived: v.advanceReceived || 'no', pkgMonth: mo2, pkg: cnt, description: Object.entries(cnt).map(([k, n]) => n + ' ' + ((ccType(c, k) || {}).name || k)).join(' · ') };
+      await DB.put('flProjects', rec);
+      if (v.gen) { const r = pkgGenerate(c, mo2, cnt, false); await DB.put('flClients', { ...flClient(c.id), cal: r.cal }); if (r.over > 0) toast(t('pk_over', { n: r.over }), 'warn'); }
+      FLM.mo = mo2; sound('success'); toast(t('saved'));
+    },
+    onDelete: pk ? async () => { await DB.del('flProjects', pk.id); } : null, deleteMsg: t('pk_del') });
+}
+function flPkgCard(c) {
+  const mo = flMo(), st = flMonthStat(c, mo), pk = st.pkg, lbl = fmtDate(mo + '-01', { month: 'long', year: 'numeric' });
+  const head = h`<div class="ch"><h3>${ic('briefcase', 17)} ${t('pk_title')}</h3><div class="row"><button class="btn sm" data-act="flpMo" data-n="-1" data-keep="1" aria-label="prev">${ic('left', 14)}</button><b>${lbl}</b><button class="btn sm" data-act="flpMo" data-n="1" data-keep="1" aria-label="next">${ic('right', 14)}</button></div></div>`;
+  if (!pk) return h`<section class="card">${head}<p class="muted small">${t('pk_none')}</p><button class="btn primary" data-act="pkgNew" data-id="${c.id}">${ic('plus', 14)} ${t('pk_new')}</button></section>`;
+  const pay = flPay(pk), left = st.lv + st.lp;
+  return h`<section class="card">${head}
+    <div class="grid stats">${statCard(t('pk_fee'), money(pay.price), t('pk_fee_s'), '')}${statCard(t('flp_got'), money(pay.got), t('flp_got_s'), 'ok')}${statCard(t('flp_pending'), money(pay.left), pay.left ? t('pk_balance') : t('fl_pay_paid'), pay.left ? 'warn' : 'ok')}${statCard(t('pk_work_left'), left, t('pk_work_left_s', { v: st.lv, p: st.lp }), left ? 'warn' : 'ok')}</div>
+    <div class="list">${st.rows.map(r => h`<div class="row-item static"><span class="cc-sw" style="background:${r.ty.color}"></span><span class="rmain"><b>${r.ty.name}</b><small>${t('pk_row', { t: r.target || '—', s: r.sch, d: r.done })}</small><div class="prog"><i style="width:${r.target ? Math.min(100, Math.round(r.done / r.target * 100)) : 0}%;background:${r.ty.color}"></i></div></span><b class="${r.left ? 'bad' : 'ok'}">${r.ty.id === 'none' ? '' : r.left ? t('pk_left', { n: r.left }) : '✓'}</b></div>`)}</div>
+    <div class="row">${pk.advanceReceived !== 'yes' && !pk.balancePaid && pay.adv > 0 ? h`<button class="btn sm" data-act="flAdv" data-id="${pk.id}">${t('fl_mark_adv')}</button>` : ''}${!pk.balancePaid && pay.left > 0 ? h`<button class="btn sm primary" data-act="flPaid" data-id="${pk.id}">${ic('check', 13)} ${t('fl_mark_paid')}</button>` : ''}<button class="btn sm" data-act="pkgEdit" data-id="${c.id}" data-mo="${mo}">${ic('edit', 13)} ${t('pk_edit')}</button><button class="btn sm" data-act="pkgSched" data-id="${c.id}">${ic('sparkle', 13)} ${t('pk_regen')}</button><button class="btn sm" data-act="pkgCal" data-id="${c.id}">${ic('cal', 13)} ${t('cc_open')}</button></div></section>`;
+}
+ACT.pkgSched = async d => { const c = flClient(d.id), mo = flMo(), pk = flPkgOf(c.id, mo); if (!pk) return; if (!await confirmDialog({ title: t('pk_regen'), msg: t('pk_regen_msg'), ok: t('pk_regen'), danger: false })) return; const r = pkgGenerate(c, mo, pk.pkg || {}, true); await DB.put('flClients', { ...flClient(c.id), cal: r.cal }); if (r.over > 0) toast(t('pk_over', { n: r.over }), 'warn'); sound('success'); };
+ACT.pkgCal = d => { CC.open = d.id; CC.view = 'month'; CC.start = flMo() + '-01'; FL.open = ''; refresh(); window.scrollTo(0, 0); };
 
 /* 16-notes.js */
 /* ================= NOTES ================= */
@@ -8253,7 +8742,7 @@ ACT.tabMove = async d => {
   [o[i], o[j]] = [o[j], o[i]]; S.tabOrder = { ...(S.tabOrder || {}), [d.s]: o }; await saveS({}); sound('click'); refresh();
 };
 ACT.tabResetAll = async () => { S.tabOrder = {}; await saveS({}); refresh(); };
-VIEWS.layout = { render() { return h`${pageHead(t('customize_dashboard'))}<section class="card">${layoutHtml()}</section>${priorityCard()}${navBarCard()}<section class="card">${tabOrderHtml()}</section>`; }, after: initLayoutDrag };
+VIEWS.layout = { render() { return h`${pageHead(t('customize_dashboard'))}<section class="card">${layoutHtml()}</section>${priorityCard()}${navOrderCard()}${navBarCard()}<section class="card">${tabOrderHtml()}</section>`; }, after: initLayoutDrag };
 const redrawDash = async dash => { S.dash = dash; await saveS({}); refresh(); };
 ACT.dashEdit = () => go('layout');
 ACT.dashMove = d => { const o = dashOrder(), i = o.indexOf(d.k), j = i + +d.v; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; return redrawDash({ order: o, hidden: [...dashHidden()] }); };
@@ -8311,7 +8800,29 @@ function navBarCard() {
   return h`<section class="card"><div class="ch"><h3>${ic('grid', 18)} ${t('nb_title')}</h3><button class="btn sm" data-act="navBarReset">${t('reset')}</button></div><p class="muted small">${t('nb_help')}</p>
   <div class="chips">${NAV.map(([k, i]) => h`<button class="chip ${b.includes(k) ? 'on' : ''}" data-act="navBarToggle" data-k="${k}" aria-pressed="${String(b.includes(k))}">${ic(i, 14)} ${t('nav_' + k)}</button>`)}</div></section>`;
 }
-const navOrdered = () => { const p = priMod(), l = NAV.slice(); if (!p) return l; const i = l.findIndex(n => n[0] === p), hm = l.findIndex(n => n[0] === 'home'); if (i < 0) return l; const [x] = l.splice(i, 1); l.splice(hm + 1, 0, x); return l; };
+const navIc = (k, i, sz) => { const nn = (S && S.navNames || {})[k]; return nn && nn.emoji ? raw('<span class="nemo" style="font-size:' + Math.round(sz * .9) + 'px">' + esc(nn.emoji) + '</span>') : ic(i, sz); };
+const navHid = k => k !== 'settings' && ((S && S.navHidden) || []).includes(k);
+const navOrdered = () => { const p = priMod(), l = NAV.filter(n => !navHid(n[0])), no = (S && S.navOrder) || []; if (no.length) l.sort((a, b) => { const i = no.indexOf(a[0]), j = no.indexOf(b[0]); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); if (!p) return l; const i = l.findIndex(n => n[0] === p), hm = l.findIndex(n => n[0] === 'home'); if (i < 0) return l; const [x] = l.splice(i, 1); l.splice(hm + 1, 0, x); return l; };
+
+/* ---- v1.12: arrange the sidebar / menu order ---- */
+const navOrderList = () => { const no = (S.navOrder || []).filter(k => NAV.some(n => n[0] === k)); return [...no, ...NAV.map(n => n[0]).filter(k => !no.includes(k))]; };
+ACT.navMove = async d => { const l = navOrderList(), i = l.indexOf(d.k), j = i + (+d.n); if (i < 0 || j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; await saveS({ navOrder: l }); fullRender(); };
+ACT.navOrderReset = async () => { await saveS({ navOrder: [], navHidden: [], navNames: {} }); fullRender(); };
+ACT.navHide = async d => { if (d.k === 'settings') return; const hd = new Set(S.navHidden || []); hd.has(d.k) ? hd.delete(d.k) : hd.add(d.k); await saveS({ navHidden: [...hd] }); fullRender(); };
+ACT.navTop = async d => { const l = navOrderList().filter(k => k !== d.k); l.unshift(d.k); await saveS({ navOrder: l }); fullRender(); };
+function navOrderCard() {
+  const l = navOrderList();
+  return h`<section class="card"><div class="ch"><h3>${ic('dash', 18)} ${t('no_title')}</h3><button class="btn sm" data-act="navOrderReset">${t('reset')}</button></div><p class="muted small">${t('no_help2')}</p>
+  <div class="list compact">${l.map((k, i) => { const hid = navHid(k), st = k === 'settings'; return h`<div class="row-item static ${hid ? 'no-hid' : ''}"><span class="rmain"><b>${navIc(k, NAV_ICON(k), 15)} ${t('nav_' + k)}</b>${hid ? h`<small>${t('no_hidden')}</small>` : ''}</span>
+    <button class="btn sm" data-act="navHide" data-k="${k}" ${st ? 'disabled' : ''} aria-pressed="${String(!hid)}" aria-label="${hid ? t('no_show') : t('no_hide')}">${ic(hid ? 'eyeoff' : 'eye', 15)} ${hid ? t('no_show') : t('no_hide')}</button>
+    <button class="btn sm" data-act="navRename" data-k="${k}" aria-label="${t('rename')}">${ic('edit', 14)}</button><button class="btn sm" data-act="navTop" data-k="${k}" ${i === 0 ? 'disabled' : ''} aria-label="top">⤒</button><button class="btn sm" data-act="navMove" data-k="${k}" data-n="-1" ${i === 0 ? 'disabled' : ''} aria-label="up">▲</button><button class="btn sm" data-act="navMove" data-k="${k}" data-n="1" ${i === l.length - 1 ? 'disabled' : ''} aria-label="down">▼</button></div>`; })}</div></section>`;
+}
+
+ACT.navRename = d => { const k = d.k, cur = (S.navNames || {})[k] || {};
+  openForm({ title: t('no_rename'), intro: t('no_rename_help'), values: { name: cur.name || '', emoji: cur.emoji || '' },
+    fields: [{ name: 'name', label: t('no_name'), type: 'text', ph: TR['nav_' + k] ? TR['nav_' + k][0] : k, full: true }, { name: 'emoji', label: t('no_emoji'), type: 'text', ph: '😀', hint: t('no_emoji_h'), full: true }],
+    onSave: async v => { const nn = { ...(S.navNames || {}) }, name = (v.name || '').trim().slice(0, 24), emoji = firstEmoji(v.emoji); if (name || emoji) nn[k] = { name, emoji }; else delete nn[k]; await saveS({ navNames: nn }); fullRender(); } });
+};
 
 /* 20c-premium.js */
 /* ================= v1.9: clean Missed panel, premium priority app, app categories ================= */
@@ -8428,6 +8939,7 @@ async function loadDemo() {
   await mk('videos', { title: 'Demo video: phone tips', platform: 'shorts', status: 'script', editing: 'todo', thumbnail: 'todo', deadline: addDays(td, -1) });
   await mk('notes', { title: 'Demo note', body: 'This is <b>demo</b> data you can remove from Settings.', categoryId: 'cat-note-general', pinned: true });
   await mk('careRoutines', { name: 'Demo skincare', category: 'skin', startDate: addDays(td, -6), targetDays: 30, endDate: addDays(td, 23), days: ALLDAYS, entries: [] });
+  await loadDemoMore(mk, td, rnd);
 }
 async function removeDemo() { for (const s of DATA_STORES) if (s !== 'tombstones') for (const r of DB.all(s).filter(x => x.demo)) { await DB._w(s, 'delete', r.id); DB.m[s].delete(r.id); delete DB._arr[s]; } }
 const hasDemo = () => DATA_STORES.some(s => DB.all(s).some(x => x.demo));
@@ -8472,7 +8984,7 @@ function setAppearance() {
   const bg = () => h`${seg(BG_STYLES.map(k => [k, t('bgs_' + k)]), (S.ui && S.ui.bgStyle) || 'soft', 'uiBgs')}<p class="muted small">${t('bg_style_help')}</p>`;
   const pointer = () => cursorBlock({ ...UI_DEFAULT, ...(S.ui || {}) });
   return h`${dirty ? h`<div class="notice sticky">${ic('info', 18)} <span>${t('previewing')}</span><button class="btn sm primary" data-act="themeApply">${t('apply')}</button><button class="btn sm" data-act="themeRevert">${t('revert')}</button></div>` : ''}
-  ${accSec('theme', 'palette', t('set_theme'), theme)}${accSec('type', 'edit', t('set_typeicons'), typeIcons)}${accSec('bg', 'grid', t('bg_style'), bg)}${accSec('glass', 'sparkle', t('glass_title'), glassBody)}${accSec('anim', 'play', t('anim_title'), animBody)}${accSec('pointer', 'cursor', t('cur_title'), pointer)}${accSec('layout', 'dash', t('set_layout'), layoutBody)}${accSec('layouts', 'dash', t('ls_title'), layoutStylesCard)}${accSec('secs', 'home', t('sec_title'), secStyleCard)}${accSec('mot', 'sparkle', t('motivation'), setMotivation)}${accSec('mythemes', 'star', t('my_themes'), myThemesCard)}`;
+  ${accSec('menu', 'dash', t('no_title'), navOrderCard)}${accSec('theme', 'palette', t('set_theme'), theme)}${accSec('type', 'edit', t('set_typeicons'), typeIcons)}${accSec('bg', 'grid', t('bg_style'), bg)}${accSec('glass', 'sparkle', t('glass_title'), glassBody)}${accSec('anim', 'play', t('anim_title'), animBody)}${accSec('pointer', 'cursor', t('cur_title'), pointer)}${accSec('layout', 'dash', t('set_layout'), layoutBody)}${accSec('layouts', 'dash', t('ls_title'), layoutStylesCard)}${accSec('secs', 'home', t('sec_title'), secStyleCard)}${accSec('mot', 'sparkle', t('motivation'), setMotivation)}${accSec('mythemes', 'star', t('my_themes'), myThemesCard)}`;
 }
 function setAudio() {
   const m = S.music; try { musicInit(); } catch (e) { }
@@ -8573,6 +9085,57 @@ ACT.lsApply = async () => {
   if (LS.dev === 'both') { n.pc = LS.style; n.mobile = LS.style; } else n[LS.dev] = LS.style;
   S.hbStyle = n; HB.tab = ''; await saveS({}); closeModal(); toast(t('ls_applied')); sound('success'); refresh();
 };
+
+/* 21c-demo-more.js */
+/* ================= v1.12.1: demo data for the modules that had none (Freelancing + content calendar, Purchases owned, Studies, Goals, Lending, Creator deals/snippets).
+   Everything is flagged demo:true so "Remove demo data" clears it and nothing of the user's own is touched. ================= */
+function demoLogo(letter, c1, c2) {
+  try { const cv = document.createElement('canvas'); cv.width = cv.height = 160; const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 160, 160); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.beginPath(); g.arc(80, 80, 76, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '900 84px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(letter, 80, 88); return cv.toDataURL('image/png'); } catch (e) { return ''; }
+}
+async function loadDemoMore(mk, td, rnd) {
+  /* ---- Freelancing: 3 clients (2 social-media, 1 regular), projects in different states, a filled 30-day content calendar ---- */
+  const calFor = topics => { const cal = {}, seq = ['reels', 'poster', 'reels', 'poster', 'reels', 'none', 'poster']; for (let i = -3; i < 27; i++) { const d = addDays(td, i), ty = seq[(i + 3) % seq.length]; cal[d] = { type: ty, topic: ty === 'none' ? '' : topics[(i + 3) % topics.length], note: '', done: i < 0 && ty !== 'none' }; } return cal; };
+  const c1 = await mk('flClients', { name: 'Demo: Aroma Cafe', kind: 'social', contact: '98400 12345', logo: demoLogo('A', '#f59e0b', '#ef4444'), accountName: '@aroma.cafe.demo', platform: 'instagram', followers: 2840, views: 18400, engagement: 4.6, goalFollowers: 5000, growthGoal: 'Reach 5,000 followers in 3 months', notes: 'Demo client – sample data',
+    metrics: [{ date: addDays(td, -30), followers: 2310, views: 11200, engagement: 3.9 }, { date: addDays(td, -15), followers: 2570, views: 14800, engagement: 4.2 }, { date: td, followers: 2840, views: 18400, engagement: 4.6 }],
+    posts: [{ id: 'dp1', title: 'Cold coffee reel', date: addDays(td, -5), link: '', note: '12K views' }, { id: 'dp2', title: 'Weekend offer poster', date: addDays(td, -2), link: '', note: '' }],
+    cal: calFor(['Cold coffee reel', 'Weekend offer poster', 'Barista behind the scenes', 'Menu highlight', 'Customer review', 'Festival greeting']) });
+  const c2 = await mk('flClients', { name: 'Demo: Glow Boutique', kind: 'social', contact: '97890 55555', logo: demoLogo('G', '#14b8c8', '#8b5cf6'), accountName: '@glow.boutique.demo', platform: 'instagram', followers: 1210, views: 6200, engagement: 3.1, goalFollowers: 3000, growthGoal: 'Double followers with reels',
+    metrics: [{ date: addDays(td, -20), followers: 1020, views: 4100, engagement: 2.7 }, { date: td, followers: 1210, views: 6200, engagement: 3.1 }],
+    cal: calFor(['New arrivals', 'Styling tips', 'Customer try-on', 'Sale poster']) });
+  const c3 = await mk('flClients', { name: 'Demo: Sunrise Tuition', kind: 'regular', contact: '90030 11111', notes: 'Demo client – one-off poster and video work' });
+  const cat = k => 'cat-svc-' + k;
+  await mk('flProjects', { name: 'Demo: Full social media management', clientId: c1.id, catId: cat('vedit'), status: 'active', startDate: addDays(td, -10), deadline: addDays(td, 20), price: 12000, advance: 4000, advanceReceived: 'yes', balancePaid: false, pkgMonth: td.slice(0, 7), pkg: { video: 1, shorts: 3, reels: 8, poster: 8 }, description: '1 Video · 3 Shorts · 8 Reels · 8 Poster', videos: [], images: [] });
+  await mk('flProjects', { name: 'Demo: Festival poster set', clientId: c1.id, catId: cat('poster'), status: 'completed', startDate: addDays(td, -25), deadline: addDays(td, -15), price: 3500, advance: 1000, advanceReceived: 'yes', balancePaid: true, paidOn: addDays(td, -14), images: [], videos: [] });
+  await mk('flProjects', { name: 'Demo: Social media management', clientId: c2.id, catId: cat('smm'), status: 'active', startDate: addDays(td, -18), deadline: addDays(td, 12), price: 9000, advance: 3000, advanceReceived: 'no', balancePaid: false, images: [], videos: [] });
+  await mk('flProjects', { name: 'Demo: YouTube thumbnail pack', clientId: c3.id, catId: cat('thumb'), status: 'review', startDate: addDays(td, -6), deadline: addDays(td, 2), price: 2500, advance: 0, advanceReceived: 'no', balancePaid: false, images: [], videos: [] });
+  await mk('flProjects', { name: 'Demo: Admission promo video', clientId: c3.id, catId: cat('vshoot'), status: 'planned', startDate: addDays(td, 5), deadline: addDays(td, 18), price: 6000, advance: 2000, advanceReceived: 'no', balancePaid: false, images: [], videos: [] });
+  /* ---- Purchases: owned items with current price (shows savings) ---- */
+  await mk('wishlist', { name: 'Demo: Wireless earbuds', status: 'purchased', owned: true, price: 1999, actualPrice: 1999, currentPrice: 2499, cur: '', purchaseDate: addDays(td, -40), description: 'Bought on sale – demo item', necessity: 'medium', waitDays: 0 });
+  await mk('wishlist', { name: 'Demo: Phone tripod', status: 'purchased', owned: true, price: 799, actualPrice: 799, currentPrice: 699, cur: '', purchaseDate: addDays(td, -12), description: 'Price dropped later – demo item', necessity: 'medium', waitDays: 0 });
+  await mk('wishlist', { name: 'Demo: Ring light (USD)', status: 'purchased', owned: true, price: 24, actualPrice: 24, currentPrice: 29, cur: 'USD', purchaseDate: addDays(td, -70), description: 'Different currency – demo item', necessity: 'low', waitDays: 0 });
+  /* ---- Studies ---- */
+  const s1 = await mk('subjects', { name: 'Demo: English speaking', group: 'language', color: '#3b82f6', goal: 180 });
+  const s2 = await mk('subjects', { name: 'Demo: Video editing basics', group: 'skill', color: '#10b981', goal: 240 });
+  for (let i = 9; i >= 0; i--) { if (rnd() < .75) await mk('studySessions', { subjectId: i % 2 ? s1.id : s2.id, minutes: 25 + Math.floor(rnd() * 50), topic: 'Demo session', date: addDays(td, -i) }); }
+  await mk('studyNotes', { subjectId: s1.id, title: 'Demo: 10 daily phrases', body: 'Sample note – remove from Settings → Demo data.', pinned: true });
+  await mk('studyNotes', { subjectId: s2.id, title: 'Demo: CapCut shortcuts', body: 'Split, trim, speed ramp – sample note.' });
+  /* ---- Goals with milestones and tasks ---- */
+  const g = await mk('goals', { title: 'Demo: Reach 5,000 followers for a client', description: 'Sample goal', category: 'career', term: 'medium', priority: 'high', importance: 4, status: 'active', method: 'tasks', startDate: addDays(td, -14), targetDate: addDays(td, 76), days: ALLDAYS, reason: 'Demo goal' });
+  const m1 = await mk('goalMilestones', { goalId: g.id, title: 'Plan 30-day content calendar', due: addDays(td, 2), done: true, doneAt: addDays(td, -3), order: 1 });
+  await mk('goalMilestones', { goalId: g.id, title: 'Post 20 reels', due: addDays(td, 30), done: false, order: 2 });
+  await mk('goalTasks', { goalId: g.id, milestoneId: m1.id, title: 'Collect brand assets from client', due: addDays(td, -4), status: 'done', doneAt: addDays(td, -4) });
+  await mk('goalTasks', { goalId: g.id, title: 'Shoot 5 reels this week', due: addDays(td, 1), status: 'open', repeat: 'none' });
+  await mk('goalTasks', { goalId: g.id, title: 'Reply to comments daily', due: td, status: 'open', repeat: 'none' });
+  /* ---- Lending ---- */
+  await mk('loans', { dir: 'gave', person: 'Demo: Ravi', amount: 2000, date: addDays(td, -20), due: addDays(td, 10), note: 'Demo – lent for books', pays: [{ id: 'dpay1', date: addDays(td, -5), amount: 500, note: 'Part payment' }] });
+  await mk('loans', { dir: 'got', person: 'Demo: Anu', amount: 1200, date: addDays(td, -8), due: addDays(td, 20), note: 'Demo – borrowed', pays: [] });
+  /* ---- Creator: brand deals + caption snippets ---- */
+  await mk('deals', { brand: 'Demo: Gadget Store', amount: 5000, status: 'confirmed', platform: 'instagram', deadline: addDays(td, 9), contact: 'demo@example.com', deliverables: '1 reel + 2 stories', notes: 'Sample deal' });
+  await mk('deals', { brand: 'Demo: Study App', amount: 3000, status: 'paid', paidOn: addDays(td, -6), platform: 'youtube', deadline: addDays(td, -10), deliverables: '1 short', notes: 'Sample paid deal' });
+  await mk('snippets', { kind: 'hook', text: 'Demo hook: This one CapCut trick saves 2 hours of editing.', uses: 3 });
+  await mk('snippets', { kind: 'cta', text: 'Demo CTA: Follow for more tech tips, Buddies!', uses: 1 });
+  await mk('snippets', { kind: 'hashtag', text: '#demo #capcut #techtips', uses: 0 });
+}
 
 /* 22-data.js */
 /* ================= IMPORT / EXPORT (backup, migration, safe merge) ================= */
@@ -9373,6 +9936,12 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzz', v: '1.14.0', date: '2026-12-13', items: ['wn_pkg'] },
+  { id: '2026-12-zzzzzz', v: '1.13.1', date: '2026-12-13', items: ['wn_menu'] },
+  { id: '2026-12-zzzzz', v: '1.13.0', date: '2026-12-13', items: ['wn_plan'] },
+  { id: '2026-12-zzzz', v: '1.12.1', date: '2026-12-12', items: ['wn_demo2'] },
+  { id: '2026-12-zzz', v: '1.12.0', date: '2026-12-12', items: ['wn_cal'] },
+  { id: '2026-12-zz', v: '1.11.3', date: '2026-12-12', items: ['wn_curfix'] },
   { id: '2026-12-z', v: '1.11.2', date: '2026-12-12', items: ['wn_layouts'] },
   { id: '2026-12-y', v: '1.11.1', date: '2026-12-12', items: ['wn_flhb'] },
   { id: '2026-12-x', v: '1.11.0', date: '2026-12-12', items: ['wn_hbgrid'] },
@@ -9441,7 +10010,7 @@ function syncBars() {
   document.body.appendChild(cur); const bd = cur.querySelector('.cur-bd');
   let mx = -200, my = -200, shown = false, icon = '', hot = false;
   const enabled = () => !(typeof S !== 'undefined' && S && S.ui && S.ui.cursor === false);
-  window.curSync = () => { const on = enabled(); root.classList.toggle('cur-on', on); const z = Math.max(60, Math.min(180, +((S.ui || {}).curSize) || 100)); root.style.setProperty('--cs', z / 100); if (!on) { cur.classList.remove('show'); } else { setIcon(iconFor(null)); } };
+  window.curSync = () => { const on = enabled(); root.classList.toggle('cur-on', on); const z = Math.max(60, Math.min(180, +((S.ui || {}).curSize) || 100)); root.style.setProperty('--cs', z / 100); if (!on) { cur.classList.remove('show'); shown = false; } else { icon = ''; setIcon(iconFor(null)); if (mx > -100) { shown = true; cur.classList.add('show'); cur.style.transform = `translate3d(${mx}px,${my}px,0)`; } } };
   const svg = n => `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${(typeof IC !== 'undefined' && IC[n]) || ''}</svg>`;
   const nameOfRoute = r => { const n = (typeof NAV !== 'undefined') && NAV.find(x => x[0] === r); return n ? n[1] : 'home'; };
   /* icon = the section you are in; hovering a menu link previews that section's icon */
@@ -9453,17 +10022,23 @@ function syncBars() {
   }
   function setIcon(n) { if (n === icon) return; icon = n; bd.innerHTML = svg(n); }
   const kick = () => {};
-  document.addEventListener('mousemove', e => {
-    if (!enabled()) return; mx = e.clientX; my = e.clientY;
-    if (!shown) { shown = true; cur.classList.add('show'); }
+  let raf = 0, tgt = null, lastT = null;
+  const frame = () => {
+    raf = 0; if (!enabled()) return;
     cur.style.transform = `translate3d(${mx}px,${my}px,0)`;
-    const t = e.target.closest ? e.target : null, isTxt = !!(t && t.closest(TXT)), el = (!isTxt && t) ? t.closest(SEL) : null;
+    if (!shown || !cur.classList.contains('show')) { shown = true; cur.classList.add('show'); }
+    if (tgt === lastT) return; lastT = tgt;
+    const t = tgt && tgt.closest ? tgt : null, isTxt = !!(t && t.closest(TXT)), el = (!isTxt && t) ? t.closest(SEL) : null;
     root.classList.toggle('cur-txt', isTxt);
     const h = !!el; if (h !== hot) { hot = h; cur.classList.toggle('hot', h); }
     setIcon(iconFor(el));
-    kick();
+  };
+  document.addEventListener('mousemove', e => {
+    if (!enabled()) return; mx = e.clientX; my = e.clientY; tgt = e.target;
+    if (!raf) raf = requestAnimationFrame(frame);
   }, { passive: true });
-  document.addEventListener('mouseleave', () => { shown = false; cur.classList.remove('show'); });
+  document.documentElement.addEventListener('mouseleave', () => { shown = false; cur.classList.remove('show'); });
+  window.addEventListener('focus', () => { if (enabled() && mx > -100) { shown = true; cur.classList.add('show'); } });
   document.addEventListener('mousedown', () => cur.classList.add('down'));
   document.addEventListener('mouseup', () => cur.classList.remove('down'));
   document.addEventListener('click', e => {
@@ -9515,17 +10090,17 @@ function go(r) { if (NS.edit && !NS.dirty) NS.edit = null; location.hash = '#/' 
 function sideNav(link) {
   if (!S.groupApps) return raw(navOrdered().map(link).map(x => x.s).join(''));
   const all = navOrdered(), p = priMod(), by = k => all.find(n => n[0] === k), out = [];
-  out.push(link(by('home')));
+  if (by('home')) out.push(link(by('home')));
   if (p && by(p)) out.push(h`<div class="sn-h sn-pri">${ic('star', 11)} ${t('pri_your')}</div>`, link(by(p)));
-  NAV_GROUPS.forEach(([gk, , ks]) => { const items = ks.filter(k => k !== p && by(k)); if (items.length) out.push(h`<div class="sn-h">${t(gk)}</div>`, ...items.map(k => link(by(k)))); });
-  out.push(h`<div class="sn-h"></div>`, link(by('data')), link(by('settings')));
+  NAV_GROUPS.forEach(([gk, , ks]) => { const items = ks.filter(k => k !== p && by(k)).sort((a, b) => all.indexOf(by(a)) - all.indexOf(by(b))); if (items.length) out.push(h`<div class="sn-h">${t(gk)}</div>`, ...items.map(k => link(by(k)))); });
+  out.push(h`<div class="sn-h"></div>`, ...['data', 'settings'].filter(by).map(k => link(by(k))));
   return raw(out.map(x => x.s || x).join(''));
 }
 function shell() {
   try { syncNav(); } catch (e) { }
   const r = curRoute();
-  const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${ic(i, 20)}<span>${t('nav_' + k)}</span></a>`;
-  const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}">${ic(NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
+  const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${navIc(k, i, 20)}<span>${t('nav_' + k)}</span></a>`;
+  const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" href="#/${k}">${navIc(k, NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
   $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b></div><nav aria-label="Main">${sideNav(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
   <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${r === 'home' ? h`<button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
   <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s; updateBk(); try { bgMusicUi(); } catch (e) { }
@@ -9555,7 +10130,7 @@ function bgMusicUi() {
 }
 function updateMiniMusic() { bgMusicUi(); }
 const MORE_HUE = { goals: '#0ea5a4', studies: '#6366f1', health: '#ef4466', fitness: '#f97316', habits: '#22c55e', purchases: '#f59e0b', creator: '#ec4899', freelance: '#0ea5e9', notes: '#eab308', data: '#06b6d4', settings: '#8b5cf6', finance: '#10b981', home: '#3b82f6' };
-ACT.moreMenu = () => { const rest = navOrdered().filter(n => !MOBILE_NAV.includes(n[0])), used = new Set(); let x = 0; const tile = ([k, i]) => h`<a class="more-item" href="#/${k}" data-act="closeModal" style="--k:${x++};--hue:var(--accent)"><span class="mi-ico">${ic(i, 24)}</span><span class="mi-t">${t('nav_' + k)}</span></a>`;
+ACT.moreMenu = () => { const rest = navOrdered().filter(n => !MOBILE_NAV.includes(n[0])), used = new Set(); let x = 0; const tile = ([k, i]) => h`<a class="more-item" href="#/${k}" data-act="closeModal" style="--k:${x++};--hue:var(--accent)"><span class="mi-ico">${navIc(k, i, 24)}</span><span class="mi-t">${t('nav_' + k)}</span></a>`;
   const grp = (title, items) => items.length ? h`<div class="sc-h">${title}</div><div class="moregrid">${items.map(tile)}</div>` : '';
   const parts = !S.groupApps ? [] : NAV_GROUPS.map(([gk, , ks]) => grp(t(gk), rest.filter(n => ks.includes(n[0]) && used.add(n[0]))));
   const others = rest.filter(n => !used.has(n[0]) && (S.groupApps ? n[0] !== 'home' : true));
