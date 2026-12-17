@@ -1793,13 +1793,18 @@ html:not(#x) #toasts>.toast.out{opacity:0;transform:translateY(-14px)}
 #toasts .ticon svg{display:block}
 #toasts .tmsg{flex:1;min-width:0;font-weight:600;line-height:1.3}
 @media(min-width:900px){html:not(#x) #toasts{top:18px!important}}
+
+/* v1.22.12 search: small icon instead of the big bar; Settings has its own search */
+.setsearch{margin:0 0 12px}.setsearch .fs-field{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface);margin-bottom:8px}
+.setsearch .fs-field input{flex:1;min-width:0;border:0;background:transparent;outline:0;color:var(--text);font:inherit;font-size:16px}
+.setsearch mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.22.11', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.22.12', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -4295,6 +4300,8 @@ wn_imp3|Backup import: dropped or shared JSON files now open inside the app (nev
 wn_lqfast|Liquid Glass is much faster: no heavy blur on every card, light fade animations, lighter bars on phones.|லிக்விட் கிளாஸ் இப்போது மிக வேகம்: ஒவ்வொரு கார்டிலும் கனமான blur இல்லை, இலகுவான ஃபேடு அனிமேஷன், போனில் இலகுவான பார்கள்.|||
 wn_mouse2|Mouse pointer fixed in Liquid styles (it followed late and landed in the wrong place). Full test pass.|லிக்விட் ஸ்டைலில் மவுஸ் பாயிண்டர் சரிசெய்யப்பட்டது (தாமதமாக நகர்ந்தது, தவறான இடத்தில் இருந்தது). முழு சோதனை.|||
 wn_toasttop|Notifications now appear at the top with a blurred background and an icon (tap or swipe to dismiss).|நோட்டிஃபிகேஷன் இப்போது மேலே, பின்னணி blur உடன், ஐகானுடன் வரும் (தட்டி அல்லது ஸ்வைப் செய்து நீக்கலாம்).|||
+set_search_ph|Search settings|செட்டிங்ஸில் தேடு|ക്രമീകരണങ്ങളിൽ തിരയുക|सेटिंग्स में खोजें
+wn_srch2|Cleaner Home: the big search bar is now a small search icon. Settings has its own search.|சுத்தமான ஹோம்: பெரிய தேடல் பட்டி இப்போது சிறிய தேடல் ஐகான். செட்டிங்ஸிலும் தனி தேடல் உள்ளது.|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -9496,8 +9503,7 @@ VIEWS.home = {
     };
     const hid = dashHidden(), full = homeFull(), order = dashOrder().filter(k => !hid.has(k) && (full || HOME_SIMPLE.includes(k)));
     return h`
-    <div class="hero"><div class="hero-l"><button class="ab menu-btn" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>${S.avatar ? h`<img class="avatar" src="${S.avatar}" alt="">` : ''}<div><h1>${t(greetKey())}${S.name ? ', ' + S.name : ''}</h1><p class="muted">${fmtDateLong(td)}</p></div></div><div class="row">${seg([['day', t('daily')], ['week', t('weekly')], ['month', t('monthly')]], p, 'dsP')}<button class="btn" data-act="dashEdit">${ic('settings', 15)} ${t('customize')}</button><div class="hero-act"><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 20)}</button>${coinChip()}<span id="bellslot2">${raw(bellHtml())}</span><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}" title="${t('founder_profile')}">${S.avatar ? h`<img class="avatar sm" src="${S.avatar}" alt="">` : ic('user', 20)}</button></div></div></div>
-    <button class="hsearch" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 18)}<span>${t('search_ph')}</span><kbd>Ctrl K</kbd></button>
+    <div class="hero"><div class="hero-l"><button class="ab menu-btn" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>${S.avatar ? h`<img class="avatar" src="${S.avatar}" alt="">` : ''}<div><h1>${t(greetKey())}${S.name ? ', ' + S.name : ''}</h1><p class="muted">${fmtDateLong(td)}</p></div></div><div class="row">${seg([['day', t('daily')], ['week', t('weekly')], ['month', t('monthly')]], p, 'dsP')}<button class="btn" data-act="dashEdit">${ic('settings', 15)} ${t('customize')}</button><div class="hero-act"><button class="ab" data-act="searchOpen" aria-label="${t('search_all')}" title="${t('search_all')} (Ctrl K)">${ic('search', 20)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 20)}</button>${coinChip()}<span id="bellslot2">${raw(bellHtml())}</span><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}" title="${t('founder_profile')}">${S.avatar ? h`<img class="avatar sm" src="${S.avatar}" alt="">` : ic('user', 20)}</button></div></div></div>
     ${!DB.ok ? h`<div class="notice bad">${ic('alert', 18)} <span>${t('storage_unavailable')}</span></div>` : ''}
     ${empty0 ? h`<section class="card welcome"><div class="eico">${ic('sparkle', 30)}</div><h3>${t('welcome_t')}</h3><p>${t('welcome_s')}</p><div class="row center"><button class="btn primary" data-act="addExpense">${ic('plus', 16)} ${t('add_expense')}</button><button class="btn" data-act="hbNew">${ic('plus', 16)} ${t('add_habit')}</button><button class="btn" data-act="go" data-r="settings">${t('nav_settings')}</button></div></section>` : ''}
     ${missedStrip()}
@@ -9818,7 +9824,7 @@ VIEWS.settings = {
     const m = { motivation: ['appearance', 'mot'], audio: ['general', 'sound'], language: ['general', 'language'], about: ['general', 'about'] }[SET.tab];
     if (m) { SET.tab = m[0]; SET.acc = m[1]; }
     if (SET.tab !== 'appearance') SET.tab = 'general';
-    return h`${pageHead(t('nav_settings'))}<a class="row-item setlink" href="#/layout"><span class="dci">${ic('home', 18)}</span><span class="rmain"><b>${t('customize_dashboard')}</b><small>${t('layout_help')}</small></span>${ic('right', 18)}</a>${tabs([['general', h`${ic('settings', 16)} ${t('general')}`], ['appearance', h`${ic('palette', 16)} ${t('appearance')}`]], SET.tab, 'setTab')}${SET.tab === 'appearance' ? setAppearance() : setGeneral()}`;
+    return h`${pageHead(t('nav_settings'), h`<button class="ab" data-act="setSearch" aria-label="${t('set_search_ph')}" title="${t('set_search_ph')}">${ic('search', 20)}</button>`)}${SET.sopen ? setSearchBox() : ''}<a class="row-item setlink" href="#/layout"><span class="dci">${ic('home', 18)}</span><span class="rmain"><b>${t('customize_dashboard')}</b><small>${t('layout_help')}</small></span>${ic('right', 18)}</a>${tabs([['general', h`${ic('settings', 16)} ${t('general')}`], ['appearance', h`${ic('palette', 16)} ${t('appearance')}`]], SET.tab, 'setTab')}${SET.tab === 'appearance' ? setAppearance() : setGeneral()}`;
   },
   after() {
   },
@@ -9864,6 +9870,30 @@ CHG.fontFam = async v => { S.font = { ...S.font, family: v }; await saveS({}); a
 ACT.fontSize = async d => { S.font = { ...S.font, size: d.v }; await saveS({}); applyFont(); refresh(); };
 
 ACT.iconW = async d => { S.iconW = d.v; await saveS({}); applyFont(); refresh(); };
+
+/* ----- search inside Settings: type what you want to change, tap the result, the right section opens ----- */
+function setIndex() {
+  const sv = { tab: SET.tab, acc: SET.acc }, out = [];
+  try {
+    SET.acc = '*';
+    for (const [tab, fn] of [['general', setGeneral], ['appearance', setAppearance]]) {
+      SET.tab = tab; const doc = new DOMParser().parseFromString('<div>' + String(fn()) + '</div>', 'text/html');
+      doc.querySelectorAll('section.accd').forEach(el => out.push({ tab, id: el.id.replace(/^acc-/, ''), title: (el.querySelector('.acc-h b') || {}).textContent || '', hay: el.innerHTML.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&quot;/g, "'").replace(/\s+/g, ' ').trim() }));
+    }
+  } catch (e) { diag('set-index', e && e.message); } finally { SET.tab = sv.tab; SET.acc = sv.acc; }
+  return out;
+}
+function setResHtml() {
+  const q = (SET.q || '').trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean); if (!SET._ix) SET._ix = setIndex();
+  const list = SET._ix.filter(x => !words.length || words.every(w => (x.title + ' ' + x.hay).toLowerCase().includes(w)));
+  if (!list.length) return h`<p class="muted center">${t('search_none')}</p>`;
+  const snip = x => { if (!words.length) return ''; const i = x.hay.toLowerCase().indexOf(words[0]); if (i < 0 || x.title.toLowerCase().includes(words[0])) return ''; return (i > 20 ? '…' : '') + x.hay.slice(Math.max(0, i - 20), i + 50) + '…'; };
+  return h`<div class="list compact">${list.map(x => h`<button class="row-item" data-act="setPick" data-tab="${x.tab}" data-id="${x.id}"><span class="dci">${ic(x.tab === 'appearance' ? 'palette' : 'settings', 16)}</span><span class="rmain"><b>${srHl(x.title, SET.q || '')}</b><small>${x.tab === 'appearance' ? t('appearance') : t('general')}${snip(x) ? ' · ' : ''}${snip(x) ? srHl(snip(x), SET.q || '') : ''}</small></span>${ic('right', 16)}</button>`)}</div>`;
+}
+const setSearchBox = () => h`<div class="setsearch"><div class="fs-field">${ic('search', 18)}<input id="setq" data-input="setQ" value="${SET.q || ''}" placeholder="${t('set_search_ph')}" aria-label="${t('set_search_ph')}" autocomplete="off"></div><div id="setres">${setResHtml()}</div></div>`;
+ACT.setSearch = () => { SET.sopen = !SET.sopen; SET.q = ''; SET._ix = null; refresh(); if (SET.sopen) setTimeout(() => $('#setq') && $('#setq').focus(), 60); };
+INP.setQ = v => { SET.q = v; const el = $('#setres'); if (el) el.innerHTML = setResHtml().s; };
+ACT.setPick = d => { if (SET.tab === 'appearance' && d.tab !== 'appearance') revertTheme(); SET.tab = d.tab; SET.acc = d.id; SET.sopen = false; SET.q = ''; refresh(); setTimeout(() => { const el = document.getElementById('acc-' + d.id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); };
 
 /* 21b-layout-styles.js */
 /* ================= Settings → Appearance → Layout styles =================
@@ -11212,6 +11242,7 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.22.12', date: '2026-12-17', items: ['wn_srch2'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.22.11', date: '2026-12-17', items: ['wn_toasttop'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.22.10', date: '2026-12-17', items: ['wn_mouse2'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.22.9', date: '2026-12-16', items: ['wn_lqfast'] },
@@ -11420,7 +11451,7 @@ function shell() {
   const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${navIc(k, i, 20)}<span>${t('nav_' + k)}</span></a>`;
   const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}">${navIc(k, NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
   $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b></div><nav aria-label="Main">${sideNav(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
-  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${r === 'home' ? h`<button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><span id="coinslot">${coinChip()}</span>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
+  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${r === 'home' ? h`<button class="ab" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 22)}</button><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><span id="coinslot">${coinChip()}</span>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
   <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s; updateBk(); try { bgMusicUi(); } catch (e) { }
 }
 ACT.navBack = () => history.back(); ACT.navFwd = () => history.forward(); ACT.goHome = () => go('home'); ACT.goSettings = () => go('settings');
