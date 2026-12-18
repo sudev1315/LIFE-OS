@@ -1798,13 +1798,34 @@ html:not(#x) #toasts>.toast.out{opacity:0;transform:translateY(-14px)}
 .setsearch{margin:0 0 12px}.setsearch .fs-field{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface);margin-bottom:8px}
 .setsearch .fs-field input{flex:1;min-width:0;border:0;background:transparent;outline:0;color:var(--text);font:inherit;font-size:16px}
 .setsearch mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px}
+
+.vastop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:2500;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 13px inherit;cursor:pointer}.vastop .vadot{width:8px;height:8px;border-radius:50%;background:var(--accent,#16a34a);animation:vapulse 1s infinite}@keyframes vapulse{50%{opacity:.3}}
+
+.va-status{margin:8px 0;padding:8px 12px;border-radius:12px;font-size:13px;background:rgba(127,127,127,.12)}.va-status[hidden]{display:none}.va-status.ok{background:rgba(22,163,74,.14)}.va-status.err{background:rgba(220,38,38,.14)}.va-warn{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(245,158,11,.14);font-size:13px}.va-how ol{margin:6px 0 0 18px;padding:0}.va-how li{margin:4px 0}.va-help{margin-top:10px}.va-help summary{cursor:pointer;font-weight:600;font-size:13px}
+
+/* ===== v1.24.2: no more blinking — the motivation colour-flow runs on the GPU (transform), nothing replays on scroll ===== */
+main .card,main .stat,main .empty{content-visibility:visible!important}
+.card.mot .mot-bg{overflow:hidden;contain:paint;transform:translateZ(0)}
+.card.mot .mot-bg::before{inset:0 auto 0 0!important;width:220%!important;background-size:100% 100%!important;background-position:0 0!important;animation:motslide 14s ease-in-out infinite alternate!important;will-change:transform;backface-visibility:hidden}
+@keyframes motslide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-54%,0,0)}}
+html[data-anim=off] .card.mot .mot-bg::before,html[data-perf=lite] .card.mot .mot-bg::before{animation:none!important;width:100%!important}
+@media(max-width:899px){html:not([data-anim=off]):not([data-perf=lite]) .card.mot .mot-bg::before{animation:motslide 14s ease-in-out infinite alternate!important}}
+.mot-q{animation:none!important}
+.card.mot,.card.mot *{-webkit-tap-highlight-color:transparent}
+
+.miss-wrap{position:relative;margin:0 0 14px}.miss-wrap .miss-strip{margin:0;padding-right:44px}.miss-x{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:50%;border:0;display:grid;place-items:center;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text);cursor:pointer}.miss-x:hover{background:color-mix(in srgb,var(--text) 18%,transparent)}
+/* v1.25.0 Life Assistant floating buttons */
+.vafab{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:8px;align-items:center}
+@media(min-width:900px){.vafab{bottom:20px;left:calc(var(--side,240px) + 16px)}}
+.vafab-b,.vafab-m{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,#ffffff22);background:var(--card,#222);color:var(--text,#fff);border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;box-shadow:0 4px 16px #0005;cursor:pointer}
+.vafab-m{padding:9px 11px}.vafab-m.on{background:var(--accent,#6c5ce7);color:#fff}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.22.12', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.25.0', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -1932,7 +1953,7 @@ const DEFAULT_S = {
   sound: { on: true, vol: 0.5 },
   music: { on: false, vol: 0.3, map: {} },
   font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', linkFetch: 'ask', ocrMode: 'ask', groupApps: false, fetchProxy: '', medGrace: 60,
-  hbStyle: { pc: 'new', mobile: 'old' }, coins: { cfg: {}, codes: [], deco: '', gf: false, pin: '', updatedAt: 0 }, mc: { on: false, colors: {} }, flAgency: null, navOrder: [], navHidden: [], navNames: {}, moneyPlan: null, consults: [], notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
+  hbStyle: { pc: 'new', mobile: 'old' }, voice: { on: false, lang: 'en', style: 'f', v2: 1, voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 0 }, coins: { cfg: {}, codes: [], deco: '', gf: false, pin: '', updatedAt: 0 }, mc: { on: false, colors: {} }, flAgency: null, navOrder: [], navHidden: [], navNames: {}, moneyPlan: null, consults: [], notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
   welcomed: false, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
 };
 let S = JSON.parse(JSON.stringify(DEFAULT_S));
@@ -4302,6 +4323,15 @@ wn_mouse2|Mouse pointer fixed in Liquid styles (it followed late and landed in t
 wn_toasttop|Notifications now appear at the top with a blurred background and an icon (tap or swipe to dismiss).|நோட்டிஃபிகேஷன் இப்போது மேலே, பின்னணி blur உடன், ஐகானுடன் வரும் (தட்டி அல்லது ஸ்வைப் செய்து நீக்கலாம்).|||
 set_search_ph|Search settings|செட்டிங்ஸில் தேடு|ക്രമീകരണങ്ങളിൽ തിരയുക|सेटिंग्स में खोजें
 wn_srch2|Cleaner Home: the big search bar is now a small search icon. Settings has its own search.|சுத்தமான ஹோம்: பெரிய தேடல் பட்டி இப்போது சிறிய தேடல் ஐகான். செட்டிங்ஸிலும் தனி தேடல் உள்ளது.|||
+wn_voice|Voice Assistant (optional): greets you by name and speaks a short motivational line per module in English, Tamil or Malayalam using your device's own voices. Settings › Voice Assistant.|விருப்பத்திற்குரிய Voice Assistant: பெயர் சொல்லி வரவேற்று, ஒவ்வொரு பக்கத்துக்கும் சிறு ஊக்க வரி பேசும் (ஆங்கிலம்/தமிழ்/மலையாளம்; சாதன குரல்கள்). Settings › Voice Assistant.|||
+wn_imp4|Import fix for Android: the Choose JSON button is now a standard file label, and the file is picked up even when the phone fires only an input event or none until you return to the app.|Android Import திருத்தம்: JSON தேர்வு பொத்தான் நிலையான file label ஆனது; phone 'input' event மட்டும் அனுப்பினாலும் அல்லது எதுவும் அனுப்பாவிட்டாலும் கோப்பு எடுக்கப்படும்.|||
+wn_voice2|Voice Assistant rebuilt: Friendly Companion is the default, natural conversational Tamil and Malayalam lines, real voice detection, clear errors, and no silent English fallback.|Voice Assistant மேம்பாடு: Friendly Companion இயல்பு, இயல்பான தமிழ்/மலையாள வரிகள், உண்மையான குரல் கண்டறிதல், தெளிவான பிழை செய்திகள்; ஆங்கிலத்துக்கு மறைமுக மாற்றம் இல்லை.|||
+wn_demo|Voice Assistant is now labelled Demo in Settings.|Settings-ல் Voice Assistant இப்போது டெமோ என்று குறிக்கப்பட்டுள்ளது.|||
+ms_hide_t|Hide this reminder?|இந்த நினைவூட்டலை மறைக்கவா?|||
+ms_hide_m|The missed-activities strip will be hidden on Home for today. It comes back tomorrow if anything is missed.|தவறியவை பட்டை இன்று Home-ல் மறைக்கப்படும். நாளை ஏதாவது தவறினால் மீண்டும் வரும்.|||
+ms_hide_ok|Hide for today|இன்று மறை|||
+wn_noblink|Fixed the blinking Motivation card and scroll flicker; the missed-activities strip on Home can now be closed for the day.|Motivation card மினுக்கு, scroll flicker சரி செய்யப்பட்டது; Home-ல் தவறியவை பட்டையை இன்று மூடலாம்.|||
+wn_smart|Life Assistant: Quick/Balanced/Detailed speaking modes, page-aware summaries from your real data, an Explain button and simple voice commands (where the browser supports speech recognition).|Life Assistant: Quick/Balanced/Detailed பேசும் முறைகள், உன் உண்மையான data-வை வெச்சு பக்க சுருக்கம், Explain பொத்தான், எளிய voice commands (browser ஆதரவு இருந்தா).|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -9659,9 +9689,15 @@ function missedListHtml(list, max = 30) {
 ACT.missedOpen = () => { const m = missedActivities(2); openModal(t('missed_activities'), m.length ? h`<p class="muted">${t('missed_yesterday_msg', { n: m.length })}</p>${missedListHtml(m)}<div class="mf center"><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>` : h`<p class="muted"><span class="ok">✓</span> ${t('nothing_missed')}</p>`); };
 function missedStrip() {
   const m = missedActivities(2); if (!m.length) return '';
+  try { if (localStorage.getItem('lifeos.ms.hide') === todayStr()) return ''; } catch (e) { }   /* closed (and confirmed) for today */
   const g = missedGrouped(m);
-  return h`<button class="miss-strip" data-act="missedOpen" aria-label="${t('missed_activities')}"><span class="ms-ic">${ic('alert', 18)}</span><span class="ms-t"><b>${t('n_missed', { n: m.length })}</b><small>${g.slice(0, 3).map(([r, i]) => t('nav_' + r) + ' ' + i.length).join(' · ')}</small></span><span class="ms-go">${t('view')} ${ic('right', 14)}</span></button>`;
+  return h`<div class="miss-wrap"><button class="miss-x" data-act="missedHide" aria-label="${t('close')}">${ic('x', 16)}</button><button class="miss-strip" data-act="missedOpen" aria-label="${t('missed_activities')}"><span class="ms-ic">${ic('alert', 18)}</span><span class="ms-t"><b>${t('n_missed', { n: m.length })}</b><small>${g.slice(0, 3).map(([r, i]) => t('nav_' + r) + ' ' + i.length).join(' · ')}</small></span><span class="ms-go">${t('view')} ${ic('right', 14)}</span></button></div>`;
 }
+ACT.missedHide = async () => {
+  const ok = await confirmDialog({ title: t('ms_hide_t'), msg: t('ms_hide_m'), ok: t('ms_hide_ok'), danger: false });
+  if (!ok) return; try { localStorage.setItem('lifeos.ms.hide', todayStr()); } catch (e) { }
+  const w = document.querySelector('.miss-wrap'); if (w) w.remove();
+};
 /* ---- premium priority app ---- */
 function priHero(r) {
   const F = FOCUS[r]; if (!F) return '';
@@ -9785,7 +9821,7 @@ function setGeneral() {
     <a class="row-item setlink" href="#/coins"><span class="dci">${ic('star', 18)}</span><span class="rmain"><b>${ct('set_link')}</b><small>${ct('set_link_s')}</small></span>${ic('right', 18)}</a>
     <a class="row-item setlink" href="#/founder"><span class="dci">${ic('user', 18)}</span><span class="rmain"><b>${t('founder_profile')}</b></span>${ic('right', 18)}</a></div>`;
   const demo = () => h`<p class="muted">${t('demo_help')}</p><div class="row">${hasDemo() ? h`<button class="btn danger" data-act="demoOff">${t('remove_demo')}</button>` : h`<button class="btn" data-act="demoOn">${t('load_demo')}</button>`}</div>`;
-  return h`${accSec('profile', 'user', t('profile'), profile)}${accSec('priority', 'star', t('pri_title'), priorityBody)}${accSec('language', 'globe', t('language'), language)}${accSec('prefs', 'settings', t('preferences'), prefs)}${accSec('sound', 'music', t('audio'), setAudio)}${accSec('notif', 'bell', t('reminders'), notif)}${accSec('safety', 'shield', t('set_safety'), setStorageBody)}${accSec('about', 'info', t('set_about'), about)}${accSec('demo', 'data', t('demo_data'), demo)}`;
+  return h`${accSec('profile', 'user', t('profile'), profile)}${accSec('priority', 'star', t('pri_title'), priorityBody)}${accSec('language', 'globe', t('language'), language)}${accSec('prefs', 'settings', t('preferences'), prefs)}${accSec('sound', 'music', t('audio'), setAudio)}${accSec('voice', 'mic', 'Voice Assistant (Demo)', voiceBody)}${accSec('notif', 'bell', t('reminders'), notif)}${accSec('safety', 'shield', t('set_safety'), setStorageBody)}${accSec('about', 'info', t('set_about'), about)}${accSec('demo', 'data', t('demo_data'), demo)}`;
 }
 function setAppearance() {
   const th = draftOf(), dirty = !!themeDraft;
@@ -10222,7 +10258,7 @@ VIEWS.data = {
       <details class="secd"><summary>${t('one_module')}</summary><div class="exgrid">${Object.keys(EXPORTS).filter(k => k !== 'all' && k !== 'quick').map(k => h`<button class="exbtn" data-act="doExport" data-v="${k}">${ic(EXPORTS[k].icon, 22)}<span><b>${t('exp_' + k)}</b><small>${k === 'settings' ? t('exp_settings_s') : t('n_records', { n: EXPORTS[k].stores.filter(x => x !== 'tombstones').reduce((a, x) => a + (cur[x] || 0), 0) })}</small></span></button>`)}</div></details>
       <p class="muted small">${t('export_transfer_tip')}</p></section>
     <section class="card"><div class="ch"><h3>${ic('download', 18)} ${t('restore_title')}</h3></div><p class="muted">${t('import_help')}</p>
-      <div class="drop" id="dropzone">${ic('upload', 28)}<b>${t('drop_here')}</b><span class="btn primary filebtn">${ic('upload', 16)} ${t('choose_json')}<input type="file" id="impfile" data-change="impFile" aria-label="${t('choose_json')}"></span></div><div class="row"><button class="btn" data-act="pasteImport">${ic('copy', 16)} ${t('paste_json')}</button></div><p class="muted small">${t('picker_hint')}</p>
+      <div class="drop" id="dropzone">${ic('upload', 28)}<b>${t('drop_here')}</b><label class="btn primary filebtn" for="impfile">${ic('upload', 16)} ${t('choose_json')}</label><input type="file" id="impfile" class="vh" data-change="impFile" data-input="impFile" aria-label="${t('choose_json')}"></div><div class="row"><button class="btn" data-act="pasteImport">${ic('copy', 16)} ${t('paste_json')}</button></div><p class="muted small">${t('picker_hint')}</p>
       ${IMP.err ? h`<div class="notice bad">${ic('alert', 18)} <span>${IMP.err}</span></div>` : ''}${IMP.done ? h`<div class="notice good">${ic('check', 18)} <span>${IMP.done}</span></div>` : ''}</section></div>
     ${IMP.p ? impPreview() : ''}
     <section class="card hist"><div class="ch"><h3>${ic('refresh', 18)} ${t('history_title')}</h3><button class="btn sm" data-act="snapNow">${ic('plus', 14)} ${t('backup_now_btn')}</button></div><p class="muted small">${t('history_help', { n: SNAP_KEEP })}</p>${sn.length ? h`<div class="list">${sn.map(x => h`<div class="row-item static hrow"><span class="rmain"><b>${dtl(x.at)}</b><small><span class="pill">${snapLabel(x.reason)}</span> ${t('n_records', { n: Object.entries(x.counts).filter(e => e[0] !== 'tombstones').reduce((a, e) => a + e[1], 0) })} · ${fmtSize(x.size)}</small></span><button class="btn sm" data-act="snapRestore" data-id="${x.id}">${t('restore')}</button>${iconBtn('snapDownload', 'download', t('download_file'), { id: x.id })}${iconBtn('snapDel', 'trash', t('delete'), { id: x.id })}</div>`)}</div>` : h`<p class="muted">${t('no_restore_points')}</p>`}<p class="small center"><button class="linkish" data-act="impDiag">${t('diag_btn')}</button></p></section>
@@ -10314,7 +10350,20 @@ function loadImportText(text, name) {
   catch (e) { const m = { json: 'err_json', trunc: 'err_trunc', empty: 'err_empty', nojson: 'err_nojson', read: 'err_read', notobj: 'err_notapp', notapp: 'err_notapp', nodata: 'err_nodata', newer: 'err_newer', nopath: 'err_nopath' }[e.message] || 'err_generic'; diag('error', e && (e.stack || e.message)); IMP.err = t(m) + (m === 'err_generic' ? ': ' + errStage(e, 'analyze') : '') + (e.extra && e.extra.ver ? ` (schema ${e.extra.ver})` : '') + (e.extra && e.extra.len ? ` [${e.extra.len} chars · …${e.extra.tail.replace(/\s+/g, ' ')}]` : ''); if (m === 'err_generic') { console.error(e); IMP.err += ': ' + e.message; } }
   if (curRoute() !== 'data') go('data'); else refresh();
 }
-CHG.impFile = async (v, el) => { const f = el.files && el.files[0]; if (!f) return; try { await importPickedFile(f); } finally { el.value = ''; } };
+/* Android pickers differ: some fire only `input`, some neither until the page regains focus. Handle all three, once per file. */
+let IMPSEEN = '';
+const impKey = f => [f.name, f.size, f.lastModified].join('|');
+async function impTake(el) {
+  const f = el && el.files && el.files[0]; if (!f) return; const k = impKey(f), now = Date.now();
+  if (IMPSEEN === k + '|' + Math.floor(now / 3000)) return; IMPSEEN = k + '|' + Math.floor(now / 3000);
+  diag('picked', f.name + ' size=' + f.size + ' type=' + (f.type || '?'));
+  try { await importPickedFile(f); } finally { try { el.value = ''; } catch (e) { } }
+}
+CHG.impFile = (v, el) => impTake(el);
+INP.impFile = (v, el) => impTake(el);
+/* fallback: the picker returned a file but no event reached the page */
+const impPoll = () => setTimeout(() => { const el = document.getElementById('impfile'); if (el && el.files && el.files.length) impTake(el); }, 400);
+window.addEventListener('focus', impPoll); document.addEventListener('visibilitychange', () => { if (!document.hidden) impPoll(); });
 CHG.impAdd = v => { IMP.act.add = !!v; refresh(); };
 CHG.impRep = v => { IMP.act.rep = !!v; refresh(); };
 CHG.impRm = (v, el) => { v ? IMP.rm.add(el.dataset.k) : IMP.rm.delete(el.dataset.k); refresh(); };
@@ -11242,6 +11291,12 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.25.0', date: '2026-12-18', items: ['wn_smart'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.24.2', date: '2026-12-18', items: ['wn_noblink'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.24.1', date: '2026-12-18', items: ['wn_demo'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.24.0', date: '2026-12-18', items: ['wn_voice2'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.23.1', date: '2026-12-18', items: ['wn_imp4'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.23.0', date: '2026-12-17', items: ['wn_voice'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.22.12', date: '2026-12-17', items: ['wn_srch2'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.22.11', date: '2026-12-17', items: ['wn_toasttop'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.22.10', date: '2026-12-17', items: ['wn_mouse2'] },
@@ -11427,6 +11482,577 @@ function perfApply() { document.documentElement.dataset.perf = perfTier(); }
   };
   setTimeout(run, 2500);
 })();
+
+/* 33-voice.js */
+/* ===== Voice Assistant (v1.24.0) — native SpeechSynthesis only, optional, offline-capable ===== */
+const VA = { voices: [], loaded: false, speaking: false, gest: false, greeted: false, timers: [], navT: 0, cur: null, status: '', statusKind: '' };
+const vaCfg = () => ({ on: false, lang: 'en', style: 'f', voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 0, v2: 1, mode: 'b', explain: true, mic: true, ...(S.voice || {}) });
+const vaSet = (patch) => { S.voice = { ...vaCfg(), ...patch, v2: 1 }; saveS({}); };
+const vaHas = () => typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+const vaLS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { } return null; };
+const vaSS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { } return null; };
+const VTAG = { en: 'en-IN', ta: 'ta-IN', ml: 'ml-IN' }, VLI = { en: 0, ta: 1, ml: 2 };
+const VLN = { en: 'English', ta: 'தமிழ்', ml: 'മലയാളം' }, VLE = { en: 'English', ta: 'Tamil', ml: 'Malayalam' };
+/* language-code prefixes and name words a device may use for each language */
+const VPRE = { en: ['en'], ta: ['ta', 'tam'], ml: ['ml', 'mal'] }, VNAME = { en: /english/i, ta: /tamil|தமிழ்/i, ml: /malayalam|മലയാളം/i };
+
+/* ---------- greetings (time word + name + a style-specific line) ---------- */
+const VG = { morning: ['Good morning', 'காலை வணக்கம்', 'സുപ്രഭാതം'], afternoon: ['Good afternoon', 'மதிய வணக்கம்', 'ശുഭ മധ്യാഹ്നം'], evening: ['Good evening', 'மாலை வணக்கம்', 'ശുഭ സായാഹ്നം'], night: ['Good evening', 'மாலை வணக்கம்', 'ശുഭ സായാഹ്നം'] };
+/* day lines per style: 2 variants of [en, ta, ml]; {N} = name */
+const VGD = {
+  f: [['Welcome back to your personal space.', 'உன்னோட Life OS-க்கு வரவேற்கிறேன்.', 'നിന്റെ Life OS-ലേക്ക് സ്വാഗതം.'], ['Hey, good to see you! What are we working on today?', 'உன்னைப் பார்த்ததுல சந்தோஷம்! இன்னைக்கு என்ன பண்ணப் போறோம்?', 'കണ്ടതിൽ സന്തോഷം! ഇന്ന് എന്തൊക്കെയാണ് ചെയ്യാനുള്ളത്?'], ['Welcome back! Let\'s get something done today!', 'திரும்ப வந்தாச்சா! இன்னைக்கு ஏதாவது முடிச்சிடலாம்!', 'വീണ്ടും വന്നല്ലോ! ഇന്ന് എന്തെങ്കിലും തീർക്കാം!']],
+  m: [['Let\'s make today a productive one. Start with one small task.', 'இன்னைக்கு ஒரு நல்ல நாளா மாத்தலாம். சின்ன சின்ன விஷயங்கள்ல இருந்து ஆரம்பிப்போம்.', 'ഇന്നൊരു നല്ല ദിവസമാക്കാം. ചെറിയ കാര്യങ്ങളിൽ നിന്ന് തുടങ്ങാം.'], ['A fresh day, a fresh chance. You\'ve got this!', 'புது நாள், புது வாய்ப்பு. உன்னால முடியும்!', 'പുതിയ ദിവസം, പുതിയ അവസരം. നിനക്ക് പറ്റും!']],
+  s: [['It\'s time to focus. You have goals to complete. Stop delaying and take your first step.', 'இப்போ கவனம் செலுத்த வேண்டிய நேரம். உனக்கு முடிக்க வேண்டிய வேலைகள் இருக்கு. தள்ளிப் போடாம இப்பவே ஆரம்பி.', 'ഇനി ശ്രദ്ധ കേന്ദ്രീകരിക്കാനുള്ള സമയമാണ്. നിനക്ക് പൂർത്തിയാക്കാനുള്ള കാര്യങ്ങളുണ്ട്. മാറ്റിവെക്കാതെ ഇപ്പോൾ തന്നെ തുടങ്ങൂ.'], ['No more excuses. Pick your top task and finish it first.', 'இனி சாக்குப்போக்கு வேண்டாம். முக்கியமான வேலைய எடுத்து முதல்ல முடி.', 'ഇനി ഒഴികഴിവ് വേണ്ട. പ്രധാന ജോലി എടുത്ത് ആദ്യം തീർക്കൂ.']],
+};
+const VGN = {
+  f: [['Take some time to relax. You\'ve earned it.', 'கொஞ்சம் ரிலாக்ஸ் பண்ணிக்கோ. இன்னைக்கு நீ நல்லா உழைச்ச.', 'കുറച്ച് വിശ്രമിക്കൂ. നീ അത് അർഹിക്കുന്നു.'], ['Hope your day went well. Let\'s wrap up gently.', 'இன்னைக்கு நாள் நல்லா போச்சுனு நம்புறேன். மெதுவா முடிச்சிடலாம்.', 'ഇന്ന് നന്നായി പോയെന്ന് കരുതുന്നു. പതുക്കെ അവസാനിപ്പിക്കാം.']],
+  m: [['Take some time to relax. Tomorrow is another chance.', 'கொஞ்சம் ஓய்வெடு. நாளைக்கு இன்னொரு வாய்ப்பு இருக்கு.', 'കുറച്ച് വിശ്രമിക്കൂ. നാളെ മറ്റൊരു അവസരമാണ്.'], ['You made progress today. Rest well and come back stronger.', 'இன்னைக்கு நீ முன்னேறியிருக்க. நல்லா ஓய்வெடுத்துட்டு பலமா திரும்பி வா.', 'ഇന്ന് നീ മുന്നേറി. നന്നായി വിശ്രമിച്ച് ശക്തിയോടെ തിരിച്ചുവരൂ.']],
+  s: [['The day is almost over. Review it honestly, then rest.', 'நாள் முடியப் போகுது. நேர்மையா திரும்பிப் பார், அப்புறம் ஓய்வெடு.', 'ദിവസം തീരാറായി. സത്യസന്ധമായി വിലയിരുത്തൂ, പിന്നെ വിശ്രമിക്കൂ.'], ['Finish what\'s left, plan tomorrow, then switch off.', 'மீதி இருக்கிறதை முடி, நாளைக்கு பிளான் பண்ணு, அப்புறம் ஓய்வெடு.', 'ബാക്കിയുള്ളത് തീർക്കൂ, നാളത്തേക്ക് പ്ലാൻ ചെയ്യൂ, എന്നിട്ട് വിശ്രമിക്കൂ.']],
+};
+
+/* ---------- module messages: VM[module][style] = 2+ variants of [en, ta, ml] ---------- */
+const VM = {
+  home: {
+    f: [['Welcome back! Let\'s see what we have planned for today.', 'திரும்ப வந்தாச்சா! சரி, இன்னைக்கு என்னென்ன பிளான் பண்ணியிருக்கோம்னு பார்க்கலாம்.', 'വീണ്ടും വന്നല്ലോ! ഇന്ന് എന്തൊക്കെയാണ് പ്ലാൻ ചെയ്തിരിക്കുന്നതെന്ന് നോക്കാം.'], ['Hey! Here\'s your day at a glance.', 'ஹே! இதோ உன்னோட இன்னைய நாள் ஒரு பார்வையில.', 'ഹേയ്! ഇതാ നിന്റെ ഇന്നത്തെ ദിവസം.']],
+    m: [['Your dashboard is ready. Pick one thing that moves you forward.', 'டாஷ்போர்டு ரெடி. உன்னை முன்னேற்றுற ஒரு விஷயத்தை எடு.', 'ഡാഷ്ബോർഡ് റെഡി. നിന്നെ മുന്നോട്ട് നയിക്കുന്ന ഒരു കാര്യം എടുക്കൂ.'], ['Every small step today counts. Let\'s begin.', 'இன்னைக்கு ஒவ்வொரு சின்ன அடியும் முக்கியம். ஆரம்பிக்கலாம்.', 'ഇന്നത്തെ ഓരോ ചെറിയ ചുവടും പ്രധാനമാണ്. തുടങ്ങാം.']],
+    s: [['Dashboard open. Decide your top priority and do it first.', 'டாஷ்போர்டு திறந்தாச்சு. முக்கியமான வேலைய முடிவு பண்ணி முதல்ல செய்.', 'ഡാഷ്ബോർഡ് തുറന്നു. പ്രധാന കാര്യം തീരുമാനിച്ച് ആദ്യം ചെയ്യൂ.'], ['Stop scrolling. Start doing.', 'ஸ்க்ரோல் பண்றத நிறுத்து. வேலைய ஆரம்பி.', 'സ്ക്രോൾ ചെയ്യുന്നത് നിർത്തൂ. പണി തുടങ്ങൂ.']],
+  },
+  finance: {
+    f: [['Let\'s check your finances. Have you recorded today\'s expenses?', 'சரி, இன்னைக்கு நம்ம செலவுகளையும் வருமானத்தையும் ஒரு தடவை பார்த்துக்கலாம்.', 'നമുക്ക് ഇന്നത്തെ വരവും ചെലവും ഒന്ന് പരിശോധിക്കാം.'], ['Quick money check? Add anything you spent today.', 'சின்னதா ஒரு பணக் கணக்கு பார்க்கலாமா? இன்னைக்கு செலவு பண்ணதை சேர்த்துடு.', 'പണക്കണക്ക് ഒന്ന് നോക്കിയാലോ? ഇന്ന് ചെലവാക്കിയത് ചേർത്തോളൂ.']],
+    m: [['Every rupee you track is a step toward your goals.', 'நீ பதிவு பண்ற ஒவ்வொரு ரூபாயும் உன் இலக்கை நோக்கின அடி.', 'നീ രേഖപ്പെടുത്തുന്ന ഓരോ രൂപയും ലക്ഷ്യത്തിലേക്കുള്ള ചുവടാണ്.'], ['Good money habits build a good future. Let\'s review.', 'நல்ல பண பழக்கம் நல்ல எதிர்காலத்தை உருவாக்கும். பார்க்கலாம்.', 'നല്ല പണശീലം നല്ല ഭാവി ഉണ്ടാക്കും. നോക്കാം.']],
+    s: [['Money needs discipline. Record your spending honestly, now.', 'பணத்துக்கு ஒழுக்கம் வேணும். செலவ நேர்மையா இப்பவே பதிவு பண்ணு.', 'പണത്തിന് അച്ചടക്കം വേണം. ചെലവ് സത്യസന്ധമായി ഇപ്പോൾ തന്നെ രേഖപ്പെടുത്തൂ.'], ['Untracked spending is lost control. Update your records.', 'பதிவு பண்ணாத செலவு கட்டுப்பாடு இல்லாத செலவு. கணக்க அப்டேட் பண்ணு.', 'രേഖപ്പെടുത്താത്ത ചെലവ് നിയന്ത്രണമില്ലാത്ത ചെലവാണ്. കണക്ക് അപ്ഡേറ്റ് ചെയ്യൂ.']],
+  },
+  health: {
+    f: [['Take care of yourself. Have you updated your health records today?', 'உன்னோட ஆரோக்கியத்தையும் கொஞ்சம் கவனிச்சுக்கோ. இன்னைக்கு Health update பண்ணிட்டியா?', 'നിന്റെ ആരോഗ്യവും ശ്രദ്ധിക്കണം. ഇന്നത്തെ ഹെൽത്ത് വിവരങ്ങൾ അപ്ഡേറ്റ് ചെയ്തോ?'], ['How are you feeling today? Let\'s log it.', 'இன்னைக்கு எப்படி இருக்க? சரி, பதிவு பண்ணிடலாம்.', 'ഇന്ന് എങ്ങനെയുണ്ട്? നമുക്ക് രേഖപ്പെടുത്താം.']],
+    m: [['Your health is your biggest investment. Keep going.', 'உன் ஆரோக்கியம்தான் பெரிய முதலீடு. தொடர்ந்து போ.', 'ആരോഗ്യമാണ് ഏറ്റവും വലിയ നിക്ഷേപം. തുടരൂ.'], ['Small healthy steps add up. Log today\'s.', 'சின்ன ஆரோக்கிய அடிகள் சேர்ந்தா பெரிசாகும். இன்னைக்கதை பதிவு பண்ணு.', 'ചെറിയ ആരോഗ്യ ചുവടുകൾ കൂടിച്ചേരും. ഇന്നത്തേത് രേഖപ്പെടുത്തൂ.']],
+    s: [['Health doesn\'t wait. Log it and stay consistent.', 'ஆரோக்கியம் காத்திருக்காது. பதிவு பண்ணு, தொடர்ந்து செய்.', 'ആരോഗ്യം കാത്തിരിക്കില്ല. രേഖപ്പെടുത്തൂ, സ്ഥിരത പാലിക്കൂ.'], ['No skipping your health records today.', 'இன்னைக்கு ஹெல்த் பதிவ விட்டுடாத.', 'ഇന്ന് ഹെൽത്ത് രേഖകൾ ഒഴിവാക്കരുത്.']],
+  },
+  fitness: {
+    f: [['Ready for today\'s workout? Let\'s get moving!', 'இன்னைக்கு Workout பண்ண ரெடியா? சரி, ஆரம்பிச்சிடலாம்!', 'ഇന്നത്തെ വർക്കൗട്ടിന് തയ്യാറാണോ? നമുക്ക് തുടങ്ങാം!'], ['Even a short workout counts. Do what feels right today.', 'சின்ன workout கூட போதும். இன்னைக்கு உன்னால முடிஞ்சத பண்ணு.', 'ചെറിയ വർക്കൗട്ട് പോലും മതി. ഇന്ന് പറ്റുന്നത് ചെയ്യൂ.']],
+    m: [['Time to move. You\'ll feel great afterwards!', 'அசையற நேரம். முடிச்சதும் சூப்பரா இருக்கும்!', 'നീങ്ങാനുള്ള സമയം. കഴിഞ്ഞാൽ സൂപ്പർ ആയി തോന്നും!'], ['Strong body, strong mind. Let\'s train.', 'பலமான உடம்பு, பலமான மனசு. பயிற்சி பண்ணலாம்.', 'ശക്തമായ ശരീരം, ശക്തമായ മനസ്സ്. പരിശീലിക്കാം.']],
+    s: [['No skipping. Show up and finish your workout.', 'தவிர்க்காத. வந்து workout-ஐ முடி.', 'ഒഴിവാക്കരുത്. വന്ന് വർക്കൗട്ട് പൂർത്തിയാക്കൂ.'], ['Excuses don\'t build muscle. Start now.', 'சாக்குப்போக்கு தசைய வளர்க்காது. இப்பவே ஆரம்பி.', 'ഒഴികഴിവുകൾ മസിൽ വളർത്തില്ല. ഇപ്പോൾ തുടങ്ങൂ.']],
+  },
+  habits: {
+    f: [['Small habits make a big difference. Let\'s complete today\'s habits.', 'சின்ன சின்ன பழக்கங்கள்தான் பெரிய மாற்றத்தை உருவாக்கும். இன்னைக்கு நம்ம Habits முடிப்போம்.', 'ചെറിയ ശീലങ്ങളാണ് വലിയ മാറ്റങ്ങൾ ഉണ്ടാക്കുന്നത്. ഇന്നത്തെ ശീലങ്ങൾ പൂർത്തിയാക്കാം.'], ['One habit at a time. You\'re doing better than you think.', 'ஒரு நேரத்துல ஒரு பழக்கம். நீ நினைக்கிறதவிட நல்லா பண்ற.', 'ഒരു സമയം ഒരു ശീലം. നീ കരുതുന്നതിലും നന്നായി ചെയ്യുന്നുണ്ട്.']],
+    m: [['Small habits, repeated daily, build a big future.', 'தினமும் செய்ற சின்ன பழக்கங்கள் பெரிய எதிர்காலத்தை உருவாக்கும்.', 'ദിവസവും ചെയ്യുന്ന ചെറിയ ശീലങ്ങൾ വലിയ ഭാവി ഉണ്ടാക്കും.'], ['Keep your streak alive. One tick at a time!', 'உன் streak-ஐ தொடர்ந்து வை. ஒவ்வொண்ணா டிக் பண்ணு!', 'സ്ട്രീക്ക് നിലനിർത്തൂ. ഓരോന്നായി ടിക്ക് ചെയ്യൂ!']],
+    s: [['Consistency is the rule. Finish today\'s habits.', 'தொடர்ச்சிதான் விதி. இன்னைக்கு habits-ஐ முடி.', 'സ്ഥിരതയാണ് നിയമം. ഇന്നത്തെ ശീലങ്ങൾ തീർക്കൂ.'], ['Don\'t break the chain. Do them now.', 'சங்கிலிய உடைக்காத. இப்பவே செய்.', 'ചെയിൻ പൊട്ടിക്കരുത്. ഇപ്പോൾ തന്നെ ചെയ്യൂ.']],
+  },
+  purchases: {
+    f: [['Let\'s review your purchases and spending.', 'நம்ம வாங்கிய பொருட்களையும் செலவுகளையும் ஒரு தடவை பார்த்துக்கலாம்.', 'നമ്മുടെ വാങ്ങലുകളും ചെലവുകളും ഒന്ന് പരിശോധിക്കാം.'], ['Thinking of buying something? Let\'s check your wishlist first.', 'ஏதாவது வாங்கணும்னு இருக்கா? முதல்ல உன் wishlist-ஐ பார்க்கலாம்.', 'എന്തെങ്കിലും വാങ്ങാൻ ഉണ്ടോ? ആദ്യം വിഷ്‌ലിസ്റ്റ് നോക്കാം.']],
+    m: [['Plan your purchases wisely and buy what truly matters.', 'வாங்கறத புத்திசாலித்தனமா பிளான் பண்ணு, உண்மையா தேவையானத மட்டும் வாங்கு.', 'വാങ്ങലുകൾ ബുദ്ധിപൂർവം പ്ലാൻ ചെയ്യൂ, ശരിക്കും വേണ്ടത് മാത്രം വാങ്ങൂ.'], ['Smart buying saves money for your goals.', 'புத்திசாலித்தனமான வாங்குதல் உன் இலக்குக்கு பணம் மிச்சம் பண்ணும்.', 'ബുദ്ധിപൂർവമായ വാങ്ങൽ ലക്ഷ്യത്തിനായി പണം ലാഭിക്കും.']],
+    s: [['Think twice before buying. Need first, want later.', 'வாங்கறதுக்கு முன்ன ரெண்டு தடவ யோசி. தேவை முதல்ல, ஆசை அப்புறம்.', 'വാങ്ങും മുമ്പ് രണ്ടുതവണ ചിന്തിക്കൂ. ആവശ്യം ആദ്യം, ആഗ്രഹം പിന്നെ.'], ['Impulse buying is the enemy. Check before you spend.', 'திடீர்னு வாங்குறது எதிரி. செலவு பண்ணும் முன்ன பாரு.', 'പെട്ടെന്നുള്ള വാങ്ങൽ ശത്രുവാണ്. ചെലവാക്കും മുമ്പ് പരിശോധിക്കൂ.']],
+  },
+  creator: {
+    f: [['Got a new content idea? Let\'s turn it into something creative.', 'புது Content Idea ஏதாவது இருக்கா? அதை ஒரு நல்ல Content-ஆ மாற்றலாம்.', 'പുതിയ കണ്ടന്റ് ഐഡിയ ഉണ്ടോ? അതിനെ നല്ലൊരു ക്രിയേറ്റീവ് വർക്കാക്കാം.'], ['Let\'s create something fun today. No pressure!', 'இன்னைக்கு ஜாலியா ஏதாவது உருவாக்கலாம். டென்ஷன் வேண்டாம்!', 'ഇന്ന് രസകരമായി എന്തെങ്കിലും ഉണ്ടാക്കാം. ടെൻഷൻ വേണ്ട!']],
+    m: [['Create something today. Your audience is waiting!', 'இன்னைக்கு ஏதாவது உருவாக்கு. உன் audience காத்திருக்காங்க!', 'ഇന്ന് എന്തെങ്കിലും ഉണ്ടാക്കൂ. നിന്റെ പ്രേക്ഷകർ കാത്തിരിക്കുന്നു!'], ['Every great creator started with one small video.', 'எல்லா பெரிய creator-உம் ஒரு சின்ன வீடியோவுல தான் ஆரம்பிச்சாங்க.', 'എല്ലാ വലിയ ക്രിയേറ്റർമാരും ഒരു ചെറിയ വീഡിയോയിലാണ് തുടങ്ങിയത്.']],
+    s: [['Ideas are worthless until you publish. Ship one today.', 'வெளியிடற வரைக்கும் ஐடியாவுக்கு மதிப்பில்ல. இன்னைக்கு ஒண்ண வெளியிடு.', 'പ്രസിദ്ധീകരിക്കും വരെ ആശയത്തിന് വിലയില്ല. ഇന്ന് ഒന്ന് പുറത്തിറക്കൂ.'], ['Stop planning. Record, edit, post.', 'பிளான் பண்றத நிறுத்து. ரெக்கார்டு, எடிட், போஸ்ட்.', 'പ്ലാൻ ചെയ്യുന്നത് നിർത്തൂ. റെക്കോർഡ്, എഡിറ്റ്, പോസ്റ്റ്.']],
+  },
+  freelance: {
+    f: [['Let\'s check your client projects and pending work.', 'நம்ம Client Projects, Pending Work எல்லாத்தையும் ஒரு தடவை பார்த்துக்கலாம்.', 'നമ്മുടെ ക്ലയന്റ് പ്രോജക്റ്റുകളും ബാക്കിയുള്ള ജോലികളും നോക്കാം.'], ['Let\'s go through your projects, one by one.', 'உன் projects-ஐ ஒண்ணொண்ணா பார்க்கலாம்.', 'നിന്റെ പ്രോജക്റ്റുകൾ ഓരോന്നായി നോക്കാം.']],
+    m: [['Great work builds great clients. Keep delivering!', 'நல்ல வேலை நல்ல clients-ஐ கொண்டு வரும். தொடர்ந்து கொடு!', 'നല്ല ജോലി നല്ല ക്ലയന്റുകളെ കൊണ്ടുവരും. തുടർന്നും നൽകൂ!'], ['Every finished project is a step up. Let\'s review.', 'முடிச்ச ஒவ்வொரு project-உம் ஒரு படி மேல. பார்க்கலாம்.', 'തീർക്കുന്ന ഓരോ പ്രോജക്റ്റും ഒരു പടി മുകളിലാണ്. നോക്കാം.']],
+    s: [['Deadlines are promises. Check your projects and payments now.', 'Deadline ஒரு வாக்குறுதி. உன் projects, payments-ஐ இப்பவே பாரு.', 'ഡെഡ്‌ലൈൻ ഒരു വാഗ്ദാനമാണ്. പ്രോജക്റ്റുകളും പേയ്‌മെന്റുകളും ഇപ്പോൾ പരിശോധിക്കൂ.'], ['Pending client work doesn\'t finish itself. Open it.', 'பாக்கி இருக்கிற client வேலை தானா முடியாது. திற.', 'ബാക്കിയുള്ള ക്ലയന്റ് ജോലി തനിയെ തീരില്ല. തുറക്കൂ.']],
+  },
+  notes: {
+    f: [['Got something on your mind? Save it before you forget.', 'மனசுல ஏதாவது Idea இருக்கா? மறக்கிறதுக்கு முன்னாடி Note பண்ணிடு.', 'മനസ്സിൽ എന്തെങ്കിലും ഐഡിയ ഉണ്ടോ? മറക്കുന്നതിന് മുമ്പ് കുറിച്ചുവെക്കൂ.'], ['Your thoughts are safe here. Write freely.', 'உன் எண்ணங்கள் இங்க பத்திரமா இருக்கும். தைரியமா எழுது.', 'നിന്റെ ചിന്തകൾ ഇവിടെ സുരക്ഷിതമാണ്. സ്വതന്ത്രമായി എഴുതൂ.']],
+    m: [['Capture your ideas before they fly away!', 'ஐடியாக்கள் பறந்து போகறதுக்கு முன்ன பிடிச்சுக்கோ!', 'ആശയങ്ങൾ പറന്നുപോകും മുമ്പ് പിടിച്ചെടുക്കൂ!'], ['Good notes today become great work tomorrow.', 'இன்னைக்கு நல்ல notes, நாளைக்கு சிறந்த வேலை.', 'ഇന്നത്തെ നല്ല കുറിപ്പുകൾ നാളത്തെ മികച്ച ജോലിയാകും.']],
+    s: [['Write it down. A clear mind needs clear notes.', 'எழுதி வை. தெளிவான மனசுக்கு தெளிவான notes வேணும்.', 'എഴുതി വയ്ക്കൂ. തെളിഞ്ഞ മനസ്സിന് തെളിഞ്ഞ കുറിപ്പുകൾ വേണം.'], ['If it matters, note it now.', 'முக்கியம்னா இப்பவே note பண்ணு.', 'പ്രധാനമാണെങ്കിൽ ഇപ്പോൾ തന്നെ കുറിക്കൂ.']],
+  },
+  studies: {
+    f: [['Let\'s focus on today\'s study plan. One lesson at a time.', 'இன்னைக்கு நம்ம Study Plan-ஐ ஆரம்பிப்போம். ஒவ்வொண்ணா படிக்கலாம்.', 'ഇന്നത്തെ പഠനപദ്ധതി തുടങ്ങാം. ഓരോ പാഠമായി പഠിക്കാം.'], ['Learning is a journey. Go at your own pace.', 'படிக்கிறது ஒரு பயணம். உன் வேகத்துல போ.', 'പഠനം ഒരു യാത്രയാണ്. നിന്റെ വേഗത്തിൽ പോകൂ.']],
+    m: [['Study a little every day and the results will follow!', 'தினமும் கொஞ்சம் படி, பலன் தானா வரும்!', 'ദിവസവും അൽപം പഠിക്കൂ, ഫലം പിന്നാലെ വരും!'], ['Every page you read makes you stronger.', 'நீ படிக்கிற ஒவ்வொரு பக்கமும் உன்ன பலமாக்கும்.', 'നീ വായിക്കുന്ന ഓരോ പേജും നിന്നെ ശക്തനാക്കും.']],
+    s: [['Sit down, focus, and finish your study session.', 'உட்காரு, கவனி, படிக்கிற நேரத்த முடி.', 'ഇരിക്കൂ, ശ്രദ്ധിക്കൂ, പഠനസമയം പൂർത്തിയാക്കൂ.'], ['Phone away. Books open. Start.', 'ஃபோனை தள்ளி வை. புத்தகத்த திற. ஆரம்பி.', 'ഫോൺ മാറ്റി വയ്ക്കൂ. പുസ്തകം തുറക്കൂ. തുടങ്ങൂ.']],
+  },
+  goals: {
+    f: [['Your goals need action. Let\'s take one step forward today.', 'நம்ம Goals-ஐ அடைய இன்னைக்கு ஒரு சின்ன Step முன்னாடி எடுத்து வைப்போம்.', 'നമ്മുടെ ലക്ഷ്യങ്ങളിലേക്ക് ഇന്ന് ഒരു ചുവട് കൂടി മുന്നോട്ട് പോകാം.'], ['Let\'s look at your goals and see how far you\'ve come.', 'உன் goals-ஐ பார்த்து இதுவரை எவ்வளவு வந்திருக்கோம்னு பார்க்கலாம்.', 'നിന്റെ ലക്ഷ്യങ്ങൾ നോക്കി ഇതുവരെ എത്രത്തോളം എത്തിയെന്ന് കാണാം.']],
+    m: [['Your goals are closer than you think. Keep moving!', 'உன் இலக்குகள் நீ நினைக்கிறதவிட பக்கத்துல இருக்கு. தொடர்ந்து போ!', 'ലക്ഷ്യങ്ങൾ നീ കരുതുന്നതിലും അടുത്താണ്. മുന്നോട്ട് പോകൂ!'], ['One step today brings tomorrow closer.', 'இன்னைக்கு ஒரு அடி, நாளைய நாளை பக்கத்துல கொண்டு வரும்.', 'ഇന്നത്തെ ഒരു ചുവട് നാളെയെ അടുപ്പിക്കും.']],
+    s: [['Goals without action are just wishes. What\'s your next step?', 'செயல் இல்லாத இலக்கு வெறும் ஆசை. அடுத்த அடி என்ன?', 'പ്രവൃത്തിയില്ലാത്ത ലക്ഷ്യം വെറും ആഗ്രഹമാണ്. അടുത്ത ചുവട് എന്ത്?'], ['Stop delaying. Pick one goal task and do it.', 'தள்ளிப் போடாத. ஒரு goal வேலைய எடுத்து செய்.', 'മാറ്റിവെക്കരുത്. ഒരു ഗോൾ ടാസ്ക് എടുത്ത് ചെയ്യൂ.']],
+  },
+  data: {
+    f: [['Remember to keep your data backed up. Your records are important.', 'உன்னோட Data ரொம்ப முக்கியம். அதனால Backup எடுத்து வைக்க மறந்துடாதே.', 'നിന്റെ ഡാറ്റ വളരെ പ്രധാനമാണ്. അതിനാൽ ബാക്കപ്പ് എടുക്കാൻ മറക്കരുത്.'], ['A quick backup keeps everything safe.', 'ஒரு சின்ன Backup எல்லாத்தையும் பத்திரமா வெச்சிருக்கும்.', 'ഒരു ചെറിയ ബാക്കപ്പ് എല്ലാം സുരക്ഷിതമാക്കും.']],
+    m: [['Your data is your treasure. Keep a fresh backup!', 'உன் data உன் பொக்கிஷம். புது Backup வெச்சுக்கோ!', 'നിന്റെ ഡാറ്റ നിധിയാണ്. പുതിയ ബാക്കപ്പ് സൂക്ഷിക്കൂ!'], ['A backup today saves a lot of worry later.', 'இன்னைக்கு ஒரு Backup, பின்னாடி நிறைய கவலைய தவிர்க்கும்.', 'ഇന്നത്തെ ബാക്കപ്പ് പിന്നീട് ഒരുപാട് ആശങ്ക ഒഴിവാക്കും.']],
+    s: [['Back up your data now. Don\'t risk losing your work.', 'இப்பவே Data-வ Backup எடு. உன் உழைப்ப இழக்காத.', 'ഇപ്പോൾ ഡാറ്റ ബാക്കപ്പ് എടുക്കൂ. അധ്വാനം നഷ്ടപ്പെടുത്തരുത്.'], ['No backup means no safety. Export now.', 'Backup இல்லைனா பாதுகாப்பு இல்ல. இப்பவே Export பண்ணு.', 'ബാക്കപ്പ് ഇല്ലെങ്കിൽ സുരക്ഷയില്ല. ഇപ്പോൾ എക്സ്പോർട്ട് ചെയ്യൂ.']],
+  },
+  settings: {
+    f: [['Let\'s customize your Life OS the way you like.', 'உனக்கு பிடிச்ச மாதிரி நம்ம Life OS-ஐ Customize பண்ணிக்கலாம்.', 'നിനക്ക് ഇഷ്ടമുള്ള രീതിയിൽ Life OS ക്രമീകരിക്കാം.'], ['Take your time. Change whatever feels right.', 'நிதானமா பண்ணு. உனக்கு சரினு தோணுறத மாத்து.', 'സാവധാനം ചെയ്യൂ. ശരിയെന്ന് തോന്നുന്നത് മാറ്റൂ.']],
+    m: [['Make the app work the way you like!', 'ஆப்ப உனக்கு புடிச்ச மாதிரி மாத்திக்கோ!', 'ആപ്പ് നിനക്ക് ഇഷ്ടമുള്ള പോലെ ആക്കൂ!'], ['A well-set app saves time every day.', 'நல்லா செட் பண்ண ஆப் தினமும் நேரம் மிச்சம் பண்ணும்.', 'നന്നായി ക്രമീകരിച്ച ആപ്പ് ദിവസവും സമയം ലാഭിക്കും.']],
+    s: [['Set it up properly once and save time every day.', 'ஒரு தடவ சரியா செட் பண்ணு, தினமும் நேரம் மிச்சம்.', 'ഒരിക്കൽ ശരിയായി ക്രമീകരിച്ചാൽ ദിവസവും സമയം ലാഭം.'], ['Fix what bothers you now, then get back to work.', 'தொந்தரவு பண்றத இப்பவே சரி பண்ணு, அப்புறம் வேலைக்குத் திரும்பு.', 'ബുദ്ധിമുട്ടുള്ളത് ഇപ്പോൾ ശരിയാക്കൂ, എന്നിട്ട് ജോലിയിലേക്ക് മടങ്ങൂ.']],
+  },
+};
+const VSAMPLE = { en: 'Hi! This is how I sound.', ta: 'வணக்கம்! நான் இப்படித்தான் பேசுவேன்.', ml: 'നമസ്കാരം! ഞാൻ ഇങ്ങനെയാണ് സംസാരിക്കുക.' };
+
+/* ---------- context sentences — only from real data ---------- */
+function vaCtx(mod, i) {
+  const out = []; const td = todayStr();
+  const tryIt = fn => { try { const r = fn(); if (r) out.push(r); } catch (e) { } };
+  if (mod === 'home' || mod === 'habits') tryIt(() => {
+    const hs = activeHabits().filter(x => isScheduled(x, td)), n = hs.filter(x => dayStatus(x, 'habitLogs', td) !== 'done').length;
+    if (n > 0) return [`You still have ${n} habit${n > 1 ? 's' : ''} left today.`, `இன்னைக்கு இன்னும் ${n} பழக்கங்கள் மீதம் இருக்கு.`, `ഇന്ന് ഇനിയും ${n} ശീലങ്ങൾ ബാക്കിയുണ്ട്.`][i];
+    if (hs.length) return ['All of today\'s habits are done. Nice work!', 'இன்னைக்கு எல்லா பழக்கங்களும் முடிஞ்சது. சூப்பர்!', 'ഇന്നത്തെ എല്ലാ ശീലങ്ങളും കഴിഞ്ഞു. കൊള്ളാം!'][i];
+  });
+  if (mod === 'home' || mod === 'fitness') tryIt(() => { const dd = planDay(dow(td)); if (isWorkoutDay(dd)) return ['You have a workout planned today.', 'இன்னைக்கு workout பிளான் பண்ணியிருக்க.', 'ഇന്ന് ഒരു വർക്കൗട്ട് പ്ലാൻ ചെയ്തിട്ടുണ്ട്.'][i]; });
+  if (mod === 'home' || mod === 'goals') tryIt(() => {
+    const lim = addDays(td, 7), n = glActive().filter(g => g.targetDate && g.targetDate >= td && g.targetDate <= lim).length;
+    if (n > 0) return [`${n} goal${n > 1 ? 's are' : ' is'} due within a week.`, `${n} இலக்கு ஒரு வாரத்துக்குள்ள முடியணும்.`, `${n} ലക്ഷ്യം ഒരാഴ്ചയ്ക്കുള്ളിൽ തീരണം.`][i];
+  });
+  if (mod === 'home' || mod === 'freelance') tryIt(() => {
+    const n = DB.all('flProjects').filter(p => p.status === 'active' || p.status === 'review').length;
+    if (n > 0) return [`You have ${n} client project${n > 1 ? 's' : ''} in progress.`, `${n} client project நடந்துகிட்டு இருக்கு.`, `${n} ക്ലയന്റ് പ്രോജക്റ്റ് നടന്നുകൊണ്ടിരിക്കുന്നു.`][i];
+  });
+  if (mod === 'finance') tryIt(() => { if (DB.all('expenses').length && !DB.all('expenses').some(e => e.date === td)) return ['No expense is recorded for today yet.', 'இன்னைக்கு இன்னும் எந்த செலவும் பதிவாகல.', 'ഇന്ന് ഇതുവരെ ചെലവൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.'][i]; });
+  if (mod === 'home' || mod === 'data') tryIt(() => {
+    const le = S.lastExport || 0, days = le ? Math.floor((Date.now() - le) / 864e5) : -1, has = DB.all('habits').length + DB.all('expenses').length + DB.all('notes').length > 0;
+    if (!le && has) return ['You haven\'t taken a backup yet.', 'நீ இன்னும் Backup எடுக்கல.', 'നീ ഇതുവരെ ബാക്കപ്പ് എടുത്തിട്ടില്ല.'][i];
+    if (days > 14) return [`Your last backup was ${days} days ago.`, `கடைசி Backup ${days} நாளுக்கு முன்ன.`, `അവസാന ബാക്കപ്പ് ${days} ദിവസം മുമ്പായിരുന്നു.`][i];
+  });
+  return out;
+}
+const vaBucket = hr => hr >= 5 && hr < 12 ? 'morning' : hr >= 12 && hr < 17 ? 'afternoon' : hr >= 17 && hr < 21 ? 'evening' : 'night';
+function vaPick(key, arr) {
+  if (arr.length < 2) return arr[0];
+  let last = +vaLS('lifeos.vah.' + key); if (isNaN(last)) last = -1; const n = (last + 1) % arr.length; vaLS('lifeos.vah.' + key, String(n)); return arr[n];
+}
+const vaName = () => (S.name || '').trim();
+function vaGreeting(hr, L, style, first) {
+  const c = vaCfg(); L = L || c.lang; style = style || c.style; const i = VLI[L] || 0, b = vaBucket(hr === undefined ? new Date().getHours() : hr), nm = vaName();
+  const night = b === 'night', pool = (night ? VGN : VGD)[style] || VGD.f;
+  let line = (first ? pool[0] : vaPick('g.' + style + (night ? 'n' : 'd'), pool))[i];
+  if (style === 's') { if (nm && i === 0) line = line.charAt(0).toLowerCase() + line.slice(1); return `${nm ? nm + ', ' : ''}${line}`; }
+  return `${VG[b][i]}${nm ? ', ' + nm : ''}! ${line}`;
+}
+function vaModuleMsg(mod, L, style, first) {
+  const c = vaCfg(); L = L || c.lang; style = style || c.style; const i = VLI[L] || 0, m = VM[mod]; if (!m) return '';
+  const pool = m[style] || m.f, parts = [(first ? pool[0] : vaPick('m.' + mod + style, pool))[i]], ctx = vaCtx(mod, i);
+  if (ctx.length) parts.push(ctx[0]);
+  return parts.join(' ');
+}
+
+/* ---------- engine ---------- */
+function vaLoadVoices() {
+  if (!vaHas()) return [];
+  try { const v = speechSynthesis.getVoices() || []; if (v.length) { VA.voices = Array.from(v); VA.loaded = true; } } catch (e) { }
+  return VA.voices;
+}
+const vaLangOf = v => (v.lang || '').toLowerCase().replace(/_/g, '-').split('-')[0];
+const vaVoicesFor = L => vaLoadVoices().filter(v => VPRE[L].includes(vaLangOf(v)) || (L !== 'en' && VNAME[L].test(v.name || '')));
+function vaVoiceFor(L) {
+  const list = vaVoicesFor(L), pref = (vaCfg().voice || {})[L];
+  return list.find(v => v.voiceURI === pref) || list.find(v => v.localService) || list[0] || null;
+}
+function vaStatus(msg, kind) { VA.status = msg || ''; VA.statusKind = kind || ''; const el = document.getElementById('va-status'); if (el) { el.textContent = VA.status; el.className = 'va-status ' + (kind || ''); el.hidden = !msg; } }
+function vaStop() {
+  try { if (vaHas()) speechSynthesis.cancel(); } catch (e) { }
+  clearTimeout(VA.wd); VA.speaking = false; VA.cur = null; vaDuck(false); vaChip(false);
+}
+function vaDuck(on) { try { if (typeof MP !== 'undefined' && MP && MP.audio) { if (on && VA.vol0 === undefined) { VA.vol0 = MP.audio.volume; MP.audio.volume = Math.max(0, VA.vol0 * 0.3); } else if (!on && VA.vol0 !== undefined) { MP.audio.volume = VA.vol0; VA.vol0 = undefined; } } } catch (e) { } }
+function vaChip(on) {
+  let el = document.getElementById('vastop');
+  if (!on) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('button'); el.id = 'vastop'; el.className = 'vastop'; el.setAttribute('aria-label', 'Stop voice'); el.innerHTML = '<span class="vadot"></span><span>Voice</span><b>×</b>'; el.addEventListener('click', vaStop); document.body.appendChild(el); }
+}
+const VERR = {
+  'not-allowed': ['The browser blocked speech. Tap once on the page and try again.', 'உலாவி பேச்சை தடுத்திருக்கு. பக்கத்துல ஒரு தடவ தொட்டுட்டு மறுபடி முயற்சி பண்ணு.'],
+  'language-unavailable': ['This device has no speech engine for that language.', 'இந்த சாதனத்துல அந்த மொழிக்கு speech engine இல்ல.'],
+  'voice-unavailable': ['That voice is not available. Choose Automatic or refresh voices.', 'அந்த குரல் கிடைக்கல. Automatic தேர்ந்தெடு அல்லது குரல்களைப் புதுப்பி.'],
+  'synthesis-failed': ['The speech engine failed to speak. Check the device\'s text-to-speech settings.', 'Speech engine பேசத் தவறியது. சாதனத்தின் text-to-speech அமைப்பைப் பாரு.'],
+  'synthesis-unavailable': ['No speech engine is available on this device.', 'இந்த சாதனத்துல speech engine இல்ல.'],
+  'audio-busy': ['Audio is busy. Close other audio and retry.', 'Audio பிஸியா இருக்கு. மற்ற audio-வ மூடிட்டு மறுபடி முயற்சி பண்ணு.'],
+};
+const vt = (en, ta) => (typeof LANG !== 'undefined' && LANG === 'ta') ? ta : en;
+/* speak(text, {L, force, quiet}) -> {ok, reason}. Never substitutes another language: if L has no voice, nothing is spoken. */
+function vaSpeak(text, opts = {}) {
+  if (!vaHas()) { if (!opts.quiet) vaStatus(vt('This browser has no speech support.', 'இந்த உலாவியில் speech ஆதரவு இல்ல.'), 'err'); return { ok: false, reason: 'unsupported' }; }
+  const c = vaCfg(); if (!opts.force && !c.on) return { ok: false, reason: 'off' };
+  const L = opts.L || c.lang; if (!text) return { ok: false, reason: 'empty' };
+  vaLoadVoices(); if (!VA.loaded && L !== 'en' && !opts._retry) { setTimeout(() => vaSpeak(text, { ...opts, _retry: 1 }), 1200); return { ok: false, reason: 'waiting' }; }   /* voices not listed yet: wait once instead of guessing */
+  const v = vaVoiceFor(L);
+  if (!v && L !== 'en' && VA.loaded) { if (!opts.quiet) vaStatus(vt(`No ${VLE[L]} voice on this device. Install one (see the steps below), then tap Refresh voices.`, `இந்த சாதனத்துல ${VLN[L]} குரல் இல்ல. கீழே உள்ள படிகளில் நிறுவி, "குரல்களைப் புதுப்பி" அழுத்து.`), 'err'); return { ok: false, reason: 'nolang' }; }
+  try {
+    speechSynthesis.cancel(); try { speechSynthesis.resume(); } catch (e) { }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = v ? v.lang : VTAG[L]; if (v) u.voice = v; u.rate = +c.rate || 1; u.volume = c.vol === undefined ? 1 : +c.vol; u.pitch = 1;
+    let started = false;
+    u.onstart = () => { started = true; clearTimeout(VA.wd); VA.speaking = true; vaChip(true); vaDuck(true); if (!opts.quiet) vaStatus(vt('Speaking' + (v ? ' · ' + v.name : ''), 'பேசுகிறது' + (v ? ' · ' + v.name : '')), 'ok'); };
+    const done = () => { if (VA.cur === u) { clearTimeout(VA.wd); VA.speaking = false; VA.cur = null; vaDuck(false); vaChip(false); } };
+    u.onend = () => { done(); if (!opts.quiet) vaStatus(''); };
+    u.onerror = e => { done(); const code = e && e.error; if (code === 'canceled' || code === 'interrupted') return; const m = VERR[code] || ['Speech error: ' + (code || 'unknown'), 'Speech பிழை: ' + (code || 'தெரியாதது')]; vaStatus(vt(m[0], m[1]), 'err'); VA.lastErr = code || 'unknown'; };
+    VA.cur = u; VA.last = { text, L, voice: v ? v.name : null, rate: u.rate, volume: u.volume, lang: u.lang };
+    speechSynthesis.speak(u);
+    clearTimeout(VA.wd); VA.wd = setTimeout(() => { if (!started && VA.cur === u) { vaStatus(vt('Nothing started. Check the device volume and its text-to-speech engine, then try again.', 'எதுவும் தொடங்கல. சாதன ஒலியையும் text-to-speech engine-ஐயும் பாரு, மறுபடி முயற்சி பண்ணு.'), 'err'); } }, 3500);
+    return { ok: true, voice: v ? v.name : null };
+  } catch (e) { vaStatus(vt('Speech error: ' + e.message, 'Speech பிழை: ' + e.message), 'err'); return { ok: false, reason: 'exception' }; }
+}
+
+/* ---------- automatic speech ---------- */
+function vaAuto() { const c = vaCfg(); return c.on && vaHas(); }
+function vaWhenActive(fn) {
+  if (VA.gest || (navigator.userActivation && navigator.userActivation.hasBeenActive)) { fn(); return; }
+  const evs = ['pointerdown', 'keydown', 'touchstart'], go = () => { VA.gest = true; evs.forEach(e => removeEventListener(e, go, true)); setTimeout(fn, 350); };
+  evs.forEach(e => addEventListener(e, go, true));
+}
+function vaGreetOnce() {
+  if (VA.greeted || !vaAuto() || !vaCfg().greet) return; VA.greeted = true;
+  const now = Date.now(), last = +vaLS('lifeos.vag') || 0;
+  if (vaSS('va.greet') || now - last < 20 * 6e4) return;
+  vaSS('va.greet', '1'); vaLS('lifeos.vag', String(now));
+  vaWhenActive(() => { if (!vaAuto() || !vaCfg().greet) return; if (vaSpeak(vaAutoGreeting(), { quiet: true }).ok) VA.greetAt = Date.now(); });
+}
+function vaNav() {
+  clearTimeout(VA.navT);
+  VA.navT = setTimeout(() => {
+    if (!vaAuto()) return; const c = vaCfg(), r = curRoute(); if (!VM[r] || (c.mods && c.mods[r] === false)) return;
+    if (VA.greetAt && Date.now() - VA.greetAt < 8000) return;
+    let seen = {}; try { seen = JSON.parse(vaSS('va.last') || '{}'); } catch (e) { }
+    if (Date.now() - (seen[r] || 0) < 8 * 6e4) return;
+    seen[r] = Date.now(); vaSS('va.last', JSON.stringify(seen));
+    vaWhenActive(() => { if (vaAuto()) vaSpeak(vaAutoMsg(r), { quiet: true }); });
+  }, 900);
+}
+function vaArm() {
+  VA.timers.forEach(clearInterval); VA.timers = [];
+  const c = vaCfg(); if (!c.on || !c.remind || !c.bk) return;
+  const every = c.bk * 6e4, t0 = Date.now();
+  VA.timers.push(setInterval(() => {
+    const cc = vaCfg(); if (!cc.on || !cc.remind || !cc.bk || document.hidden) return;
+    if ((S.lastExport || 0) > t0) return;
+    if (!(DB.all('habits').length + DB.all('expenses').length + DB.all('notes').length)) return;
+    if (Date.now() - (+vaSS('va.bk') || t0) < every) return; vaSS('va.bk', String(Date.now()));
+    vaSpeak([['Hey, a quick backup would keep your data safe.', 'ஹே, ஒரு சின்ன Backup உன் data-வ பத்திரமா வெச்சிருக்கும்.', 'ഹേയ്, ഒരു ചെറിയ ബാക്കപ്പ് ഡാറ്റ സുരക്ഷിതമാക്കും.'][VLI[cc.lang] || 0]], { quiet: true });
+  }, 30000));
+}
+function vaInit() {
+  if (VA.init) return; VA.init = true;
+  if (S.voice && !S.voice.v2) { S.voice = { ...vaCfg(), style: 'f', v2: 1 }; saveS({}); }   /* one-time: Friendly Companion is the default personality */
+  if (!vaHas()) return;
+  vaLoadVoices();
+  try { speechSynthesis.addEventListener('voiceschanged', () => { vaLoadVoices(); if (curRoute() === 'settings' && SET.acc === 'voice' && !VA.busy) refresh(); }); } catch (e) { }
+  try { if (speechSynthesis.onvoiceschanged === null) speechSynthesis.onvoiceschanged = () => { vaLoadVoices(); }; } catch (e) { }
+  addEventListener('hashchange', vaNav); addEventListener('pagehide', vaStop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) vaStop(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && VA.speaking) vaStop(); });
+  vaGreetOnce(); vaArm();
+}
+setTimeout(() => { try { vaInit(); } catch (e) { } }, 1200);
+
+/* ---------- settings UI ---------- */
+if (!IC.mic) IC.mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
+const VMODS = [['home', 'Home', 'முகப்பு'], ['finance', 'Finance', 'நிதி'], ['health', 'Health', 'ஆரோக்கியம்'], ['fitness', 'Fitness', 'உடற்பயிற்சி'], ['habits', 'Habits', 'பழக்கங்கள்'], ['purchases', 'Purchases', 'வாங்குதல்'], ['creator', 'Creator Studio', 'கிரியேட்டர்'], ['freelance', 'Freelancing', 'ஃப்ரீலான்ஸ்'], ['notes', 'Notes', 'குறிப்புகள்'], ['studies', 'Studies', 'படிப்பு'], ['goals', 'Goals', 'இலக்குகள்'], ['data', 'Import & Export', 'இறக்குமதி/ஏற்றுமதி'], ['settings', 'Settings', 'அமைப்புகள்']];
+function voiceBody() {
+  const c = vaCfg(), sup = vaHas(); vaLoadVoices();
+  if (!sup) return h`<p class="muted">${vt('This browser has no speech support, so the Voice Assistant cannot run here. Try Chrome, Edge or Safari, or open Life OS directly in your browser instead of inside another app.', 'இந்த உலாவியில் speech ஆதரவு இல்ல. Chrome, Edge அல்லது Safari-ல் முயற்சி பண்ணு, அல்லது வேறு ஆப்புக்குள் இல்லாமல் நேரடியாக உலாவியில் திற.')}</p>`;
+  const L = c.lang, vs = vaVoicesFor(L), missing = VA.loaded && !vs.length, noVoicesAtAll = !VA.loaded;
+  const avail = ['en', 'ta', 'ml'].map(l => { const n = vaVoicesFor(l).length; return h`<div class="row-item static"><b>${VLN[l]}</b><span class="muted small">${!VA.loaded ? vt('checking…', 'சரிபார்க்கிறது…') : n ? vt(n + ' voice' + (n > 1 ? 's' : '') + ' available', n + ' குரல் உள்ளது') : vt('No voice on this device', 'இந்த சாதனத்துல குரல் இல்ல')}</span>${n ? h`<button class="btn sm" data-act="vaSample" data-v="${l}">${vt('Play sample', 'மாதிரி')}</button>` : ''}</div>`; });
+  const how = h`<div class="va-how"><b>${vt('How to add a ' + VLE[L] + ' voice', VLN[L] + ' குரலை எப்படி சேர்ப்பது')}</b>
+    <ol class="small"><li><b>Android:</b> ${vt('Settings → System → Languages & input → Text-to-speech output → open the engine (Speech Services by Google) → Install voice data → choose the language.', 'Settings → System → Languages & input → Text-to-speech output → engine (Speech Services by Google) → Install voice data → மொழியைத் தேர்ந்தெடு.')}</li>
+    <li><b>iPhone:</b> ${vt('Settings → Accessibility → Spoken Content → Voices → choose the language and download a voice.', 'Settings → Accessibility → Spoken Content → Voices → மொழியைத் தேர்ந்தெடுத்து குரலை download பண்ணு.')}</li>
+    <li><b>Windows:</b> ${vt('Settings → Time & language → Speech → Manage voices → Add voices, and install the language.', 'Settings → Time & language → Speech → Manage voices → Add voices, மொழியை நிறுவு.')}</li>
+    <li>${vt('Then come back here and tap Refresh voices. A website cannot download voices for you.', 'பிறகு இங்க வந்து "குரல்களைப் புதுப்பி" அழுத்து. இணையதளத்தால் குரல்களை download பண்ண முடியாது.')}</li></ol></div>`;
+  return h`<p class="muted small"><b>${vt('Demo', 'டெமோ')}</b> · ${vt('This feature is still a demo and may change.', 'இந்த வசதி இன்னும் டெமோ நிலையில் உள்ளது; மாறக்கூடும்.')}</p><p class="muted small">${vt('Uses your device\'s built-in voices; nothing is sent anywhere. Browsers allow automatic speech only after you tap or press a key once on the page, so the welcome plays after your first tap.', 'உன் சாதனத்தின் குரல்களை மட்டும் பயன்படுத்தும்; எதுவும் வெளியே போகாது. Browser, பக்கத்துல ஒரு தடவ தொட்ட பிறகுதான் தானியங்கி speech அனுமதிக்கும்; அதனால வரவேற்பு முதல் தொடுதலுக்கு அப்புறம் ஒலிக்கும்.')}</p>
+  ${switchRow(vt('Voice Assistant (Demo)', 'Voice Assistant (டெமோ)'), c.on, 'vaOn', '', vt('Turns automatic speech on or off', 'தானியங்கி speech-ஐ இயக்கு/நிறுத்து'))}
+  <div class="lbl" style="margin-top:10px">${vt('Language', 'மொழி')}</div>${seg([['en', 'English'], ['ta', 'தமிழ்'], ['ml', 'മലയാളം']], L, 'vaLang')}
+  <div class="lbl" style="margin-top:10px">${vt('Speaking mode', 'பேசும் முறை')}</div>${seg([['q', vt('Quick', 'சுருக்கம்')], ['b', vt('Balanced', 'நடுத்தரம்')], ['d', vt('Detailed', 'விரிவு')]], vaMode(), 'vaMode')}
+  <div class="lbl" style="margin-top:10px">${vt('Personality', 'பாணி')}</div>${seg([['f', vt('Friendly', 'நட்பு')], ['m', vt('Motivational', 'ஊக்கம்')], ['s', vt('Strict', 'கண்டிப்பு')]], c.style, 'vaStyle')}
+  <p id="va-status" class="va-status ${VA.statusKind}" ${VA.status ? '' : 'hidden'}>${VA.status}</p>
+  ${missing ? h`<div class="va-warn"><b>${vt('No ' + VLE[L] + ' voice on this device.', 'இந்த சாதனத்துல ' + VLN[L] + ' குரல் இல்ல.')}</b> ${vt('I will stay silent in ' + VLE[L] + ' instead of reading it in the wrong voice.', 'தப்பான குரல்ல படிக்காம ' + VLN[L] + '-ல நிசப்தமா இருப்பேன்.')}${how}</div>` : ''}
+  ${noVoicesAtAll ? h`<p class="muted small">${vt('Waiting for the browser to list its voices… tap Refresh voices if this stays empty.', 'Browser குரல்களைப் பட்டியலிட காத்திருக்கு… காலியாவே இருந்தா "குரல்களைப் புதுப்பி" அழுத்து.')}</p>` : ''}
+  ${vs.length ? h`<label class="field"><span class="lbl">${vt('Voice', 'குரல்')}</span><select class="inp" data-change="vaVoice"><option value="">${vt('Automatic', 'தானியங்கி')}</option>${vs.map(v => h`<option value="${v.voiceURI}" ${(c.voice || {})[L] === v.voiceURI ? 'selected' : ''}>${v.name}${v.localService ? '' : ' (online)'}</option>`)}</select></label>` : ''}
+  <label class="field"><span class="lbl">${vt('Speed', 'வேகம்')}: <b id="va-r">${(+c.rate).toFixed(1)}x</b></span><input type="range" min="0.6" max="1.4" step="0.1" value="${c.rate}" data-input="vaRate" data-change="vaRateDone"></label>
+  <label class="field"><span class="lbl">${vt('Volume', 'ஒலி')}: <b id="va-v">${Math.round(c.vol * 100)}%</b></span><input type="range" min="0.1" max="1" step="0.1" value="${c.vol}" data-input="vaVol" data-change="vaVolDone"></label>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="vaTest">${ic('mic', 16)} ${vt('Test voice', 'குரலை சோதி')}</button><button class="btn" data-act="vaStop">${vt('Stop', 'நிறுத்து')}</button><button class="btn" data-act="vaRefresh">${vt('Refresh voices', 'குரல்களைப் புதுப்பி')}</button></div>
+  ${switchRow(vt('Click-to-speak (Explain button)', 'Click-to-speak (Explain பொத்தான்)'), c.explain !== false, 'vaExplainOn', '', vt('Shows a Life Assistant button that explains the page you are on', 'இருக்கிற பக்கத்தை விளக்கும் Life Assistant பொத்தானைக் காட்டும்'))}
+  ${switchRow(vt('Voice commands (mic)', 'Voice commands (mic)'), c.mic !== false, 'vaMicOn', '', vaRecSupported() ? vt('Say things like "Open Finance". Some browsers send audio to their speech service.', '"Finance திற" மாதிரி சொல்லலாம். சில browser audio-வை தங்கள் speech service-க்கு அனுப்பும்.') : vt('Not supported in this browser; the Explain button still works.', 'இந்த browser-ல ஆதரவு இல்ல; Explain பொத்தான் வேலை செய்யும்.'))}
+  ${switchRow(vt('Welcome greeting on open', 'திறக்கும்போது வரவேற்பு'), c.greet, 'vaGreet')}
+  ${switchRow(vt('Backup reminders', 'Backup நினைவூட்டல்'), c.remind, 'vaRemind', '', vt('Only speaks if you pick an interval below', 'கீழே இடைவெளி தேர்ந்தா மட்டும் பேசும்'))}
+  ${seg([['0', vt('Off', 'இல்லை')], ['5', '5 min'], ['15', '15 min'], ['30', '30 min'], ['60', '60 min']], String(c.bk), 'vaBk')}
+  <div class="lbl" style="margin-top:10px">${vt('Speak when entering', 'இந்த பக்கங்களுக்குள் நுழையும்போது பேசு')}</div>
+  ${VMODS.map(([k, en, ta]) => switchRow(vt(en, ta), (c.mods || {})[k] !== false, 'vaMod', `data-mod="${k}"`))}
+  <div class="lbl" style="margin-top:14px">${vt('Voices on this device', 'இந்த சாதனத்தின் குரல்கள்')}</div><div class="list">${avail}</div>
+  ${missing ? '' : h`<details class="va-help"><summary>${vt('How to add more voices', 'மேலும் குரல்களை எப்படி சேர்ப்பது')}</summary>${how}</details>`}`;
+}
+CHG.vaOn = v => { vaSet({ on: !!v }); if (!v) { vaStop(); VA.timers.forEach(clearInterval); VA.timers = []; vaStatus(''); } else { VA.gest = true; VA.init = false; vaInit(); VA.greeted = true; vaArm(); } try { vaEnsureFab(); } catch (e) { } refresh(); };
+CHG.vaGreet = v => vaSet({ greet: !!v });
+CHG.vaRemind = v => { vaSet({ remind: !!v }); vaArm(); };
+CHG.vaMod = (v, el) => { const k = el.dataset.mod, m = { ...(vaCfg().mods || {}) }; m[k] = !!v; vaSet({ mods: m }); };
+CHG.vaVoice = v => { const m = { ...(vaCfg().voice || {}) }; m[vaCfg().lang] = v; vaSet({ voice: m }); };
+ACT.vaLang = d => { vaStop(); vaSet({ lang: d.v }); vaStatus(''); refresh(); };
+ACT.vaStyle = d => { vaSet({ style: d.v }); refresh(); };
+ACT.vaBk = d => { vaSet({ bk: +d.v }); vaArm(); refresh(); };
+ACT.vaStop = () => { vaStop(); vaStatus(''); };
+ACT.vaTest = async () => {
+  VA.gest = true; vaStop(); const c = vaCfg();
+  if (!VA.loaded) { vaStatus(vt('Loading voices…', 'குரல்களை ஏற்றுகிறது…'), ''); for (let i = 0; i < 8 && !vaLoadVoices().length; i++) await new Promise(r => setTimeout(r, 250)); if (curRoute() === 'settings') refresh(); }
+  const text = vaGreeting(new Date().getHours(), c.lang, c.style, false);
+  const r = vaSpeak(text, { force: true, L: c.lang });
+  if (!r.ok) { if (r.reason === 'nolang') toast(vt(`No ${VLE[c.lang]} voice on this device`, `இந்த சாதனத்துல ${VLN[c.lang]} குரல் இல்ல`), 'warn'); else if (r.reason !== 'unsupported') toast(vt('Could not speak', 'பேச முடியல'), 'warn'); if (curRoute() === 'settings') refresh(); }
+};
+ACT.vaSample = d => { vaStop(); vaSpeak(VSAMPLE[d.v], { force: true, L: d.v }); };
+ACT.vaRefresh = () => { VA.loaded = false; vaStop(); const n0 = VA.voices.length; vaLoadVoices(); try { speechSynthesis.getVoices(); } catch (e) { } setTimeout(() => { vaLoadVoices(); if (curRoute() === 'settings') refresh(); toast(vt('Voices refreshed: ' + VA.voices.length + ' found', 'குரல்கள் புதுப்பிக்கப்பட்டன: ' + VA.voices.length), 'ok'); }, 400); };
+INP.vaRate = v => { const l = document.getElementById('va-r'); if (l) l.textContent = (+v).toFixed(1) + 'x'; S.voice = { ...vaCfg(), rate: +v, v2: 1 }; };
+INP.vaVol = v => { const l = document.getElementById('va-v'); if (l) l.textContent = Math.round(v * 100) + '%'; S.voice = { ...vaCfg(), vol: +v, v2: 1 }; };
+CHG.vaRateDone = v => { vaSet({ rate: +v }); const c = vaCfg(); vaSpeak(VSAMPLE[c.lang], { force: true, L: c.lang, quiet: true }); };
+CHG.vaVolDone = v => { vaSet({ vol: +v }); const c = vaCfg(); vaSpeak(VSAMPLE[c.lang], { force: true, L: c.lang, quiet: true }); };
+
+ACT.vaMode = d => { vaSet({ mode: d.v }); refresh(); };
+CHG.vaExplainOn = v => { vaSet({ explain: !!v }); try { vaEnsureFab(); } catch (e) { } };
+CHG.vaMicOn = v => { vaSet({ mic: !!v }); try { vaEnsureFab(); } catch (e) { } };
+
+/* 34-voice-smart.js */
+/* ===== Life Assistant (v1.25.0): speaking modes, page-aware summaries from real data, Explain button, simple voice commands ===== */
+const VMODE = ['q', 'b', 'd'];
+const vaMode = () => { const m = vaCfg().mode; return VMODE.includes(m) ? m : 'b'; };
+const vaPl = (n, one, many) => n === 1 ? one : many;
+function vaMoney(n, i) {
+  const x = Math.abs(n % 1) < 0.005 ? String(Math.round(n)) : (Math.round(n * 100) / 100).toFixed(2), cur = S.currency || '';
+  if (cur === '₹') return [`${x} rupees`, `${x} ரூபாய்`, `${x} രൂപ`][i];
+  return `${x} ${cur}`.trim();
+}
+const vaDate = d => { try { return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long' }); } catch (e) { return d; } };
+const vaSafe = fn => { try { return fn() || []; } catch (e) { return []; } };
+
+/* ---------- clauses: short true statements built only from real data, most important first ---------- */
+const VCL = {
+  home: i => {
+    const td = todayStr(), o = [];
+    vaSafe(() => { const hs = activeHabits().filter(x => isScheduled(x, td)), n = hs.filter(x => dayStatus(x, 'habitLogs', td) !== 'done').length;
+      if (n > 0) o.push([`You have ${n} ${vaPl(n, 'habit', 'habits')} pending today.`, `இன்னைக்கு ${n} பழக்கங்கள் மீதம் இருக்கு.`, `ഇന്ന് ${n} ശീലങ്ങൾ ബാക്കിയുണ്ട്.`][i]);
+      else if (hs.length) o.push(['All of today\'s habits are done.', 'இன்னைக்கு எல்லா பழக்கங்களும் முடிஞ்சது.', 'ഇന്നത്തെ എല്ലാ ശീലങ്ങളും കഴിഞ്ഞു.'][i]); });
+    vaSafe(() => { const dd = planDay(dow(td)); if (isWorkoutDay(dd)) o.push(['Your workout is scheduled today.', 'இன்னைக்கு workout பிளான் பண்ணியிருக்க.', 'ഇന്ന് വർക്കൗട്ട് പ്ലാൻ ചെയ്തിട്ടുണ്ട്.'][i]); });
+    vaSafe(() => { const sl = todaySlots(), due = sl.filter(s => s.state === 'due').length, mis = sl.filter(s => s.state === 'missed').length;
+      if (due) o.push([`${due} medicine ${vaPl(due, 'dose is', 'doses are')} due now.`, `${due} மருந்து எடுக்க வேண்டிய நேரம்.`, `${due} മരുന്ന് കഴിക്കാനുള്ള സമയമായി.`][i]);
+      if (mis) o.push([`You missed ${mis} medicine ${vaPl(mis, 'dose', 'doses')} today.`, `இன்னைக்கு ${mis} மருந்து தவறிடுச்சு.`, `ഇന്ന് ${mis} മരുന്ന് വിട്ടുപോയി.`][i]); });
+    vaSafe(() => { const lim = addDays(td, 7), g = glActive().filter(g => g.targetDate && g.targetDate >= td && g.targetDate <= lim); if (g.length) o.push([`${g.length} ${vaPl(g.length, 'goal is', 'goals are')} due within a week.`, `${g.length} இலக்கு ஒரு வாரத்துக்குள்ள முடியணும்.`, `${g.length} ലക്ഷ്യം ഒരാഴ്ചയ്ക്കുള്ളിൽ തീരണം.`][i]); });
+    vaSafe(() => { const lim = addDays(td, 7), n = DB.all('flProjects').filter(p => (p.status === 'active' || p.status === 'review') && p.deadline && p.deadline >= td && p.deadline <= lim).length; if (n) o.push([`${n} client ${vaPl(n, 'project has a deadline', 'projects have deadlines')} this week.`, `${n} client project-க்கு இந்த வாரம் deadline இருக்கு.`, `${n} ക്ലയന്റ് പ്രോജക്റ്റിന് ഈ ആഴ്ച ഡെഡ്‌ലൈൻ ഉണ്ട്.`][i]); });
+    vaSafe(() => VCL.backup(i)).forEach(x => o.push(x));
+    return o;
+  },
+  backup: i => {
+    const le = S.lastExport || 0, days = le ? Math.floor((Date.now() - le) / 864e5) : -1, has = DB.all('habits').length + DB.all('expenses').length + DB.all('notes').length + DB.all('goals').length > 0;
+    if (!le && has) return [['You haven\'t taken a backup yet.', 'நீ இன்னும் Backup எடுக்கல.', 'നീ ഇതുവരെ ബാക്കപ്പ് എടുത്തിട്ടില്ല.'][i]];
+    if (days > 14) return [[`Your last backup was ${days} days ago.`, `கடைசி Backup ${days} நாளுக்கு முன்ன.`, `അവസാന ബാക്കപ്പ് ${days} ദിവസം മുമ്പായിരുന്നു.`][i]];
+    if (le) return [[days === 0 ? 'Your data was backed up today.' : `Your last backup was ${days} ${vaPl(days, 'day', 'days')} ago.`, days === 0 ? 'இன்னைக்கு Backup எடுத்திருக்க.' : `கடைசி Backup ${days} நாளுக்கு முன்ன.`, days === 0 ? 'ഇന്ന് ബാക്കപ്പ് എടുത്തിട്ടുണ്ട്.' : `അവസാന ബാക്കപ്പ് ${days} ദിവസം മുമ്പായിരുന്നു.`][i]];
+    return [];
+  },
+  finance: i => {
+    const td = todayStr(), o = [], ex = DB.all('expenses'), inc = DB.all('incomes');
+    const tIn = inc.filter(x => x.date === td).reduce((a, x) => a + (+x.amount || 0), 0), tEx = ex.filter(x => x.date === td).reduce((a, x) => a + exDebit(x), 0), tn = ex.filter(x => x.date === td).length + inc.filter(x => x.date === td).length;
+    if (tn) { o.push([`Today you have recorded ${tn} ${vaPl(tn, 'transaction', 'transactions')}.`, `இன்னைக்கு ${tn} பரிவர்த்தனை பதிவாகியிருக்கு.`, `ഇന്ന് ${tn} ഇടപാടുകൾ രേഖപ്പെടുത്തിയിട്ടുണ്ട്.`][i]);
+      if (tEx > 0) o.push([`Today's expenses are ${vaMoney(tEx, 0)}.`, `இன்னைக்கு செலவு ${vaMoney(tEx, 1)}.`, `ഇന്നത്തെ ചെലവ് ${vaMoney(tEx, 2)}.`][i]);
+      if (tIn > 0) o.push([`Today's income is ${vaMoney(tIn, 0)}.`, `இன்னைக்கு வருமானம் ${vaMoney(tIn, 1)}.`, `ഇന്നത്തെ വരുമാനം ${vaMoney(tIn, 2)}.`][i]); }
+    else if (ex.length || inc.length) o.push(['Nothing is recorded for today yet.', 'இன்னைக்கு இன்னும் எதுவும் பதிவாகல.', 'ഇന്ന് ഇതുവരെ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.'][i]);
+    const mk = td.slice(0, 7), mEx = ex.filter(x => (x.date || '').startsWith(mk)).reduce((a, x) => a + exDebit(x), 0), mIn = inc.filter(x => (x.date || '').startsWith(mk)).reduce((a, x) => a + (+x.amount || 0), 0);
+    if (mEx > 0) o.push([`This month you have spent ${vaMoney(mEx, 0)}.`, `இந்த மாசம் ${vaMoney(mEx, 1)} செலவு பண்ணியிருக்க.`, `ഈ മാസം ${vaMoney(mEx, 2)} ചെലവാക്കി.`][i]);
+    if (mIn > 0) o.push([`This month's income is ${vaMoney(mIn, 0)}.`, `இந்த மாச வருமானம் ${vaMoney(mIn, 1)}.`, `ഈ മാസത്തെ വരുമാനം ${vaMoney(mIn, 2)}.`][i]);
+    const last = ex.filter(x => x.date).sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (last && exDebit(last) > 0) o.push([`Your latest expense was ${vaMoney(exDebit(last), 0)} on ${vaDate(last.date)}.`, `கடைசி செலவு ${vaDate(last.date)} அன்னைக்கு ${vaMoney(exDebit(last), 1)}.`, `അവസാന ചെലവ് ${vaDate(last.date)} ന് ${vaMoney(exDebit(last), 2)}.`][i]);
+    return o;
+  },
+  health: i => {
+    const o = [], sl = vaSafe(() => todaySlots());
+    if (sl.length) { const tk = sl.filter(s => s.state === 'taken').length, due = sl.filter(s => s.state === 'due').length, mis = sl.filter(s => s.state === 'missed').length;
+      o.push([`${tk} of ${sl.length} medicine ${vaPl(sl.length, 'dose', 'doses')} taken today.`, `இன்னைக்கு ${sl.length} மருந்துல ${tk} எடுத்தாச்சு.`, `ഇന്ന് ${sl.length} മരുന്നിൽ ${tk} കഴിച്ചു.`][i]);
+      if (due) o.push([`${due} ${vaPl(due, 'is', 'are')} due now.`, `${due} இப்போ எடுக்கணும்.`, `${due} ഇപ്പോൾ കഴിക്കണം.`][i]);
+      if (mis) o.push([`${mis} ${vaPl(mis, 'was', 'were')} missed.`, `${mis} தவறிடுச்சு.`, `${mis} വിട്ടുപോയി.`][i]); }
+    const w = DB.all('weights').filter(x => x.date && x.kg).sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (w) o.push([`Your last recorded weight is ${w.kg} kilograms on ${vaDate(w.date)}.`, `கடைசியா பதிவு பண்ண எடை ${vaDate(w.date)} அன்னைக்கு ${w.kg} கிலோ.`, `അവസാനം രേഖപ്പെടുത്തിയ ഭാരം ${vaDate(w.date)} ന് ${w.kg} കിലോ.`][i]);
+    if (!sl.length && !w) return [];
+    return o;
+  },
+  fitness: i => {
+    const td = todayStr(), o = [], dd = planDay(dow(td)), m = vaSafe(() => [fitDayMap()[td]])[0];
+    if (dd.rest) o.push(['Today is a rest day in your plan.', 'உன் பிளான்ல இன்னைக்கு ஓய்வு நாள்.', 'നിന്റെ പ്ലാനിൽ ഇന്ന് വിശ്രമ ദിവസമാണ്.'][i]);
+    else if (isWorkoutDay(dd)) { const n = dd.exercises.length; o.push([`Today's workout has ${n} ${vaPl(n, 'exercise', 'exercises')}${dd.label ? ', ' + dd.label : ''}.`, `இன்னைக்கு workout-ல ${n} exercise இருக்கு${dd.label ? ', ' + dd.label : ''}.`, `ഇന്നത്തെ വർക്കൗട്ടിൽ ${n} വ്യായാമങ്ങൾ ഉണ്ട്${dd.label ? ', ' + dd.label : ''}.`][i]); }
+    if (m && m.sets > 0) { if (m.complete) o.push(['You have finished today\'s workout.', 'இன்னைக்கு workout முடிச்சுட்ட.', 'ഇന്നത്തെ വർക്കൗട്ട് പൂർത്തിയാക്കി.'][i]); else o.push([`${m.done} of ${m.sets} sets are done so far.`, `${m.sets} set-ல ${m.done} முடிஞ்சது.`, `${m.sets} സെറ്റിൽ ${m.done} കഴിഞ്ഞു.`][i]); }
+    vaSafe(() => { const s = streaks(); if (s.cur > 1) o.push([`Your workout streak is ${s.cur} days.`, `உன் workout streak ${s.cur} நாள்.`, `നിന്റെ വർക്കൗട്ട് സ്ട്രീക്ക് ${s.cur} ദിവസം.`][i]); });
+    const w = DB.all('weights').filter(x => x.date && x.kg).sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (w) o.push([`Your last recorded weight is ${w.kg} kilograms.`, `கடைசி பதிவு பண்ண எடை ${w.kg} கிலோ.`, `അവസാനം രേഖപ്പെടുത്തിയ ഭാരം ${w.kg} കിലോ.`][i]);
+    return o;
+  },
+  habits: i => {
+    const td = todayStr(), o = [], hs = activeHabits().filter(x => isScheduled(x, td));
+    if (!hs.length) return [];
+    const dn = hs.filter(x => dayStatus(x, 'habitLogs', td) === 'done').length, pend = hs.length - dn;
+    o.push([`You have ${hs.length} ${vaPl(hs.length, 'habit', 'habits')} today, ${dn} done.`, `இன்னைக்கு ${hs.length} பழக்கங்கள், ${dn} முடிஞ்சது.`, `ഇന്ന് ${hs.length} ശീലങ്ങൾ, ${dn} കഴിഞ്ഞു.`][i]);
+    if (pend > 0) o.push([`${pend} ${vaPl(pend, 'is', 'are')} still pending.`, `${pend} இன்னும் மீதம் இருக்கு.`, `${pend} ഇനിയും ബാക്കിയുണ്ട്.`][i]);
+    else o.push(['Everything is complete for today.', 'இன்னைக்கு எல்லாம் முடிஞ்சது.', 'ഇന്ന് എല്ലാം പൂർത്തിയായി.'][i]);
+    vaSafe(() => { let best = null; hs.forEach(x => { const s = schedStats(x, 'habitLogs'); if (!best || s.streak > best.s) best = { s: s.streak, n: x.name }; }); if (best && best.s >= 2) o.push([`Your longest current streak is ${best.s} days, for ${best.n}.`, `இப்போதைய நீளமான streak ${best.s} நாள், ${best.n}.`, `ഇപ്പോഴത്തെ ഏറ്റവും നീണ്ട സ്ട്രീക്ക് ${best.s} ദിവസം, ${best.n}.`][i]); });
+    return o;
+  },
+  purchases: i => {
+    const o = [], wl = DB.all('wishlist'); if (!wl.length) return [];
+    const bought = wl.filter(w => w.status === 'purchased'), ready = wl.filter(w => { try { return wlReady(w); } catch (e) { return false; } }), plan = wl.filter(w => ['waiting', 'considering', 'postponed'].includes(w.status));
+    if (plan.length) o.push([`You have ${plan.length} planned ${vaPl(plan.length, 'purchase', 'purchases')}.`, `${plan.length} வாங்கும் பிளான் இருக்கு.`, `${plan.length} വാങ്ങൽ പ്ലാൻ ഉണ്ട്.`][i]);
+    if (ready.length) o.push([`${ready.length} ${vaPl(ready.length, 'is', 'are')} ready to decide on.`, `${ready.length} முடிவு எடுக்க தயாரா இருக்கு.`, `${ready.length} തീരുമാനിക്കാൻ തയ്യാറാണ്.`][i]);
+    const tot = plan.filter(w => { try { return inAppCur(w); } catch (e) { return true; } }).reduce((a, w) => a + (+w.price || 0), 0);
+    if (tot > 0) o.push([`The planned items add up to about ${vaMoney(tot, 0)}.`, `பிளான் பண்ணின பொருட்கள் மொத்தம் ${vaMoney(tot, 1)} வரும்.`, `പ്ലാൻ ചെയ്തവയ്ക്ക് ആകെ ${vaMoney(tot, 2)} വരും.`][i]);
+    if (bought.length) o.push([`You have recorded ${bought.length} ${vaPl(bought.length, 'purchase', 'purchases')}.`, `${bought.length} வாங்கினது பதிவாகியிருக்கு.`, `${bought.length} വാങ്ങലുകൾ രേഖപ്പെടുത്തിയിട്ടുണ്ട്.`][i]);
+    return o;
+  },
+  creator: i => {
+    const td = todayStr(), o = [], vs = DB.all('videos'), ideas = DB.all('ideas').length;
+    if (ideas) o.push([`You have ${ideas} content ${vaPl(ideas, 'idea', 'ideas')} saved.`, `${ideas} content idea சேமிச்சு வெச்சிருக்க.`, `${ideas} കണ്ടന്റ് ഐഡിയകൾ സേവ് ചെയ്തിട്ടുണ്ട്.`][i]);
+    const by = s => vs.filter(v => v.status === s).length, rec = by('recording'), scr = by('script'), edt = by('editing'), rdy = by('ready'), pub = by('published');
+    if (scr) o.push([`${scr} ${vaPl(scr, 'video is', 'videos are')} at the script stage.`, `${scr} வீடியோ script நிலைல இருக்கு.`, `${scr} വീഡിയോ സ്ക്രിപ്റ്റ് ഘട്ടത്തിലാണ്.`][i]);
+    if (rec) o.push([`${rec} ${vaPl(rec, 'video is', 'videos are')} waiting to be recorded.`, `${rec} வீடியோ record பண்ண காத்திருக்கு.`, `${rec} വീഡിയോ റെക്കോർഡ് ചെയ്യാൻ ബാക്കിയുണ്ട്.`][i]);
+    if (edt) o.push([`${edt} ${vaPl(edt, 'is', 'are')} in editing.`, `${edt} editing-ல இருக்கு.`, `${edt} എഡിറ്റിംഗിലാണ്.`][i]);
+    if (rdy) o.push([`${rdy} ${vaPl(rdy, 'is', 'are')} ready to publish.`, `${rdy} publish பண்ண தயார்.`, `${rdy} പ്രസിദ്ധീകരിക്കാൻ തയ്യാർ.`][i]);
+    const up = vs.filter(v => v.status !== 'published' && v.publishDate && v.publishDate >= td).sort((a, b) => a.publishDate.localeCompare(b.publishDate));
+    if (up.length) o.push([`${up.length} ${vaPl(up.length, 'video is', 'videos are')} scheduled; the next one is on ${vaDate(up[0].publishDate)}.`, `${up.length} வீடியோ schedule ஆகியிருக்கு; அடுத்தது ${vaDate(up[0].publishDate)}.`, `${up.length} വീഡിയോ ഷെഡ്യൂൾ ചെയ്തു; അടുത്തത് ${vaDate(up[0].publishDate)}.`][i]);
+    if (pub) o.push([`${pub} ${vaPl(pub, 'video', 'videos')} published so far.`, `இதுவரை ${pub} வீடியோ publish ஆயிருக்கு.`, `ഇതുവരെ ${pub} വീഡിയോ പ്രസിദ്ധീകരിച്ചു.`][i]);
+    return o;
+  },
+  freelance: i => {
+    const td = todayStr(), o = [], ps = DB.all('flProjects'), cl = DB.all('flClients').length;
+    const act = ps.filter(p => p.status === 'active' || p.status === 'review'), done = ps.filter(p => p.status === 'completed').length;
+    if (cl) o.push([`You have ${cl} ${vaPl(cl, 'client', 'clients')}.`, `${cl} client இருக்காங்க.`, `${cl} ക്ലയന്റുകൾ ഉണ്ട്.`][i]);
+    if (act.length) o.push([`${act.length} ${vaPl(act.length, 'project is', 'projects are')} in progress.`, `${act.length} project நடந்துகிட்டு இருக்கு.`, `${act.length} പ്രോജക്റ്റ് നടക്കുന്നു.`][i]);
+    const dl = act.filter(p => p.deadline).sort((a, b) => a.deadline.localeCompare(b.deadline))[0];
+    if (dl) o.push([dl.deadline < td ? `${dl.name} is past its deadline of ${vaDate(dl.deadline)}.` : `The nearest deadline is ${dl.name} on ${vaDate(dl.deadline)}.`, dl.deadline < td ? `${dl.name} deadline ${vaDate(dl.deadline)} தாண்டிடுச்சு.` : `அடுத்த deadline ${dl.name}, ${vaDate(dl.deadline)}.`, dl.deadline < td ? `${dl.name} ഡെഡ്‌ലൈൻ ${vaDate(dl.deadline)} കഴിഞ്ഞു.` : `അടുത്ത ഡെഡ്‌ലൈൻ ${dl.name}, ${vaDate(dl.deadline)}.`][i]);
+    const adv = ps.filter(p => p.status !== 'cancelled' && (+p.advance || 0) > 0 && p.advanceReceived !== 'yes' && !p.balancePaid).length;
+    if (adv) o.push([`${adv} ${vaPl(adv, 'project is', 'projects are')} still waiting for the advance.`, `${adv} project advance-க்காக காத்திருக்கு.`, `${adv} പ്രോജക്റ്റ് അഡ്വാൻസിനായി കാത്തിരിക്കുന്നു.`][i]);
+    const left = ps.filter(p => p.status !== 'cancelled').reduce((a, p) => a + flPay(p).left, 0);
+    if (left > 0) o.push([`The pending balance is ${vaMoney(left, 0)}.`, `வர வேண்டிய பாக்கி ${vaMoney(left, 1)}.`, `കിട്ടാനുള്ള ബാക്കി ${vaMoney(left, 2)}.`][i]);
+    if (done) o.push([`${done} ${vaPl(done, 'project is', 'projects are')} completed.`, `${done} project முடிஞ்சிருக்கு.`, `${done} പ്രോജക്റ്റ് പൂർത്തിയായി.`][i]);
+    return o;
+  },
+  notes: i => {
+    const ns = DB.all('notes'); if (!ns.length) return [];
+    const pin = ns.filter(n => n.pinned).length, o = [[`You have ${ns.length} ${vaPl(ns.length, 'note', 'notes')} saved.`, `${ns.length} notes சேமிச்சிருக்க.`, `${ns.length} കുറിപ്പുകൾ സേവ് ചെയ്തിട്ടുണ്ട്.`][i]];
+    if (pin) o.push([`${pin} ${vaPl(pin, 'is', 'are')} pinned.`, `${pin} pin பண்ணியிருக்கு.`, `${pin} പിൻ ചെയ്തിട്ടുണ്ട്.`][i]);
+    return o;
+  },
+  studies: i => {
+    const td = todayStr(), o = [], sub = DB.all('subjects').length, ss = DB.all('studySessions');
+    if (sub) o.push([`You are tracking ${sub} ${vaPl(sub, 'subject', 'subjects')}.`, `${sub} subject-ஐ track பண்றே.`, `${sub} വിഷയങ്ങൾ ട്രാക്ക് ചെയ്യുന്നു.`][i]);
+    const tm = ss.filter(x => x.date === td).reduce((a, x) => a + (+x.minutes || 0), 0), wk = ss.filter(x => x.date >= addDays(td, -6) && x.date <= td).reduce((a, x) => a + (+x.minutes || 0), 0);
+    if (ss.length) o.push([tm ? `You have studied ${tm} minutes today.` : 'No study time is logged for today yet.', tm ? `இன்னைக்கு ${tm} நிமிஷம் படிச்சிருக்க.` : 'இன்னைக்கு படிப்பு நேரம் இன்னும் பதிவாகல.', tm ? `ഇന്ന് ${tm} മിനിറ്റ് പഠിച്ചു.` : 'ഇന്ന് പഠന സമയം ഇതുവരെ രേഖപ്പെടുത്തിയിട്ടില്ല.'][i]);
+    if (wk) o.push([`This week you studied ${wk} minutes.`, `இந்த வாரம் ${wk} நிமிஷம் படிச்சிருக்க.`, `ഈ ആഴ്ച ${wk} മിനിറ്റ് പഠിച്ചു.`][i]);
+    const st = vaSafe(() => [stStreak()])[0]; if (st >= 2) o.push([`Your study streak is ${st} days.`, `உன் study streak ${st} நாள்.`, `നിന്റെ പഠന സ്ട്രീക്ക് ${st} ദിവസം.`][i]);
+    return o;
+  },
+  goals: i => {
+    const td = todayStr(), o = [], gs = glActive(); if (!gs.length) return [];
+    o.push([`You have ${gs.length} active ${vaPl(gs.length, 'goal', 'goals')}.`, `${gs.length} active இலக்கு இருக்கு.`, `${gs.length} സജീവ ലക്ഷ്യങ്ങൾ ഉണ്ട്.`][i]);
+    const pr = vaSafe(() => [Math.round(gs.reduce((a, g) => a + glProgress(g), 0) / gs.length)])[0];
+    if (typeof pr === 'number') o.push([`Average progress is ${pr} percent.`, `சராசரி முன்னேற்றம் ${pr} சதவீதம்.`, `ശരാശരി പുരോഗതി ${pr} ശതമാനം.`][i]);
+    const due = gs.filter(g => g.targetDate && g.targetDate >= td).sort((a, b) => a.targetDate.localeCompare(b.targetDate))[0];
+    if (due) o.push([`The nearest deadline is "${due.title}" on ${vaDate(due.targetDate)}.`, `அடுத்த deadline "${due.title}", ${vaDate(due.targetDate)}.`, `അടുത്ത ഡെഡ്‌ലൈൻ "${due.title}", ${vaDate(due.targetDate)}.`][i]);
+    const lim = addDays(td, 7), ms = DB.all('goalMilestones').filter(m => !m.done && m.due && m.due >= td && m.due <= lim && gs.some(g => g.id === m.goalId)).length;
+    if (ms) o.push([`${ms} ${vaPl(ms, 'milestone is', 'milestones are')} due this week.`, `${ms} milestone இந்த வாரம் முடியணும்.`, `${ms} മൈൽസ്റ്റോൺ ഈ ആഴ്ച തീരണം.`][i]);
+    return o;
+  },
+  data: i => vaSafe(() => VCL.backup(i)),
+  settings: () => [],
+};
+/* what each page is for — used by Balanced and Detailed explanations */
+const VEXPL = {
+  home: [['Home shows today at a glance: habits, workouts, medicines, goals and reminders.', 'Home உன் இன்னைய நாளை ஒரே பார்வைல காட்டும்: habits, workout, மருந்து, goals, reminders.', 'ഹോം ഇന്നത്തെ ദിവസം ഒറ്റനോട്ടത്തിൽ കാണിക്കും: ശീലങ്ങൾ, വർക്കൗട്ട്, മരുന്ന്, ലക്ഷ്യങ്ങൾ, റിമൈൻഡറുകൾ.'], ['Your home is ready.', 'உன் Home தயார்.', 'നിന്റെ ഹോം തയ്യാറാണ്.']],
+  finance: [['Your Finance section helps you track income, expenses, savings and transactions.', 'Finance பகுதி வருமானம், செலவு, சேமிப்பு, பரிவர்த்தனைகளை கண்காணிக்க உதவும்.', 'ഫിനാൻസ് വിഭാഗം വരുമാനം, ചെലവ്, സമ്പാദ്യം, ഇടപാടുകൾ എന്നിവ ട്രാക്ക് ചെയ്യാൻ സഹായിക്കും.'], ['Your Finance section is ready. Let\'s review your income and expenses.', 'Finance தயார். வருமானம், செலவு பார்க்கலாம்.', 'ഫിനാൻസ് തയ്യാറാണ്. വരവും ചെലവും നോക്കാം.']],
+  health: [['Health keeps your medicines, reminders and body measurements in one place.', 'Health மருந்து, நினைவூட்டல், உடல் அளவீடுகளை ஒரே இடத்துல வெச்சிருக்கும்.', 'ഹെൽത്ത് മരുന്നുകൾ, റിമൈൻഡറുകൾ, ശരീര അളവുകൾ ഒരിടത്ത് സൂക്ഷിക്കും.'], ['Your Health section is ready.', 'Health தயார்.', 'ഹെൽത്ത് തയ്യാറാണ്.']],
+  fitness: [['Fitness holds your weekly workout plan, today\'s session and weight tracking.', 'Fitness வார workout பிளான், இன்னைய session, எடை பதிவு எல்லாம் வெச்சிருக்கும்.', 'ഫിറ്റ്നസ് ആഴ്ചത്തെ വർക്കൗട്ട് പ്ലാൻ, ഇന്നത്തെ സെഷൻ, ഭാരം രേഖപ്പെടുത്തൽ എന്നിവ സൂക്ഷിക്കും.'], ['Your Fitness section is ready. Let\'s get moving.', 'Fitness தயார். ஆரம்பிக்கலாம்.', 'ഫിറ്റ്നസ് തയ്യാറാണ്. തുടങ്ങാം.']],
+  habits: [['Habits lets you tick off today\'s habits and see your streaks and progress.', 'Habits-ல இன்னைய பழக்கங்களை டிக் பண்ணி streak, முன்னேற்றம் பார்க்கலாம்.', 'ശീലങ്ങളിൽ ഇന്നത്തെ ശീലങ്ങൾ ടിക്ക് ചെയ്യാം, സ്ട്രീക്കും പുരോഗതിയും കാണാം.'], ['Your Habits are ready.', 'Habits தயார்.', 'ശീലങ്ങൾ തയ്യാറാണ്.']],
+  purchases: [['Purchases tracks what you plan to buy, what you decided, and what you bought.', 'Purchases நீ வாங்க பிளான் பண்ணது, முடிவு பண்ணது, வாங்கினது எல்லாம் track பண்ணும்.', 'പർച്ചേസസ് വാങ്ങാൻ പ്ലാൻ ചെയ്തതും തീരുമാനിച്ചതും വാങ്ങിയതും ട്രാക്ക് ചെയ്യും.'], ['Your Purchases section is ready.', 'Purchases தயார்.', 'പർച്ചേസസ് തയ്യാറാണ്.']],
+  creator: [['Creator Studio takes a video from idea to script, recording, editing and publishing.', 'Creator Studio ஒரு வீடியோவை idea-விலிருந்து script, recording, editing, publish வரை கொண்டு போகும்.', 'ക്രിയേറ്റർ സ്റ്റുഡിയോ ഒരു വീഡിയോയെ ഐഡിയ മുതൽ സ്ക്രിപ്റ്റ്, റെക്കോർഡിംഗ്, എഡിറ്റിംഗ്, പബ്ലിഷിംഗ് വരെ എത്തിക്കും.'], ['Your Creator Studio is ready.', 'Creator Studio தயார்.', 'ക്രിയേറ്റർ സ്റ്റുഡിയോ തയ്യാറാണ്.']],
+  freelance: [['Freelancing manages your clients, projects, deadlines and payments.', 'Freelancing clients, projects, deadlines, payments-ஐ நிர்வகிக்கும்.', 'ഫ്രീലാൻസിംഗ് ക്ലയന്റുകൾ, പ്രോജക്റ്റുകൾ, ഡെഡ്‌ലൈനുകൾ, പേയ്‌മെന്റുകൾ എന്നിവ കൈകാര്യം ചെയ്യും.'], ['Your Freelancing section is ready.', 'Freelancing தயார்.', 'ഫ്രീലാൻസിംഗ് തയ്യാറാണ്.']],
+  notes: [['Notes is where you save ideas and thoughts, with pins and categories.', 'Notes-ல ஐடியாக்கள், எண்ணங்களை pin, category-யோட சேமிக்கலாம்.', 'നോട്ട്സിൽ ആശയങ്ങളും ചിന്തകളും പിൻ, കാറ്റഗറി എന്നിവയോടെ സേവ് ചെയ്യാം.'], ['Your Notes are ready.', 'Notes தயார்.', 'നോട്ട്സ് തയ്യാറാണ്.']],
+  studies: [['Studies tracks your subjects, study sessions and streaks.', 'Studies உன் subjects, படிக்கிற நேரம், streak-ஐ track பண்ணும்.', 'സ്റ്റഡീസ് വിഷയങ്ങൾ, പഠന സെഷനുകൾ, സ്ട്രീക്ക് എന്നിവ ട്രാക്ക് ചെയ്യും.'], ['Your Studies section is ready.', 'Studies தயார்.', 'സ്റ്റഡീസ് തയ്യാറാണ്.']],
+  goals: [['Goals breaks big goals into milestones and tasks and shows your progress.', 'Goals பெரிய இலக்குகளை milestone, tasks-ஆ பிரிச்சு முன்னேற்றம் காட்டும்.', 'ഗോൾസ് വലിയ ലക്ഷ്യങ്ങളെ മൈൽസ്റ്റോണുകളും ടാസ്കുകളുമായി തിരിച്ച് പുരോഗതി കാണിക്കും.'], ['Your Goals are ready.', 'Goals தயார்.', 'ഗോൾസ് തയ്യാറാണ്.']],
+  data: [['Import and Export lets you save a full backup file and restore it later. Your data stays on this device unless you export it.', 'Import & Export-ல முழு backup file சேமிச்சு பின்னாடி restore பண்ணலாம். நீ export பண்ணாத வரை data இந்த சாதனத்துலயே இருக்கும்.', 'ഇംപോർട്ട് & എക്സ്പോർട്ടിൽ പൂർണ്ണ ബാക്കപ്പ് ഫയൽ സേവ് ചെയ്ത് പിന്നീട് റീസ്റ്റോർ ചെയ്യാം. എക്സ്പോർട്ട് ചെയ്യാത്തിടത്തോളം ഡാറ്റ ഈ ഉപകരണത്തിൽ തന്നെയിരിക്കും.'], ['Backup and restore are here.', 'Backup, restore இங்கே இருக்கு.', 'ബാക്കപ്പും റീസ്റ്റോറും ഇവിടെയുണ്ട്.']],
+  settings: [['Settings lets you change the theme, language, notifications, audio, voice assistant and more. Use the search icon at the top to find an option.', 'Settings-ல theme, மொழி, notifications, audio, voice assistant எல்லாம் மாத்தலாம். மேல இருக்கிற search icon மூலம் ஒரு option-ஐ தேடலாம்.', 'സെറ്റിംഗ്സിൽ തീം, ഭാഷ, നോട്ടിഫിക്കേഷൻ, ഓഡിയോ, വോയ്സ് അസിസ്റ്റന്റ് തുടങ്ങിയവ മാറ്റാം. മുകളിലെ സെർച്ച് ഐക്കൺ ഉപയോഗിച്ച് ഓപ്ഷൻ കണ്ടെത്താം.'], ['Your Settings are ready.', 'Settings தயார்.', 'സെറ്റിംഗ്സ് തയ്യാറാണ്.']],
+};
+const VNOD = ['I don\'t see anything to report here yet.', 'இங்க சொல்றதுக்கு இன்னும் எதுவும் இல்ல.', 'ഇവിടെ പറയാൻ ഇതുവരെ ഒന്നുമില്ല.'];
+const VPUSH = { f: ['Let\'s get started!', 'வா, ஆரம்பிக்கலாம்!', 'വരൂ, തുടങ്ങാം!'], m: ['You\'ve got this. Start with one step.', 'உன்னால முடியும். ஒரு அடியோட ஆரம்பி.', 'നിനക്ക് പറ്റും. ഒരു ചുവടോടെ തുടങ്ങൂ.'], s: ['Start now.', 'இப்பவே ஆரம்பி.', 'ഇപ്പോൾ തന്നെ തുടങ്ങൂ.'] };
+const vaLimit = { q: 1, b: 3, d: 6 };
+
+/* Explain: what the user asked for, in the chosen mode (this is where Detailed lives) */
+function vaExplain(mod, L, style, mode) {
+  const c = vaCfg(); L = L || c.lang; style = style || c.style; mode = mode || vaMode(); const i = VLI[L] || 0;
+  const ex = VEXPL[mod] || VEXPL.home, cl = vaSafe(() => (VCL[mod] || (() => []))(i));
+  if (mode === 'q') return [ex[1][i], cl[0] || ''].filter(Boolean).join(' ');
+  const body = cl.slice(0, vaLimit[mode]);
+  return [ex[0][i], ...(body.length ? body : (mod === 'settings' || mod === 'data' ? [] : [VNOD[i]])), VPUSH[style][i]].join(' ');
+}
+/* Automatic speech stays short: Quick = greeting + 1 fact, otherwise up to 2 facts. Detailed is reserved for Explain. */
+function vaAutoGreeting() {
+  const c = vaCfg(), i = VLI[c.lang] || 0, mode = vaMode(), cl = vaSafe(() => VCL.home(i)).filter(x => x !== (vaSafe(() => VCL.backup(i))[0]));
+  return [vaGreeting(new Date().getHours()), ...cl.slice(0, mode === 'q' ? 1 : 2)].join(' ');
+}
+function vaAutoMsg(mod) {
+  const c = vaCfg(), i = VLI[c.lang] || 0, mode = vaMode(), base = vaModuleMsg(mod, c.lang, c.style), cl = vaSafe(() => (VCL[mod] || (() => []))(i));
+  const out = [base]; cl.slice(0, mode === 'q' ? 1 : 2).forEach(x => { if (!base.includes(x)) out.push(x); }); return out.join(' ');
+}
+
+/* ---------- Explain button + floating controls ---------- */
+function vaEnsureFab() {
+  const c = vaCfg(); let box = document.getElementById('vafab');
+  const want = c.on && vaHas() && (c.explain !== false || (c.mic !== false && vaRecSupported()));
+  if (!want) { if (box) box.remove(); return; }
+  if (!box) { box = document.createElement('div'); box.id = 'vafab'; box.className = 'vafab'; document.body.appendChild(box); }
+  box.innerHTML = `${c.explain !== false ? `<button class="vafab-b" data-act="vaExplain" aria-label="Life Assistant: explain this page" title="Life Assistant">${ic('mic', 20)}<span>Explain</span></button>` : ''}${c.mic !== false && vaRecSupported() ? `<button class="vafab-m ${VA.listening ? 'on' : ''}" data-act="vaListen" aria-label="Ask Life Assistant" title="Ask">${ic('mic', 18)}</button>` : ''}`;
+}
+ACT.vaExplain = () => {
+  VA.gest = true; const c = vaCfg(), r = curRoute(); vaStop();
+  const L = c.lang;
+  const r2 = vaSpeak(vaExplain(r, L, c.style, vaMode()), { force: true, L, quiet: false });
+  if (!r2.ok && r2.reason !== 'nolang') toast(vt('Could not speak', 'பேச முடியல'), 'warn');
+};
+function vaToastStatus() { const el = document.getElementById('va-status'); if (!el) { if (VA.status) toast(VA.status, VA.statusKind === 'err' ? 'warn' : 'info', 4500); } }
+
+/* ---------- simple voice commands (speech recognition where the browser has it) ---------- */
+const vaRecCtor = () => window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const vaRecSupported = () => !!vaRecCtor();
+const VMOD_WORDS = {
+  home: ['home', 'dashboard', 'முகப்பு', 'ஹோம்', 'ഹോം'], finance: ['finance', 'money', 'expense', 'income', 'நிதி', 'பைனான்ஸ்', 'ஃபைனான்ஸ்', 'செலவு', 'ഫിനാൻസ്', 'പണം', 'ചെലവ്'],
+  health: ['health', 'medicine', 'ஆரோக்கியம்', 'ஹெல்த்', 'மருந்து', 'ഹെൽത്ത്', 'ആരോഗ്യം', 'മരുന്ന്'], fitness: ['fitness', 'workout', 'exercise', 'gym', 'உடற்பயிற்சி', 'ஃபிட்னஸ்', 'வொர்க்அவுட்', 'ഫിറ്റ്നസ്', 'വർക്കൗട്ട്', 'വ്യായാമം'],
+  habits: ['habit', 'habits', 'பழக்க', 'ஹாபிட்', 'ശീല', 'ഹാബിറ്റ്'], purchases: ['purchase', 'purchases', 'wishlist', 'shopping', 'வாங்க', 'பர்ச்சேஸ்', 'വാങ്ങ', 'പർച്ചേസ്'],
+  creator: ['creator', 'video', 'content', 'கிரியேட்டர்', 'வீடியோ', 'ക്രിയേറ്റർ', 'വീഡിയോ'], freelance: ['freelance', 'freelancing', 'client', 'ஃப்ரீலான்ஸ்', 'ஃப்ரீலான்சிங்', 'ഫ്രീലാൻസ്', 'ക്ലയന്റ്'],
+  notes: ['note', 'notes', 'குறிப்பு', 'நோட்ஸ்', 'കുറിപ്പ്', 'നോട്ട്'], studies: ['stud', 'learn', 'படிப்பு', 'ஸ்டடீஸ்', 'പഠന', 'സ്റ്റഡീസ്'], goals: ['goal', 'goals', 'இலக்கு', 'கோல்ஸ்', 'ലക്ഷ്യ', 'ഗോൾ'],
+  data: ['backup', 'import', 'export', 'data', 'பேக்கப்', 'பேக் அப்', 'இம்போர்ட்', 'ബാക്കപ്പ്', 'ഇംപോർട്ട്'], settings: ['setting', 'settings', 'செட்டிங்', 'அமைப்பு', 'സെറ്റിംഗ്'],
+};
+const VW_OPEN = ['open', 'go to', 'show', 'take me', 'திற', 'காட்டு', 'போ', 'തുറക്ക', 'കാണിക്ക', 'പോകൂ'];
+const VW_EXPL = ['explain', 'summar', 'tell me', 'about', 'what is', 'how is', 'விளக்கு', 'சொல்லு', 'சொல்', 'വിശദീകരി', 'പറയൂ', 'പറ'];
+const VW_PEND = ['pending', 'left', 'remaining', 'how many', 'மீதம்', 'எத்தனை', 'ബാക്കി', 'എത്ര'];
+const VW_WORK = ['workout', 'exercise', 'today\'s plan', 'வொர்க்அவுட்', 'உடற்பயிற்சி', 'வொர்க்', 'വർക്കൗട്ട്', 'വ്യായാമം'];
+const vaHas2 = (s, list) => list.some(w => s.includes(w));
+const vaFindMod = s => { let best = null; for (const [m, ws] of Object.entries(VMOD_WORDS)) if (vaHas2(s, ws.map(w => w.toLowerCase()))) { best = best || m; } return best; };
+/* returns { say, go } — pure function over text, easy to test */
+function vaCommand(text, L) {
+  const s = (text || '').toLowerCase().trim(), i = VLI[L || vaCfg().lang] || 0, td = todayStr(); if (!s) return null;
+  const mod = vaFindMod(s);
+  if (/\b(stop|quiet|silence)\b|நிறுத்து|നിർത്തൂ|നിർത്ത/.test(s)) return { stop: true };
+  if (mod === 'habits' && vaHas2(s, VW_PEND)) { const n = vaSafe(() => [activeHabits().filter(x => isScheduled(x, td)).filter(x => dayStatus(x, 'habitLogs', td) !== 'done').length])[0] || 0; return { say: n > 0 ? [`You have ${n} ${vaPl(n, 'habit', 'habits')} pending today.`, `இன்னைக்கு ${n} பழக்கங்கள் மீதம் இருக்கு.`, `ഇന്ന് ${n} ശീലങ്ങൾ ബാക്കിയുണ്ട്.`][i] : ['No habits are pending today.', 'இன்னைக்கு எந்த பழக்கமும் மீதம் இல்ல.', 'ഇന്ന് ശീലങ്ങളൊന്നും ബാക്കിയില്ല.'][i] }; }
+  if (vaHas2(s, VW_WORK) && !vaHas2(s, VW_OPEN)) { const dd = vaSafe(() => [planDay(dow(td))])[0]; const say = !dd || (!dd.rest && !dd.exercises.length) ? ['No workout is planned for today.', 'இன்னைக்கு workout பிளான் இல்ல.', 'ഇന്ന് വർക്കൗട്ട് പ്ലാൻ ഇല്ല.'][i] : (VCL.fitness(i).slice(0, 2).join(' ')); return { say }; }
+  if (/\bbackup\b|பேக்கப்|ബാക്കപ്പ്/.test(s) && vaHas2(s, ['status', 'when', 'last', 'நிலை', 'ഏപ്പോൾ', 'എപ്പോൾ'])) { const cl = vaSafe(() => VCL.backup(i)); return { say: cl[0] || VNOD[i] }; }
+  if (vaHas2(s, VW_EXPL)) { const m = mod || curRoute(); return { say: vaExplain(m, L, vaCfg().style, vaMode()), go: mod && mod !== curRoute() ? mod : null }; }
+  if (mod && (vaHas2(s, VW_OPEN) || s.split(/\s+/).length <= 2)) return { go: mod, say: [`Opening ${(NAV_LABELS_EN[mod])}.`, `${NAV_LABELS_TA[mod]} திறக்கிறேன்.`, `${NAV_LABELS_ML[mod]} തുറക്കുന്നു.`][i] };
+  return null;
+}
+const NAV_LABELS_EN = { home: 'Home', finance: 'Finance', health: 'Health', fitness: 'Fitness', habits: 'Habits', purchases: 'Purchases', creator: 'Creator Studio', freelance: 'Freelancing', notes: 'Notes', studies: 'Studies', goals: 'Goals', data: 'Import and Export', settings: 'Settings' };
+const NAV_LABELS_TA = { home: 'Home', finance: 'Finance', health: 'Health', fitness: 'Fitness', habits: 'Habits', purchases: 'Purchases', creator: 'Creator Studio', freelance: 'Freelancing', notes: 'Notes', studies: 'Studies', goals: 'Goals', data: 'Import Export', settings: 'Settings' };
+const NAV_LABELS_ML = NAV_LABELS_TA;
+const VUNK = ['Sorry, I didn\'t get that. Try "Open Finance", "How many habits are pending?", "What is today\'s workout?" or "Explain my goals".', 'மன்னிக்கணும், புரியல. "Finance திற", "எத்தனை habits மீதம்?", "இன்னைக்கு workout என்ன?" அல்லது "goals விளக்கு" சொல்லு.', 'ക്ഷമിക്കണം, മനസ്സിലായില്ല. "ഫിനാൻസ് തുറക്കൂ", "എത്ര ശീലങ്ങൾ ബാക്കി?", "ഇന്നത്തെ വർക്കൗട്ട് എന്ത്?" അല്ലെങ്കിൽ "ഗോൾസ് വിശദീകരിക്കൂ" എന്ന് പറയൂ.'];
+function vaHandleHeard(text) {
+  const c = vaCfg(), L = c.lang, i = VLI[L] || 0, r = vaCommand(text, L);
+  vaStatus(vt('Heard: ', 'கேட்டது: ') + text, '');
+  if (!r) { vaSpeak(VUNK[i], { force: true, L }); return r; }
+  if (r.stop) { vaStop(); return r; }
+  if (r.go) { go(r.go); }
+  if (r.say) vaSpeak(r.say, { force: true, L });
+  return r;
+}
+ACT.vaListen = () => {
+  const Rec = vaRecCtor(); VA.gest = true;
+  if (!Rec) { toast(vt('Voice commands are not supported in this browser. Use the Explain button.', 'இந்த browser-ல voice commands ஆதரவு இல்ல. Explain பொத்தானைப் பயன்படுத்து.'), 'warn'); return; }
+  if (VA.rec) { try { VA.rec.stop(); } catch (e) { } return; }
+  vaStop(); const rec = new Rec(); VA.rec = rec; rec.lang = VTAG[vaCfg().lang]; rec.interimResults = false; rec.maxAlternatives = 1; let got = false;
+  rec.onstart = () => { VA.listening = true; vaEnsureFab(); vaStatus(vt('Listening…', 'கேட்கிறேன்…'), 'ok'); };
+  rec.onresult = e => { got = true; const tx = e.results[0] && e.results[0][0] && e.results[0][0].transcript || ''; vaHandleHeard(tx); };
+  rec.onerror = e => { const m = { 'not-allowed': ['Microphone permission was denied.', 'Microphone அனுமதி மறுக்கப்பட்டது.'], 'service-not-allowed': ['Speech recognition is blocked in this browser.', 'இந்த browser-ல speech recognition தடுக்கப்பட்டிருக்கு.'], 'no-speech': ['I didn\'t hear anything. Tap the mic and try again.', 'எதுவும் கேட்கல. Mic-ஐ தொட்டு மறுபடி முயற்சி பண்ணு.'], 'network': ['Speech recognition needs an internet connection in this browser.', 'இந்த browser-ல speech recognition-க்கு இணையம் வேணும்.'], 'language-not-supported': ['This browser can\'t recognise that language.', 'இந்த browser அந்த மொழியை அடையாளம் காணாது.'] }[e.error] || ['Speech recognition error: ' + e.error, 'Speech recognition பிழை: ' + e.error]; vaStatus(vt(m[0], m[1]), 'err'); toast(vt(m[0], m[1]), 'warn', 4500); };
+  rec.onend = () => { VA.listening = false; VA.rec = null; vaEnsureFab(); if (!got && !VA.statusKind) vaStatus(''); };
+  try { rec.start(); } catch (e) { VA.rec = null; toast(vt('Could not start the microphone.', 'Microphone-ஐ தொடங்க முடியல.'), 'warn'); }
+};
+/* keep the floating buttons in step with settings and routes */
+addEventListener('hashchange', () => { try { vaEnsureFab(); } catch (e) { } });
+setTimeout(() => { try { vaEnsureFab(); } catch (e) { } }, 1500);
+CHG.vaModeNote = () => { };
 
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
