@@ -1836,13 +1836,50 @@ html[data-anim=off] .card.mot .mot-bg::before,html[data-perf=lite] .card.mot .mo
 }
 
 .vafab-t{display:inline-flex;align-items:center;border:1px solid var(--line,#ffffff22);background:var(--card,#222);color:var(--text,#fff);border-radius:999px;padding:9px 11px;box-shadow:0 4px 16px #0005;cursor:pointer}
+/* v1.26.1 Life Assistant header icon + speaking eyes (theme-aware) */
+.va-hb{position:relative;flex:none;width:40px;height:40px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--accent);display:grid;place-items:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.va-hb.off{opacity:.55}.va-hb.lis{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.va-hb.side{margin-left:auto;width:34px;height:34px;border-radius:12px}
+.va-hb.bar{display:grid}
+@media(min-width:900px){.va-hb.bar{display:none}}
+@media(max-width:899px){.va-hb.side{display:none}}
+.va-eyes{display:none;gap:5px;align-items:center;justify-content:center}
+.va-eyes i{position:relative;display:block;width:9px;height:12px;border-radius:50%;background:var(--accent-ink,#fff);overflow:hidden;animation:vablink 3.4s infinite;transform-origin:center}
+.va-eyes i::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:5px;margin:-2.5px 0 0 -2px;border-radius:50%;background:var(--accent);animation:valook 2.6s ease-in-out infinite}
+.va-eyes i:nth-child(2)::after{animation-delay:.04s}
+html.va-speaking .va-hb{background:var(--accent);border-color:var(--accent)}
+html.va-speaking .va-hb .va-ic{display:none}html.va-speaking .va-hb .va-eyes{display:flex}
+@keyframes vablink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes valook{0%,100%{transform:translate(0,0)}20%{transform:translate(-2px,1px)}45%{transform:translate(2px,-1px)}70%{transform:translate(1px,2px)}}
+.vaorb{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:2501;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent) 45%,color-mix(in srgb,var(--accent) 40%,#000));box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent),0 0 34px 6px color-mix(in srgb,var(--accent) 45%,transparent);animation:vapulse 1.6s ease-in-out infinite;transition:opacity .25s}
+.vaorb.bye{opacity:0}
+.vaorb .va-eyes{display:flex;gap:11px}.vaorb .va-eyes i{width:15px;height:20px}.vaorb .va-eyes i::after{width:7px;height:9px;margin:-4.5px 0 0 -3.5px;background:#111}
+@keyframes vapulse{0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 0 26px 4px color-mix(in srgb,var(--accent) 40%,transparent)}50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 12%,transparent),0 0 44px 10px color-mix(in srgb,var(--accent) 55%,transparent)}}
+@media(min-width:900px){.vaorb{left:auto;right:28px;transform:none;bottom:28px}}
+.vastop{display:none!important}
+html[data-anim=off] .va-eyes i,html[data-anim=off] .va-eyes i::after,html[data-anim=off] .vaorb{animation:none}
+@media(prefers-reduced-motion:reduce){.va-eyes i::after,.vaorb{animation:none}}
+/* v1.27.0 floating draggable Life Assistant icon; clean eyes (blink + sideways look only) */
+.va-hb.float{position:fixed;z-index:2400;width:54px;height:54px;border-radius:50%;border:0;padding:0;color:#fff;touch-action:none;cursor:grab;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 65%,#fff),var(--accent) 50%,color-mix(in srgb,var(--accent) 45%,#000));box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 45%,transparent),0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);transition:box-shadow .2s,opacity .2s}
+.va-hb.float .va-ic{color:var(--accent-ink,#fff);display:grid;place-items:center}
+.va-hb.float.drag{cursor:grabbing;transform:scale(1.08);box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 55%,transparent)}
+.va-hb.float.lis{animation:vapulse 1.4s ease-in-out infinite}
+.va-hb.float .va-hfdot{display:none;position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.va-hb.float.hf .va-hfdot{display:block}
+.va-hb.float .va-eyes{gap:9px}.va-hb.float .va-eyes i{width:13px;height:18px;background:#fff}
+.va-hb.float .va-eyes i::after{width:7px;height:9px;margin:-4.5px 0 0 -3.5px;background:#111}
+html.va-speaking .va-hb.float{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 65%,#fff),var(--accent) 50%,color-mix(in srgb,var(--accent) 45%,#000))}
+@keyframes valook{0%,12%,100%{transform:translate(0,0)}25%,40%{transform:translate(-3px,0)}55%,72%{transform:translate(3px,0)}88%{transform:translate(0,0)}}
+.va-eyes i::after{animation-duration:3.8s}
+.va-cmds{margin:6px 0 0 18px;padding:0;font-size:.85rem;line-height:1.7}
+.vaorb{display:none!important}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.26.0', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.28.0', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -4351,6 +4388,10 @@ wn_noblink|Fixed the blinking Motivation card and scroll flicker; the missed-act
 wn_smart|Life Assistant: Quick/Balanced/Detailed speaking modes, page-aware summaries from your real data, an Explain button and simple voice commands (where the browser supports speech recognition).|Life Assistant: Quick/Balanced/Detailed பேசும் முறைகள், உன் உண்மையான data-வை வெச்சு பக்க சுருக்கம், Explain பொத்தான், எளிய voice commands (browser ஆதரவு இருந்தா).|||
 wn_fullscr|Fixed Mono glass, Round stats and Dark sidebar styles not filling the whole desktop screen (also under Compact/Tiny density). Voice Assistant moved to Settings → Demo Features and is on by default; Language, Speaking mode and Personality are now dropdowns.|Mono glass, Round stats, Dark sidebar style-கள் desktop-ல முழு screen-ஐ நிரப்பாத பிரச்சினை சரி (Compact/Tiny-லயும்). Voice Assistant இப்போ Settings → டெமோ வசதிகள்-ல; இயல்பா ON; மொழி, பேசும் முறை, பாணி dropdown-ஆ மாறியது.|||
 wn_brain|Life Assistant now understands sub-sections (e.g. Finance → Savings, one goal), follows up on questions, answers more voice/typed commands, has quiet hours and reminder types.|Life Assistant இப்போ sub-section-களை (Finance → Savings, ஒரு இலக்கு) புரிஞ்சுக்கும்; follow-up கேள்வி, அதிக commands, அமைதி நேரம், நினைவூட்டல் வகைகள்.|||
+wn_vaicon|Life Assistant icon now sits at the top of every page (phone header and desktop sidebar) in your theme colour; eyes look around and blink while it speaks. The bottom Explain buttons are gone. Voice Assistant is a top-level Settings section again.|Life Assistant icon இப்போ எல்லா பக்கத்தின் மேலயும் (phone header, desktop sidebar) theme நிறத்துல; பேசும்போது கண்கள் அசைஞ்சு சிமிட்டும். கீழ இருந்த Explain பொத்தான்கள் நீக்கப்பட்டன. Voice Assistant மறுபடி Settings-ல தனி பகுதி.|||
+wn_float|Life Assistant icon is now one draggable button you can place anywhere; eyes only blink and look sideways. New hands-free mode: say "Hey Padi", give commands, or say "wait" to stop it. More commands (pending work per module, totals for today) and a "What can I say?" list in Settings.|Life Assistant icon இப்போ எங்க வேணாலும் இழுத்து வெக்கக்கூடிய ஒரே பொத்தான்; கண்கள் சிமிட்டி பக்கவாட்டுல மட்டும் பார்க்கும். புது hands-free: "ஹே படி" சொல்லி commands கொடுக்கலாம், "வெயிட்" சொன்னா நிறுத்தும். அதிக commands, Settings-ல "என்ன சொல்லலாம்?" பட்டியல்.|||
+wn_simple|Tap the Life Assistant icon to speak a command. Automatic speech is now plain English: "You are in Creator Studio" and "Finance, Savings tab" when you switch tabs. No motivation lines.|Life Assistant icon-ஐ தொட்டு command சொல்லலாம். தானியங்கி speech இப்போ எளிய English: "You are in Creator Studio", tab மாத்தினா "Finance, Savings tab". ஊக்க வரிகள் இல்ல.|||
+wn_vnav|Voice navigation: say "Open Habits", "Show my savings" or "Take me to my workout plan" in English, Tamil or Malayalam. The Life Assistant opens the real page, then confirms in your language, personality and speaking mode. Also: go back, scroll, repeat that. Navigation never changes your data.|Voice navigation: "Habits திற", "என் savings காட்டு" போல English, தமிழ், மலையாளத்துல சொல்லு. Assistant உண்மையான பக்கத்தை திறந்த பிறகு, உன் மொழி, பாணி, speaking mode-ல உறுதிப்படுத்தும். Go back, scroll, repeat that-உம் உண்டு. Navigation உன் data-வை மாத்தாது.||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -9840,7 +9881,7 @@ function setGeneral() {
     <a class="row-item setlink" href="#/coins"><span class="dci">${ic('star', 18)}</span><span class="rmain"><b>${ct('set_link')}</b><small>${ct('set_link_s')}</small></span>${ic('right', 18)}</a>
     <a class="row-item setlink" href="#/founder"><span class="dci">${ic('user', 18)}</span><span class="rmain"><b>${t('founder_profile')}</b></span>${ic('right', 18)}</a></div>`;
   const demo = () => h`<p class="muted">${t('demo_help')}</p><div class="row">${hasDemo() ? h`<button class="btn danger" data-act="demoOff">${t('remove_demo')}</button>` : h`<button class="btn" data-act="demoOn">${t('load_demo')}</button>`}</div>`;
-  return h`${accSec('profile', 'user', t('profile'), profile)}${accSec('priority', 'star', t('pri_title'), priorityBody)}${accSec('language', 'globe', t('language'), language)}${accSec('prefs', 'settings', t('preferences'), prefs)}${accSec('sound', 'music', t('audio'), setAudio)}${accSec('voice', 'star', vt('Demo Features', 'டெமோ வசதிகள்'), demoFeaturesBody)}${accSec('notif', 'bell', t('reminders'), notif)}${accSec('safety', 'shield', t('set_safety'), setStorageBody)}${accSec('about', 'info', t('set_about'), about)}${accSec('demo', 'data', t('demo_data'), demo)}`;
+  return h`${accSec('profile', 'user', t('profile'), profile)}${accSec('priority', 'star', t('pri_title'), priorityBody)}${accSec('language', 'globe', t('language'), language)}${accSec('prefs', 'settings', t('preferences'), prefs)}${accSec('sound', 'music', t('audio'), setAudio)}${accSec('voice', 'mic', vt('Voice Assistant (Demo)', 'Voice Assistant (டெமோ)'), voiceBody)}${accSec('notif', 'bell', t('reminders'), notif)}${accSec('safety', 'shield', t('set_safety'), setStorageBody)}${accSec('about', 'info', t('set_about'), about)}${accSec('demo', 'data', t('demo_data'), demo)}`;
 }
 function setAppearance() {
   const th = draftOf(), dirty = !!themeDraft;
@@ -11310,6 +11351,10 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.0', date: '2026-12-19', items: ['wn_vnav'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.27.1', date: '2026-12-19', items: ['wn_simple'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.27.0', date: '2026-12-19', items: ['wn_float'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.26.1', date: '2026-12-19', items: ['wn_vaicon'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.26.0', date: '2026-12-19', items: ['wn_brain'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.25.1', date: '2026-12-18', items: ['wn_fullscr'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.25.0', date: '2026-12-18', items: ['wn_smart'] },
@@ -11507,7 +11552,7 @@ function perfApply() { document.documentElement.dataset.perf = perfTier(); }
 /* 33-voice.js */
 /* ===== Voice Assistant (v1.24.0) — native SpeechSynthesis only, optional, offline-capable ===== */
 const VA = { voices: [], loaded: false, speaking: false, gest: false, greeted: false, timers: [], navT: 0, cur: null, status: '', statusKind: '' };
-const vaCfg = () => ({ on: true, lang: 'en', style: 'f', voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 0, v2: 1, mode: 'b', explain: true, mic: true, entry: true, rmc: {}, qh: { on: false, from: 22, to: 7 }, ...(S.voice || {}) });
+const vaCfg = () => ({ on: true, lang: 'en', style: 'f', voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 0, v2: 1, mode: 'b', hf: false, pos: null, explain: true, mic: true, entry: true, rmc: {}, qh: { on: false, from: 22, to: 7 }, ...(S.voice || {}) });
 const vaSet = (patch) => { S.voice = { ...vaCfg(), ...patch, v2: 1 }; saveS({}); };
 const vaHas = () => typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
 const vaLS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { } return null; };
@@ -11666,6 +11711,8 @@ function vaStop() {
 }
 function vaDuck(on) { try { if (typeof MP !== 'undefined' && MP && MP.audio) { if (on && VA.vol0 === undefined) { VA.vol0 = MP.audio.volume; MP.audio.volume = Math.max(0, VA.vol0 * 0.3); } else if (!on && VA.vol0 !== undefined) { MP.audio.volume = VA.vol0; VA.vol0 = undefined; } } } catch (e) { } }
 function vaChip(on) {
+  document.documentElement.classList.toggle('va-speaking', !!on);
+  vaOrb(on);
   let el = document.getElementById('vastop');
   if (!on) { if (el) el.remove(); return; }
   if (!el) { el = document.createElement('button'); el.id = 'vastop'; el.className = 'vastop'; el.setAttribute('aria-label', 'Stop voice'); el.innerHTML = '<span class="vadot"></span><span>Voice</span><b>×</b>'; el.addEventListener('click', vaStop); document.body.appendChild(el); }
@@ -11720,12 +11767,12 @@ function vaGreetOnce() {
 function vaNav() {
   clearTimeout(VA.navT);
   VA.navT = setTimeout(() => {
-    if (!vaAuto()) return; const c = vaCfg(), r = curRoute(); if (c.entry === false) return; if (!VM[r] || (c.mods && c.mods[r] === false)) return;
-    if (VA.greetAt && Date.now() - VA.greetAt < 8000) return;
-    let seen = {}; try { seen = JSON.parse(vaSS('va.last') || '{}'); } catch (e) { }
-    if (Date.now() - (seen[r] || 0) < 8 * 6e4) return;
-    seen[r] = Date.now(); vaSS('va.last', JSON.stringify(seen));
-    vaWhenActive(() => { if (vaAuto()) vaSpeak(vaAutoMsg(r), { quiet: true }); });
+    if (!vaAuto()) return; const c = vaCfg(), r = curRoute(); if (c.entry === false) return; if (c.mods && c.mods[r] === false) return;
+    if (VA.greetAt && Date.now() - VA.greetAt < 6000) return;
+    if (VA.noNav && Date.now() < VA.noNav) return;   /* a voice command already said where we are going */
+    if (r === VA.lastNav && Date.now() - (VA.lastNavAt || 0) < 4000) return;
+    VA.lastNav = r; VA.lastNavAt = Date.now(); VA.lastSub = vaSub(r);
+    vaWhenActive(() => { if (vaAuto()) vaSpeak(vaAutoMsg(r), { quiet: true, L: 'en' }); });
   }, 900);
 }
 function vaArm() {
@@ -11780,9 +11827,10 @@ function voiceBody() {
   <label class="field"><span class="lbl">${vt('Speed', 'வேகம்')}: <b id="va-r">${(+c.rate).toFixed(1)}x</b></span><input type="range" min="0.6" max="1.4" step="0.1" value="${c.rate}" data-input="vaRate" data-change="vaRateDone"></label>
   <label class="field"><span class="lbl">${vt('Volume', 'ஒலி')}: <b id="va-v">${Math.round(c.vol * 100)}%</b></span><input type="range" min="0.1" max="1" step="0.1" value="${c.vol}" data-input="vaVol" data-change="vaVolDone"></label>
   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="vaTest">${ic('mic', 16)} ${vt('Test voice', 'குரலை சோதி')}</button><button class="btn" data-act="vaStop">${vt('Stop', 'நிறுத்து')}</button><button class="btn" data-act="vaRefresh">${vt('Refresh voices', 'குரல்களைப் புதுப்பி')}</button></div>
-  ${switchRow(vt('Click-to-speak (Explain button)', 'Click-to-speak (Explain பொத்தான்)'), c.explain !== false, 'vaExplainOn', '', vt('Shows a Life Assistant button that explains the page you are on', 'இருக்கிற பக்கத்தை விளக்கும் Life Assistant பொத்தானைக் காட்டும்'))}
+  ${switchRow(vt('Show Life Assistant icon', 'Life Assistant icon-ஐ காட்டு'), c.explain !== false, 'vaExplainOn', '', vt('Tap it to explain the page. Drag it anywhere you like; hold it to type a question.', 'தொட்டா பக்கத்தை விளக்கும். எங்க வேணாலும் இழுத்து வெச்சுக்கலாம்; அழுத்திப்பிடிச்சா கேள்வி கேக்கலாம்.'))}
   ${switchRow(vt('Voice commands (mic)', 'Voice commands (mic)'), c.mic !== false, 'vaMicOn', '', vaRecSupported() ? vt('Say things like "Open Finance". Some browsers send audio to their speech service.', '"Finance திற" மாதிரி சொல்லலாம். சில browser audio-வை தங்கள் speech service-க்கு அனுப்பும்.') : vt('Not supported in this browser; the Explain button still works.', 'இந்த browser-ல ஆதரவு இல்ல; Explain பொத்தான் வேலை செய்யும்.'))}
   ${switchRow(vt('Speak when entering a page', 'பக்கத்துக்குள் நுழையும்போது பேசு'), c.entry !== false, 'vaEntryOn', '', vt('Short intro when you open a module', 'ஒரு module-ஐ திறக்கும்போது சின்ன அறிமுகம்'))}
+  ${hfRows()}
   ${switchRow(vt('Welcome greeting on open', 'திறக்கும்போது வரவேற்பு'), c.greet, 'vaGreet')}
   ${switchRow(vt('Backup reminders', 'Backup நினைவூட்டல்'), c.remind, 'vaRemind', '', vt('Only speaks if you pick an interval below', 'கீழே இடைவெளி தேர்ந்தா மட்டும் பேசும்'))}
   <div class="lbl" style="margin-top:10px">${vt('Reminder types', 'நினைவூட்டல் வகைகள்')}</div>
@@ -11826,14 +11874,6 @@ CHG.vaMicOn = v => { vaSet({ mic: !!v }); try { vaEnsureFab(); } catch (e) { } }
 CHG.vaLangSel = v => ACT.vaLang({ v });
 CHG.vaModeSel = v => ACT.vaMode({ v });
 CHG.vaStyleSel = v => ACT.vaStyle({ v });
-/* Settings → Demo Features → Voice Assistant (Demo): the assistant's controls live one level down, opened on demand */
-ACT.vaInner = () => { VA.inner = !VA.inner; refresh(); };
-function demoFeaturesBody() {
-  const c = vaCfg();
-  return h`<p class="muted small">${vt('Features that are still being tested and may change.', 'இன்னும் சோதனையில் இருக்கும், மாறக்கூடிய வசதிகள்.')}</p>
-  <button type="button" class="row-item va-inner-h" data-act="vaInner" aria-expanded="${VA.inner ? 'true' : 'false'}" style="width:100%;text-align:left;display:flex;align-items:center;gap:10px;cursor:pointer">${ic('mic', 18)}<span style="flex:1"><b>${vt('Voice Assistant (Demo)', 'Voice Assistant (டெமோ)')}</b><br><span class="muted small">${c.on ? vt('On', 'இயக்கத்தில்') : vt('Off', 'நிறுத்தம்')}</span></span><span>${VA.inner ? '▾' : '▸'}</span></button>
-  ${VA.inner ? h`<div class="va-inner" style="margin-top:10px">${voiceBody()}</div>` : ''}`;
-}
 
 /* 34-voice-smart.js */
 /* ===== Life Assistant (v1.25.0): speaking modes, page-aware summaries from real data, Explain button, simple voice commands ===== */
@@ -12003,23 +12043,17 @@ const VPUSH = { f: ['Let\'s get started!', 'வா, ஆரம்பிக்க�
 const vaLimit = { q: 1, b: 3, d: 6 };
 
 /* Automatic speech stays short: Quick = greeting + 1 fact, otherwise up to 2 facts. Detailed is reserved for Explain. */
-function vaAutoGreeting() {
-  const c = vaCfg(), i = VLI[c.lang] || 0, mode = vaMode(), cl = vaSafe(() => VCL.home(i)).filter(x => x !== (vaSafe(() => VCL.backup(i))[0]));
-  return [vaGreeting(new Date().getHours()), ...cl.slice(0, mode === 'q' ? 1 : 2)].join(' ');
+/* Automatic speech is plain and short: a time greeting with the name, then "You are in <page>" / "<page>, <tab> tab". No motivation, no data dump. */
+const VNAMES = { home: 'Home', finance: 'Finance', health: 'Health', fitness: 'Fitness', habits: 'Habits', purchases: 'Purchases', creator: 'Creator Studio', freelance: 'Freelancing', notes: 'Notes', studies: 'Studies', goals: 'Goals', data: 'Import and Export', settings: 'Settings', coins: 'Coins and Rewards' };
+const vaTabName = k => String(k || '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim().replace(/^./, x => x.toUpperCase());
+function vaAutoGreeting() { const c = vaCfg(), i = VLI[c.lang] || 0, b = vaBucket(new Date().getHours()), nm = vaName(); return `${VG[b][i]}${nm ? ', ' + nm : ''}.`; }
+function vaAutoMsg(mod, sub) {
+  const nm = VNAMES[mod] || vaTabName(mod);
+  if (sub && sub !== 'overview' && sub !== 'all' && sub !== 'today') return `${nm}, ${vaTabName(sub)} tab.`;
+  return `You are in ${nm}.`;
 }
-function vaAutoMsg(mod) {
-  const c = vaCfg(), i = VLI[c.lang] || 0, mode = vaMode(), base = vaModuleMsg(mod, c.lang, c.style), cl = vaSafe(() => (VCL[mod] || (() => []))(i));
-  const out = [base]; cl.slice(0, mode === 'q' ? 1 : 2).forEach(x => { if (!base.includes(x)) out.push(x); }); return out.join(' ');
-}
-
 /* ---------- Explain button + floating controls ---------- */
-function vaEnsureFab() {
-  const c = vaCfg(); let box = document.getElementById('vafab');
-  const want = c.on && vaHas() && (c.explain !== false || c.mic !== false);
-  if (!want) { if (box) box.remove(); return; }
-  if (!box) { box = document.createElement('div'); box.id = 'vafab'; box.className = 'vafab'; document.body.appendChild(box); }
-  box.innerHTML = `${c.explain !== false ? `<button class="vafab-b" data-act="vaExplain" aria-label="Life Assistant: explain this page" title="Life Assistant">${ic('mic', 20)}<span>Explain</span></button>` : ''}${c.mic !== false && vaRecSupported() ? `<button class="vafab-m ${VA.listening ? 'on' : ''}" data-act="vaListen" aria-label="Ask Life Assistant" title="Ask">${ic('mic', 18)}</button>` : ''}${c.mic !== false ? `<button class="vafab-t" data-act="vaAsk" aria-label="Type a question" title="Type">${ic('edit', 18)}</button>` : ''}`;
-}
+function vaEnsureFab() { const b = document.getElementById('vafab'); if (b) b.remove(); try { vaFloatEnsure(); } catch (e) { } }   /* the floating bottom buttons were replaced by the header icon */
 ACT.vaExplain = () => {
   VA.gest = true; const c = vaCfg(), r = curRoute(); vaStop();
   const L = c.lang;
@@ -12032,16 +12066,16 @@ function vaToastStatus() { const el = document.getElementById('va-status'); if (
 const vaRecCtor = () => window.SpeechRecognition || window.webkitSpeechRecognition || null;
 const vaRecSupported = () => !!vaRecCtor();
 const VMOD_WORDS = {
-  home: ['home', 'dashboard', 'முகப்பு', 'ஹோம்', 'ഹോം'], finance: ['finance', 'money', 'expense', 'income', 'நிதி', 'பைனான்ஸ்', 'ஃபைனான்ஸ்', 'செலவு', 'ഫിനാൻസ്', 'പണം', 'ചെലവ്'],
+  home: ['home', 'dashboard', 'முகப்பு', 'ஹோம்', 'ഹോം'], finance: ['finance', 'money', 'expense', 'income', 'நிதி', 'பினான்ஸ்', 'ஃபினான்ஸ்', 'பைனான்ஸ்', 'ஃபைனான்ஸ்', 'செலவு', 'ഫിനാൻസ്', 'പണം', 'ചെലവ്'],
   health: ['health', 'medicine', 'ஆரோக்கியம்', 'ஹெல்த்', 'மருந்து', 'ഹെൽത്ത്', 'ആരോഗ്യം', 'മരുന്ന്'], fitness: ['fitness', 'workout', 'exercise', 'gym', 'உடற்பயிற்சி', 'ஃபிட்னஸ்', 'வொர்க்அவுட்', 'ഫിറ്റ്നസ്', 'വർക്കൗട്ട്', 'വ്യായാമം'],
-  habits: ['habit', 'habits', 'பழக்க', 'ஹாபிட்', 'ശീല', 'ഹാബിറ്റ്'], purchases: ['purchase', 'purchases', 'wishlist', 'shopping', 'வாங்க', 'பர்ச்சேஸ்', 'വാങ്ങ', 'പർച്ചേസ്'],
-  creator: ['creator', 'video', 'content', 'கிரியேட்டர்', 'வீடியோ', 'ക്രിയേറ്റർ', 'വീഡിയോ'], freelance: ['freelance', 'freelancing', 'client', 'ஃப்ரீலான்ஸ்', 'ஃப்ரீலான்சிங்', 'ഫ്രീലാൻസ്', 'ക്ലയന്റ്'],
+  habits: ['habit', 'habits', 'பழக்க', 'ஹாபிட்', 'ஹேபிட்', 'ஹேபிட்ஸ்', 'ശീല', 'ഹാബിറ്റ്'], purchases: ['purchase', 'purchases', 'wishlist', 'shopping', 'வாங்க', 'பர்ச்சேஸ்', 'വാങ്ങ', 'പർച്ചേസ്'],
+  creator: ['creator', 'studio', 'video', 'content', 'கிரியேட்டர்', 'ஸ்டுடியோ', 'வீடியோ', 'ക്രിയേറ്റർ', 'വീഡിയോ'], freelance: ['freelance', 'freelancing', 'client', 'ஃப்ரீலான்ஸ்', 'ஃப்ரீலான்சிங்', 'ഫ്രീലാൻസ്', 'ക്ലയന്റ്'],
   notes: ['note', 'notes', 'குறிப்பு', 'நோட்ஸ்', 'കുറിപ്പ്', 'നോട്ട്'], studies: ['stud', 'learn', 'படிப்பு', 'ஸ்டடீஸ்', 'പഠന', 'സ്റ്റഡീസ്'], goals: ['goal', 'goals', 'இலக்கு', 'கோல்ஸ்', 'ലക്ഷ്യ', 'ഗോൾ'],
   data: ['backup', 'import', 'export', 'data', 'பேக்கப்', 'பேக் அப்', 'இம்போர்ட்', 'ബാക്കപ്പ്', 'ഇംപോർട്ട്'], settings: ['setting', 'settings', 'செட்டிங்', 'அமைப்பு', 'സെറ്റിംഗ്'],
 };
-const VW_OPEN = ['open', 'go to', 'show', 'take me', 'திற', 'காட்டு', 'போ', 'തുറക്ക', 'കാണിക്ക', 'പോകൂ'];
+const VW_OPEN = ['open', 'go to', 'show', 'take me', 'ஓப்பன்', 'திற', 'காட்டு', 'போ', 'തുറക്ക', 'കാണിക്ക', 'പോകൂ'];
 const VW_EXPL = ['explain', 'summar', 'tell me', 'about', 'what is', 'how is', 'விளக்கு', 'சொல்லு', 'சொல்', 'വിശദീകരി', 'പറയൂ', 'പറ'];
-const VW_PEND = ['pending', 'left', 'remaining', 'how many', 'மீதம்', 'எத்தனை', 'ബാക്കി', 'എത്ര'];
+const VW_PEND = ['pending', 'left', 'remaining', 'how many', 'பெண்டிங்', 'மீதம்', 'எத்தனை', 'ബാക്കി', 'എത്ര'];
 const VW_WORK = ['workout', 'exercise', 'today\'s plan', 'வொர்க்அவுட்', 'உடற்பயிற்சி', 'வொர்க்', 'വർക്കൗട്ട്', 'വ്യായാമം'];
 const vaHas2 = (s, list) => list.some(w => s.includes(w));
 const vaFindMod = s => { let best = null; for (const [m, ws] of Object.entries(VMOD_WORDS)) if (vaHas2(s, ws.map(w => w.toLowerCase()))) { best = best || m; } return best; };
@@ -12055,7 +12089,7 @@ ACT.vaListen = () => {
   if (VA.rec) { try { VA.rec.stop(); } catch (e) { } return; }
   vaStop(); const rec = new Rec(); VA.rec = rec; rec.lang = VTAG[vaCfg().lang]; rec.interimResults = false; rec.maxAlternatives = 1; let got = false;
   rec.onstart = () => { VA.listening = true; vaEnsureFab(); vaStatus(vt('Listening…', 'கேட்கிறேன்…'), 'ok'); };
-  rec.onresult = e => { got = true; const tx = e.results[0] && e.results[0][0] && e.results[0][0].transcript || ''; vaHandleHeard(tx); };
+  rec.onresult = e => { got = true; const tx = e.results[0] && e.results[0][0] && e.results[0][0].transcript || ''; VA.conf = (e.results[0] && e.results[0][0] && e.results[0][0].confidence) || 0; vaHandleHeard(tx); };
   rec.onerror = e => { const m = { 'not-allowed': ['Microphone permission was denied.', 'Microphone அனுமதி மறுக்கப்பட்டது.'], 'service-not-allowed': ['Speech recognition is blocked in this browser.', 'இந்த browser-ல speech recognition தடுக்கப்பட்டிருக்கு.'], 'no-speech': ['I didn\'t hear anything. Tap the mic and try again.', 'எதுவும் கேட்கல. Mic-ஐ தொட்டு மறுபடி முயற்சி பண்ணு.'], 'network': ['Speech recognition needs an internet connection in this browser.', 'இந்த browser-ல speech recognition-க்கு இணையம் வேணும்.'], 'language-not-supported': ['This browser can\'t recognise that language.', 'இந்த browser அந்த மொழியை அடையாளம் காணாது.'] }[e.error] || ['Speech recognition error: ' + e.error, 'Speech recognition பிழை: ' + e.error]; vaStatus(vt(m[0], m[1]), 'err'); toast(vt(m[0], m[1]), 'warn', 4500); };
   rec.onend = () => { VA.listening = false; VA.rec = null; vaEnsureFab(); if (!got && !VA.statusKind) vaStatus(''); };
   try { rec.start(); } catch (e) { VA.rec = null; toast(vt('Could not start the microphone.', 'Microphone-ஐ தொடங்க முடியல.'), 'warn'); }
@@ -12072,6 +12106,28 @@ CHG.vaModeNote = () => { };
   try { new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lqd', 'data-skin', 'data-lqx'] }); } catch (e) { }
   setTimeout(sync, 500); setTimeout(sync, 2000);
 })();
+
+/* ---------- v1.26.1: Life Assistant icon in the header (phone appbar + desktop sidebar), eyes while speaking ---------- */
+const VEYES = '<span class="va-eyes" aria-hidden="true"><i></i><i></i></span>';
+function vaHeadBtn() { return raw(''); }   /* the icon is now one draggable floating button (see vaFloatEnsure) */
+ACT.vaHeader = () => {
+  if (VA.lp) { VA.lp = false; return; }
+  VA.gest = true;
+  if (VA.speaking) { vaStop(); return; }
+  if (VA.listening && VA.rec) { try { VA.rec.stop(); } catch (e) { } return; }
+  if (!vaHas()) { toast(vt('This browser cannot speak. Try Chrome or Edge.', 'இந்த browser-ல பேச முடியாது. Chrome அல்லது Edge பயன்படுத்து.'), 'warn'); return; }
+  if (vaCfg().mic !== false && vaRecSupported()) { ACT.vaListen(); return; }
+  ACT.vaAsk();
+};
+/* press and hold the icon to open the ask box (type or use the mic) */
+(function () {
+  let tm = 0; const clr = () => { clearTimeout(tm); tm = 0; };
+  document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('.va-hb'); if (!b) return; clr(); tm = setTimeout(() => { VA.lp = true; setTimeout(() => { VA.lp = false; }, 700); ACT.vaAsk(); }, 600); }, true);
+  ['pointerup', 'pointercancel', 'pointerleave', 'scroll'].forEach(ev => document.addEventListener(ev, clr, true));
+  document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.va-hb')) e.preventDefault(); }, true);
+})();
+ACT.vaAskMic = () => { try { closeModal(); } catch (e) { } ACT.vaListen(); };
+function vaOrb() { try { vaFloatEnsure(); } catch (e) { } }
 
 /* 35-voice-brain.js */
 /* ===== Life Assistant brain (v1.26.0): subsection awareness, follow-up context, richer commands, text fallback, quiet hours, reminder categories ===== */
@@ -12209,12 +12265,12 @@ const VW_THIS = ['this page', 'this screen', 'this section', 'இந்த ப�
 const VW_TASK = ['task', 'todo', 'to-do', 'வேலை', 'ജോലി'];
 const VW_ACTG = ['active goal', 'my goals', 'goals', 'இலக்கு', 'ലക്ഷ്യ'];
 const VW_RECP = ['recent purchase', 'my purchases', 'bought', 'வாங்கின', 'വാങ്ങിയ'];
-function vaCommand(text, L) {
+function vaCommand(text, L, strict) {
   const s = (text || '').toLowerCase().trim(), i = VLI[L || vaCfg().lang] || 0, td = todayStr(), c = vaCfg(); if (!s) return null;
   const cur = curRoute(); let mod = vaFindMod(s);
-  if (/\b(stop|quiet|silence|enough)\b|நிறுத்து|നിർത്തൂ|നിർത്ത/.test(s)) return { stop: true };
+  if (/\b(stop|wait|quiet|silence|enough|hold on|pause)\b|நிறுத்து|நில்லு|பொறு|வெயிட்|வெய்ட்|ஸ்டாப்|നിർത്തൂ|നിർത്ത|നിൽക്ക|വെയ്റ്റ്|സ്റ്റോപ്പ്/.test(s)) return { stop: true };
   if (vaHas2(s, VW_DEL)) return { say: ['I can\'t change, delete or restore data by voice. Please do that on screen so nothing happens by mistake.', 'Voice-ல data-வை மாத்தவோ, அழிக்கவோ, restore பண்ணவோ முடியாது. தவறு நடக்காம இருக்க, screen-ல பண்ணு.', 'വോയ്സ് വഴി ഡാറ്റ മാറ്റാനോ ഇല്ലാതാക്കാനോ റീസ്റ്റോർ ചെയ്യാനോ പറ്റില്ല. തെറ്റ് പറ്റാതിരിക്കാൻ സ്ക്രീനിൽ ചെയ്യൂ.'][i] };
-  if (vaHas2(s, VW_BACK) || /^(home|முகப்பு|ഹോം)$/.test(s)) return { go: 'home', say: [`Going back to Home.`, 'Home-க்கு போறேன்.', 'ഹോമിലേക്ക് പോകുന്നു.'][i] };
+  if (vaHas2(s, VW_BACK) || (!strict && /^(home|முகப்பு|ഹോം)$/.test(s))) return { go: 'home', say: [`Going back to Home.`, 'Home-க்கு போறேன்.', 'ഹോമിലേക്ക് പോകുന്നു.'][i] };
   if (mod === 'habits' && vaHas2(s, VW_PEND)) { const n = vaSafe(() => [activeHabits().filter(x => isScheduled(x, td)).filter(x => dayStatus(x, 'habitLogs', td) !== 'done').length])[0] || 0; return { ctx: { mod: 'habits', sub: '' }, say: n > 0 ? [`You have ${n} ${vaPl(n, 'habit', 'habits')} pending today.`, `இன்னைக்கு ${n} பழக்கங்கள் மீதம் இருக்கு.`, `ഇന്ന് ${n} ശീലങ്ങൾ ബാക്കിയുണ്ട്.`][i] : ['No habits are pending today.', 'இன்னைக்கு எந்த பழக்கமும் மீதம் இல்ல.', 'ഇന്ന് ശീലങ്ങളൊന്നും ബാക്കിയില്ല.'][i] }; }
   if (vaHas2(s, VW_TASK) && vaHas2(s, VW_PEND)) { const g = vaSafe(() => [DB.all('goalTasks').filter(x => !x.done).length])[0] || 0, hb = vaSafe(() => [activeHabits().filter(x => isScheduled(x, td)).filter(x => dayStatus(x, 'habitLogs', td) !== 'done').length])[0] || 0;
     return { say: [`You have ${g} open goal ${vaPl(g, 'task', 'tasks')} and ${hb} ${vaPl(hb, 'habit', 'habits')} pending today.`, `${g} goal tasks மீதம், இன்னைக்கு ${hb} பழக்கங்கள் மீதம்.`, `${g} ഗോൾ ടാസ്കുകൾ ബാക്കി, ഇന്ന് ${hb} ശീലങ്ങൾ ബാക്കി.`][i] }; }
@@ -12222,9 +12278,12 @@ function vaCommand(text, L) {
   if (/\bbackup\b|பேக்கப்|ബാക്കപ്പ്/.test(s) && vaHas2(s, ['status', 'when', 'last', 'நிலை', 'എപ്പോൾ'])) { const cl = vaSafe(() => VCL.backup(i)); return { say: cl[0] || VNOD[i] }; }
   if (vaHas2(s, VW_ACTG) && vaHas2(s, VW_PEND.concat(['active', 'what are', 'show']))) { const cl = VCL.goals(i); return { ctx: { mod: 'goals', sub: '' }, say: cl.slice(0, 3).join(' ') || VNOD[i] }; }
   if (vaHas2(s, VW_RECP)) { const x = vaSubX('purchases', 'owned', i); return { ctx: { mod: 'purchases', sub: 'owned' }, say: x ? [...x.cl, ''].filter(Boolean).join(' ') || VNOD[i] : VNOD[i] }; }
+  /* overall today / generic "pending" questions for any module */
+  if (vaHas2(s, ['total', 'overall', 'in all', 'altogether', 'மொத்தம்', 'ஆകെ', 'ആകെ']) && vaHas2(s, VW_PEND.concat(['today', 'இன்னைக்கு', 'ഇന്ന്'])) && !mod) { const cl = vaSafe(() => VCL.home(i)).filter(x => x !== (vaSafe(() => VCL.backup(i))[0])); return { ctx: { mod: 'home', sub: '' }, say: cl.slice(0, 5).join(' ') || VNOD[i] }; }
+  if (mod && mod !== 'habits' && mod !== 'settings' && mod !== 'data' && vaHas2(s, VW_PEND.concat(['status', 'summary', 'எவ்வளவு', 'how much', 'என்ன நிலை', 'pending', 'பெண்டிங்', 'ബാക്കി'])) && !vaHas2(s, VW_OPEN)) { const sub = vaFindSub(mod, s), x = sub ? vaSubX(mod, sub, i) : null, cl = x ? x.cl : vaSafe(() => (VCL[mod] || (() => []))(i)); return { ctx: { mod, sub: sub || '' }, say: cl.slice(0, 4).join(' ') || VNOD[i] }; }
   /* follow-up: "what about my savings?" keeps the previous module */
   const base = (VA.ctx && VA.ctx.mod) || cur;
-  if (vaHas2(s, VW_FOLLOW) || (!mod && !vaHas2(s, VW_EXPL))) {
+  if (vaHas2(s, VW_FOLLOW) || (!strict && !mod && !vaHas2(s, VW_EXPL))) {
     const m2 = mod || base, sub = vaFindSub(m2, s) || (mod ? null : vaFindSub(cur, s));
     if (sub) { const mm = vaFindSub(m2, s) ? m2 : cur; return { go: mm, sub, ctx: { mod: mm, sub }, say: vaExplain(mm, L, c.style, vaMode(), sub) }; }
   }
@@ -12233,15 +12292,16 @@ function vaCommand(text, L) {
     const m = vaHas2(s, VW_THIS) ? cur : (mod || cur), sub = explicitSub || (m === cur ? vaSub(m) : '');
     return { say: vaExplain(m, L, c.style, vaMode(), sub), go: m !== cur ? m : null, sub: explicitSub || null, ctx: { mod: m, sub: sub || '' } };
   }
-  if (mod && (vaHas2(s, VW_OPEN) || s.split(/\s+/).length <= 2)) return { go: mod, sub: explicitSub || null, ctx: { mod, sub: explicitSub || '' }, say: [`Opening ${NAV_LABELS_EN[mod]}.`, `${NAV_LABELS_TA[mod]} திறக்கிறேன்.`, `${NAV_LABELS_ML[mod]} തുറക്കുന്നു.`][i] };
+  if (mod && (vaHas2(s, VW_OPEN) || (!strict && s.split(/\s+/).length <= 2))) return { go: mod, sub: explicitSub || null, ctx: { mod, sub: explicitSub || '' }, say: [`Opening ${NAV_LABELS_EN[mod]}.`, `${NAV_LABELS_TA[mod]} திறக்கிறேன்.`, `${NAV_LABELS_ML[mod]} തുറക്കുന്നു.`][i] };
   return null;
 }
-function vaHandleHeard(text) {
-  const c = vaCfg(), L = c.lang, i = VLI[L] || 0, r = vaCommand(text, L);
+function vaHandleHeard(text, strict) {
+  const c = vaCfg(), L = c.lang, i = VLI[L] || 0, r = vaCommand(text, L, strict);
   vaStatus(vt('Heard: ', 'கேட்டது: ') + text, '');
+  if (!r && strict) return r;   /* hands-free: ignore ordinary talk */
   if (!r) { vaSpeak(VUNK[i], { force: true, L }); return r; }
   if (r.stop) { vaStop(); return r; }
-  if (r.go) { if (r.sub) vaSetSub(r.go, r.sub); if (r.go !== curRoute()) go(r.go); else refresh(); }
+  if (r.go) { VA.noNav = Date.now() + 4000; if (r.sub) vaSetSub(r.go, r.sub); if (r.go !== curRoute()) go(r.go); else refresh(); }
   if (r.ctx) VA.ctx = r.ctx; else if (r.go) VA.ctx = { mod: r.go, sub: r.sub || '' };
   if (r.say) vaSpeak(r.say, { force: true, L });
   return r;
@@ -12252,7 +12312,7 @@ ACT.vaAsk = () => {
   VA.gest = true;
   openModal(vt('Ask Life Assistant', 'Life Assistant-கிட்ட கேள்'), h`<p class="muted small">${vt('Try: "Open Finance", "Explain my savings", "How many habits are pending?", "What is today\'s workout?", "Go back to Home".', 'முயற்சி பண்ணு: "Finance திற", "என் savings விளக்கு", "எத்தனை habits மீதம்?", "இன்னைக்கு workout என்ன?".')}</p>
     <label class="field"><input class="inp" id="va-ask-in" type="text" autocomplete="off" placeholder="${vt('Type your question', 'கேள்வியை டைப் பண்ணு')}"></label>
-    <div class="row" style="gap:8px;justify-content:flex-end"><button class="btn primary" data-act="vaAskGo">${vt('Ask', 'கேள்')}</button></div>`);
+    <div class="row" style="gap:8px;justify-content:flex-end">${vaRecSupported() && vaCfg().mic !== false ? h`<button class="btn" data-act="vaAskMic">${ic('mic', 16)} ${vt('Speak', 'பேசு')}</button>` : ''}<button class="btn primary" data-act="vaAskGo">${vt('Ask', 'கேள்')}</button></div>`);
   setTimeout(() => { const e = document.getElementById('va-ask-in'); if (e) { e.focus(); e.addEventListener('keydown', k => { if (k.key === 'Enter') ACT.vaAskGo(); }); } }, 80);
 };
 ACT.vaAskGo = () => { const e = document.getElementById('va-ask-in'), v = e ? e.value.trim() : ''; if (!v) return; try { closeModal(); } catch (x) { } vaHandleHeard(v); };
@@ -12276,6 +12336,334 @@ CHG.vaQhFrom = v => vaSet({ qh: { from: 22, to: 7, ...(vaCfg().qh || {}), from: 
 CHG.vaQhTo = v => vaSet({ qh: { from: 22, to: 7, ...(vaCfg().qh || {}), to: +v } });
 CHG.vaEntryOn = v => vaSet({ entry: !!v });
 
+/* 36-voice-float.js */
+/* ===== Life Assistant floating icon (drag anywhere) + hands-free listening ("Hey Padi", "wait") — v1.27.0 ===== */
+const VSZ = 54;
+const vaZ = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;   /* Compact/Tiny density zooms the page: keep the icon's real on-screen size in mind */
+function vaFloatPos() {
+  const p = vaCfg().pos, S0 = VSZ * vaZ(), W = Math.max(0, innerWidth - S0), H = Math.max(0, innerHeight - S0);
+  if (p && isFinite(p.x) && isFinite(p.y)) return { x: Math.round(Math.min(1, Math.max(0, p.x)) * W), y: Math.round(Math.min(1, Math.max(0, p.y)) * H) };
+  return innerWidth < 900 ? { x: W - 12, y: 76 } : { x: W - 24, y: H - 24 };
+}
+function vaFloatEnsure() {
+  const c = vaCfg(); let el = document.getElementById('vafloat');
+  if (c.explain === false) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('button'); el.id = 'vafloat'; el.className = 'va-hb float'; el.type = 'button'; el.setAttribute('data-act', 'vaHeader'); el.setAttribute('data-nosound', '1');
+    el.setAttribute('aria-label', 'Life Assistant'); el.title = vt('Life Assistant: tap and speak a command · drag to move · hold to type', 'Life Assistant: தொட்டு command சொல்லு · இழுத்தா நகரும் · அழுத்திப்பிடிச்சா டைப் பண்ணலாம்');
+    el.innerHTML = `<span class="va-ic">${ic('mic', 22)}</span>${VEYES}<span class="va-hfdot"></span>`;
+    document.body.appendChild(el); vaFloatDrag(el);
+  }
+  const p = vaFloatPos(), z = vaZ(); el.style.left = p.x / z + 'px'; el.style.top = p.y / z + 'px';
+  el.classList.toggle('off', !c.on); el.classList.toggle('lis', !!VA.listening); el.classList.toggle('hf', !!(HF.on && !VA.listening));
+}
+function vaFloatDrag(el) {
+  let st = null;
+  el.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button > 0) return;
+    const r = el.getBoundingClientRect(); st = { id: e.pointerId, ox: e.clientX - r.left, oy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
+    try { el.setPointerCapture(e.pointerId); } catch (x) { }
+  });
+  el.addEventListener('pointermove', e => {
+    if (!st || e.pointerId !== st.id) return;
+    if (!st.moved && Math.hypot(e.clientX - st.sx, e.clientY - st.sy) < 8) return;
+    st.moved = true; VA.lp = true; el.classList.add('drag');
+    const z = vaZ(), S0 = VSZ * z, x = Math.min(innerWidth - S0, Math.max(0, e.clientX - st.ox)), y = Math.min(innerHeight - S0, Math.max(0, e.clientY - st.oy));
+    el.style.left = x / z + 'px'; el.style.top = y / z + 'px';
+  });
+  const end = e => {
+    if (!st || e.pointerId !== st.id) return; const s = st; st = null; el.classList.remove('drag');
+    if (s.moved) {
+      const r = el.getBoundingClientRect(), W = Math.max(1, innerWidth - VSZ * vaZ()), H = Math.max(1, innerHeight - VSZ * vaZ());
+      vaSet({ pos: { x: +(r.left / W).toFixed(4), y: +(r.top / H).toFixed(4) } }); setTimeout(() => { VA.lp = false; }, 400);
+    }
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}
+addEventListener('resize', () => { try { vaFloatEnsure(); } catch (e) { } });
+setTimeout(() => { try { vaFloatEnsure(); } catch (e) { } }, 600);
+ACT.vaResetPos = () => { vaSet({ pos: null }); vaFloatEnsure(); toast(vt('Icon moved back to its default place.', 'Icon மறுபடி பழைய இடத்துக்கு வந்துடுச்சு.')); };
+
+/* ---------- hands-free listening ---------- */
+const HF = { on: false, rec: null, armed: 0, fails: 0, t: 0 };
+const HF_WAKE = ['hey padi', 'hey paadi', 'hey pady', 'hay padi', 'hey patti', 'hey life assistant', 'ஹே படி', 'ஹேய் படி', 'ஹே பாடி', 'ஹேய் பாடி', 'ஹாய் படி', 'ഹേയ് പടി', 'ഹേ പടി', 'ഹായ് പടി'];
+function vaHfWanted() { const c = vaCfg(); return !!(c.on && c.hf && c.mic !== false && vaRecSupported() && !document.hidden); }
+function vaHfStart() {
+  if (HF.rec || !vaHfWanted() || VA.rec) return; const Rec = vaRecCtor(); const rec = new Rec(); HF.rec = rec; HF.on = true;
+  rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1; rec.lang = VTAG[vaCfg().lang];
+  let lastFinal = '';
+  rec.onstart = () => { HF.fails = 0; vaStatus(vt('Hands-free is listening. Say "Hey Padi" or a command.', 'Hands-free கேட்டுகிட்டு இருக்கு. "ஹே படி" அல்லது ஒரு command சொல்லு.'), 'ok'); vaFloatEnsure(); };
+  rec.onresult = e => {
+    for (let k = e.resultIndex; k < e.results.length; k++) {
+      const r = e.results[k], tx = (r[0] && r[0].transcript || '').toLowerCase().trim(); if (!tx) continue;
+      /* "wait" / "stop" cuts the assistant off immediately, even before the sentence is final */
+      if (VA.speaking && /\b(wait|stop|hold on|pause)\b|வெயிட்|வெய்ட்|ஸ்டாப்|நிறுத்து|நில்லு|பொறு|വെയ്റ്റ്|നിർത്ത|നിൽക്ക|സ്റ്റോപ്പ്/.test(tx)) { vaStop(); continue; }
+      if (!r.isFinal) continue; if (tx === lastFinal) continue; lastFinal = tx;
+      const w = HF_WAKE.find(x => tx.includes(x));
+      if (w) { const rest = tx.slice(tx.indexOf(w) + w.length).replace(/^[\s,.!?]+/, ''); HF.armed = Date.now() + 9000; vaStop();
+        if (rest.length > 1) { HF.armed = 0; VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(rest, false); } else { try { sound && sound('click'); } catch (x) { } vaStatus(vt('Yes? I\'m listening…', 'சொல்லு, கேட்டுகிட்டு இருக்கேன்…'), 'ok'); vaSpeak([['Yes?', 'சொல்லு?', 'പറയൂ?'][VLI[vaCfg().lang] || 0]], { force: true, quiet: true }); } continue; }
+      if (HF.armed && Date.now() < HF.armed) { HF.armed = 0; VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(tx, false); continue; }
+      VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(tx, true); if (VA.hfRetry) { lastFinal = ''; VA.hfRetry = 0; }   /* no wake word: only clear commands are acted on, ordinary talk is ignored */
+    }
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { vaSet({ hf: false }); vaStatus(vt('Microphone permission was denied, so hands-free is off.', 'Microphone அனுமதி மறுக்கப்பட்டதால hands-free நிறுத்தப்பட்டது.'), 'err'); toast(vt('Hands-free turned off: microphone blocked.', 'Hands-free நிறுத்தம்: microphone தடுக்கப்பட்டிருக்கு.'), 'warn', 4500); }
+    else if (e.error === 'network') { HF.fails++; }
+    else if (e.error === 'language-not-supported') { vaSet({ hf: false }); vaStatus(vt('This browser cannot recognise that language.', 'இந்த browser அந்த மொழியை அடையாளம் காணாது.'), 'err'); }
+  };
+  rec.onend = () => { HF.rec = null; HF.on = false; vaFloatEnsure(); if (HF.fails >= 3) { vaSet({ hf: false }); vaStatus(vt('Speech recognition needs an internet connection here, so hands-free is off.', 'இங்க speech recognition-க்கு இணையம் வேணும்; அதனால hands-free நிறுத்தப்பட்டது.'), 'err'); try { refresh(); } catch (x) { } return; } if (vaHfWanted()) { clearTimeout(HF.t); HF.t = setTimeout(vaHfStart, HF.fails ? 3000 : 350); } };
+  try { rec.start(); } catch (e) { HF.rec = null; HF.on = false; }
+}
+function vaHfStop() { clearTimeout(HF.t); const r = HF.rec; HF.rec = null; HF.on = false; if (r) { try { r.onend = null; r.stop(); } catch (e) { } } vaFloatEnsure(); }
+function vaHfSync() { if (vaHfWanted()) vaHfStart(); else vaHfStop(); }
+document.addEventListener('visibilitychange', () => { try { vaHfSync(); } catch (e) { } });
+/* a one-shot mic press pauses hands-free, then resumes */
+const _vaListen0 = ACT.vaListen; ACT.vaListen = () => { vaHfStop(); _vaListen0(); const r = VA.rec; if (r) { const o = r.onend; r.onend = ev => { if (o) o(ev); setTimeout(vaHfSync, 500); }; } };
+setTimeout(() => { try { vaHfSync(); } catch (e) { } }, 1800);
+setInterval(() => { try { if (vaCfg().hf && !HF.rec) vaHfSync(); } catch (e) { } }, 20000);
+CHG.vaHf = v => { vaSet({ hf: !!v }); if (v) { VA.gest = true; if (!vaRecSupported()) { vaSet({ hf: false }); toast(vt('This browser does not support speech recognition.', 'இந்த browser speech recognition-ஐ ஆதரிக்காது.'), 'warn'); } else vaHfSync(); } else vaHfStop(); refresh(); };
+const HF_HELP = {
+  en: ['Open Finance / Fitness / Habits / Goals …', 'Explain this page · Explain my savings', 'How many habits are pending?', 'How many tasks are pending today in total?', 'Creator Studio pending work · Freelancing pending payments', 'What is today\'s workout? · What is my weight?', 'What are my active goals? · Show my recent purchases', 'When was my last backup?', 'Go back to Home', 'Wait / Stop — stops the assistant while it is speaking', 'Hey Padi — wakes the assistant (hands-free)'],
+  ta: ['Finance திற / Fitness திற / Habits திற …', 'இந்த பக்கத்தை விளக்கு · என் savings விளக்கு', 'எத்தனை habits மீதம்?', 'இன்னைக்கு மொத்தம் எத்தனை வேலை மீதம்?', 'Creator Studio-ல எத்தனை வேலை மீதம் · Freelancing பாக்கி', 'இன்னைக்கு workout என்ன? · என் எடை என்ன?', 'என் active goals என்ன? · சமீபத்துல வாங்கினது', 'கடைசி backup எப்போ?', 'Home-க்கு போ', 'வெயிட் / நிறுத்து — பேசும்போது நிறுத்தும்', 'ஹே படி — assistant-ஐ எழுப்பும் (hands-free)'],
+  ml: ['ഫിനാൻസ് തുറക്കൂ / ഫിറ്റ്നസ് തുറക്കൂ …', 'ഈ പേജ് വിശദീകരിക്കൂ · എന്റെ സമ്പാദ്യം വിശദീകരിക്കൂ', 'എത്ര ശീലങ്ങൾ ബാക്കി?', 'ഇന്ന് ആകെ എത്ര ജോലി ബാക്കി?', 'ക്രിയേറ്റർ സ്റ്റുഡിയോയിൽ ബാക്കി ജോലികൾ', 'ഇന്നത്തെ വർക്കൗട്ട് എന്ത്?', 'ഹോമിലേക്ക് പോകൂ', 'വെയ്റ്റ് / നിർത്തൂ — സംസാരിക്കുമ്പോൾ നിർത്തും', 'ഹേയ് പടി — അസിസ്റ്റന്റിനെ ഉണർത്തും'],
+};
+function hfRows() {
+  const c = vaCfg(), sup = vaRecSupported(), L = c.lang;
+  return h`${switchRow(vt('Hands-free listening ("Hey Padi")', 'Hands-free கேட்டல் ("ஹே படி")'), !!c.hf && sup, 'vaHf', '', sup ? vt('Keeps the microphone on while this app is open. Say "Hey Padi", then a command; say "wait" to stop it. Chrome may send audio to its speech service.', 'இந்த app திறந்திருக்கும்போது microphone ON-ல இருக்கும். "ஹே படி" சொல்லிட்டு command சொல்லு; "வெயிட்" சொன்னா நிறுத்தும். Chrome audio-வை தன் speech service-க்கு அனுப்பலாம்.') : vt('Not supported in this browser.', 'இந்த browser-ல ஆதரவு இல்ல.'))}
+  <details class="va-help"><summary>${vt('What can I say?', 'என்ன சொல்லலாம்?')}</summary><ul class="va-cmds">${(HF_HELP[L] || HF_HELP.en).map(x => h`<li>${x}</li>`)}</ul></details>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button class="btn" data-act="vaResetPos">${vt('Reset icon position', 'Icon இடத்தை மீட்டமை')}</button></div>`;
+}
+['vaOn', 'vaMicOn', 'vaLangSel'].forEach(k => { const f = CHG[k]; CHG[k] = (v, el) => { f(v, el); if (k === 'vaLangSel') vaHfStop(); setTimeout(() => { try { vaHfSync(); vaFloatEnsure(); } catch (e) { } }, 300); }; });
+
+/* announce a tab/section change ("Finance, Savings tab") — only when the user switches tabs inside the same page */
+(function () {
+  let key = '', t = 0;
+  setInterval(() => { try {
+    const r = curRoute(), sub = r === 'settings' ? '' : vaSub(r), k = r + '|' + sub; if (k === key) return;
+    const same = key.split('|')[0] === r; key = k; if (!same || !sub) return;
+    clearTimeout(t); t = setTimeout(() => { const c = vaCfg(); if (!vaAuto() || c.entry === false || (c.mods && c.mods[r] === false)) return; if (document.hidden || (VA.noNav && Date.now() < VA.noNav)) return; vaSpeak(vaAutoMsg(r, sub), { quiet: true, L: 'en' }); }, 450);
+  } catch (e) { } }, 400);
+})();
+
+/* 37-voice-nav.js */
+/* ===== Life Assistant navigation (v1.28.0): natural spoken navigation in English / Tamil / Malayalam.
+   Only REAL modules and REAL tabs are targets. Navigation never creates, edits or deletes data.
+   The spoken confirmation is said only AFTER the destination has really opened. ===== */
+const VNAV = { hist: [], last: null, key: '', keyAt: 0, vi: -1, tok: 0 };
+const vnRoute = () => { try { return curRoute(); } catch (e) { return (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0]; } };
+try { VNAV.hist.push(vnRoute()); window.addEventListener('hashchange', () => { const r = vnRoute(); if (VNAV.hist[VNAV.hist.length - 1] !== r) { VNAV.hist.push(r); if (VNAV.hist.length > 30) VNAV.hist.shift(); } }); } catch (e) { }
+
+/* module words (lower-case; Tamil / Malayalam as speech engines usually write them) */
+const VN_MOD = {
+  home: ['home page', 'homepage', 'home', 'dashboard', 'main page', 'main screen', 'start page', 'முகப்பு பக்கம்', 'முகப்பு', 'ஹோம்', 'டாஷ்போர்டு', 'டேஷ்போர்டு', 'ഹോം പേജ്', 'ഹോം', 'ഡാഷ്ബോർഡ്'],
+  finance: ['finance', 'finances', 'financial', 'money tracker', 'money', 'நிதி', 'பினான்ஸ்', 'ஃபினான்ஸ்', 'பைனான்ஸ்', 'ஃபைனான்ஸ்', 'பணம்', 'ഫിനാൻസ്', 'പണം'],
+  health: ['health records', 'health record', 'health', 'medicine tracker', 'medicines', 'medicine', 'medication', 'tablets', 'ஆரோக்கியம்', 'ஹெல்த்', 'உடல்நலம்', 'மருந்து', 'மாத்திரை', 'ഹെൽത്ത്', 'ആരോഗ്യം', 'മരുന്ന്', 'ഗുളിക'],
+  fitness: ['fitness', 'workout plan', 'workouts', 'workout', 'exercise', 'gym', 'training', 'உடற்பயிற்சி', 'ஃபிட்னஸ்', 'பிட்னஸ்', 'வொர்க்அவுட்', 'வொர்க் அவுட்', 'ஒர்க் அவுட்', 'ഫിറ്റ്നസ്', 'വർക്കൗട്ട്', 'വർക്ക് ഔട്ട്', 'വ്യായാമം', 'ജിം'],
+  habits: ['habit tracker', 'habits', 'habit', 'பழக்கம்', 'பழக்க', 'ஹாபிட்ஸ்', 'ஹாபிட்', 'ஹேபிட்ஸ்', 'ஹேபிட்', 'ശീലങ്ങൾ', 'ശീല', 'ഹാബിറ്റ്സ്', 'ഹാബിറ്റ്'],
+  purchases: ['shopping list', 'purchases', 'purchase', 'shopping', 'wish list', 'wishlist', 'buy list', 'பர்ச்சேஸ்', 'ஷாப்பிங்', 'விஷ் லிஸ்ட்', 'வாங்கும் பட்டியல்', 'வாங்க', 'പർച്ചേസ്', 'ഷോപ്പിംഗ്', 'വിഷ് ലിസ്റ്റ്', 'വാങ്ങ'],
+  creator: ['creator studio', 'content calendar', 'content ideas', 'content idea', 'video ideas', 'creator', 'content', 'scripts', 'script', 'studio', 'video', 'கிரியேட்டர் ஸ்டுடியோ', 'கிரியேட்டர்', 'ஸ்டுடியோ', 'கான்டென்ட்', 'ஸ்கிரிப்ட்', 'வீடியோ', 'ക്രിയേറ്റർ', 'കണ്ടന്റ്', 'സ്ക്രിപ്റ്റ്', 'വീഡിയോ', 'സ്റ്റുഡിയോ'],
+  freelance: ['project management', 'freelancing', 'freelancer', 'freelance', 'clients', 'client', 'projects', 'project', 'ஃப்ரீலான்சிங்', 'ஃப்ரீலான்ஸ்', 'ப்ரீலான்ஸ்', 'ஃப்ரீலேன்ஸ்', 'கிளையன்ட்', 'ப்ராஜெக்ட்', 'ഫ്രീലാൻസിംഗ്', 'ഫ്രീലാൻസ്', 'ക്ലയന്റ്', 'പ്രോജക്റ്റ്'],
+  notes: ['notebook', 'notes', 'note', 'குறிப்புகள்', 'குறிப்பு', 'நோட்ஸ்', 'நோட்', 'കുറിപ്പുകൾ', 'കുറിപ്പ്', 'നോട്ട്സ്', 'നോട്ട്'],
+  studies: ['study plan', 'studies', 'study', 'learning', 'exam', 'படிப்பு திட்டம்', 'படிப்பு', 'ஸ்டடீஸ்', 'ஸ்டடி', 'പഠനം', 'പഠന', 'സ്റ്റഡീസ്', 'സ്റ്റഡി'],
+  goals: ['goals', 'goal', 'targets', 'target', 'progress', 'இலக்குகள்', 'இலக்கு', 'கோல்ஸ்', 'கோல்', 'டார்கெட்', 'ലക്ഷ്യങ്ങൾ', 'ലക്ഷ്യം', 'ലക്ഷ്യ', 'ഗോൾസ്', 'ഗോൾ', 'ടാർഗറ്റ്'],
+  data: ['import and export', 'import export', 'import & export', 'import', 'export', 'backup', 'back up', 'data', 'பேக்கப்', 'பேக் அப்', 'இம்போர்ட்', 'எக்ஸ்போர்ட்', 'ബാക്കപ്പ്', 'ഇംപോർട്ട്', 'എക്സ്പോർട്ട്'],
+  settings: ['settings', 'setting', 'preferences', 'preference', 'configuration', 'options', 'செட்டிங்ஸ்', 'செட்டிங்', 'அமைப்புகள்', 'அமைப்பு', 'விருப்பங்கள்', 'സെറ്റിംഗ്സ്', 'സെറ്റിംഗ്', 'ക്രമീകരണങ്ങൾ', 'ക്രമീകരണം'],
+  coins: ['coins', 'coin', 'rewards', 'reward', 'காயின்ஸ்', 'காயின்', 'நாணயம்', 'கோயின்', 'കോയിൻസ്', 'കോയിൻ', 'റിവാർഡ്'],
+};
+/* words that point at one real tab of one module (so the module is implied) */
+const VN_SUBU = {
+  finance: { savings: ['savings', 'saving', 'savings jar', 'சேமிப்பு', 'സമ്പാദ്യം', 'സമ്പാദ്യ', 'സേവിംഗ്സ്'], expenses: ['expenses', 'expense', 'spending', 'செலவுகள்', 'செலவு', 'ചെലവുകൾ', 'ചെലവ്'], income: ['income', 'salary', 'earnings', 'வருமானம்', 'വരുമാനം'], lending: ['lending', 'loans', 'money lent', 'கடன்', 'വായ്പ', 'കടം'], budgets: ['budgets', 'budget', 'பட்ஜெட்', 'ബജറ്റ്'], recurring: ['recurring', 'subscriptions', 'bills', 'தொடர் செலவு', 'ആവർത്തന'] },
+  fitness: { plan: ['workout plan', 'weekly plan', 'exercise plan', 'training plan', 'fitness plan', 'வொர்க்அவுட் பிளான்', 'வொர்க்அவுட் திட்டம்', 'உடற்பயிற்சி திட்டம்', 'വർക്കൗട്ട് പ്ലാൻ', 'വ്യായാമ പ്ലാൻ'], weight: ['weight', 'body weight', 'எடை', 'ഭാരം'], today: ['todays workout', 'workout today', 'இன்றைய வொர்க்அவுட்', 'இன்னைக்கு வொர்க்அவுட்', 'ഇന്നത്തെ വർക്കൗട്ട്'], music: ['workout music', 'பாட்டு', 'മ്യൂസിക്'] },
+  habits: { today: ['habits today', 'todays habits', 'today habits', 'இன்றைய பழக்கங்கள்', 'ഇന്നത്തെ ശീലങ്ങൾ'], report: ['habit report', 'habits report', 'habit reports'], insights: ['habit insights', 'habits insights'], grid: ['habit grid', 'habits grid'] },
+  freelance: { clients: ['clients', 'client', 'customers', 'கிளையன்ட்', 'ക്ലയന്റ്'], projects: ['project management', 'projects', 'project', 'ப்ராஜெக்ட்', 'പ്രോജക്റ്റ്'], money: ['freelance money', 'freelance payments', 'client payments'] },
+  purchases: { waiting: ['waiting list', 'wish list', 'wishlist', 'காத்திருக்கும்'], ready: ['ready to buy', 'ready to review'], owned: ['owned items', 'bought items', 'things i own'] },
+  creator: { ideas: ['content ideas', 'content idea', 'video ideas', 'ideas', 'idea', 'ஐடியாஸ்', 'ஐடியா', 'ഐഡിയ'], pipeline: ['content pipeline', 'video pipeline', 'pipeline'], calendar: ['content calendar'] },
+  studies: { timer: ['study timer', 'focus timer', 'pomodoro'], subjects: ['study subjects', 'subjects', 'பாடங்கள்', 'വിഷയങ്ങൾ'], notes: ['study notes'] },
+  health: { meds: ['medicine tracker', 'medicines', 'medication', 'tablets', 'மருந்து', 'மாத்திரை', 'മരുന്ന്'], care: ['personal care', 'self care'] },
+};
+/* generic words, used only once the module is already known */
+const VN_SUBG = {
+  finance: { overview: ['overview', 'summary'], calc: ['calculator', 'calc'] },
+  fitness: { today: ['today', 'இன்று', 'ഇന്ന്'], plan: ['plan', 'schedule', 'weekly', 'பிளான்', 'திட்டம்', 'പ്ലാൻ'] },
+  habits: { today: ['today', 'இன்று', 'ഇന്ന്'], all: ['all', 'my habits', 'list'], report: ['report', 'reports'], insights: ['insights'], grid: ['grid', 'calendar'] },
+  goals: { today: ['today', 'இன்று', 'ഇന്ന്'], analytics: ['analytics', 'stats'], reviews: ['reviews', 'review'], overview: ['overview'] },
+  purchases: { all: ['all'], waiting: ['waiting', 'wish'], ready: ['ready'], decided: ['decided'], owned: ['owned', 'bought'], cats: ['categories', 'category'], insights: ['insights'] },
+  creator: { dashboard: ['dashboard', 'overview'], audience: ['audience'], pipeline: ['pipeline'], ideas: ['ideas'], calendar: ['calendar'], summary: ['summary'], deals: ['deals', 'brand deals'], consult: ['consult', 'consulting'], library: ['library'], toolkit: ['toolkit', 'tools'] },
+  freelance: { dash: ['today', 'dashboard', 'overview'], money: ['money', 'payments', 'balance'], cats: ['categories', 'category'] },
+  studies: { timer: ['timer', 'focus'], notes: ['notes'] },
+  health: { overview: ['overview'], care: ['care'] },
+};
+/* a tab is offered only if the app really has it */
+const VN_REAL = {
+  finance: ['overview', 'expenses', 'income', 'savings', 'lending', 'budgets', 'recurring', 'calc'], health: ['overview', 'meds', 'care'], fitness: ['today', 'weight', 'plan', 'music'],
+  habits: ['today', 'all', 'report', 'insights', 'grid'], goals: ['overview', 'today', 'goals', 'analytics', 'reviews'], purchases: ['all', 'waiting', 'ready', 'decided', 'owned', 'cats', 'insights'],
+  creator: ['dashboard', 'audience', 'pipeline', 'ideas', 'calendar', 'summary', 'deals', 'consult', 'library', 'toolkit'], freelance: ['dash', 'clients', 'projects', 'money', 'cats'], studies: ['timer', 'subjects', 'notes'],
+};
+const VN_VIEW_OK = m => { try { return typeof VIEWS !== 'undefined' && !!VIEWS[m]; } catch (e) { return false; } };
+
+const vnNorm = s => (s || '').toLowerCase().replace(/[’'`]/g, '').replace(/[.,!?;:"()\[\]{}।]/g, ' ').replace(/\s+/g, ' ').trim();
+const vnEsc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/* length of the match when `w` is in `s` (0 when absent). English words match at a word start (plural endings allowed); Tamil / Malayalam match anywhere (suffixes). */
+const vnHit = (s, w) => {
+  if (/^[a-z0-9 &]+$/.test(w)) { const m = new RegExp('(^|[^a-z0-9])' + vnEsc(w) + '(s|es|ing)?(?![a-z0-9])').exec(s); return m ? w.length : 0; }
+  return s.includes(w) ? w.length : 0;
+};
+const vnBest = (s, list) => list.reduce((b, w) => Math.max(b, vnHit(s, w)), 0);
+
+/* which module and tab does this sentence mean?  ambiguous = two different modules tie. */
+function vnResolve(s) {
+  const sc = {}; let subHit = null;
+  for (const [m, ws] of Object.entries(VN_MOD)) { const b = vnBest(s, ws); if (b) sc[m] = Math.max(sc[m] || 0, m === 'home' ? b * 0.01 : b); }
+  for (const [m, subs] of Object.entries(VN_SUBU)) for (const [k, ws] of Object.entries(subs)) { const b = vnBest(s, ws); if (b) { sc[m] = Math.max(sc[m] || 0, b); if (!subHit || b > subHit.b) subHit = { m, k, b }; } }
+  const ranked = Object.entries(sc).sort((a, b) => b[1] - a[1]);
+  if (!ranked.length) return { mod: null, ambiguous: false };
+  /* two different modules named in one sentence ("finance and habits") -> ask, never guess */
+  const hitsOf = m => { const o = []; for (const w of (VN_MOD[m] || [])) if (vnHit(s, w)) o.push(w); for (const ws of Object.values(VN_SUBU[m] || {})) for (const w of ws) if (vnHit(s, w)) o.push(w); return o; };
+  const top = ranked[0][0], topHits = hitsOf(top), others = ranked.slice(1).map(r => r[0]).filter(m => m !== 'home' && top !== 'home' && !hitsOf(m).every(w => topHits.some(t => t.includes(w))));
+  if (others.length) return { mod: null, ambiguous: true, cands: [top, ...others] };
+  if (ranked.length > 1 && ranked[0][1] === ranked[1][1]) return { mod: null, ambiguous: true, cands: ranked.filter(r => r[1] === ranked[0][1]).map(r => r[0]) };
+  const mod = ranked[0][0]; let sub = null;
+  if (subHit && subHit.m === mod) sub = subHit.k;
+  if (!sub && VN_SUBG[mod]) { let bb = 0; for (const [k, ws] of Object.entries(VN_SUBG[mod])) { const b = vnBest(s, ws); if (b > bb) { bb = b; sub = k; } } }
+  if (sub && !(VN_REAL[mod] || []).includes(sub)) sub = null;
+  /* a lone tab word that equals the module word ("open clients") is fine; "open projects" -> projects tab */
+  return { mod, sub, ambiguous: false };
+}
+
+/* "open", "take me to", "I want to see" ... */
+const VN_VERB = /\b(open|opens|go to|goto|go into|take me|takes me|bring me|show|see|view|check|visit|navigate|switch to|move to|jump to|launch|bring up|lets see|lets check|lets go|lets look|let us|i want to|i wanna|i would like to|can you|could you|please)\b|திற|ஓப்பன்|காட்டு|காமி|கூட்டிட்டு|கூட்டிக்|பாக்க|பார்க்க|செக் பண்ணு|போ\b|போங்க|போகலாம்|வா\b|തുറക്ക|തുറ|കാണിക്ക|കാണണം|കാണാൻ|പോകൂ|പോക|കൊണ്ടുപോ|നോക്ക|ചെക്ക്/;
+const VN_Q = /\b(recent|latest|bought|how many|how much|what|whats|when|why|pending|remaining|left|status|summary|explain|tell me|about)\b|எத்தனை|எவ்வளவு|என்ன|மீதம்|பெண்டிங்|விளக்கு|விளக்கம்|എത്ര|എന്ത്|ബാക്കി|വിശദീകരി/;
+const VN_DEFER = /\b(stop|wait|quiet|silence|hold on|pause|delete|remove|erase|restore|spend|reset|clear all)\b|நிறுத்து|நில்லு|பொறு|வெயிட்|அழி|நீக்கு|നിർത്ത|നിൽക്ക|വെയ്റ്റ്|ഇല്ലാതാക്ക|മായ്ക്ക|ഡിലീറ്റ്/;
+const VN_BACK = /\b(go back|previous page|previous screen|last page|back)\b|பின்னால்|முந்தைய|திரும்பி போ|പിന്നോട്ട്|മുമ്പത്തെ|തിരികെ/;
+const VN_REPEAT = /\b(repeat|say that again|say it again|once more|come again|say again)\b|மறுபடி சொல்லு|திரும்ப சொல்லு|மறுபடியும் சொல்லு|ആവർത്തിക്ക|ഒന്നുകൂടി പറ|വീണ്ടും പറ/;
+const VN_SCR = /\bscroll\b|ஸ்க்ரோல்|സ്ക്രോൾ/;
+const VN_SEARCH = /\bsearch\b|தேடு|തിരയ/;
+const VN_NEWNOTE = /((create|make|add|write|new|start).*\b(note|notes)\b)|((புதிய|புது).*(நோட்|குறிப்பு))|((പുതിയ).*(നോട്ട്|കുറിപ്പ്))/;
+const VN_GENERIC = /\b(section|page|screen|tab|somewhere|something|module|option|place|that|it)\b|செக்ஷன்|பக்கம்|ஏதாவது|വിഭാഗം|പേജ്/;
+
+const VN_LBL_ML = { home: 'ഹോം', finance: 'ഫിനാൻസ്', health: 'ഹെൽത്ത്', fitness: 'ഫിറ്റ്നസ്', habits: 'ഹാബിറ്റ്സ്', purchases: 'പർച്ചേസസ്', creator: 'ക്രിയേറ്റർ സ്റ്റുഡിയോ', freelance: 'ഫ്രീലാൻസിംഗ്', notes: 'നോട്ട്സ്', studies: 'സ്റ്റഡീസ്', goals: 'ഗോൾസ്', data: 'ഇംപോർട്ട് എക്സ്പോർട്ട്', settings: 'സെറ്റിംഗ്സ്', coins: 'കോയിൻസ്' };
+const VN_SUB_EN = { overview: 'Overview', expenses: 'Expenses', income: 'Income', savings: 'Savings', lending: 'Lending', budgets: 'Budgets', recurring: 'Recurring', calc: 'Calculator', meds: 'Medicines', care: 'Personal care', today: 'Today', weight: 'Weight', plan: 'Workout plan', music: 'Music', all: 'My habits', grid: 'Grid', report: 'Reports', insights: 'Insights', goals: 'Goals', analytics: 'Analytics', reviews: 'Reviews', waiting: 'Waiting', ready: 'Ready', decided: 'Decided', owned: 'Owned', cats: 'Categories', dashboard: 'Dashboard', audience: 'Audience', pipeline: 'Pipeline', ideas: 'Ideas', calendar: 'Calendar', summary: 'Summary', deals: 'Deals', consult: 'Consulting', library: 'Library', toolkit: 'Toolkit', dash: 'Today', clients: 'Clients', projects: 'Projects', money: 'Money', timer: 'Timer', subjects: 'Subjects', notes: 'Notes' };
+const VN_SUB_ML = { savings: 'സേവിംഗ്സ്', expenses: 'എക്സ്പെൻസസ്', income: 'ഇൻകം', plan: 'പ്ലാൻ', today: 'ടുഡേ', weight: 'വെയ്റ്റ്', clients: 'ക്ലയന്റ്സ്', projects: 'പ്രോജക്ടുകൾ', ideas: 'ഐഡിയാസ്', timer: 'ടൈമർ', subjects: 'സബ്ജക്ട്സ്' };
+
+/* confirmation templates: {n} = the saved name, {X} = where we are */
+const VN_OK = [
+  ['Sure, {n}! We\'re in {X} now.', 'Okay {n}, {X} is open.', 'Here you go, {n}. This is {X}.', 'Done, {n}! You\'re in {X}.'],
+  ['சரி {n}! இப்போ {X} section-க்கு வந்தாச்சு.', 'ஓகே {n}, {X} திறந்தாச்சு.', 'இதோ {n}, {X} பக்கம்.', 'சரி {n}, இப்போ {X}-ல இருக்கோம்.'],
+  ['ശരി {n}! ഇപ്പോൾ {X} വിഭാഗത്തിലാണ്.', 'ഓകെ {n}, {X} തുറന്നു.', 'ഇതാ {n}, {X} പേജ്.', 'ശരി {n}, ഇപ്പോൾ {X}-ൽ ആണ്.'],
+];
+const VN_ALREADY = ['You\'re already in {X}.', 'நீ ஏற்கனவே {X}-ல இருக்கே.', 'നീ ഇപ്പോൾ തന്നെ {X}-ൽ ആണ്.'];
+const VN_ASK = ['Sorry, which section would you like me to open?', 'எந்த section-ஐ திறக்கணும்னு சொல்றீங்க?', 'ഏത് വിഭാഗമാണ് തുറക്കേണ്ടത്?'];
+const VN_FAIL = ['Sorry, I couldn\'t open {X}. Please try again.', 'மன்னிக்கணும், {X} திறக்க முடியல. மறுபடி முயற்சி பண்ணு.', 'ക്ഷമിക്കണം, {X} തുറക്കാനായില്ല. ഒന്നുകൂടി ശ്രമിക്കൂ.'];
+const VN_NOBACK = ['There is no previous page yet.', 'முந்தைய பக்கம் இன்னும் இல்ல.', 'മുമ്പത്തെ പേജ് ഇല്ല.'];
+const VN_UNAV = ['That command isn\'t available yet.', 'அந்த command இன்னும் இல்ல.', 'ആ കമാൻഡ് ഇതുവരെ ലഭ്യമല്ല.'];
+const VN_NOREP = ['I have nothing to repeat yet.', 'திரும்ப சொல்ல எதுவும் இல்ல.', 'ആവർത്തിക്കാൻ ഒന്നുമില്ല.'];
+const VN_NOTE = ['Notes is open. Tap the plus button to write a new note. I can\'t create notes by voice.', 'Notes திறந்தாச்சு. புது note எழுத + பொத்தானை தொடு. Voice-ல note உருவாக்க முடியாது.', 'നോട്ട്സ് തുറന്നു. പുതിയ നോട്ട് എഴുതാൻ + ബട്ടൺ അമർത്തൂ. വോയ്സ് വഴി നോട്ട് ഉണ്ടാക്കാൻ പറ്റില്ല.'];
+const VN_SRCH = ['Search box is ready. Type what you want to find.', 'Search box தயார். தேடணும்னதை டைப் பண்ணு.', 'സെർച്ച് ബോക്സ് തയ്യാർ. തിരയേണ്ടത് ടൈപ്പ് ചെയ്യൂ.'];
+const VN_NOSRCH = ['This page has no search box.', 'இந்த பக்கத்துல search இல்ல.', 'ഈ പേജിൽ സെർച്ച് ഇല്ല.'];
+const VN_SCRL = [['Scrolling down.', 'Scrolling up.', 'Back at the top.', 'At the bottom.'], ['கீழே போறேன்.', 'மேலே போறேன்.', 'மேலே வந்தாச்சு.', 'கீழே வந்தாச்சு.'], ['താഴേക്ക് പോകുന്നു.', 'മുകളിലേക്ക് പോകുന്നു.', 'മുകളിൽ എത്തി.', 'താഴെ എത്തി.']];
+
+const vnLabel = (mod, i) => i === 2 ? (VN_LBL_ML[mod] || NAV_LABELS_EN[mod]) : NAV_LABELS_EN[mod];
+const vnWhere = (mod, sub, i) => { const m = vnLabel(mod, i); if (!sub || sub === 'overview' && mod !== 'goals') return m; const sl = i === 2 ? (VN_SUB_ML[sub] || VN_SUB_EN[sub]) : VN_SUB_EN[sub]; return sl ? (i === 0 ? `${m}, ${sl} tab` : `${m} ${sl}`) : m; };
+const vnFill = (tpl, X) => { const nm = (typeof vaName === 'function' ? vaName() : '') || ''; let s = tpl.replace('{X}', X); s = nm ? s.replace(/\{n\}/g, nm) : s.replace(/, \{n\}/, '').replace(/ \{n\}(?=[!,.])/, '').replace(/\{n\}/g, ''); return s.replace(/\s+/g, ' ').trim(); };
+/* mode: quick = confirm only; balanced = confirm + short intro; detailed = confirm + overview. No motivation lines. */
+function vnConfirm(mod, sub, L, already) {
+  const i = VLI[L] || 0, mode = vaMode(), X = vnWhere(mod, sub, i);
+  if (already) return vnFill(VN_ALREADY[i], X);
+  VNAV.vi = (VNAV.vi + 1 + Math.floor(Math.random() * 3)) % 4;
+  const head = vnFill(VN_OK[i][VNAV.vi], X); if (mode === 'q') return head;
+  let intro = '', more = [];
+  try {
+    const x = sub && typeof vaSubX === 'function' ? vaSubX(mod, sub, i) : null;
+    if (x) { intro = x.intro; more = x.cl || []; } else { const ex = VEXPL[mod]; intro = ex ? ex[0][i] : ''; more = vaSafe(() => (VCL[mod] || (() => []))(i)) || []; }
+  } catch (e) { }
+  if (mode === 'b') return [head, intro].filter(Boolean).join(' ');
+  return [head, intro, ...(more.length ? more.slice(0, 3) : [VNOD[i]])].filter(Boolean).join(' ');
+}
+const vnSay = (text, L) => { try { vaSpeak(text, { force: true, L }); } catch (e) { } };
+
+/* open a module / tab for real, then confirm only if it really opened */
+function vnGo(mod, sub, L, opts) {
+  opts = opts || {}; const tok = ++VNAV.tok, i = VLI[L] || 0;
+  if (!VN_VIEW_OK(mod)) { vnSay(vnFill(VN_FAIL[i], vnWhere(mod, sub, i)), L); return false; }
+  const was = curRoute(), wasSub = vaSub(mod), already = !opts.back && was === mod && (!sub || wasSub === sub);
+  VA.noNav = Date.now() + 5000;
+  if (sub) vaSetSub(mod, sub);
+  if (was !== mod) go(mod); else refresh();
+  const t0 = Date.now();
+  const check = () => {
+    if (tok !== VNAV.tok) return;
+    const ok = curRoute() === mod && (!sub || vaSub(mod) === sub) && !!document.querySelector('#app, main, .content');
+    if (ok) {
+      VA.ctx = { mod, sub: sub || '' }; VA.noNav = Date.now() + 2500;
+      if (opts.after) opts.after(); else vnSay(vnConfirm(mod, sub, L, already), L);
+      return;
+    }
+    if (curRoute() === mod && sub && Date.now() - t0 > 900 && vaSub(mod) !== sub) { vaSetSub(mod, sub); refresh(); }
+    if (Date.now() - t0 > 2200) {
+      if (curRoute() === mod) { VA.ctx = { mod, sub: '' }; vnSay(vnConfirm(mod, null, L, false), L); }   /* module opened, tab could not be set: say only the module */
+      else vnSay(vnFill(VN_FAIL[i], vnWhere(mod, sub, i)), L);
+      return;
+    }
+    setTimeout(check, 70);
+  };
+  setTimeout(check, 60);
+  return true;
+}
+
+/* returns an action for a sentence, or null to leave it to the older command handler */
+function vnParse(text, strict) {
+  const s = vnNorm(text); if (!s) return null;
+  if (VN_DEFER.test(s)) return null;
+  const words = s.split(' ').length, verb = VN_VERB.test(s), q = VN_Q.test(s);
+  const res = vnResolve(s), hasMod = !!res.mod;
+  if (VN_REPEAT.test(s)) return { k: 'repeat' };
+  if (VN_SCR.test(s)) { const up = /\b(up|top)\b|மேல|മുകളി/.test(s), dn = /\b(down|bottom)\b|கீழ|താഴ/.test(s); if (up || dn) return { k: 'scroll', up: up && !dn, edge: /\b(top|bottom)\b/.test(s) || /ஆரம்ப|கடைசி/.test(s) }; }
+  if (VN_NEWNOTE.test(s) && !q) return { k: 'newnote' };
+  if (VN_SEARCH.test(s) && !hasMod && !strict) return { k: 'search' };
+  if (VN_BACK.test(s) && !hasMod) { if (/\bback\b/.test(s) && !/\bgo back\b/.test(s) && words > 3) return null; return { k: 'back' }; }
+  if (q && !verb) return null;                         /* a question: the older handler answers it */
+  if (q && /\b(recent|latest|bought|how many|how much|pending|remaining|left|status|summary|explain|about)\b|எத்தனை|எவ்வளவு|மீதம்|விளக்க|എത്ര|ബാക്കി|വിശദീകരി/.test(s)) return null;
+  const bare = !strict && words <= 4 && !q;
+  if (res.ambiguous) return (verb || bare) && !strict ? { k: 'ask' } : null;
+  if (hasMod && (verb || bare)) return { k: 'nav', mod: res.mod, sub: res.sub };
+  if (!hasMod && verb && !strict && VN_GENERIC.test(s) && /\b(open|go to|take me|show|see|view|check|navigate|switch)\b|திற|ஓப்பன்|காட்டு|തുറക്ക|കാണിക്ക/.test(s)) return { k: 'ask' };
+  if (!hasMod && !strict && /^(open|go to|take me to|show me|திற|ஓப்பன்|തുറക്കൂ|തുറക്ക)$/.test(s)) return { k: 'ask' };
+  return null;
+}
+
+const _vnSpeak = vaSpeak;
+vaSpeak = function (text, o) { try { if (!(o && o.rep)) VNAV.last = { text, o }; } catch (e) { } return _vnSpeak.apply(this, arguments); };
+
+const _vnHeard = vaHandleHeard;
+vaHandleHeard = function (text, strict) {
+  const c = vaCfg(), L = c.lang, i = VLI[L] || 0, conf = VA.conf || 0; VA.conf = 0;
+  const key = vnNorm(text), now = Date.now();
+  if (key && key === VNAV.key && now - VNAV.keyAt < 2500) return null;       /* same recognition event twice */
+  const r = vnParse(text, strict);
+  if (r && strict && conf > 0 && conf < 0.6) { VA.hfRetry = 1; return null; }                      /* hands-free: not sure what was said -> do nothing (and not remembered as handled) */
+  VNAV.key = key; VNAV.keyAt = now;
+  if (!r) return _vnHeard(text, strict);
+  vaStatus(vt('Heard: ', 'கேட்டது: ') + text, '');
+  if (r.k === 'nav' && !strict && conf > 0 && conf < 0.4) r.k = 'ask';          /* very unsure -> ask instead of opening a random page */
+  if (r.k === 'ask') { vnSay(VN_ASK[i], L); return { ask: true }; }
+  if (r.k === 'nav') { vnGo(r.mod, r.sub, L); return { go: r.mod, sub: r.sub }; }
+  if (r.k === 'back') {
+    const h = VNAV.hist; h.pop(); const prev = h.pop();
+    if (!prev || !VN_VIEW_OK(prev)) { if (prev) h.push(prev); vnSay(VN_NOBACK[i], L); return { back: false }; }
+    vnGo(prev, null, L, { back: true }); return { go: prev };
+  }
+  if (r.k === 'repeat') { const l = VNAV.last; if (!l || !l.text || (Array.isArray(l.text) && !l.text.length)) vnSay(VN_NOREP[i], L); else _vnSpeak(l.text, { ...(l.o || {}), force: true, rep: true }); return { repeat: true }; }
+  if (r.k === 'scroll') { try { const H = window.innerHeight * 0.8; if (r.edge) window.scrollTo({ top: r.up ? 0 : document.documentElement.scrollHeight, behavior: 'smooth' }); else window.scrollBy({ top: r.up ? -H : H, behavior: 'smooth' }); } catch (e) { } vnSay(VN_SCRL[i][(r.up ? 1 : 0) + (r.edge ? 2 : 0)], L); return { scroll: true }; }
+  if (r.k === 'search') {
+    const el = [...document.querySelectorAll('input[type=search], input[placeholder*="earch" i], input[placeholder*="தேடு"]')].find(e => e.offsetParent !== null);
+    if (el) { try { el.scrollIntoView({ block: 'center' }); el.focus(); } catch (e) { } vnSay(VN_SRCH[i], L); } else vnSay(VN_NOSRCH[i], L);
+    return { search: !!el };
+  }
+  if (r.k === 'newnote') { vnGo('notes', null, L, { after: () => vnSay(VN_NOTE[i], L) }); return { go: 'notes' }; }
+  return null;
+};
+ACT.vaUnavailable = () => vnSay(VN_UNAV[VLI[vaCfg().lang] || 0], vaCfg().lang);
+
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
 const NAV = [['home', 'home'], ['finance', 'wallet'], ['health', 'health'], ['fitness', 'fitness'], ['habits', 'habits'], ['purchases', 'cart'], ['creator', 'video'], ['freelance', 'briefcase'], ['notes', 'notes'], ['studies', 'book'], ['goals', 'target'], ['data', 'data'], ['settings', 'settings']];
@@ -12298,8 +12686,8 @@ function shell() {
   const r = curRoute();
   const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${navIc(k, i, 20)}<span>${t('nav_' + k)}</span></a>`;
   const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}">${navIc(k, NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
-  $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b></div><nav aria-label="Main">${sideNav(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
-  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${r === 'home' ? h`<button class="ab" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 22)}</button><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><span id="coinslot">${coinChip()}</span>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
+  $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b>${vaHeadBtn('side')}</div><nav aria-label="Main">${sideNav(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
+  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${r === 'home' ? h`<button class="ab" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 22)}</button><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><span id="coinslot">${coinChip()}</span>` : ''}${vaHeadBtn('bar')}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
   <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s; updateBk(); try { bgMusicUi(); } catch (e) { }
 }
 ACT.navBack = () => history.back(); ACT.navFwd = () => history.forward(); ACT.goHome = () => go('home'); ACT.goSettings = () => go('settings');
