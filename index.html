@@ -1879,7 +1879,7 @@ html.va-speaking .va-hb.float{background:radial-gradient(circle at 35% 30%,color
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.28.0', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.28.1', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -4392,6 +4392,7 @@ wn_vaicon|Life Assistant icon now sits at the top of every page (phone header an
 wn_float|Life Assistant icon is now one draggable button you can place anywhere; eyes only blink and look sideways. New hands-free mode: say "Hey Padi", give commands, or say "wait" to stop it. More commands (pending work per module, totals for today) and a "What can I say?" list in Settings.|Life Assistant icon இப்போ எங்க வேணாலும் இழுத்து வெக்கக்கூடிய ஒரே பொத்தான்; கண்கள் சிமிட்டி பக்கவாட்டுல மட்டும் பார்க்கும். புது hands-free: "ஹே படி" சொல்லி commands கொடுக்கலாம், "வெயிட்" சொன்னா நிறுத்தும். அதிக commands, Settings-ல "என்ன சொல்லலாம்?" பட்டியல்.|||
 wn_simple|Tap the Life Assistant icon to speak a command. Automatic speech is now plain English: "You are in Creator Studio" and "Finance, Savings tab" when you switch tabs. No motivation lines.|Life Assistant icon-ஐ தொட்டு command சொல்லலாம். தானியங்கி speech இப்போ எளிய English: "You are in Creator Studio", tab மாத்தினா "Finance, Savings tab". ஊக்க வரிகள் இல்ல.|||
 wn_vnav|Voice navigation: say "Open Habits", "Show my savings" or "Take me to my workout plan" in English, Tamil or Malayalam. The Life Assistant opens the real page, then confirms in your language, personality and speaking mode. Also: go back, scroll, repeat that. Navigation never changes your data.|Voice navigation: "Habits திற", "என் savings காட்டு" போல English, தமிழ், மலையாளத்துல சொல்லு. Assistant உண்மையான பக்கத்தை திறந்த பிறகு, உன் மொழி, பாணி, speaking mode-ல உறுதிப்படுத்தும். Go back, scroll, repeat that-உம் உண்டு. Navigation உன் data-வை மாத்தாது.||
+wn_fvoice|Founder page: tap "About the Founder" and the Life Assistant tells the founder's story in its own words, in your language. Silent when the assistant is off.|Founder பக்கம்: "About the Founder" தொட்டா, ஃபவுண்டர் சொன்னதை Life Assistant தன் வார்த்தைகள்ல உன் மொழியில சொல்லும். Assistant off-ஆ இருந்தா பேசாது.||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -11351,6 +11352,7 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.1', date: '2026-12-20', items: ['wn_fvoice'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.0', date: '2026-12-19', items: ['wn_vnav'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.27.1', date: '2026-12-19', items: ['wn_simple'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.27.0', date: '2026-12-19', items: ['wn_float'] },
@@ -12663,6 +12665,19 @@ vaHandleHeard = function (text, strict) {
   return null;
 };
 ACT.vaUnavailable = () => vnSay(VN_UNAV[VLI[vaCfg().lang] || 0], vaCfg().lang);
+
+/* ---------- Founder page: tapping "About the Founder" makes the assistant tell the story in its own words (third person, never read word for word) ---------- */
+const VN_FOUNDER = [
+  ['Here is what the founder, Sudev, shares.', 'He says he built this app because he himself struggled to stay consistent and to manage the different parts of his daily life.', 'He wanted one simple place for his habits, money, health, fitness, goals and creative work.', 'He first made it for himself, then realised it could help other people too, so he decided to share it with everyone.', 'His aim is to help people become more organised, consistent and a little better every day.', 'And he thanks everyone for being part of this journey.'],
+  ['ஃபவுண்டர் சுதேவ் இப்படி சொல்லியிருக்காரு.', 'அவரே consistent-ஆ இருக்கவும், அன்றாட வாழ்க்கையின் பல விஷயங்களை நிர்வகிக்கவும் கஷ்டப்பட்டதால இந்த ஆப்-ஐ உருவாக்கினாராம்.', 'பழக்கங்கள், பணம், ஆரோக்கியம், fitness, இலக்குகள், creative வேலை எல்லாத்துக்கும் ஒரே எளிமையான இடம் வேணும்னு நினைச்சாராம்.', 'முதல்ல தனக்காகவே செஞ்சாரு; அப்புறம் மத்தவங்களுக்கும் உதவும்னு புரிஞ்சதால எல்லாரோடையும் பகிர்ந்துக்க முடிவு பண்ணாரு.', 'மக்கள் இன்னும் ஒழுங்கா, தொடர்ந்து, தினமும் கொஞ்சம் கொஞ்சமா நல்லா ஆகணும்ங்கிறது தான் அவரோட நோக்கம்னு சொல்றாரு.', 'இந்த பயணத்துல கூட இருக்கற எல்லாருக்கும் நன்றியும் சொல்லியிருக்காரு.'],
+  ['ഫൗണ്ടർ സുദേവ് പറയുന്നത് ഇങ്ങനെയാണ്.', 'അദ്ദേഹത്തിന് തന്നെ സ്ഥിരത നിലനിർത്താനും ദൈനംദിന ജീവിതത്തിലെ പല കാര്യങ്ങൾ കൈകാര്യം ചെയ്യാനും ബുദ്ധിമുട്ടായിരുന്നതുകൊണ്ടാണ് ഈ ആപ്പ് ഉണ്ടാക്കിയതെന്ന് പറയുന്നു.', 'ശീലങ്ങൾ, പണം, ആരോഗ്യം, ഫിറ്റ്നസ്, ലക്ഷ്യങ്ങൾ, ക്രിയേറ്റീവ് ജോലി എല്ലാത്തിനും ഒരൊറ്റ ലളിതമായ ഇടം വേണമെന്ന് അദ്ദേഹം ആഗ്രഹിച്ചു.', 'ആദ്യം സ്വന്തം ആവശ്യത്തിനായി ഉണ്ടാക്കി; പിന്നീട് മറ്റുള്ളവർക്കും ഉപകാരപ്പെടുമെന്ന് മനസ്സിലായപ്പോൾ എല്ലാവരുമായും പങ്കിടാൻ തീരുമാനിച്ചു.', 'ആളുകൾ കൂടുതൽ ചിട്ടയോടെയും സ്ഥിരതയോടെയും ദിവസവും അല്പം കൂടി മെച്ചപ്പെടാൻ സഹായിക്കുക എന്നതാണ് അദ്ദേഹത്തിന്റെ ലക്ഷ്യം.', 'ഈ യാത്രയിൽ കൂടെയുള്ള എല്ലാവർക്കും അദ്ദേഹം നന്ദിയും പറയുന്നു.'],
+];
+function vnFounderSay() {
+  const L = vaCfg().lang, i = VLI[L] || 0, ss = VN_FOUNDER[i], q = vaMode() === 'q';
+  VA.gest = true; vaStop(); vaSpeak((q ? [ss[0], ss[1], ss[4]] : ss).join(' '), { L });
+}
+const _vnFpSec = ACT.fpSec;
+ACT.fpSec = d => { _vnFpSec(d); if (d && d.s === 'founder') { try { vnFounderSay(); } catch (e) { } } };
 
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
