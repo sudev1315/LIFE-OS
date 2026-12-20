@@ -1906,13 +1906,42 @@ html.va-sleep:not(.va-speaking):not(.va-listening) .va-hb.float .va-eyes i{anima
 html.va-sleep:not(.va-speaking):not(.va-listening) .va-hb.float .va-mouth{width:7px;opacity:.5}
 html.va-sleep:not(.va-speaking):not(.va-listening) .va-hb.float .va-eyes{animation:none!important}
 html[data-anim=off] .va-hb.float .va-mouth{animation:none!important}
+
+/* v1.28.4 gentle eyes: very slow roaming, closed eyes are one clean line, pupils vanish when shut */
+@property --pup{syntax:'<number>';inherits:true;initial-value:1}
+html .va-hb.float .va-eyes i::after{transition:transform var(--lt,1.9s) ease-in-out;opacity:var(--pup,1)}
+@keyframes vablink2{0%,40%,44%,48%,100%{transform:scaleY(1);--pup:1}41.5%,45.5%{--pup:0}42%,46%{transform:scaleY(.1);--pup:0}90%{transform:scaleY(1);--pup:1}91.5%{--pup:0}92%{transform:scaleY(.1);--pup:0}}
+html.va-drowsy:not(.va-speaking):not(.va-listening) .va-hb.float .va-eyes i{transform:scaleY(.5)}
+html.va-sleep:not(.va-speaking):not(.va-listening) .va-hb.float .va-eyes i{transform:scaleY(.1);--pup:0}
+html.va-sleep:not(.va-speaking):not(.va-listening) .va-hb.float .va-eyes i::after{opacity:0;transition:opacity .3s}
+/* v1.28.5 bounce on tap; eyes follow the hand while it moves */
+.va-hb.float.va-bounce{animation:vabounce .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes vabounce{0%{scale:1}25%{scale:.78}55%{scale:1.2}80%{scale:.95}100%{scale:1}}
+html .va-hb.float.va-bounce{animation-duration:.5s!important;animation-iteration-count:1!important}
+html.va-listening .va-hb.float.va-bounce{animation:vabounce .5s cubic-bezier(.3,1.7,.5,1),vaping 1.2s ease-out infinite;animation-duration:.5s,1.2s!important;animation-iteration-count:1,infinite!important}
+html[data-anim=off] .va-hb.float.va-bounce{animation:none!important}
+
+/* v1.28.6 sleep like the 😴 emoji: eyes snap shut to a line, three z's drift up; tap = shake awake */
+html .va-hb.float .va-eyes i{transition:none!important}
+.va-hb.float .va-zzz{position:absolute;right:-14px;top:-16px;width:36px;height:40px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:2}
+html.va-sleep:not(.va-speaking):not(.va-listening) .va-hb.float .va-zzz{opacity:1}
+.va-hb.float .va-zzz i{position:absolute;left:0;bottom:0;font:800 12px/1 system-ui,sans-serif;font-style:normal;color:var(--accent);text-shadow:0 0 3px var(--bg,#fff),0 0 3px var(--bg,#fff);opacity:0;animation:vazz 3s ease-out infinite}
+.va-hb.float .va-zzz i:nth-child(2){font-size:16px}.va-hb.float .va-zzz i:nth-child(3){font-size:21px}
+html .va-hb.float .va-zzz i{animation-duration:3s!important;animation-iteration-count:infinite!important}
+html .va-hb.float .va-zzz i:nth-child(1){animation-delay:0s!important}html .va-hb.float .va-zzz i:nth-child(2){animation-delay:1s!important}html .va-hb.float .va-zzz i:nth-child(3){animation-delay:2s!important}
+@keyframes vazz{0%{opacity:0;transform:translate(0,8px) scale(.6)}18%{opacity:1}100%{opacity:0;transform:translate(14px,-20px) scale(1.2)}}
+.va-hb.float.va-shake{animation:vashake .65s ease-in-out}
+@keyframes vashake{0%{rotate:0deg;scale:1}12%{rotate:-20deg;scale:1.08}28%{rotate:18deg}44%{rotate:-13deg;scale:1.12}60%{rotate:9deg}78%{rotate:-4deg;scale:1.03}100%{rotate:0deg;scale:1}}
+html .va-hb.float.va-shake{animation-duration:.65s!important;animation-iteration-count:1!important}
+html[data-anim=off] .va-hb.float .va-zzz i,html[data-anim=off] .va-hb.float.va-shake{animation:none!important}
+html[data-anim=off].va-sleep .va-hb.float .va-zzz i{opacity:1}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.28.3', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.28.6', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -4428,6 +4457,9 @@ wn_vnav|Voice navigation: say "Open Habits", "Show my savings" or "Take me to my
 wn_fvoice|Founder page: tap "About the Founder" and the Life Assistant tells the founder's story in its own words, in your language. Silent when the assistant is off.|Founder பக்கம்: "About the Founder" தொட்டா, ஃபவுண்டர் சொன்னதை Life Assistant தன் வார்த்தைகள்ல உன் மொழியில சொல்லும். Assistant off-ஆ இருந்தா பேசாது.||
 wn_vfix|Voice Assistant fixes: no more "already in" or "sorry" right after opening or tapping, steadier listening, pet-like eyes that look around, and Alt + A on a PC starts listening.|Voice Assistant திருத்தங்கள்: திறந்ததும் "already in" / தட்டினதும் "sorry" இனி வராது, நிலையா கேட்கும், பெட் மாதிரி சுத்திப் பார்க்கும் கண்கள், PC-ல Alt + A அழுத்தினா கேட்கும்.||
 wn_vface|Life Assistant face: the eyes follow your mouse or finger and blink, get sleepy when you are idle and wake when you touch, and a thin line mouth moves only while it speaks.|Life Assistant முகம்: கண்கள் உன் mouse / விரலை பார்த்துக்கிட்டே blink பண்ணும், சும்மா இருந்தா தூங்கும், தொட்டா விழிக்கும், பேசும்போது மட்டும் வாய் கோடு அசையும்.||
+wn_vface2|Assistant eyes are calmer: they drift slowly in every direction, look at your pointer only now and then, shut to a clean line when you drop the icon somewhere, and blink as a line.|Assistant கண்கள் அமைதியா: எல்லா பக்கமும் மெதுவா நகரும், எப்பாவது மட்டும் pointer-ஐ பார்க்கும், icon-ஐ எங்கயாவது வச்சா ஒரு கோடா மூடும், blink-உம் ஒரு கோடு தான்.||
+wn_vtap|Assistant icon: it bounces when tapped, the eyes follow your hand while it moves and wander when it is still, and Settings lets you choose: listen for one command, or stay listening until you tap again; plus how soon the eyes fall asleep.|Assistant icon: தொட்டா bounce ஆகும், கை நகரும்போது கண் பின்தொடரும், நகராதபோது சுத்திப் பார்க்கும். Settings-ல தேர்வு பண்ணலாம்: ஒரு command மட்டும் கேட்கணுமா, இல்ல மறுபடி தொடும்வரை கேட்டுகிட்டே இருக்கணுமா; கண் எவ்வளவு சீக்கிரம் தூங்கணும்னும்.||
+wn_vsleep|Assistant sleeps like the sleepy emoji: after 10 or 15 seconds without a touch the eyes snap shut and three Z's float up; tap it and it shakes itself awake.|Assistant தூங்கும் emoji மாதிரி: 10 அல்லது 15 நொடி தொடாம இருந்தா கண் டக்குன்னு மூடும், மூணு Z மேல மிதக்கும்; தொட்டா குலுங்கி எழுந்திரிக்கும்.||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -11387,6 +11419,9 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.6', date: '2026-12-20', items: ['wn_vsleep'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.5', date: '2026-12-20', items: ['wn_vtap'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.4', date: '2026-12-20', items: ['wn_vface2'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.3', date: '2026-12-20', items: ['wn_vface'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.2', date: '2026-12-20', items: ['wn_vfix'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.1', date: '2026-12-20', items: ['wn_fvoice'] },
@@ -12129,7 +12164,9 @@ ACT.vaListen = () => {
   vaStop();
   /* only one recogniser can own the microphone: pause hands-free while this one listens, then resume it */
   try { if (typeof HF !== 'undefined' && HF.on) { VA.hfResume = true; vaHfStop(); } } catch (e) { }
+  const my = VA.lisTok = (VA.lisTok || 0) + 1;
   const begin = tries => {
+    if (VA.lisTok !== my) return;   /* cancelled (e.g. always-on listening took over) */
     const rec = new Rec(); VA.rec = rec; rec.lang = VTAG[vaCfg().lang]; rec.interimResults = false; rec.maxAlternatives = 1; let got = false, started = false, err = false;
     rec.onstart = () => { started = true; VA.listening = true; document.documentElement.classList.add('va-listening'); try { sound('click'); } catch (e) { } vaEnsureFab(); vaStatus(vt('Listening… say a command', 'கேட்கிறேன்… command சொல்லு'), 'ok'); };
     rec.onresult = e => {
@@ -12444,7 +12481,7 @@ ACT.vaResetPos = () => { vaSet({ pos: null }); vaFloatEnsure(); toast(vt('Icon m
 /* ---------- hands-free listening ---------- */
 const HF = { on: false, rec: null, armed: 0, fails: 0, t: 0 };
 const HF_WAKE = ['hey padi', 'hey paadi', 'hey pady', 'hay padi', 'hey patti', 'hey life assistant', 'ஹே படி', 'ஹேய் படி', 'ஹே பாடி', 'ஹேய் பாடி', 'ஹாய் படி', 'ഹേയ് പടി', 'ഹേ പടി', 'ഹായ് പടി'];
-function vaHfWanted() { const c = vaCfg(); return !!(c.on && c.hf && c.mic !== false && vaRecSupported() && !document.hidden); }
+function vaHfWanted() { const c = vaCfg(); return !!(c.on && (c.hf || VA.always) && c.mic !== false && vaRecSupported() && !document.hidden); }
 function vaHfStart() {
   if (HF.rec || !vaHfWanted() || VA.rec) return; const Rec = vaRecCtor(); const rec = new Rec(); HF.rec = rec; HF.on = true;
   rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1; rec.lang = VTAG[vaCfg().lang];
@@ -12455,16 +12492,18 @@ function vaHfStart() {
       const r = e.results[k], tx = (r[0] && r[0].transcript || '').toLowerCase().trim(); if (!tx) continue;
       /* "wait" / "stop" cuts the assistant off immediately, even before the sentence is final */
       if (VA.speaking && /\b(wait|stop|hold on|pause)\b|வெயிட்|வெய்ட்|ஸ்டாப்|நிறுத்து|நில்லு|பொறு|വെയ്റ്റ്|നിർത്ത|നിൽക്ക|സ്റ്റോപ്പ്/.test(tx)) { vaStop(); continue; }
+      if (VA.always && VA.speaking) continue;   /* do not listen to its own voice */
       if (!r.isFinal) continue; if (tx === lastFinal) continue; lastFinal = tx;
       const w = HF_WAKE.find(x => tx.includes(x));
       if (w) { const rest = tx.slice(tx.indexOf(w) + w.length).replace(/^[\s,.!?]+/, ''); HF.armed = Date.now() + 9000; vaStop();
         if (rest.length > 1) { HF.armed = 0; VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(rest, false); } else { try { sound && sound('click'); } catch (x) { } vaStatus(vt('Yes? I\'m listening…', 'சொல்லு, கேட்டுகிட்டு இருக்கேன்…'), 'ok'); vaSpeak([['Yes?', 'சொல்லு?', 'പറയൂ?'][VLI[vaCfg().lang] || 0]], { force: true, quiet: true }); } continue; }
       if (HF.armed && Date.now() < HF.armed) { HF.armed = 0; VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(tx, false); continue; }
+      if (VA.always) { VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(tx, false); continue; }
       VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(tx, true); if (VA.hfRetry) { lastFinal = ''; VA.hfRetry = 0; }   /* no wake word: only clear commands are acted on, ordinary talk is ignored */
     }
   };
   rec.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { vaSet({ hf: false }); vaStatus(vt('Microphone permission was denied, so hands-free is off.', 'Microphone அனுமதி மறுக்கப்பட்டதால hands-free நிறுத்தப்பட்டது.'), 'err'); toast(vt('Hands-free turned off: microphone blocked.', 'Hands-free நிறுத்தம்: microphone தடுக்கப்பட்டிருக்கு.'), 'warn', 4500); }
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { VA.always = false; document.documentElement.classList.remove('va-listening'); VA.listening = false; vaSet({ hf: false }); vaStatus(vt('Microphone permission was denied, so hands-free is off.', 'Microphone அனுமதி மறுக்கப்பட்டதால hands-free நிறுத்தப்பட்டது.'), 'err'); toast(vt('Hands-free turned off: microphone blocked.', 'Hands-free நிறுத்தம்: microphone தடுக்கப்பட்டிருக்கு.'), 'warn', 4500); }
     else if (e.error === 'network') { HF.fails++; }
     else if (e.error === 'language-not-supported') { vaSet({ hf: false }); vaStatus(vt('This browser cannot recognise that language.', 'இந்த browser அந்த மொழியை அடையாளம் காணாது.'), 'err'); }
   };
@@ -12487,6 +12526,8 @@ function hfRows() {
   const c = vaCfg(), sup = vaRecSupported(), L = c.lang;
   return h`${switchRow(vt('Hands-free listening ("Hey Padi")', 'Hands-free கேட்டல் ("ஹே படி")'), !!c.hf && sup, 'vaHf', '', sup ? vt('Keeps the microphone on while this app is open. Say "Hey Padi", then a command; say "wait" to stop it. Chrome may send audio to its speech service.', 'இந்த app திறந்திருக்கும்போது microphone ON-ல இருக்கும். "ஹே படி" சொல்லிட்டு command சொல்லு; "வெயிட்" சொன்னா நிறுத்தும். Chrome audio-வை தன் speech service-க்கு அனுப்பலாம்.') : vt('Not supported in this browser.', 'இந்த browser-ல ஆதரவு இல்ல.'))}
   <details class="va-help"><summary>${vt('What can I say?', 'என்ன சொல்லலாம்?')}</summary><ul class="va-cmds">${(HF_HELP[L] || HF_HELP.en).map(x => h`<li>${x}</li>`)}</ul></details>
+  <label class="field" style="margin-top:10px"><span class="lbl">${vt('When I tap the icon', 'Icon-ஐ தொட்டா')}</span><select class="inp" data-change="vaTapSel">${[['once', vt('Listen for one command', 'ஒரு command மட்டும் கேள்')], ['always', vt('Stay listening until I tap again', 'மறுபடி தொடும்வரை கேட்டுகிட்டே இரு')]].map(([k, l]) => h`<option value="${k}" ${(c.tap || 'once') === k ? 'selected' : ''}>${l}</option>`)}</select></label>
+  <label class="field" style="margin-top:10px"><span class="lbl">${vt('Eyes fall asleep when I am idle', 'நான் சும்மா இருந்தா கண் தூங்கும்')}</span><select class="inp" data-change="vaSleepSel">${[['fast', vt('Sleepy (after 10 seconds)', 'தூக்கம் (10 நொடிக்கு அப்புறம்)')], ['normal', vt('Normal (after 15 seconds)', 'சாதாரணம் (15 நொடிக்கு அப்புறம்)')], ['slow', vt('Slow (after 40 seconds)', 'மெதுவா (40 நொடிக்கு அப்புறம்)')], ['off', vt('Never sleep', 'தூங்கவே தூங்காது')]].map(([k, l]) => h`<option value="${k}" ${(c.sleep || 'normal') === k ? 'selected' : ''}>${l}</option>`)}</select></label>
   <p class="muted small">${vt('On a PC: press Alt + A to start listening.', 'PC-ல: Alt + A அழுத்தினா கேட்க ஆரம்பிக்கும்.')}</p>
   <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button class="btn" data-act="vaResetPos">${vt('Reset icon position', 'Icon இடத்தை மீட்டமை')}</button></div>`;
 }
@@ -12596,6 +12637,8 @@ const VN_REPEAT = /\b(repeat|say that again|say it again|once more|come again|sa
 const VN_SCR = /\bscroll\b|ஸ்க்ரோல்|സ്ക്രോൾ/;
 const VN_SEARCH = /\bsearch\b|தேடு|തിരയ/;
 const VN_NEWNOTE = /((create|make|add|write|new|start).*\b(note|notes)\b)|((புதிய|புது).*(நோட்|குறிப்பு))|((പുതിയ).*(നോട്ട്|കുറിപ്പ്))/;
+const VN_EXT = /\b(youtube|instagram|whatsapp|facebook|google|chrome|gmail|twitter)\b|யூடியூப்|இன்ஸ்டாகிராம்|வாட்ஸ்அப்|യൂട്യൂബ്|ഇൻസ്റ്റഗ്രാം|വാട്സ്ആപ്പ്/;
+const VN_EXTSAY = ['I can only open sections inside Life OS, like Habits or Finance.', 'நான் Life OS உள்ள section-களை மட்டும் தான் திறக்க முடியும், Habits, Finance மாதிரி.', 'ലൈഫ് ഒഎസിനുള്ളിലെ വിഭാഗങ്ങൾ മാത്രമേ എനിക്ക് തുറക്കാനാകൂ, ഹാബിറ്റ്സ്, ഫിനാൻസ് പോലെ.'];
 const VN_GENERIC = /\b(section|page|screen|tab|somewhere|something|module|option|place|that|it)\b|செக்ஷன்|பக்கம்|ஏதாவது|വിഭാഗം|പേജ്/;
 
 const VN_LBL_ML = { home: 'ഹോം', finance: 'ഫിനാൻസ്', health: 'ഹെൽത്ത്', fitness: 'ഫിറ്റ്നസ്', habits: 'ഹാബിറ്റ്സ്', purchases: 'പർച്ചേസസ്', creator: 'ക്രിയേറ്റർ സ്റ്റുഡിയോ', freelance: 'ഫ്രീലാൻസിംഗ്', notes: 'നോട്ട്സ്', studies: 'സ്റ്റഡീസ്', goals: 'ഗോൾസ്', data: 'ഇംപോർട്ട് എക്സ്പോർട്ട്', settings: 'സെറ്റിംഗ്സ്', coins: 'കോയിൻസ്' };
@@ -12672,6 +12715,7 @@ function vnParse(text, strict) {
   if (VN_DEFER.test(s)) return null;
   const words = s.split(' ').length, verb = VN_VERB.test(s), q = VN_Q.test(s);
   const res = vnResolve(s), hasMod = !!res.mod;
+  if (VN_EXT.test(s) && !hasMod && verb) return { k: 'ext' };
   if (VN_REPEAT.test(s)) return { k: 'repeat' };
   if (VN_SCR.test(s)) { const up = /\b(up|top)\b|மேல|മുകളി/.test(s), dn = /\b(down|bottom)\b|கீழ|താഴ/.test(s); if (up || dn) return { k: 'scroll', up: up && !dn, edge: /\b(top|bottom)\b/.test(s) || /ஆரம்ப|கடைசி/.test(s) }; }
   if (VN_NEWNOTE.test(s) && !q) return { k: 'newnote' };
@@ -12701,6 +12745,7 @@ vaHandleHeard = function (text, strict) {
   if (!r) return _vnHeard(text, strict);
   vaStatus(vt('Heard: ', 'கேட்டது: ') + text, '');
   if (r.k === 'nav' && !strict && conf > 0 && conf < 0.4) r.k = 'ask';          /* very unsure -> ask instead of opening a random page */
+  if (r.k === 'ext') { vnSay(VN_EXTSAY[i], L); return { ext: true }; }
   if (r.k === 'ask') { vnSay(VN_ASK[i], L); return { ask: true }; }
   if (r.k === 'nav') { vnGo(r.mod, r.sub, L); return { go: r.mod, sub: r.sub }; }
   if (r.k === 'back') {
@@ -12735,43 +12780,91 @@ ACT.fpSec = d => { _vnFpSec(d); if (d && d.s === 'founder') { try { vnFounderSay
 
 /* 38-voice-face.js */
 /* ===== Life Assistant face (v1.28.3): eyes follow the mouse / finger, blink, get sleepy when idle and wake on touch; a thin line mouth moves only while speaking ===== */
-const VFACE = { x: 0, y: 0, last: Date.now(), glanceAt: 0, state: 'awake' };
+const VFACE = { last: Date.now(), glanceAt: 0, state: 'awake', moveAt: 0, trackAt: 0, hold: 0 };
+/* settings: how soon the eyes get sleepy [drowsy, asleep]; 0 = never */
+const VF_SLEEP = { fast: [0, 10000], normal: [0, 15000], slow: [0, 40000], off: [0, 0] };   /* eyes snap shut (no half-closed stage) */
+function vfSleepMs() { return VF_SLEEP[(vaCfg().sleep) || 'normal'] || VF_SLEEP.normal; }
 function vfEl() { return document.getElementById('vafloat'); }
 function vfSetup() {
   const el = vfEl(); if (!el) return;
+  if (!el.querySelector('.va-zzz')) { const z = document.createElement('span'); z.className = 'va-zzz'; z.setAttribute('aria-hidden', 'true'); z.innerHTML = '<i>z</i><i>z</i><i>Z</i>'; el.appendChild(z); }
   if (!el.querySelector('.va-mouth')) { const m = document.createElement('b'); m.className = 'va-mouth'; m.setAttribute('aria-hidden', 'true'); el.appendChild(m); }
 }
-function vfLook(el, dx, dy) { el.style.setProperty('--lx', dx.toFixed(2) + 'px'); el.style.setProperty('--ly', dy.toFixed(2) + 'px'); }
+function vfLook(el, dx, dy, sec) { el.style.setProperty('--lt', (sec || 1.9) + 's'); el.style.setProperty('--lx', dx.toFixed(2) + 'px'); el.style.setProperty('--ly', dy.toFixed(2) + 'px'); }
 /* look towards a screen point */
-function vfTrack(px, py) {
+function vfTrack(px, py, sec) {
   const el = vfEl(); if (!el) return; const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, vx = px - cx, vy = py - cy, d = Math.hypot(vx, vy) || 1, k = Math.min(1, d / 90);
-  vfLook(el, (vx / d) * 3.2 * k, (vy / d) * 4.4 * k);
+  vfLook(el, (vx / d) * 3.2 * k, (vy / d) * 4.4 * k, sec);
 }
 function vfWake() {
-  VFACE.last = Date.now(); const root = document.documentElement;
-  if (VFACE.state !== 'awake') { VFACE.state = 'awake'; root.classList.remove('va-drowsy', 'va-sleep'); }
+  VFACE.last = Date.now(); if (VFACE.hold && Date.now() < VFACE.hold) return; VFACE.hold = 0; const root = document.documentElement;
+  if (VFACE.state !== 'awake') { if (VFACE.state === 'sleep') VFACE.wokeAt = Date.now(); VFACE.state = 'awake'; root.classList.remove('va-drowsy', 'va-sleep'); }
 }
 function vfActivity(e) {
-  vfWake(); let p = e;
-  if (e.touches && e.touches[0]) p = e.touches[0];
-  if (p && typeof p.clientX === 'number') { VFACE.x = p.clientX; VFACE.y = p.clientY; vfTrack(p.clientX, p.clientY); VFACE.glanceAt = Date.now() + 3500; }
+  if (e.type === 'pointerdown' && VFACE.state === 'sleep' && vfEl() && vfEl().contains(e.target)) VFACE.wasAsleep = Date.now();
+  let p = e; if (e.touches && e.touches[0]) p = e.touches[0];
+  if (!(VFACE.hold && Date.now() < VFACE.hold)) vfWake();
+  if (!p || typeof p.clientX !== 'number') return;
+  if (VFACE.hold && Date.now() < VFACE.hold) return;
+  const now = Date.now(); VFACE.moveAt = now;
+  VFACE.px = p.clientX; VFACE.py = p.clientY;
+  if (now - (VFACE.trackAt || 0) > 70) { VFACE.trackAt = now; vfTrack(p.clientX, p.clientY, 0.28); }       /* while the hand moves, the eyes follow it */
+  clearTimeout(VFACE.tt); VFACE.tt = setTimeout(() => { if (VFACE.px != null && !(VFACE.hold && Date.now() < VFACE.hold)) vfTrack(VFACE.px, VFACE.py, 0.28); }, 90);   /* the last point is never skipped */
 }
+/* eyes shut for a moment, e.g. after it has been dragged to a new place */
+function vfClose(ms) { const el = vfEl(); if (!el) return; VFACE.hold = Date.now() + ms; VFACE.state = 'sleep'; document.documentElement.classList.remove('va-drowsy'); document.documentElement.classList.add('va-sleep'); vfLook(el, 0, 0, 0.6); }
 ['pointermove', 'pointerdown', 'mousemove', 'touchstart', 'touchmove'].forEach(ev => addEventListener(ev, vfActivity, { passive: true, capture: true }));
 ['keydown', 'wheel', 'scroll'].forEach(ev => addEventListener(ev, () => vfWake(), { passive: true, capture: true }));
 /* idle: drowsy after 12 s, asleep after 22 s (never while speaking / listening); in between, look around by itself */
 setInterval(() => {
   const el = vfEl(); if (!el) return; vfSetup();
   const root = document.documentElement, busy = root.classList.contains('va-speaking') || root.classList.contains('va-listening'), idle = Date.now() - VFACE.last;
+  if (VFACE.hold && Date.now() > VFACE.hold) { VFACE.hold = 0; vfWake(); }
+  if (VFACE.hold) return;
   if (busy) { vfWake(); if (root.classList.contains('va-listening')) vfLook(el, 0, 0); return; }
-  if (idle > 22000 && VFACE.state !== 'sleep') { VFACE.state = 'sleep'; root.classList.remove('va-drowsy'); root.classList.add('va-sleep'); vfLook(el, 0, 0); }
-  else if (idle > 12000 && VFACE.state === 'awake') { VFACE.state = 'drowsy'; root.classList.add('va-drowsy'); vfLook(el, 0, 1.5); }
-  if (VFACE.state === 'awake' && Date.now() > VFACE.glanceAt) {      /* nobody is pointing: glance about on its own */
-    const d = [[-3.2, 0], [3.2, 0], [0, -4.4], [0, 4.4], [-3, -3.5], [3, 3.5], [0, 0], [0, 0]][Math.floor(Math.random() * 8)]; vfLook(el, d[0], d[1]); VFACE.glanceAt = Date.now() + 1500 + Math.random() * 2500;
+  if (vfSleepMs()[1] && idle > vfSleepMs()[1] && VFACE.state !== 'sleep') { VFACE.state = 'sleep'; root.classList.remove('va-drowsy'); root.classList.add('va-sleep'); vfLook(el, 0, 0); }
+  else if (vfSleepMs()[0] && idle > vfSleepMs()[0] && VFACE.state === 'awake') { VFACE.state = 'drowsy'; root.classList.add('va-drowsy'); vfLook(el, 0, 1.5); }
+  if (VFACE.state === 'awake' && Date.now() > VFACE.glanceAt && Date.now() - VFACE.moveAt > 1500) {      /* nobody is pointing: glance about on its own */
+    const d = [[-3.2, 0], [3.2, 0], [0, -4.4], [0, 4.4], [-3, -3.5], [3, -3.5], [-3, 3.5], [3, 3.5], [0, 0]][Math.floor(Math.random() * 9)]; vfLook(el, d[0], d[1], 1.9); VFACE.glanceAt = Date.now() + 3000 + Math.random() * 4000;
   }
 }, 400);
 const _vfEnsure = vaFloatEnsure;
 vaFloatEnsure = function () { const r = _vfEnsure.apply(this, arguments); try { vfSetup(); } catch (e) { } return r; };
 try { vfSetup(); } catch (e) { }
+
+/* dropped after a drag -> close the eyes for a moment */
+(function () {
+  let st = null;
+  addEventListener('pointerdown', e => { const el = vfEl(); if (el && el.contains(e.target)) { const r = el.getBoundingClientRect(); st = { x: r.left, y: r.top }; } else st = null; }, true);
+  addEventListener('pointerup', () => { const el = vfEl(); if (!st || !el) return; const r = el.getBoundingClientRect(), moved = Math.hypot(r.left - st.x, r.top - st.y) > 8; st = null; if (moved) setTimeout(() => vfClose(3200), 30); }, true);
+})();
+
+/* shake awake when tapped while asleep */
+function vfShake() { const el = vfEl(); if (!el) return; VFACE.hold = 0; vfWake(); el.classList.remove('va-shake', 'va-bounce'); void el.offsetWidth; el.classList.add('va-shake'); setTimeout(() => el.classList.remove('va-shake'), 700); }
+/* bounce when tapped */
+function vfBounce() { const el = vfEl(); if (!el) return; el.classList.remove('va-bounce'); void el.offsetWidth; el.classList.add('va-bounce'); setTimeout(() => el.classList.remove('va-bounce'), 520); }
+/* tap behaviour: "once" = listen for one command; "always" = tap turns listening ON and it stays on until tapped again */
+function vaAlwaysSet(on) {
+  VA.always = !!on; const root = document.documentElement; root.classList.toggle('va-listening', !!on); VA.listening = !!on;
+  try { vaHfSync(); } catch (e) { } try { vaFloatEnsure(); } catch (e) { }
+}
+function vaAlwaysToggle() {
+  const L = VLI[vaCfg().lang] || 0;
+  if (VA.always) { vaAlwaysSet(false); vaStop(); vaStatus(''); toast(['Listening off.', 'கேட்பது நிறுத்தப்பட்டது.', 'കേൾക്കുന്നത് നിർത്തി.'][L], 'info', 2200); return; }
+  VA.lisTok = (VA.lisTok || 0) + 1; if (VA.rec) { const r = VA.rec; VA.rec = null; try { r.onend = null; r.stop(); } catch (e) { } } vaStop(); vaAlwaysSet(true);
+  vaStatus(vt('Listening… say commands one after another. Tap the icon to stop.', 'கேட்டுகிட்டு இருக்கேன்… ஒண்ணொண்ணா command சொல்லு. நிறுத்த icon-ஐ தொடு.'), 'ok');
+}
+const _vfHeader = ACT.vaHeader;
+ACT.vaHeader = () => {
+  if (VA.lp) { VA.lp = false; return; }
+  if ((VFACE.wasAsleep && Date.now() - VFACE.wasAsleep < 800) || (VFACE.wokeAt && Date.now() - VFACE.wokeAt < 2500)) { VFACE.wasAsleep = 0; VFACE.wokeAt = 0; vfShake(); } else vfBounce();
+  const c = vaCfg();
+  if ((c.tap || 'once') === 'always' && c.on !== false && c.mic !== false && vaRecSupported()) { VA.gest = true; vaAlwaysToggle(); return; }
+  _vfHeader();
+};
+setInterval(() => { if (VA.always && !vaHfWanted()) vaAlwaysSet(false); }, 1000);
+CHG.vaTapSel = v => { vaSet({ tap: v }); if (v !== 'always' && VA.always) vaAlwaysSet(false); refresh(); };
+CHG.vaSleepSel = v => { vaSet({ sleep: v }); VFACE.last = Date.now(); vfWake(); refresh(); };
 
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
