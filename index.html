@@ -1935,13 +1935,20 @@ html .va-hb.float .va-zzz i:nth-child(1){animation-delay:0s!important}html .va-h
 html .va-hb.float.va-shake{animation-duration:.65s!important;animation-iteration-count:1!important}
 html[data-anim=off] .va-hb.float .va-zzz i,html[data-anim=off] .va-hb.float.va-shake{animation:none!important}
 html[data-anim=off].va-sleep .va-hb.float .va-zzz i{opacity:1}
+/* v1.28.7 voice settings: three tidy groups */
+.va-grp{margin-top:10px;border:1px solid var(--line,rgba(120,130,150,.25));border-radius:14px;overflow:hidden}
+.va-gh{display:flex;align-items:center;gap:10px;width:100%;padding:12px;background:transparent;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.va-gi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink,#fff);flex:none}
+.va-gt{flex:1;min-width:0;display:flex;flex-direction:column}.va-gt small{color:var(--muted,#7a8599);font-size:.78rem}
+.va-chev{display:grid;transition:transform .2s}.va-chev.on{transform:rotate(90deg)}
+.va-gb{padding:0 12px 12px}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.28.6', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.28.10', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -4460,6 +4467,10 @@ wn_vface|Life Assistant face: the eyes follow your mouse or finger and blink, ge
 wn_vface2|Assistant eyes are calmer: they drift slowly in every direction, look at your pointer only now and then, shut to a clean line when you drop the icon somewhere, and blink as a line.|Assistant கண்கள் அமைதியா: எல்லா பக்கமும் மெதுவா நகரும், எப்பாவது மட்டும் pointer-ஐ பார்க்கும், icon-ஐ எங்கயாவது வச்சா ஒரு கோடா மூடும், blink-உம் ஒரு கோடு தான்.||
 wn_vtap|Assistant icon: it bounces when tapped, the eyes follow your hand while it moves and wander when it is still, and Settings lets you choose: listen for one command, or stay listening until you tap again; plus how soon the eyes fall asleep.|Assistant icon: தொட்டா bounce ஆகும், கை நகரும்போது கண் பின்தொடரும், நகராதபோது சுத்திப் பார்க்கும். Settings-ல தேர்வு பண்ணலாம்: ஒரு command மட்டும் கேட்கணுமா, இல்ல மறுபடி தொடும்வரை கேட்டுகிட்டே இருக்கணுமா; கண் எவ்வளவு சீக்கிரம் தூங்கணும்னும்.||
 wn_vsleep|Assistant sleeps like the sleepy emoji: after 10 or 15 seconds without a touch the eyes snap shut and three Z's float up; tap it and it shakes itself awake.|Assistant தூங்கும் emoji மாதிரி: 10 அல்லது 15 நொடி தொடாம இருந்தா கண் டக்குன்னு மூடும், மூணு Z மேல மிதக்கும்; தொட்டா குலுங்கி எழுந்திரிக்கும்.||
+wn_vtidy|Voice Assistant settings are now tidy: the basics on top, then three groups (Icon & listening, Voice & sound, Automatic speech & reminders). Also fixed: it no longer answers its own voice with "Sorry" or repeats itself.|Voice Assistant settings இப்போ சுத்தமா: மேல basics, அப்புறம் மூணு குழு (Icon & கேட்டல், குரல் & ஒலி, தானியங்கி பேச்சு & நினைவூட்டல்). சரிசெஞ்சது: தன் குரலை கேட்டு "Sorry" சொல்றதும் திரும்பத் திரும்ப சொல்றதும் இனி இல்ல.||
+wn_vdrift|The Life Assistant icon now floats very slowly around the screen. Drag it and it rests a few seconds, then drifts on. Choose slow, very slow, or stay put in Settings.|Life Assistant icon இப்போ screen முழுக்க ரொம்ப மெதுவா மிதக்கும். இழுத்து வச்சா சில நொடி நிக்கும், அப்புறம் தொடரும். Settings-ல மெதுவா / ரொம்ப மெதுவா / இடத்துலயே இரு தேர்வு.||
+wn_vsmooth|The Life Assistant icon now glides smoothly and slowly across the whole screen, even while its eyes are asleep, with no jumps.|Life Assistant ஐகான் இப்போது கண்கள் தூங்கும்போதும் முழு திரையிலும் ஜம்ப் இல்லாமல் மெதுவாக ஸ்மூத்தாக நகரும்.|||
+wn_vduplex|Voice Assistant fix: the microphone now switches off while it speaks and comes back about a second after it finishes, so it can no longer hear itself and repeat commands.|Voice Assistant சரிசெய்தல்: அது பேசும்போது mic நிற்கும், பேசி முடிஞ்சு ஒரு நொடி கழிச்சு திரும்ப கேட்கும்; அதனால தன் குரலையே கேட்டு command-ஐ திரும்ப செய்யாது.|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -11419,6 +11430,10 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.10', date: '2026-12-21', items: ['wn_vduplex'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.9', date: '2026-12-21', items: ['wn_vsmooth'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.8', date: '2026-12-20', items: ['wn_vdrift'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.7', date: '2026-12-20', items: ['wn_vtidy'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.6', date: '2026-12-20', items: ['wn_vsleep'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.5', date: '2026-12-20', items: ['wn_vtap'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.28.4', date: '2026-12-20', items: ['wn_vface2'] },
@@ -11784,7 +11799,7 @@ function vaStop() {
   clearTimeout(VA.wd); VA.speaking = false; VA.cur = null; vaDuck(false); vaChip(false);
 }
 function vaDuck(on) { try { if (typeof MP !== 'undefined' && MP && MP.audio) { if (on && VA.vol0 === undefined) { VA.vol0 = MP.audio.volume; MP.audio.volume = Math.max(0, VA.vol0 * 0.3); } else if (!on && VA.vol0 !== undefined) { MP.audio.volume = VA.vol0; VA.vol0 = undefined; } } } catch (e) { } }
-function vaChip(on) {
+function vaChip(on) { if (arguments[0]) VA.chipOn = true; else { if (VA.chipOn) VA.speakEnd = Date.now(); VA.chipOn = false; }
   document.documentElement.classList.toggle('va-speaking', !!on);
   vaOrb(on);
   let el = document.getElementById('vastop');
@@ -11889,22 +11904,17 @@ function voiceBody() {
     <li><b>iPhone:</b> ${vt('Settings → Accessibility → Spoken Content → Voices → choose the language and download a voice.', 'Settings → Accessibility → Spoken Content → Voices → மொழியைத் தேர்ந்தெடுத்து குரலை download பண்ணு.')}</li>
     <li><b>Windows:</b> ${vt('Settings → Time & language → Speech → Manage voices → Add voices, and install the language.', 'Settings → Time & language → Speech → Manage voices → Add voices, மொழியை நிறுவு.')}</li>
     <li>${vt('Then come back here and tap Refresh voices. A website cannot download voices for you.', 'பிறகு இங்க வந்து "குரல்களைப் புதுப்பி" அழுத்து. இணையதளத்தால் குரல்களை download பண்ண முடியாது.')}</li></ol></div>`;
-  return h`<p class="muted small"><b>${vt('Demo', 'டெமோ')}</b> · ${vt('This feature is still a demo and may change.', 'இந்த வசதி இன்னும் டெமோ நிலையில் உள்ளது; மாறக்கூடும்.')}</p><p class="muted small">${vt('Uses your device\'s built-in voices; nothing is sent anywhere. Browsers allow automatic speech only after you tap or press a key once on the page, so the welcome plays after your first tap.', 'உன் சாதனத்தின் குரல்களை மட்டும் பயன்படுத்தும்; எதுவும் வெளியே போகாது. Browser, பக்கத்துல ஒரு தடவ தொட்ட பிறகுதான் தானியங்கி speech அனுமதிக்கும்; அதனால வரவேற்பு முதல் தொடுதலுக்கு அப்புறம் ஒலிக்கும்.')}</p>
-  ${switchRow(vt('Voice Assistant (Demo)', 'Voice Assistant (டெமோ)'), c.on, 'vaOn', '', vt('Turns automatic speech on or off', 'தானியங்கி speech-ஐ இயக்கு/நிறுத்து'))}
-  <label class="field" style="margin-top:10px"><span class="lbl">${vt('Language', 'மொழி')}</span><select class="inp" data-change="vaLangSel">${[['en', 'English'], ['ta', 'தமிழ்'], ['ml', 'മലയാളം']].map(([k, n]) => h`<option value="${k}" ${k === L ? 'selected' : ''}>${n}</option>`)}</select></label>
-  <label class="field" style="margin-top:10px"><span class="lbl">${vt('Speaking mode', 'பேசும் முறை')}</span><select class="inp" data-change="vaModeSel">${[['q', vt('Quick', 'சுருக்கம்')], ['b', vt('Balanced', 'நடுத்தரம்')], ['d', vt('Detailed', 'விரிவு')]].map(([k, n]) => h`<option value="${k}" ${k === vaMode() ? 'selected' : ''}>${n}</option>`)}</select></label>
-  <label class="field" style="margin-top:10px"><span class="lbl">${vt('Personality', 'பாணி')}</span><select class="inp" data-change="vaStyleSel">${[['f', vt('Friendly', 'நட்பு')], ['m', vt('Motivational', 'ஊக்கம்')], ['s', vt('Strict', 'கண்டிப்பு')]].map(([k, n]) => h`<option value="${k}" ${k === c.style ? 'selected' : ''}>${n}</option>`)}</select></label>
-  <p id="va-status" class="va-status ${VA.statusKind}" ${VA.status ? '' : 'hidden'}>${VA.status}</p>
-  ${missing ? h`<div class="va-warn"><b>${vt('No ' + VLE[L] + ' voice on this device.', 'இந்த சாதனத்துல ' + VLN[L] + ' குரல் இல்ல.')}</b> ${vt('I will stay silent in ' + VLE[L] + ' instead of reading it in the wrong voice.', 'தப்பான குரல்ல படிக்காம ' + VLN[L] + '-ல நிசப்தமா இருப்பேன்.')}${how}</div>` : ''}
-  ${noVoicesAtAll ? h`<p class="muted small">${vt('Waiting for the browser to list its voices… tap Refresh voices if this stays empty.', 'Browser குரல்களைப் பட்டியலிட காத்திருக்கு… காலியாவே இருந்தா "குரல்களைப் புதுப்பி" அழுத்து.')}</p>` : ''}
-  ${vs.length ? h`<label class="field"><span class="lbl">${vt('Voice', 'குரல்')}</span><select class="inp" data-change="vaVoice"><option value="">${vt('Automatic', 'தானியங்கி')}</option>${vs.map(v => h`<option value="${v.voiceURI}" ${(c.voice || {})[L] === v.voiceURI ? 'selected' : ''}>${v.name}${v.localService ? '' : ' (online)'}</option>`)}</select></label>` : ''}
+  const grp = (k, icon, title, sub, body) => { const open = (VA.sec || { icon: 1 })[k]; return h`<div class="va-grp"><button class="va-gh" data-act="vaSec" data-k="${k}" aria-expanded="${open ? 'true' : 'false'}"><span class="va-gi">${ic(icon, 18)}</span><span class="va-gt"><b>${title}</b><small>${sub}</small></span><span class="va-chev ${open ? 'on' : ''}">${ic('right', 16)}</span></button>${open ? h`<div class="va-gb">${body}</div>` : ''}</div>`; };
+  const gIcon = h`  ${switchRow(vt('Show Life Assistant icon', 'Life Assistant icon-ஐ காட்டு'), c.explain !== false, 'vaExplainOn', '', vt('Tap it and speak a command. Drag it anywhere you like; hold it to type a question.', 'தொட்டு command சொல்லு. எங்க வேணாலும் இழுத்து வைக்கலாம்; அழுத்திப்பிடிச்சா கேள்வி டைப் பண்ணலாம்.'))}
+  ${switchRow(vt('Voice commands (mic)', 'Voice commands (mic)'), c.mic !== false, 'vaMicOn', '', vaRecSupported() ? vt('Say things like "Open Finance". Some browsers send audio to their speech service.', '"Finance திற" மாதிரி சொல்லலாம். சில browser audio-வை தங்கள் speech service-க்கு அனுப்பும்.') : vt('Not supported in this browser; the Explain button still works.', 'இந்த browser-ல ஆதரவு இல்ல; Explain பொத்தான் வேலை செய்யும்.'))}
+  ${hfRows()}`;
+  const gVoice = h`  ${vs.length ? h`<label class="field"><span class="lbl">${vt('Voice', 'குரல்')}</span><select class="inp" data-change="vaVoice"><option value="">${vt('Automatic', 'தானியங்கி')}</option>${vs.map(v => h`<option value="${v.voiceURI}" ${(c.voice || {})[L] === v.voiceURI ? 'selected' : ''}>${v.name}${v.localService ? '' : ' (online)'}</option>`)}</select></label>` : ''}
   <label class="field"><span class="lbl">${vt('Speed', 'வேகம்')}: <b id="va-r">${(+c.rate).toFixed(1)}x</b></span><input type="range" min="0.6" max="1.4" step="0.1" value="${c.rate}" data-input="vaRate" data-change="vaRateDone"></label>
   <label class="field"><span class="lbl">${vt('Volume', 'ஒலி')}: <b id="va-v">${Math.round(c.vol * 100)}%</b></span><input type="range" min="0.1" max="1" step="0.1" value="${c.vol}" data-input="vaVol" data-change="vaVolDone"></label>
   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="vaTest">${ic('mic', 16)} ${vt('Test voice', 'குரலை சோதி')}</button><button class="btn" data-act="vaStop">${vt('Stop', 'நிறுத்து')}</button><button class="btn" data-act="vaRefresh">${vt('Refresh voices', 'குரல்களைப் புதுப்பி')}</button></div>
-  ${switchRow(vt('Show Life Assistant icon', 'Life Assistant icon-ஐ காட்டு'), c.explain !== false, 'vaExplainOn', '', vt('Tap it to explain the page. Drag it anywhere you like; hold it to type a question.', 'தொட்டா பக்கத்தை விளக்கும். எங்க வேணாலும் இழுத்து வெச்சுக்கலாம்; அழுத்திப்பிடிச்சா கேள்வி கேக்கலாம்.'))}
-  ${switchRow(vt('Voice commands (mic)', 'Voice commands (mic)'), c.mic !== false, 'vaMicOn', '', vaRecSupported() ? vt('Say things like "Open Finance". Some browsers send audio to their speech service.', '"Finance திற" மாதிரி சொல்லலாம். சில browser audio-வை தங்கள் speech service-க்கு அனுப்பும்.') : vt('Not supported in this browser; the Explain button still works.', 'இந்த browser-ல ஆதரவு இல்ல; Explain பொத்தான் வேலை செய்யும்.'))}
-  ${switchRow(vt('Speak when entering a page', 'பக்கத்துக்குள் நுழையும்போது பேசு'), c.entry !== false, 'vaEntryOn', '', vt('Short intro when you open a module', 'ஒரு module-ஐ திறக்கும்போது சின்ன அறிமுகம்'))}
-  ${hfRows()}
+  <div class="lbl" style="margin-top:14px">${vt('Voices on this device', 'இந்த சாதனத்தின் குரல்கள்')}</div><div class="list">${avail}</div>
+  ${missing ? '' : h`<details class="va-help"><summary>${vt('How to add more voices', 'மேலும் குரல்களை எப்படி சேர்ப்பது')}</summary>${how}</details>`}`;
+  const gAuto = h`  ${switchRow(vt('Speak when entering a page', 'பக்கத்துக்குள் நுழையும்போது பேசு'), c.entry !== false, 'vaEntryOn', '', vt('Short intro when you open a module', 'ஒரு module-ஐ திறக்கும்போது சின்ன அறிமுகம்'))}
   ${switchRow(vt('Welcome greeting on open', 'திறக்கும்போது வரவேற்பு'), c.greet, 'vaGreet')}
   ${switchRow(vt('Backup reminders', 'Backup நினைவூட்டல்'), c.remind, 'vaRemind', '', vt('Only speaks if you pick an interval below', 'கீழே இடைவெளி தேர்ந்தா மட்டும் பேசும்'))}
   <div class="lbl" style="margin-top:10px">${vt('Reminder types', 'நினைவூட்டல் வகைகள்')}</div>
@@ -11914,10 +11924,20 @@ function voiceBody() {
   <div class="lbl" style="margin-top:10px">${vt('Backup reminder', 'Backup நினைவூட்டல்')}</div>
   ${seg([['0', vt('Off', 'இல்லை')], ['5', '5 min'], ['15', '15 min'], ['30', '30 min'], ['60', '60 min']], String(c.bk), 'vaBk')}
   <div class="lbl" style="margin-top:10px">${vt('Speak when entering', 'இந்த பக்கங்களுக்குள் நுழையும்போது பேசு')}</div>
-  ${VMODS.map(([k, en, ta]) => switchRow(vt(en, ta), (c.mods || {})[k] !== false, 'vaMod', `data-mod="${k}"`))}
-  <div class="lbl" style="margin-top:14px">${vt('Voices on this device', 'இந்த சாதனத்தின் குரல்கள்')}</div><div class="list">${avail}</div>
-  ${missing ? '' : h`<details class="va-help"><summary>${vt('How to add more voices', 'மேலும் குரல்களை எப்படி சேர்ப்பது')}</summary>${how}</details>`}`;
+  ${VMODS.map(([k, en, ta]) => switchRow(vt(en, ta), (c.mods || {})[k] !== false, 'vaMod', `data-mod="${k}"`))}`;
+  return h`  <p class="muted small"><b>${vt('Demo', 'டெமோ')}</b> · ${vt('This feature is still a demo and may change.', 'இந்த வசதி இன்னும் டெமோ நிலையில் உள்ளது; மாறக்கூடும்.')}</p><p class="muted small">${vt('Uses your device\'s built-in voices; nothing is sent anywhere. Browsers allow automatic speech only after you tap or press a key once on the page, so the welcome plays after your first tap.', 'உன் சாதனத்தின் குரல்களை மட்டும் பயன்படுத்தும்; எதுவும் வெளியே போகாது. Browser, பக்கத்துல ஒரு தடவ தொட்ட பிறகுதான் தானியங்கி speech அனுமதிக்கும்; அதனால வரவேற்பு முதல் தொடுதலுக்கு அப்புறம் ஒலிக்கும்.')}</p>
+  ${switchRow(vt('Voice Assistant (Demo)', 'Voice Assistant (டெமோ)'), c.on, 'vaOn', '', vt('Turns automatic speech on or off', 'தானியங்கி speech-ஐ இயக்கு/நிறுத்து'))}
+  <label class="field" style="margin-top:10px"><span class="lbl">${vt('Language', 'மொழி')}</span><select class="inp" data-change="vaLangSel">${[['en', 'English'], ['ta', 'தமிழ்'], ['ml', 'മലയാളം']].map(([k, n]) => h`<option value="${k}" ${k === L ? 'selected' : ''}>${n}</option>`)}</select></label>
+  <label class="field" style="margin-top:10px"><span class="lbl">${vt('Speaking mode', 'பேசும் முறை')}</span><select class="inp" data-change="vaModeSel">${[['q', vt('Quick', 'சுருக்கம்')], ['b', vt('Balanced', 'நடுத்தரம்')], ['d', vt('Detailed', 'விரிவு')]].map(([k, n]) => h`<option value="${k}" ${k === vaMode() ? 'selected' : ''}>${n}</option>`)}</select></label>
+  <label class="field" style="margin-top:10px"><span class="lbl">${vt('Personality', 'பாணி')}</span><select class="inp" data-change="vaStyleSel">${[['f', vt('Friendly', 'நட்பு')], ['m', vt('Motivational', 'ஊக்கம்')], ['s', vt('Strict', 'கண்டிப்பு')]].map(([k, n]) => h`<option value="${k}" ${k === c.style ? 'selected' : ''}>${n}</option>`)}</select></label>
+  <p id="va-status" class="va-status ${VA.statusKind}" ${VA.status ? '' : 'hidden'}>${VA.status}</p>
+  ${missing ? h`<div class="va-warn"><b>${vt('No ' + VLE[L] + ' voice on this device.', 'இந்த சாதனத்துல ' + VLN[L] + ' குரல் இல்ல.')}</b> ${vt('I will stay silent in ' + VLE[L] + ' instead of reading it in the wrong voice.', 'தப்பான குரல்ல படிக்காம ' + VLN[L] + '-ல நிசப்தமா இருப்பேன்.')}${how}</div>` : ''}
+  ${noVoicesAtAll ? h`<p class="muted small">${vt('Waiting for the browser to list its voices… tap Refresh voices if this stays empty.', 'Browser குரல்களைப் பட்டியலிட காத்திருக்கு… காலியாவே இருந்தா "குரல்களைப் புதுப்பி" அழுத்து.')}</p>` : ''}
+  ${grp('icon', 'mic', vt('Icon & listening', 'Icon & கேட்டல்'), vt('Tap behaviour, hands-free, eyes', 'தொடுதல், hands-free, கண்கள்'), gIcon)}
+  ${grp('voice', 'volume', vt('Voice & sound', 'குரல் & ஒலி'), vt('Voice, speed, volume, test', 'குரல், வேகம், ஒலி, சோதனை'), gVoice)}
+  ${grp('auto', 'bell', vt('Automatic speech & reminders', 'தானியங்கி பேச்சு & நினைவூட்டல்'), vt('Greeting, page intros, quiet hours', 'வரவேற்பு, page அறிமுகம், அமைதி நேரம்'), gAuto)}`;
 }
+ACT.vaSec = d => { VA.sec = { ...(VA.sec || { icon: 1 }), [d.k]: !(VA.sec || { icon: 1 })[d.k] }; refresh(); };
 CHG.vaOn = v => { vaSet({ on: !!v }); if (!v) { vaStop(); VA.timers.forEach(clearInterval); VA.timers = []; vaStatus(''); } else { VA.gest = true; VA.init = false; vaInit(); VA.greeted = true; vaArm(); } try { vaEnsureFab(); } catch (e) { } refresh(); };
 CHG.vaGreet = v => vaSet({ greet: !!v });
 CHG.vaRemind = v => { vaSet({ remind: !!v }); vaArm(); };
@@ -12488,6 +12508,7 @@ function vaHfStart() {
   let lastFinal = '';
   rec.onstart = () => { HF.fails = 0; vaStatus(vt('Hands-free is listening. Say "Hey Padi" or a command.', 'Hands-free கேட்டுகிட்டு இருக்கு. "ஹே படி" அல்லது ஒரு command சொல்லு.'), 'ok'); vaFloatEnsure(); };
   rec.onresult = e => {
+    if (VA.dx === 'speaking' || VA.dx === 'cooldown') return;   /* half-duplex: nothing heard while it speaks */
     for (let k = e.resultIndex; k < e.results.length; k++) {
       const r = e.results[k], tx = (r[0] && r[0].transcript || '').toLowerCase().trim(); if (!tx) continue;
       /* "wait" / "stop" cuts the assistant off immediately, even before the sentence is final */
@@ -12498,7 +12519,7 @@ function vaHfStart() {
       if (w) { const rest = tx.slice(tx.indexOf(w) + w.length).replace(/^[\s,.!?]+/, ''); HF.armed = Date.now() + 9000; vaStop();
         if (rest.length > 1) { HF.armed = 0; VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(rest, false); } else { try { sound && sound('click'); } catch (x) { } vaStatus(vt('Yes? I\'m listening…', 'சொல்லு, கேட்டுகிட்டு இருக்கேன்…'), 'ok'); vaSpeak([['Yes?', 'சொல்லு?', 'പറയൂ?'][VLI[vaCfg().lang] || 0]], { force: true, quiet: true }); } continue; }
       if (HF.armed && Date.now() < HF.armed) { HF.armed = 0; VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(tx, false); continue; }
-      if (VA.always) { VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(tx, false); continue; }
+      if (VA.always) { if (Date.now() - (VA.speakEnd || 0) < 900) continue; VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(tx, true); continue; }   /* strict: only clear commands; its own echo is never an answer */
       VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(tx, true); if (VA.hfRetry) { lastFinal = ''; VA.hfRetry = 0; }   /* no wake word: only clear commands are acted on, ordinary talk is ignored */
     }
   };
@@ -12528,6 +12549,7 @@ function hfRows() {
   <details class="va-help"><summary>${vt('What can I say?', 'என்ன சொல்லலாம்?')}</summary><ul class="va-cmds">${(HF_HELP[L] || HF_HELP.en).map(x => h`<li>${x}</li>`)}</ul></details>
   <label class="field" style="margin-top:10px"><span class="lbl">${vt('When I tap the icon', 'Icon-ஐ தொட்டா')}</span><select class="inp" data-change="vaTapSel">${[['once', vt('Listen for one command', 'ஒரு command மட்டும் கேள்')], ['always', vt('Stay listening until I tap again', 'மறுபடி தொடும்வரை கேட்டுகிட்டே இரு')]].map(([k, l]) => h`<option value="${k}" ${(c.tap || 'once') === k ? 'selected' : ''}>${l}</option>`)}</select></label>
   <label class="field" style="margin-top:10px"><span class="lbl">${vt('Eyes fall asleep when I am idle', 'நான் சும்மா இருந்தா கண் தூங்கும்')}</span><select class="inp" data-change="vaSleepSel">${[['fast', vt('Sleepy (after 10 seconds)', 'தூக்கம் (10 நொடிக்கு அப்புறம்)')], ['normal', vt('Normal (after 15 seconds)', 'சாதாரணம் (15 நொடிக்கு அப்புறம்)')], ['slow', vt('Slow (after 40 seconds)', 'மெதுவா (40 நொடிக்கு அப்புறம்)')], ['off', vt('Never sleep', 'தூங்கவே தூங்காது')]].map(([k, l]) => h`<option value="${k}" ${(c.sleep || 'normal') === k ? 'selected' : ''}>${l}</option>`)}</select></label>
+  <label class="field" style="margin-top:10px"><span class="lbl">${vt('Float around the screen', 'Screen முழுக்க மிதக்கும்')}</span><select class="inp" data-change="vaDriftSel">${[['slow', vt('Slowly', 'மெதுவா')], ['veryslow', vt('Very slowly', 'ரொம்ப மெதுவா')], ['off', vt('Stay where I put it', 'நான் வச்ச இடத்துலயே இரு')]].map(([k, l]) => h`<option value="${k}" ${(c.drift || 'slow') === k ? 'selected' : ''}>${l}</option>`)}</select></label>
   <p class="muted small">${vt('On a PC: press Alt + A to start listening.', 'PC-ல: Alt + A அழுத்தினா கேட்க ஆரம்பிக்கும்.')}</p>
   <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button class="btn" data-act="vaResetPos">${vt('Reset icon position', 'Icon இடத்தை மீட்டமை')}</button></div>`;
 }
@@ -12639,6 +12661,8 @@ const VN_SEARCH = /\bsearch\b|தேடு|തിരയ/;
 const VN_NEWNOTE = /((create|make|add|write|new|start).*\b(note|notes)\b)|((புதிய|புது).*(நோட்|குறிப்பு))|((പുതിയ).*(നോട്ട്|കുറിപ്പ്))/;
 const VN_EXT = /\b(youtube|instagram|whatsapp|facebook|google|chrome|gmail|twitter)\b|யூடியூப்|இன்ஸ்டாகிராம்|வாட்ஸ்அப்|യൂട്യൂബ്|ഇൻസ്റ്റഗ്രാം|വാട്സ്ആപ്പ്/;
 const VN_EXTSAY = ['I can only open sections inside Life OS, like Habits or Finance.', 'நான் Life OS உள்ள section-களை மட்டும் தான் திறக்க முடியும், Habits, Finance மாதிரி.', 'ലൈഫ് ഒഎസിനുള്ളിലെ വിഭാഗങ്ങൾ മാത്രമേ എനിക്ക് തുറക്കാനാകൂ, ഹാബിറ്റ്സ്, ഫിനാൻസ് പോലെ.'];
+/* what its own confirmations sound like - never a command */
+const VN_ECHO = /\b(is|are) (now )?(open|opened)\b|\bwe are in\b|\bwere in\b|\byoure in\b|\byou are in\b|\bhere you go\b|\bdone\b.*\bopen|வந்தாச்சு|திறந்தாச்சு|இருக்கோம்|இருக்கே|തുറന്നു|ലാണ്|ൽ ആണ്/;
 const VN_GENERIC = /\b(section|page|screen|tab|somewhere|something|module|option|place|that|it)\b|செக்ஷன்|பக்கம்|ஏதாவது|വിഭാഗം|പേജ്/;
 
 const VN_LBL_ML = { home: 'ഹോം', finance: 'ഫിനാൻസ്', health: 'ഹെൽത്ത്', fitness: 'ഫിറ്റ്നസ്', habits: 'ഹാബിറ്റ്സ്', purchases: 'പർച്ചേസസ്', creator: 'ക്രിയേറ്റർ സ്റ്റുഡിയോ', freelance: 'ഫ്രീലാൻസിംഗ്', notes: 'നോട്ട്സ്', studies: 'സ്റ്റഡീസ്', goals: 'ഗോൾസ്', data: 'ഇംപോർട്ട് എക്സ്പോർട്ട്', settings: 'സെറ്റിംഗ്സ്', coins: 'കോയിൻസ്' };
@@ -12732,13 +12756,16 @@ function vnParse(text, strict) {
 }
 
 const _vnSpeak = vaSpeak;
-vaSpeak = function (text, o) { try { if (!(o && o.rep)) VNAV.last = { text, o }; } catch (e) { } return _vnSpeak.apply(this, arguments); };
+vaSpeak = function (text, o) { try { if (!(o && o.rep)) { VNAV.last = { text, o }; VNAV.lastAt = Date.now(); } } catch (e) { } return _vnSpeak.apply(this, arguments); };
 
 const _vnHeard = vaHandleHeard;
 vaHandleHeard = function (text, strict) {
   const c = vaCfg(), L = c.lang, i = VLI[L] || 0, conf = VA.conf || 0; VA.conf = 0;
   const key = vnNorm(text), now = Date.now();
   if (key && key === VNAV.key && now - VNAV.keyAt < 2500) return null;       /* same recognition event twice */
+  /* its own voice picked up by the mic ("Finance is open") is never a command */
+  try { if (strict || VA.always) { const lt = VNAV.last && VNAV.last.text ? vnNorm([].concat(VNAV.last.text).join(' ')) : ''; if (lt && key.split(' ').length >= 2 && Date.now() - (VNAV.lastAt || 0) < 20000 && lt.includes(key)) return null; } } catch (e) { }
+  if ((strict || VA.always) && VN_ECHO.test(key) && !/\b(please|can you|could you)\b/.test(key)) return null;
   const r = vnParse(text, strict);
   if (r && strict && conf > 0 && conf < 0.6) { VA.hfRetry = 1; return null; }                      /* hands-free: not sure what was said -> do nothing (and not remembered as handled) */
   VNAV.key = key; VNAV.keyAt = now;
@@ -12862,9 +12889,101 @@ ACT.vaHeader = () => {
   if ((c.tap || 'once') === 'always' && c.on !== false && c.mic !== false && vaRecSupported()) { VA.gest = true; vaAlwaysToggle(); return; }
   _vfHeader();
 };
-setInterval(() => { if (VA.always && !vaHfWanted()) vaAlwaysSet(false); }, 1000);
+setInterval(() => { if (VA.always && !vaHfWantedBase()) vaAlwaysSet(false); }, 1000);
 CHG.vaTapSel = v => { vaSet({ tap: v }); if (v !== 'always' && VA.always) vaAlwaysSet(false); refresh(); };
 CHG.vaSleepSel = v => { vaSet({ sleep: v }); VFACE.last = Date.now(); vfWake(); refresh(); };
+
+/* ===== the icon drifts around the screen, very slowly (a gentle float); dragging it pauses the drift for a few seconds ===== */
+const VDR = { cur: null, t: 0, paused: false, was: false };
+const VDR_SPEED = { slow: 4, veryslow: 2 };   /* px per second */
+const vdrMode = () => { const m = vaCfg().drift || 'slow'; return VDR_SPEED[m] && !window.__noDrift && document.documentElement.dataset.anim !== 'off' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? m : 'off'; };
+function vdrBounds() {
+  const S0 = VSZ * vaZ(), W = innerWidth - S0, H = innerHeight - S0, ph = innerWidth < 900;
+  const x0 = ph ? 8 : 250, y0 = ph ? 72 : 12, y1 = Math.max(y0, H - (ph ? 96 : 12));
+  return { x0, x1: Math.max(x0, W - 8), y0, y1 };
+}
+const _vdrBase = vaFloatPos;   /* the saved / default place; the drift is only an offset on top of it, drawn by the GPU (translate) so it is sub-pixel smooth */
+function vdrStep() {
+  clearTimeout(VDR.t); const el = vfEl(), m = vdrMode();
+  if (!el || m === 'off' || VDR.paused) {
+    if (el && VDR.was && m === 'off') { VDR.was = false; VDR.cur = null; el.style.transition = 'none'; el.style.translate = 'none'; void el.offsetWidth; el.style.transition = ''; }
+    VDR.t = setTimeout(vdrStep, 2500); return;
+  }
+  const z = vaZ(), base = _vdrBase(), B = vdrBounds(); let c = { x: 0, y: 0 };
+  try { const tr = getComputedStyle(el).translate; if (tr && tr !== 'none') { const q = tr.split(' ').map(parseFloat); c = { x: (q[0] || 0) * z, y: (q[1] || 0) * z }; } } catch (e) { }   /* start from wherever it is right now: never a jump */
+  const tx = B.x0 + Math.random() * (B.x1 - B.x0) - base.x, ty = B.y0 + Math.random() * (B.y1 - B.y0) - base.y, sec = Math.max(12, Math.hypot(tx - c.x, ty - c.y) / VDR_SPEED[m]);
+  VDR.was = true; el.style.willChange = 'translate'; el.style.translate = c.x / z + 'px ' + c.y / z + 'px'; void el.offsetWidth;
+  el.style.transition = `translate ${sec}s cubic-bezier(.33,0,.67,1)`; VDR.cur = { x: tx, y: ty }; el.style.translate = tx / z + 'px ' + ty / z + 'px';
+  VDR.t = setTimeout(vdrStep, sec * 1000 + 300);
+}
+(function () {
+  let down = null;
+  addEventListener('pointerdown', e => {
+    const el = vfEl(); if (!el || !el.contains(e.target)) return;
+    VDR.paused = true; clearTimeout(VDR.t); const r = el.getBoundingClientRect();
+    el.style.transition = 'none'; el.style.translate = 'none'; down = { x: r.left, y: r.top, was: VDR.was };
+    if (VDR.was) { const z = vaZ(); el.style.left = r.left / z + 'px'; el.style.top = r.top / z + 'px'; }   /* stay exactly where it floated to */
+    VDR.cur = null;
+  }, true);
+  addEventListener('pointerup', () => {
+    const el = vfEl(); if (!down || !el) return; const r = el.getBoundingClientRect(), moved = Math.hypot(r.left - down.x, r.top - down.y) > 8, was = down.was; down = null;
+    if (!moved && was) { const W = Math.max(1, innerWidth - VSZ * vaZ()), H = Math.max(1, innerHeight - VSZ * vaZ()); vaSet({ pos: { x: +(r.left / W).toFixed(4), y: +(r.top / H).toFixed(4) } }); }   /* a tap keeps the floated-to place */
+    VDR.was = false; clearTimeout(VDR.t); VDR.t = setTimeout(() => { VDR.paused = false; vdrStep(); }, moved ? 6000 : 3000);
+  }, true);
+})();
+VDR.t = setTimeout(vdrStep, 2500);
+CHG.vaDriftSel = v => { vaSet({ drift: v }); clearTimeout(VDR.t); VDR.paused = false; VDR.t = setTimeout(vdrStep, 50); refresh(); };
+
+/* 39-voice-duplex.js */
+/* ================= HALF-DUPLEX VOICE: the microphone is OFF while the assistant speaks (v1.28.10) =================
+   States: idle | listening | processing | speaking | cooldown.  VA.dx holds speaking/cooldown/idle.
+   speak() -> abort every recogniser -> ignore all results -> utterance onend -> ~900 ms cooldown -> listen again (only if still wanted). */
+const DX_COOL = 900;
+function vaVState() {
+  if (VA.dx === 'speaking') return 'speaking';
+  if (VA.dx === 'cooldown') return 'cooldown';
+  if (VA.proc && Date.now() < VA.proc) return 'processing';
+  return (HF.rec || VA.rec || VA.listening) ? 'listening' : 'idle';
+}
+function vaDxAbort() {
+  VA.lisTok = (VA.lisTok || 0) + 1;                                   /* cancels any pending single-shot start */
+  if (HF.rec) { const r = HF.rec; HF.rec = null; HF.on = false; clearTimeout(HF.t); try { r.onend = null; r.onresult = null; (r.abort || r.stop).call(r); } catch (e) { } }
+  if (VA.rec) { const r = VA.rec; VA.rec = null; try { r.onend = null; r.onresult = null; (r.abort || r.stop).call(r); } catch (e) { } try { document.documentElement.classList.remove('va-listening'); } catch (e) { } if (!VA.always) VA.listening = false; }
+}
+function vaDxStart(len) {
+  VA.dx = 'speaking'; clearTimeout(VA.dxT); clearTimeout(VA.dxMax);
+  vaDxAbort();
+  VA.dxMax = setTimeout(() => { try { vaStop(); } catch (e) { } vaDxEnd(true); }, 5000 + (len || 0) * 110);   /* failsafe if a device never fires onend */
+}
+function vaDxEnd(force) {
+  if (VA.dx !== 'speaking' && !force) return;
+  if (VA.speaking && !force) return;
+  clearTimeout(VA.dxMax); VA.dx = 'cooldown'; clearTimeout(VA.dxT);
+  VA.dxT = setTimeout(() => {
+    if (VA.speaking || VA.dx !== 'cooldown') return;
+    VA.dx = 'idle'; try { vaHfSync(); } catch (e) { }
+  }, DX_COOL);
+}
+const _dxSpeak = vaSpeak;
+vaSpeak = function (text, opts) {
+  const c = vaCfg(); const will = !!text && vaHas() && (c.on || (opts && opts.force));
+  if (will) vaDxStart(String(text).length);
+  const r = _dxSpeak.apply(this, arguments);
+  if (will && (!r || !r.ok)) { clearTimeout(VA.dxMax); VA.dx = 'idle'; try { vaHfSync(); } catch (e) { } }
+  else if (will) { VA.dxNone = setTimeout(() => { if (VA.dx === 'speaking' && !VA.speaking && !VA.cur) vaDxEnd(true); }, 4000); }
+  return r;
+};
+const _dxChip = vaChip;
+vaChip = function (on) { const r = _dxChip.apply(this, arguments); if (!on) vaDxEnd(); return r; };
+const _dxHeard = vaHandleHeard;
+vaHandleHeard = function (text, strict) {
+  if (VA.dx === 'speaking') return;                                    /* never treat anything heard during speech as a command */
+  VA.proc = Date.now() + 700;
+  return _dxHeard.apply(this, arguments);
+};
+/* base condition (is listening intended at all?) is separate from the momentary half-duplex gate */
+function vaHfWantedBase() { const c = vaCfg(); return !!(c.on && (c.hf || VA.always) && c.mic !== false && vaRecSupported() && !document.hidden); }
+vaHfWanted = function () { return vaHfWantedBase() && VA.dx !== 'speaking' && VA.dx !== 'cooldown'; };
 
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
