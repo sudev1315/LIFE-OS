@@ -1978,13 +1978,35 @@ html[data-anim=off].va-sleep .va-hb.float .va-zzz i{opacity:1}
 }
 /* system bars colour (status bar / navigation bar): exactly two variants for every skin & theme */
 html:not(#x):not(#y){--bar:#ffffff}html[data-theme=dark]:not(#x):not(#y){--bar:#000000}
+
+/* ===== v1.29.4 — assistant captions (thought bubble above / typed reply below) + hold menu ===== */
+.va-cap{position:fixed;z-index:2390;pointer-events:none;width:max-content;max-width:280px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;line-height:1.35;text-align:center;
+  background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 6px 20px rgba(0,0,0,.14);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .26s ease,transform .26s ease;overflow-wrap:anywhere}
+.va-cap.dn{transform:translateY(-6px) scale(.96)}
+.va-cap.on{opacity:1;transform:none}
+.va-cap.me{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));border-radius:22px}
+.va-cap.bot{text-align:left;border-radius:20px}
+.va-cap .va-cap-t{display:block;white-space:pre-wrap}
+.va-cap.bot .va-cap-t:not(:empty)::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--accent);animation:vacb .7s steps(1) infinite}
+@keyframes vacb{50%{opacity:0}}
+.va-cap i{position:absolute;left:calc(50% + var(--dx,0px));border-radius:50%;background:var(--surface);border:1px solid var(--border);transform:translateX(-50%)}
+.va-cap.me i{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+.va-cap.up .d1{bottom:-9px;width:9px;height:9px}.va-cap.up .d2{bottom:-17px;width:5px;height:5px}
+.va-cap.dn .d1{top:-9px;width:7px;height:7px}.va-cap.dn .d2{display:none}
+.va-menu{position:fixed;z-index:2600;min-width:230px;max-width:calc(100vw - 20px);padding:6px;border-radius:18px;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 14px 40px rgba(0,0,0,.28);opacity:0;transform:scale(.94);transform-origin:top center;transition:opacity .16s,transform .16s}
+.va-menu.on{opacity:1;transform:none}
+.va-menu button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.va-menu button:hover,.va-menu button:focus-visible{background:color-mix(in srgb,var(--accent) 12%,transparent);outline:0}
+.va-menu button span{display:grid;place-items:center;color:var(--accent)}
+.va-menu button b{font-weight:600;font-size:14px}
+@media(prefers-reduced-motion:reduce){.va-cap,.va-menu{transition:none}.va-cap.bot .va-cap-t::after{animation:none}}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.29.3', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.29.4', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -4515,6 +4537,7 @@ wn_plan|New: Today Plan & Focus mode. Your day is planned automatically from you
 wn_crcol|Creator Studio now uses the app's own cyan colour instead of pink/red (page, priority banner and menu icon).|Creator Studio இப்போ pink/red இல்லாம ஆப்போட cyan நிறத்துல இருக்கும் (page, priority banner, menu icon).|||
 wn_barsflush|Phone layout: the top header and bottom menu now join the phone's status bar and navigation bar edge to edge, solid colour with no blur or gap, on every theme.|போனில் மேல் header-உம் கீழ் menu-வும் போனோட status bar / navigation bar-ஓட gap இல்லாம, blur இல்லாம, எல்லா theme-லயும் solid நிறத்துல இணைஞ்சிருக்கும்.|||
 wn_bars2|Status bar, top header and bottom menu now use only two colours: white in light mode and black in dark mode, on every theme (including auto / phone dark mode).|Status bar, மேல் header, கீழ் menu இனி 2 நிறம் மட்டும்: light mode-ல வெள்ளை, dark mode-ல கருப்பு, எல்லா theme-லயும் (auto / போன் dark mode உட்பட).|||
+wn_vcaps|Voice assistant: hold the icon for a quick menu (turn off, hide, hide captions, type a question). Your words float above the icon, its replies type out below, each can be switched on or off. Wake word is now "Hey Buddy".|Voice assistant: icon-ஐ அழுத்திப்பிடிச்சா quick menu (நிறுத்து, மறை, எழுத்துக்களை மறை, டைப் பண்ணு). நீ சொல்றது icon மேலயும், assistant பேசுறது கீழயும் type ஆகி தெரியும், ரெண்டையும் தனித்தனியா ஆன்/ஆஃப் பண்ணலாம். Wake word இப்போ "Hey Buddy".|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -11476,6 +11499,7 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.4', date: '2026-12-23', items: ['wn_vcaps'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.3', date: '2026-12-22', items: ['wn_bars2'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.2', date: '2026-12-22', items: ['wn_barsflush'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.1', date: '2026-12-22', items: ['wn_crcol'] },
@@ -11694,7 +11718,7 @@ function perfApply() { document.documentElement.dataset.perf = perfTier(); }
 /* 33-voice.js */
 /* ===== Voice Assistant (v1.24.0) — native SpeechSynthesis only, optional, offline-capable ===== */
 const VA = { voices: [], loaded: false, speaking: false, gest: false, greeted: false, timers: [], navT: 0, cur: null, status: '', statusKind: '' };
-const vaCfg = () => ({ on: true, lang: 'en', style: 'f', voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 0, v2: 1, mode: 'b', hf: false, pos: null, explain: true, mic: true, entry: true, rmc: {}, qh: { on: false, from: 22, to: 7 }, ...(S.voice || {}) });
+const vaCfg = () => ({ on: true, lang: 'en', style: 'f', voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 0, v2: 1, mode: 'b', hf: false, pos: null, capMe: true, capBot: true, explain: true, mic: true, entry: true, rmc: {}, qh: { on: false, from: 22, to: 7 }, ...(S.voice || {}) });
 const vaSet = (patch) => { S.voice = { ...vaCfg(), ...patch, v2: 1 }; saveS({}); };
 const vaHas = () => typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
 const vaLS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { } return null; };
@@ -11959,6 +11983,8 @@ function voiceBody() {
     <li>${vt('Then come back here and tap Refresh voices. A website cannot download voices for you.', 'பிறகு இங்க வந்து "குரல்களைப் புதுப்பி" அழுத்து. இணையதளத்தால் குரல்களை download பண்ண முடியாது.')}</li></ol></div>`;
   const grp = (k, icon, title, sub, body) => { const open = (VA.sec || { icon: 1 })[k]; return h`<div class="va-grp"><button class="va-gh" data-act="vaSec" data-k="${k}" aria-expanded="${open ? 'true' : 'false'}"><span class="va-gi">${ic(icon, 18)}</span><span class="va-gt"><b>${title}</b><small>${sub}</small></span><span class="va-chev ${open ? 'on' : ''}">${ic('right', 16)}</span></button>${open ? h`<div class="va-gb">${body}</div>` : ''}</div>`; };
   const gIcon = h`  ${switchRow(vt('Show Life Assistant icon', 'Life Assistant icon-ஐ காட்டு'), c.explain !== false, 'vaExplainOn', '', vt('Tap it and speak a command. Drag it anywhere you like; hold it to type a question.', 'தொட்டு command சொல்லு. எங்க வேணாலும் இழுத்து வைக்கலாம்; அழுத்திப்பிடிச்சா கேள்வி டைப் பண்ணலாம்.'))}
+  ${switchRow(vt('Show what I say (above the icon)', 'நான் சொல்றத காட்டு (icon மேல)'), c.capMe !== false, 'vaCapMe', '', vt('A small thought bubble over the icon shows your words.', 'Icon மேல சின்ன bubble-ல நீ சொல்றது தெரியும்.'))}
+  ${switchRow(vt('Show what the assistant says (below the icon)', 'Assistant பேசுறத காட்டு (icon கீழ)'), c.capBot !== false, 'vaCapBot', '', vt('The reply types out under the icon and fades away.', 'Reply icon கீழ type ஆகி மறையும்.'))}
   ${switchRow(vt('Voice commands (mic)', 'Voice commands (mic)'), c.mic !== false, 'vaMicOn', '', vaRecSupported() ? vt('Say things like "Open Finance". Some browsers send audio to their speech service.', '"Finance திற" மாதிரி சொல்லலாம். சில browser audio-வை தங்கள் speech service-க்கு அனுப்பும்.') : vt('Not supported in this browser; the Explain button still works.', 'இந்த browser-ல ஆதரவு இல்ல; Explain பொத்தான் வேலை செய்யும்.'))}
   ${hfRows()}`;
   const gVoice = h`  ${vs.length ? h`<label class="field"><span class="lbl">${vt('Voice', 'குரல்')}</span><select class="inp" data-change="vaVoice"><option value="">${vt('Automatic', 'தானியங்கி')}</option>${vs.map(v => h`<option value="${v.voiceURI}" ${(c.voice || {})[L] === v.voiceURI ? 'selected' : ''}>${v.name}${v.localService ? '' : ' (online)'}</option>`)}</select></label>` : ''}
@@ -12253,7 +12279,7 @@ ACT.vaListen = () => {
       for (let k = e.resultIndex || 0; k < e.results.length; k++) {
         const r = e.results[k], a = r && r[0]; if (!a) continue;
         if (r.isFinal) { if (deliver(a.transcript, a.confidence)) return; }
-        else { best = a.transcript || best; bestConf = a.confidence || 0; }   /* interim: never executed on its own */
+        else { best = a.transcript || best; bestConf = a.confidence || 0; try { vaCapMe(best, false); } catch (x) { } }   /* interim: never executed on its own */
       }
     };
     rec.finishBest = () => { if (!got && best) deliver(best, bestConf); };
@@ -12297,11 +12323,12 @@ ACT.vaHeader = () => {
   if (vaCfg().mic !== false && !vaRecSupported() && !VA.noRecTold) { VA.noRecTold = 1; toast(vaMicSupportNote(), 'warn', 5000); }
   ACT.vaAsk();
 };
-/* press and hold the icon to open the ask box (type or use the mic) */
+/* press and hold the icon to open the quick menu */
 (function () {
   let tm = 0; const clr = () => { clearTimeout(tm); tm = 0; };
-  document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('.va-hb'); if (!b) return; clr(); tm = setTimeout(() => { VA.lp = true; setTimeout(() => { VA.lp = false; }, 700); ACT.vaAsk(); }, 600); }, true);
-  ['pointerup', 'pointercancel', 'pointerleave', 'scroll'].forEach(ev => document.addEventListener(ev, clr, true));
+  document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('.va-hb'); if (!b) return; clr(); tm = setTimeout(() => { VA.lp = true; setTimeout(() => { VA.lp = false; }, 700); ACT.vaMenu(); }, 600); }, true);
+  document.addEventListener('pointermove', e => { if (tm && e.target.closest && e.target.closest('.va-hb') && e.movementX * e.movementX + e.movementY * e.movementY > 36) clr(); }, true);
+  ['pointerup', 'pointercancel', 'scroll'].forEach(ev => document.addEventListener(ev, clr, true));   /* not pointerleave: the icon captures the pointer, which fires it at once */
   document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.va-hb')) e.preventDefault(); }, true);
 })();
 ACT.vaAskMic = () => { try { closeModal(); } catch (e) { } ACT.vaListen(); };
@@ -12515,7 +12542,7 @@ CHG.vaQhTo = v => vaSet({ qh: { from: 22, to: 7, ...(vaCfg().qh || {}), to: +v }
 CHG.vaEntryOn = v => vaSet({ entry: !!v });
 
 /* 36-voice-float.js */
-/* ===== Life Assistant floating icon (drag anywhere) + hands-free listening ("Hey Padi", "wait") — v1.27.0 ===== */
+/* ===== Life Assistant floating icon (drag anywhere) + hands-free listening ("Hey Buddy", "wait") — v1.27.0 ===== */
 const VSZ = 54;
 const vaZ = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;   /* Compact/Tiny density zooms the page: keep the icon's real on-screen size in mind */
 function vaFloatPos() {
@@ -12564,14 +12591,14 @@ ACT.vaResetPos = () => { vaSet({ pos: null }); vaFloatEnsure(); toast(vt('Icon m
 
 /* ---------- hands-free listening ---------- */
 const HF = { on: false, rec: null, armed: 0, fails: 0, t: 0 };
-const HF_WAKE = ['hey padi', 'hey paadi', 'hey pady', 'hay padi', 'hey patti', 'hey life assistant', 'ஹே படி', 'ஹேய் படி', 'ஹே பாடி', 'ஹேய் பாடி', 'ஹாய் படி', 'ഹേയ് പടി', 'ഹേ പടി', 'ഹായ് പടി'];
+const HF_WAKE = ['hey buddy', 'hay buddy', 'hey buddie', 'hey budy', 'hey bud', 'hey body', 'hi buddy', 'hey life assistant', 'ஹே பட்டி', 'ஹேய் பட்டி', 'ஹாய் பட்டி', 'ஹே பாடி', 'ஹேய் பாடி', 'ஹே பட்டீ', 'ஹே பாடீ', 'ஹே பட்', 'ഹേയ് ബഡ്ഡി', 'ഹേ ബഡ്ഡി', 'ഹായ് ബഡ്ഡി', 'ഹേയ് ബഡി', 'ഹേ ബഡി'];
 const vaIsMobile = () => { try { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (matchMedia && matchMedia('(pointer:coarse)').matches); } catch (e) { return false; } };
 function vaHfWanted() { const c = vaCfg(); return !HF.paused && !!(c.on && (c.hf || VA.always) && c.mic !== false && vaRecSupported() && !document.hidden); }
 function vaHfStart() {
   if (HF.rec || !vaHfWanted() || VA.rec) return; const Rec = vaRecCtor(); const rec = new Rec(); HF.rec = rec; HF.on = true;
   rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1; rec.lang = VTAG[vaCfg().lang];
   let lastFinal = '';
-  rec.onstart = () => { HF.fails = 0; vaStatus(vt('Hands-free is listening. Say "Hey Padi" or a command.', 'Hands-free கேட்டுகிட்டு இருக்கு. "ஹே படி" அல்லது ஒரு command சொல்லு.'), 'ok'); vaFloatEnsure(); };
+  rec.onstart = () => { HF.fails = 0; vaStatus(vt('Hands-free is listening. Say "Hey Buddy" or a command.', 'Hands-free கேட்டுகிட்டு இருக்கு. "ஹே பட்டி" அல்லது ஒரு command சொல்லு.'), 'ok'); vaFloatEnsure(); };
   rec.onresult = e => {
     if (VA.dx === 'speaking' || VA.dx === 'cooldown') return;   /* half-duplex: nothing heard while it speaks */
     for (let k = e.resultIndex; k < e.results.length; k++) {
@@ -12607,13 +12634,13 @@ setTimeout(() => { try { vaHfSync(); } catch (e) { } }, 1800);
 setInterval(() => { try { if (vaCfg().hf && !HF.rec) vaHfSync(); } catch (e) { } }, 20000);
 CHG.vaHf = v => { vaSet({ hf: !!v }); if (v) { VA.gest = true; if (!vaRecSupported()) { vaSet({ hf: false }); toast(vt('This browser does not support speech recognition.', 'இந்த browser speech recognition-ஐ ஆதரிக்காது.'), 'warn'); } else vaHfSync(); } else vaHfStop(); refresh(); };
 const HF_HELP = {
-  en: ['Open Finance / Fitness / Habits / Goals …', 'Explain this page · Explain my savings', 'How many habits are pending?', 'How many tasks are pending today in total?', 'Creator Studio pending work · Freelancing pending payments', 'What is today\'s workout? · What is my weight?', 'What are my active goals? · Show my recent purchases', 'When was my last backup?', 'Go back to Home', 'Wait / Stop — stops the assistant while it is speaking', 'Hey Padi — wakes the assistant (hands-free)'],
-  ta: ['Finance திற / Fitness திற / Habits திற …', 'இந்த பக்கத்தை விளக்கு · என் savings விளக்கு', 'எத்தனை habits மீதம்?', 'இன்னைக்கு மொத்தம் எத்தனை வேலை மீதம்?', 'Creator Studio-ல எத்தனை வேலை மீதம் · Freelancing பாக்கி', 'இன்னைக்கு workout என்ன? · என் எடை என்ன?', 'என் active goals என்ன? · சமீபத்துல வாங்கினது', 'கடைசி backup எப்போ?', 'Home-க்கு போ', 'வெயிட் / நிறுத்து — பேசும்போது நிறுத்தும்', 'ஹே படி — assistant-ஐ எழுப்பும் (hands-free)'],
+  en: ['Open Finance / Fitness / Habits / Goals …', 'Explain this page · Explain my savings', 'How many habits are pending?', 'How many tasks are pending today in total?', 'Creator Studio pending work · Freelancing pending payments', 'What is today\'s workout? · What is my weight?', 'What are my active goals? · Show my recent purchases', 'When was my last backup?', 'Go back to Home', 'Wait / Stop — stops the assistant while it is speaking', 'Hey Buddy — wakes the assistant (hands-free)'],
+  ta: ['Finance திற / Fitness திற / Habits திற …', 'இந்த பக்கத்தை விளக்கு · என் savings விளக்கு', 'எத்தனை habits மீதம்?', 'இன்னைக்கு மொத்தம் எத்தனை வேலை மீதம்?', 'Creator Studio-ல எத்தனை வேலை மீதம் · Freelancing பாக்கி', 'இன்னைக்கு workout என்ன? · என் எடை என்ன?', 'என் active goals என்ன? · சமீபத்துல வாங்கினது', 'கடைசி backup எப்போ?', 'Home-க்கு போ', 'வெயிட் / நிறுத்து — பேசும்போது நிறுத்தும்', 'ஹே பட்டி (Hey Buddy) — assistant-ஐ எழுப்பும் (hands-free)'],
   ml: ['ഫിനാൻസ് തുറക്കൂ / ഫിറ്റ്നസ് തുറക്കൂ …', 'ഈ പേജ് വിശദീകരിക്കൂ · എന്റെ സമ്പാദ്യം വിശദീകരിക്കൂ', 'എത്ര ശീലങ്ങൾ ബാക്കി?', 'ഇന്ന് ആകെ എത്ര ജോലി ബാക്കി?', 'ക്രിയേറ്റർ സ്റ്റുഡിയോയിൽ ബാക്കി ജോലികൾ', 'ഇന്നത്തെ വർക്കൗട്ട് എന്ത്?', 'ഹോമിലേക്ക് പോകൂ', 'വെയ്റ്റ് / നിർത്തൂ — സംസാരിക്കുമ്പോൾ നിർത്തും', 'ഹേയ് പടി — അസിസ്റ്റന്റിനെ ഉണർത്തും'],
 };
 function hfRows() {
   const c = vaCfg(), sup = vaRecSupported(), L = c.lang;
-  return h`${switchRow(vt('Hands-free listening ("Hey Padi")', 'Hands-free கேட்டல் ("ஹே படி")'), !!c.hf && sup, 'vaHf', '', sup ? vt('Keeps the microphone on while this app is open. Say "Hey Padi", then a command; say "wait" to stop it. Chrome may send audio to its speech service.', 'இந்த app திறந்திருக்கும்போது microphone ON-ல இருக்கும். "ஹே படி" சொல்லிட்டு command சொல்லு; "வெயிட்" சொன்னா நிறுத்தும். Chrome audio-வை தன் speech service-க்கு அனுப்பலாம்.') : vt('Not supported in this browser.', 'இந்த browser-ல ஆதரவு இல்ல.'))}
+  return h`${switchRow(vt('Hands-free listening ("Hey Buddy")', 'Hands-free கேட்டல் ("ஹே பட்டி")'), !!c.hf && sup, 'vaHf', '', sup ? vt('Keeps the microphone on while this app is open. Say "Hey Buddy", then a command; say "wait" to stop it. Chrome may send audio to its speech service.', 'இந்த app திறந்திருக்கும்போது microphone ON-ல இருக்கும். "ஹே பட்டி" சொல்லிட்டு command சொல்லு; "வெயிட்" சொன்னா நிறுத்தும். Chrome audio-வை தன் speech service-க்கு அனுப்பலாம்.') : vt('Not supported in this browser.', 'இந்த browser-ல ஆதரவு இல்ல.'))}
   <details class="va-help"><summary>${vt('What can I say?', 'என்ன சொல்லலாம்?')}</summary><ul class="va-cmds">${(HF_HELP[L] || HF_HELP.en).map(x => h`<li>${x}</li>`)}</ul></details>
   <label class="field" style="margin-top:10px"><span class="lbl">${vt('When I tap the icon', 'Icon-ஐ தொட்டா')}</span><select class="inp" data-change="vaTapSel">${[['once', vt('Listen for one command', 'ஒரு command மட்டும் கேள்')], ['always', vt('Stay listening until I tap again', 'மறுபடி தொடும்வரை கேட்டுகிட்டே இரு')]].map(([k, l]) => h`<option value="${k}" ${(c.tap || 'once') === k ? 'selected' : ''}>${l}</option>`)}</select></label>
   <label class="field" style="margin-top:10px"><span class="lbl">${vt('Eyes fall asleep when I am idle', 'நான் சும்மா இருந்தா கண் தூங்கும்')}</span><select class="inp" data-change="vaSleepSel">${[['fast', vt('Sleepy (after 10 seconds)', 'தூக்கம் (10 நொடிக்கு அப்புறம்)')], ['normal', vt('Normal (after 15 seconds)', 'சாதாரணம் (15 நொடிக்கு அப்புறம்)')], ['slow', vt('Slow (after 40 seconds)', 'மெதுவா (40 நொடிக்கு அப்புறம்)')], ['off', vt('Never sleep', 'தூங்கவே தூங்காது')]].map(([k, l]) => h`<option value="${k}" ${(c.sleep || 'normal') === k ? 'selected' : ''}>${l}</option>`)}</select></label>
@@ -13226,6 +13253,102 @@ function planHomeCard() {
   const s = planSummary(), top = s.next.slice(0, 3);
   return dashCard('plan', vt('Today Plan', 'இன்றைய திட்டம்'), 'target', h`<div class="pl-prog sm"><i style="width:${s.pct}%"></i></div><div class="muted small">${s.done}/${s.total} ${vt('done', 'முடிஞ்சது')}${plToday() ? ' · ' + plToday() + ' ' + vt('min focus', 'நிமி focus') : ''}</div>${top.length ? h`<div class="list compact">${top.map(x => h`<div class="row-item static"><span>${x.title}</span></div>`)}</div>` : (s.total ? h`<p class="ok small">${vt('All done!', 'எல்லாம் முடிஞ்சுது!')}</p>` : h`<p class="muted small">${vt('Nothing scheduled today', 'இன்று எதுவும் இல்ல')}</p>`)}<div class="row"><button class="btn sm primary" data-act="go" data-r="plan">${ic('timer', 14)} ${vt('Plan & Focus', 'Plan & Focus')}</button></div>`);
 }
+
+/* 42-voice-caps.js */
+/* ===== Life Assistant captions + hold menu (v1.29.4) =====
+   - what YOU say floats above the icon in a small thought bubble;
+   - what the ASSISTANT says types out below the icon and fades away;
+   - both can be switched on / off separately (Settings → Life Assistant, or hold the icon);
+   - holding the icon opens a quick menu (turn off, hide icon, hide captions, type a question). */
+const VCAP = { meT: 0, botT: 0, botI: 0, botHide: 0 };
+const vcOn = k => vaCfg()[k] !== false;
+function vcLayer(id, cls) {
+  let el = document.getElementById(id);
+  if (!el) { el = document.createElement('div'); el.id = id; el.className = 'va-cap ' + cls; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<span class="va-cap-t"></span><i class="d1"></i><i class="d2"></i>'; document.body.appendChild(el); }
+  return el;
+}
+/* put a bubble above / below the icon, kept inside the screen; the little dots always point at the icon */
+function vcPlace(el, side) {
+  const ic0 = document.getElementById('vafloat'); if (!ic0 || !el) return;
+  const z = vaZ(), r = ic0.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+  el.style.maxWidth = Math.min(280, vw - 20) / z + 'px';
+  const w = el.offsetWidth * z, hgt = el.offsetHeight * z, cx = r.left + r.width / 2;
+  let left = Math.min(vw - 10 - w, Math.max(10, cx - w / 2));
+  let up = side === 'up'; const room = up ? r.top - hgt - 22 : vh - r.bottom - hgt - 14;
+  if (room < 4) up = !up;
+  const top = up ? r.top - hgt - 20 : r.bottom + 12;
+  el.style.left = left / z + 'px'; el.style.top = Math.max(4, top) / z + 'px';
+  el.style.setProperty('--dx', (cx - left) / z + 'px'); el.classList.toggle('up', up); el.classList.toggle('dn', !up);
+}
+function vcShow(el, side) { vcPlace(el, side); requestAnimationFrame(() => { vcPlace(el, side); el.classList.add('on'); }); }
+function vcHide(el) { if (el) el.classList.remove('on'); }
+function vcDrop(id) { const el = document.getElementById(id); if (el) { el.classList.remove('on'); setTimeout(() => { if (!el.classList.contains('on')) el.remove(); }, 400); } }
+
+/* ---- what I say (above the head) ---- */
+function vaCapMe(text, final) {
+  text = String(text || '').trim(); if (!text || !vcOn('capMe') || vaCfg().explain === false) return;
+  const el = vcLayer('vacap-me', 'me'); el.querySelector('.va-cap-t').textContent = text.length > 140 ? '…' + text.slice(-140) : text;
+  vcShow(el, 'up'); clearTimeout(VCAP.meT);
+  VCAP.meT = setTimeout(() => { vcDrop('vacap-me'); }, final ? 2600 + Math.min(2400, text.length * 40) : 6000);
+}
+/* ---- what the assistant says (below the head, typed out) ---- */
+function vaCapBot(text) {
+  text = String(text || '').replace(/\s+/g, ' ').trim(); if (!text || !vcOn('capBot') || vaCfg().explain === false) return;
+  const el = vcLayer('vacap-bot', 'bot'), t = el.querySelector('.va-cap-t');
+  clearInterval(VCAP.botI); clearTimeout(VCAP.botT); clearTimeout(VCAP.botHide);
+  t.textContent = ''; const chars = Array.from(text), step = Math.max(1, Math.ceil(chars.length / 260)), per = chars.length > 140 ? 24 : 36; let n = 0;
+  vcShow(el, 'down');
+  VCAP.botI = setInterval(() => {
+    n = Math.min(chars.length, n + step); const shown = chars.slice(0, n).join(''); t.textContent = shown.length > 170 ? '…' + shown.slice(-170) : shown; vcPlace(el, 'down');
+    if (n >= chars.length) { clearInterval(VCAP.botI); VCAP.botHide = setTimeout(() => vcDrop('vacap-bot'), 2400 + Math.min(3000, chars.length * 20)); }
+  }, per);
+}
+function vcBotOut(delay) { clearInterval(VCAP.botI); clearTimeout(VCAP.botHide); VCAP.botHide = setTimeout(() => vcDrop('vacap-bot'), delay || 600); }
+const _vcSpeak = vaSpeak;
+vaSpeak = function (text, opts) { const r = _vcSpeak.apply(this, arguments); try { if (r && r.ok !== false) vaCapBot(text); else if (r && r.reason === 'waiting') { /* retried by vaSpeak itself */ } } catch (e) { } return r; };
+const _vcStop = vaStop;
+vaStop = function () { const r = _vcStop.apply(this, arguments); try { vcBotOut(250); } catch (e) { } return r; };
+const _vcHeard = vaHandleHeard;
+vaHandleHeard = function (text, strict) { const r = _vcHeard.apply(this, arguments); try { if (r || !strict) vaCapMe(text, true); } catch (e) { } return r; };
+['resize', 'scroll'].forEach(ev => addEventListener(ev, () => { try { const a = document.getElementById('vacap-me'), b = document.getElementById('vacap-bot'); if (a && a.classList.contains('on')) vcPlace(a, 'up'); if (b && b.classList.contains('on')) vcPlace(b, 'down'); } catch (e) { } }, { passive: true }));
+/* keep bubbles with the icon while it is dragged / settings change */
+setInterval(() => { try { const a = document.getElementById('vacap-me'), b = document.getElementById('vacap-bot'); if (a && a.classList.contains('on')) vcPlace(a, 'up'); if (b && b.classList.contains('on')) vcPlace(b, 'down'); } catch (e) { } }, 250);
+
+/* ---- hold the icon: quick menu ---- */
+function vmClose() { const m = document.getElementById('vamenu'); if (m) m.remove(); document.removeEventListener('pointerdown', vmOutside, true); document.removeEventListener('keydown', vmKey, true); }
+const vmOutside = e => { if (!e.target.closest || !e.target.closest('#vamenu')) { vmClose(); } };
+const vmKey = e => { if (e.key === 'Escape') vmClose(); };
+ACT.vaMenu = () => {
+  vmClose(); const c = vaCfg(), ic0 = document.getElementById('vafloat'); if (!ic0) return;
+  const items = [
+    ['edit', vt('Type a question', 'Question டைப் பண்ணு'), 'vmAsk'],
+    ['volume', c.on ? vt('Turn off voice assistant', 'Voice assistant-ஐ நிறுத்து') : vt('Turn on voice assistant', 'Voice assistant-ஐ ஆன் பண்ணு'), 'vmOnOff'],
+    ['eyeoff', vt('Hide voice assistant', 'Voice assistant-ஐ மறை'), 'vmHide'],
+    ['idea', vcOn('capMe') ? vt('Hide my words', 'நான் சொல்றத மறை') : vt('Show my words', 'நான் சொல்றத காட்டு'), 'vmCapMe'],
+    ['sparkle', vcOn('capBot') ? vt('Hide assistant words', 'Assistant பேசுறத மறை') : vt('Show assistant words', 'Assistant பேசுறத காட்டு'), 'vmCapBot'],
+    ['settings', vt('Voice settings', 'Voice settings'), 'vmSet']];
+  const m = document.createElement('div'); m.id = 'vamenu'; m.className = 'va-menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = items.map(([i, t, a]) => `<button type="button" role="menuitem" data-vm="${a}"><span>${ic(i, 18)}</span><b>${esc(t)}</b></button>`).join('');
+  document.body.appendChild(m);
+  const z = vaZ(), r = ic0.getBoundingClientRect(), w = m.offsetWidth * z, hh = m.offsetHeight * z;
+  const left = Math.min(innerWidth - w - 10, Math.max(10, r.left + r.width / 2 - w / 2)), below = r.bottom + 10 + hh < innerHeight - 8, top = below ? r.bottom + 10 : Math.max(8, r.top - hh - 10);
+  m.style.left = left / z + 'px'; m.style.top = top / z + 'px'; requestAnimationFrame(() => m.classList.add('on'));
+  m.addEventListener('click', e => { const b = e.target.closest('[data-vm]'); if (!b) return; const a = b.dataset.vm; vmClose(); VMA[a] && VMA[a](); });
+  setTimeout(() => { document.addEventListener('pointerdown', vmOutside, true); document.addEventListener('keydown', vmKey, true); }, 0);
+};
+const VMA = {
+  vmAsk: () => ACT.vaAsk(),
+  vmOnOff: () => { const on = !vaCfg().on; vaSet({ on }); if (!on) { try { vaStop(); } catch (e) { } try { HF.rec && HF.rec.abort && HF.rec.abort(); vaHfSync && vaHfSync(); } catch (e) { } } try { vaFloatEnsure(); } catch (e) { } toast(on ? vt('Voice assistant is on.', 'Voice assistant ஆன் ஆச்சு.') : vt('Voice assistant is off. Hold the icon to turn it on again.', 'Voice assistant நின்னுடுச்சு. மறுபடி ஆன் பண்ண icon-ஐ அழுத்திப்பிடி.'), 'info', 3200); },
+  vmHide: () => { vaSet({ explain: false }); try { vcDrop('vacap-me'); vcDrop('vacap-bot'); vaStop(); vaFloatEnsure(); vaEnsureFab && vaEnsureFab(); } catch (e) { } toast(vt('Voice assistant hidden. Bring it back in Settings → Life Assistant → Show icon.', 'Voice assistant மறைஞ்சுது. Settings → Life Assistant → "icon-ஐ காட்டு"-ல திரும்ப கொண்டு வரலாம்.'), 'info', 5200); },
+  vmCapMe: () => { const v = !vcOn('capMe'); vaSet({ capMe: v }); if (!v) vcDrop('vacap-me'); toast(v ? vt('Your words will show above the icon.', 'நீ சொல்றது icon மேல தெரியும்.') : vt('Your words are hidden.', 'நீ சொல்றது மறைஞ்சுது.'), 'info', 2200); },
+  vmCapBot: () => { const v = !vcOn('capBot'); vaSet({ capBot: v }); if (!v) vcDrop('vacap-bot'); toast(v ? vt('Assistant words will show below the icon.', 'Assistant பேசுறது icon கீழ தெரியும்.') : vt('Assistant words are hidden.', 'Assistant பேசுறது மறைஞ்சுது.'), 'info', 2200); },
+  vmSet: () => { VA.sec = { ...(VA.sec || { icon: 1 }), icon: 1 }; go('settings'); }
+};
+/* an icon that is switched off opens the same menu when tapped, so it can be turned on again */
+const _vcHeader = ACT.vaHeader;
+ACT.vaHeader = function (d) { if (VA.lp) { VA.lp = false; return; } if (vaCfg().on === false) { ACT.vaMenu(); return; } return _vcHeader.apply(this, arguments); };
+CHG.vaCapMe = v => { vaSet({ capMe: !!v }); if (!v) vcDrop('vacap-me'); };
+CHG.vaCapBot = v => { vaSet({ capBot: !!v }); if (!v) vcDrop('vacap-bot'); };
 
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
