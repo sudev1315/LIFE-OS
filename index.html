@@ -2000,13 +2000,17 @@ html:not(#x):not(#y){--bar:#ffffff}html[data-theme=dark]:not(#x):not(#y){--bar:#
 .va-menu button span{display:grid;place-items:center;color:var(--accent)}
 .va-menu button b{font-weight:600;font-size:14px}
 @media(prefers-reduced-motion:reduce){.va-cap,.va-menu{transition:none}.va-cap.bot .va-cap-t::after{animation:none}}
+.impprog{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:rgba(0,0,0,.45)}
+.impprog .ipc{width:min(86vw,340px);padding:18px 20px;border-radius:18px;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 14px 40px rgba(0,0,0,.35);display:grid;gap:12px}
+.impprog .ipb{height:8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 18%,transparent);overflow:hidden}
+.impprog .ipb i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s ease}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.29.4', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.29.6', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -4538,6 +4542,13 @@ wn_crcol|Creator Studio now uses the app's own cyan colour instead of pink/red (
 wn_barsflush|Phone layout: the top header and bottom menu now join the phone's status bar and navigation bar edge to edge, solid colour with no blur or gap, on every theme.|போனில் மேல் header-உம் கீழ் menu-வும் போனோட status bar / navigation bar-ஓட gap இல்லாம, blur இல்லாம, எல்லா theme-லயும் solid நிறத்துல இணைஞ்சிருக்கும்.|||
 wn_bars2|Status bar, top header and bottom menu now use only two colours: white in light mode and black in dark mode, on every theme (including auto / phone dark mode).|Status bar, மேல் header, கீழ் menu இனி 2 நிறம் மட்டும்: light mode-ல வெள்ளை, dark mode-ல கருப்பு, எல்லா theme-லயும் (auto / போன் dark mode உட்பட).|||
 wn_vcaps|Voice assistant: hold the icon for a quick menu (turn off, hide, hide captions, type a question). Your words float above the icon, its replies type out below, each can be switched on or off. Wake word is now "Hey Buddy".|Voice assistant: icon-ஐ அழுத்திப்பிடிச்சா quick menu (நிறுத்து, மறை, எழுத்துக்களை மறை, டைப் பண்ணு). நீ சொல்றது icon மேலயும், assistant பேசுறது கீழயும் type ஆகி தெரியும், ரெண்டையும் தனித்தனியா ஆன்/ஆஃப் பண்ணலாம். Wake word இப்போ "Hey Buddy".|||
+prog_prepare|Preparing backup…|Backup தயார் ஆகுது…|||
+prog_verify|Checking the data…|Data சரிபார்க்குது…|||
+prog_save|Saving the file…|File சேமிக்குது…|||
+prog_snapshot|Making a safety backup…|பாதுகாப்பு backup எடுக்குது…|||
+unk_kept|{n} section(s) in this file are not known to this version. They are kept safely, not lost, and go into your next backup.|இந்த file-ல {n} பகுதி இந்த version-க்கு தெரியாதது. அவை இழக்கப்படாம பாதுகாப்பா வச்சிருக்கு, அடுத்த backup-லயும் சேரும்.|||
+wn_iespec|Backup & restore: progress bar while exporting / importing, clearer file names (LifeOS_Backup_date_time.json), and sections from newer backups that this version does not know are now kept safely and included in your next backup.|Backup & restore: export / import நடக்கும்போது progress bar, தெளிவான file பெயர் (LifeOS_Backup_தேதி_நேரம்.json), புது backup-ல இந்த version-க்கு தெரியாத பகுதிகள் இழக்கப்படாம பாதுகாப்பா இருந்து அடுத்த backup-லயும் சேரும்.|||
+wn_picker|Fixed: choosing a JSON file on Android (installed app) now works. The file picker no longer loses the file when the app comes back to the screen.|சரி செய்தது: Android (installed app)-ல JSON file தேர்ந்தெடுத்தா இனி வேலை செய்யும். Picker மூடி app திரும்பி வரும்போது file தொலையாது.|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -10401,7 +10412,10 @@ async function saveFile(name, text, mime) {
   if (sandboxed()) return 'unsupported';
   try { download(name, text, mime); return 'saved'; } catch (e) { return 'unsupported'; }
 }
-const backupName = (scope = 'all') => { const n = new Date(); return `lifeos-${EXPORTS[scope].file}-${todayStr()}-${pad(n.getHours())}${pad(n.getMinutes())}.json`; };
+const backupName = (scope = 'all') => { const n = new Date(), f = EXPORTS[scope].file, nm = f === 'complete' || f === 'backup' ? 'Backup' : f.split('-').map(x => x[0].toUpperCase() + x.slice(1)).join(''); return `LifeOS_${nm}_${todayStr()}_${pad(n.getHours())}${pad(n.getMinutes())}.json`; };
+/* progress overlay for long operations (large backups) */
+function progShow(text, pct) { let el = document.getElementById('impprog'); if (!el) { el = document.createElement('div'); el.id = 'impprog'; el.className = 'impprog'; el.setAttribute('role', 'status'); el.innerHTML = '<div class="ipc"><b class="ipt"></b><div class="ipb"><i></i></div></div>'; document.body.appendChild(el); } el.querySelector('.ipt').textContent = text || ''; el.querySelector('.ipb i').style.width = Math.max(4, Math.min(100, pct || 0)) + '%'; }
+function progHide() { const el = document.getElementById('impprog'); if (el) el.remove(); }
 let LASTTXT = '', LASTURL = '';
 /* manual fallback: a real tappable download link (works where a scripted download is blocked) */
 function fbLink(name, text) { try { if (LASTURL) URL.revokeObjectURL(LASTURL); LASTURL = URL.createObjectURL(new Blob([text], { type: 'application/json' })); return h`<a class="btn" href="${LASTURL}" download="${name}">${ic('download', 16)} ${t('download_file')}</a>`; } catch (e) { return ''; } }
@@ -10417,9 +10431,11 @@ function verifyBackupText(text, b) {
 }
 const exportFailed = () => openModal(t('err_generic'), h`<div class="notice bad">${ic('alert', 18)} <span>${t('export_verify_failed')}</span></div><div class="mf"><button class="btn primary" data-act="closeModal">${t('ok')}</button></div>`);
 async function doExport({ silent, scope = 'all' } = {}) {
-  const b = buildBackup(scope), text = JSON.stringify(b), name = backupName(scope); LASTTXT = text;
-  if (!verifyBackupText(text, b).ok) { exportFailed(); return name; }
-  const r = silent ? (download(name, text), 'saved') : await saveFile(name, text);
+  if (!silent) progShow(t('prog_prepare'), 25);
+  let b, text, name; try { b = buildBackup(scope); if (!silent) await new Promise(r => setTimeout(r, 30)); text = JSON.stringify(b); name = backupName(scope); LASTTXT = text; if (!silent) progShow(t('prog_verify'), 60); } catch (e) { progHide(); diag('export-build', e && e.message); exportFailed(); return ''; }
+  if (!verifyBackupText(text, b).ok) { progHide(); exportFailed(); return name; }
+  if (!silent) progShow(t('prog_save'), 85);
+  let r; try { r = silent ? (download(name, text), 'saved') : await saveFile(name, text); } finally { progHide(); }
   if (!silent && r !== 'declined') {
     await saveS({ lastExport: Date.now() }); const total = Object.entries(b.counts).filter(([k]) => k !== 'tombstones').reduce((x, y) => x + y[1], 0);
     openModal(t(r === 'saved' ? 'export_done' : 'export_manual'), h`<div class="cico ok">${ic('check', 26)}</div><p class="center"><b>${name}</b></p><p class="muted center">${t('export_done_msg', { n: total, kb: Math.max(1, Math.round(text.length / 1024)) })}</p><p class="muted small center">${t('export_transfer_tip')}</p>${r !== 'saved' ? h`<div class="notice warn">${ic('alert', 18)} <span>${t('export_not_saved')}</span></div>` : ''}<div class="mf center wrap">${r !== 'saved' && navigator.canShare && navigator.share ? h`<button class="btn primary" data-act="doShare">${ic('share', 16)} ${t('share_backup')}</button>` : ''}${fbLink(name, text)}<button class="btn" data-act="copyBackup">${ic('copy', 16)} ${t('copy_backup')}</button><button class="btn" data-act="showBackupText">${ic('data', 16)} ${t('show_text')}</button><button class="btn ${r === 'saved' ? 'primary' : ''}" data-act="closeModal">${t('ok')}</button></div>`); refresh();
@@ -10465,7 +10481,7 @@ VIEWS.data = {
       <details class="secd"><summary>${t('one_module')}</summary><div class="exgrid">${Object.keys(EXPORTS).filter(k => k !== 'all' && k !== 'quick').map(k => h`<button class="exbtn" data-act="doExport" data-v="${k}">${ic(EXPORTS[k].icon, 22)}<span><b>${t('exp_' + k)}</b><small>${k === 'settings' ? t('exp_settings_s') : t('n_records', { n: EXPORTS[k].stores.filter(x => x !== 'tombstones').reduce((a, x) => a + (cur[x] || 0), 0) })}</small></span></button>`)}</div></details>
       <p class="muted small">${t('export_transfer_tip')}</p></section>
     <section class="card"><div class="ch"><h3>${ic('download', 18)} ${t('restore_title')}</h3></div><p class="muted">${t('import_help')}</p>
-      <div class="drop" id="dropzone">${ic('upload', 28)}<b>${t('drop_here')}</b><label class="btn primary filebtn" for="impfile">${ic('upload', 16)} ${t('choose_json')}</label><input type="file" id="impfile" class="vh" data-change="impFile" data-input="impFile" aria-label="${t('choose_json')}"></div><div class="row"><button class="btn" data-act="pasteImport">${ic('copy', 16)} ${t('paste_json')}</button></div><p class="muted small">${t('picker_hint')}</p>
+      <div class="drop" id="dropzone">${ic('upload', 28)}<b>${t('drop_here')}</b><label class="btn primary filebtn" for="impfile">${ic('upload', 16)} ${t('choose_json')}</label></div><div class="row"><button class="btn" data-act="pasteImport">${ic('copy', 16)} ${t('paste_json')}</button></div><p class="muted small">${t('picker_hint')}</p>
       ${IMP.err ? h`<div class="notice bad">${ic('alert', 18)} <span>${IMP.err}</span></div>` : ''}${IMP.done ? h`<div class="notice good">${ic('check', 18)} <span>${IMP.done}</span></div>` : ''}</section></div>
     ${IMP.p ? impPreview() : ''}
     <section class="card hist"><div class="ch"><h3>${ic('refresh', 18)} ${t('history_title')}</h3><button class="btn sm" data-act="snapNow">${ic('plus', 14)} ${t('backup_now_btn')}</button></div><p class="muted small">${t('history_help', { n: SNAP_KEEP })}</p>${sn.length ? h`<div class="list">${sn.map(x => h`<div class="row-item static hrow"><span class="rmain"><b>${dtl(x.at)}</b><small><span class="pill">${snapLabel(x.reason)}</span> ${t('n_records', { n: Object.entries(x.counts).filter(e => e[0] !== 'tombstones').reduce((a, e) => a + e[1], 0) })} · ${fmtSize(x.size)}</small></span><button class="btn sm" data-act="snapRestore" data-id="${x.id}">${t('restore')}</button>${iconBtn('snapDownload', 'download', t('download_file'), { id: x.id })}${iconBtn('snapDel', 'trash', t('delete'), { id: x.id })}</div>`)}</div>` : h`<p class="muted">${t('no_restore_points')}</p>`}<p class="small center"><button class="linkish" data-act="impDiag">${t('diag_btn')}</button></p></section>
@@ -10533,6 +10549,7 @@ function impPreview() {
     <p class="imp-file"><b>${IMP.name || '?'}</b><br><small class="muted">${p.backup.exportedAt ? new Date(p.backup.exportedAt).toLocaleString(locale()) : ''} · v${p.backup.appVersion || '?'} · ${t('n_records', { n: DATA_STORES.filter(s => s !== 'tombstones').reduce((a, s) => a + p.clean[s].length, 0) })}</small>${p.settings ? h`<br><small class="muted">${t('settings_included')}</small>` : ''}</p>
     ${!DB.ok ? h`<div class="notice bad">${ic('alert', 18)} <span>${t('no_storage_warn')}</span></div>` : ''}
     ${p.steps.length ? h`<div class="notice">${ic('refresh', 18)} <span>${t('migrated_from', { a: p.from, b: BACKUP_SCHEMA })}</span></div>` : ''}
+    ${p.backup && p.backup.unknownStores && p.backup.unknownStores.length ? h`<div class="notice">${ic('shield', 18)} <span>${t('unk_kept', { n: p.backup.unknownStores.length })}</span></div>` : ''}
     ${p.repaired ? h`<div class="notice">${ic('refresh', 18)} <span>${t('repaired_n', { n: p.repaired })}</span></div>` : ''}
     ${(p.warnings || []).some(w => w.startsWith('newer:')) ? h`<div class="notice warn">${ic('alert', 18)} <span>${t('err_newer_ok')}</span></div>` : ''}
     ${p.rejected.length ? h`<div class="notice warn">${ic('alert', 18)} <span>${t('rejected_n', { n: p.rejected.length })}</span><button class="btn sm" data-act="impRejected">${t('save_skipped')}</button></div>` : ''}
@@ -10560,17 +10577,38 @@ function loadImportText(text, name) {
 /* Android pickers differ: some fire only `input`, some neither until the page regains focus. Handle all three, once per file. */
 let IMPSEEN = '';
 const impKey = f => [f.name, f.size, f.lastModified].join('|');
+/* The file <input> lives on <body>, OUTSIDE the views that are re-rendered. Android hides the page while the system picker is open and the app
+   re-renders when it comes back (visibilitychange): an input inside the view was destroyed before its change event arrived, so the chosen file
+   never reached the app (v1.29.5 and older). The label in the view still opens it (for="impfile"). */
+function impInputEnsure() {
+  let el = document.getElementById('impfile'); if (el && el.dataset.persist) return el; if (el) el.remove();
+  el = document.createElement('input'); el.type = 'file'; el.id = 'impfile'; el.className = 'vh'; el.dataset.persist = '1'; el.tabIndex = -1; el.setAttribute('aria-label', 'Choose JSON file');
+  ['change', 'input'].forEach(ev => el.addEventListener(ev, () => { diag(ev + '-event', 'files=' + (el.files ? el.files.length : 0)); impTake(el); }));
+  (document.body || document.documentElement).appendChild(el); return el;
+}
 async function impTake(el) {
   const f = el && el.files && el.files[0]; if (!f) return; const k = impKey(f), now = Date.now();
-  if (IMPSEEN === k + '|' + Math.floor(now / 3000)) return; IMPSEEN = k + '|' + Math.floor(now / 3000);
-  diag('picked', f.name + ' size=' + f.size + ' type=' + (f.type || '?'));
-  try { await importPickedFile(f); } finally { try { el.value = ''; } catch (e) { } }
+  if (IMPSEEN === k + '|' + Math.floor(now / 1500)) return; IMPSEEN = k + '|' + Math.floor(now / 1500);
+  IMP.pick = 0; clearInterval(IMP.watch); diag('picked', f.name + ' size=' + f.size + ' type=' + (f.type || '?'));
+  try { await importPickedFile(f); } catch (e) { diag('pick-error', e && (e.stack || e.message)); IMP.err = t('err_read') + ' (' + errStage(e, 'pick') + ')'; try { refresh(); } catch (z) { } }
+  finally { IMPSEEN = ''; try { el.value = ''; } catch (e) { } }   /* cleared only after the file was fully read, so the same file can be chosen again */
 }
 CHG.impFile = (v, el) => impTake(el);
 INP.impFile = (v, el) => impTake(el);
+/* while the picker is open (opened by the label), keep looking at the input: some Android versions deliver the file late or without an event */
+function impWatch() {
+  IMP.pick = Date.now(); clearInterval(IMP.watch); diag('pick-open', 'standalone=' + (matchMedia('(display-mode: standalone)').matches) + ' visible=' + !document.hidden);
+  IMP.watch = setInterval(() => {
+    const el = document.getElementById('impfile');
+    if (el && el.files && el.files.length) { diag('poll-found', el.files[0].name); impTake(el); }
+    else if (Date.now() - IMP.pick > 240000) { clearInterval(IMP.watch); IMP.pick = 0; }
+  }, 500);
+}
+document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('label[for=impfile]'); if (l) { impInputEnsure(); impWatch(); } }, true);
+impInputEnsure(); document.addEventListener('DOMContentLoaded', impInputEnsure);
 /* fallback: the picker returned a file but no event reached the page */
-const impPoll = () => setTimeout(() => { const el = document.getElementById('impfile'); if (el && el.files && el.files.length) impTake(el); }, 400);
-window.addEventListener('focus', impPoll); document.addEventListener('visibilitychange', () => { if (!document.hidden) impPoll(); });
+const impPoll = () => { [400, 1500, 4000].forEach(ms => setTimeout(() => { const el = document.getElementById('impfile'); if (el && el.files && el.files.length) impTake(el); }, ms)); };
+window.addEventListener('focus', impPoll); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (IMP.pick) diag('resume', 'app visible again, picker pending'); impPoll(); } });
 CHG.impAdd = v => { IMP.act.add = !!v; refresh(); };
 CHG.impRep = v => { IMP.act.rep = !!v; refresh(); };
 CHG.impRm = (v, el) => { v ? IMP.rm.add(el.dataset.k) : IMP.rm.delete(el.dataset.k); refresh(); };
@@ -10608,8 +10646,8 @@ ACT.impGo = async d => {
     const okc = await confirmDialog({ title: t('confirm_import'), msg: raw(esc(lines).replace(/&lt;br&gt;/g, '<br>') + '<br><br>' + esc(t('cf_safe'))), ok: t('apply_all'), danger: !!rmKeys.length });
     if (!okc) return;
   }
-  IMP.busy = true; let stage = 'start', cap = null; const pbtn = $('[data-act=impGo]'), pstep = txt => { if (pbtn) { pbtn.disabled = true; pbtn.textContent = txt; } };
-  pstep(t('importing'));
+  IMP.busy = true; let stage = 'start', cap = null; const pbtn = $('[data-act=impGo]'), pstep = (txt, pc) => { if (pbtn) { pbtn.disabled = true; pbtn.textContent = txt; } progShow(txt, pc); };
+  pstep(t('prog_snapshot'), 8);
   try {
     /* 1. complete backup of this device first; if it cannot be made nothing is changed */
     stage = 'snapshot'; diag(stage, 'before ' + totalRecords() + ' records');
@@ -10618,7 +10656,7 @@ ACT.impGo = async d => {
     let a = 0, u = 0, r = 0; const wrote = [];
     for (const s of DATA_STORES) {
       if (s === 'tombstones' || !st.has(s)) continue;
-      stage = 'write:' + s; pstep(t('importing') + ' · ' + t('store_' + s));
+      stage = 'write:' + s; pstep(t('importing') + ' · ' + t('store_' + s), 15 + 65 * (DATA_STORES.indexOf(s) + 1) / DATA_STORES.length);
       const recs = [];
       if (IMP.act.add) { recs.push(...pl.add[s]); a += pl.add[s].length; }
       if (IMP.act.rep) { const up = [...pl.update[s], ...pl.conflicts.filter(c => c.s === s).map(c => c.rec)]; recs.push(...up); u += up.length; }
@@ -10631,9 +10669,10 @@ ACT.impGo = async d => {
     for (const [, [s, id]] of [...gone]) for (const c of CHILDREN) if (c.parent === s) DB.all(c.child).filter(x => x[c.f] === id).forEach(x => gone.set(c.child + ':' + x.id, [c.child, x.id]));
     for (const [, [s, id]] of gone) if (DB.get(s, id)) { await DB.del(s, id); r++; }
     stage = 'settings'; if (setOn) { { const keep = p.backup && p.backup.noTheme ? { theme: S.theme, ui: S.ui, secUI: S.secUI } : null; S = mergeImportedSettings(S, mergeSettings(DEFAULT_S, p.settings)); if (keep) S = { ...S, ...keep }; } await saveS({}); }
+    stage = 'unknown'; { const ud = p.backup && p.backup.unknownData; if (ud && Object.keys(ud).length) { const merged = { ...(S.unknownBackupData || {}), ...ud }; if (JSON.stringify(merged).length < 4e6) { S = { ...S, unknownBackupData: merged }; await saveS({}); diag('unknown', 'kept ' + Object.keys(ud).length + ' section(s) this version does not know'); } else diag('unknown-skip', 'too large to keep'); } }
     stage = 'coins'; try { const rm = await coinReconcile(); diag('coins', 'reconciled, duplicates removed: ' + rm); } catch (e) { diag('coins-warn', e && e.message); }
     /* 3. prove it is really in IndexedDB (read back through a fresh transaction) */
-    stage = 'verify'; let missing = 0, persisted = true;
+    pstep(t('prog_verify'), 90); stage = 'verify'; let missing = 0, persisted = true;
     const by = {}; wrote.forEach(([s, x]) => (by[s] = by[s] || []).push(x));
     for (const [s, rs] of Object.entries(by)) {
       const back = await DB.readBack(s, rs.map(x => x.id));
@@ -10647,7 +10686,7 @@ ACT.impGo = async d => {
     IMP.p = IMP.plan = null; IMP.name = ''; IMP.rm = new Set(); IMP.err = missing ? (persisted ? t('err_verify', { n: missing }) : t('no_storage_warn')) : null; IMP.done = summary;
     try { fullRender(); } catch (e) { diag('render-warn', e && e.message); refresh(); } toast(t('import_ok'));
   } catch (e) { console.error(e); diag('error', e && (e.stack || e.message)); let rb = ''; if (cap) { try { stage += ' → rollback'; await restoreState(cap); rb = ' · ' + t('rolled_back'); diag('rollback', 'original data restored'); try { await loadSettings(); applyTheme(); fullRender(); } catch (z) { } } catch (z) { diag('rollback-fail', z && (z.stack || z.message)); rb = ' · ' + t('rollback_failed'); } } IMP.err = t('err_generic') + ': ' + errStage(e, stage) + rb; try { refresh(); } catch (x) { } }
-  finally { IMP.busy = false; }
+  finally { IMP.busy = false; progHide(); }
 };
 ACT.impForce = async () => { IMP.skipSnap = true; IMP.err = null; try { await saveFile(backupName('all'), JSON.stringify(buildBackup('all'))); } catch (e) { } ACT.impGo({ confirmed: false }); };
 ACT.pasteImport = () => openModal(t('paste_json'), h`<p class="muted small">${t('paste_help')}</p><textarea id="pastebox" rows="8" style="width:100%" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="{ &quot;app&quot;: &quot;LifeOS&quot; … }"></textarea><p class="muted small" id="pastestat"></p><div class="mf"><button class="btn" data-act="pasteClip">${ic('copy', 14)} ${t('paste_clip')}</button><button class="btn" data-act="closeModal">${t('cancel')}</button><button class="btn primary" data-act="pasteGo">${t('merge_btn')}</button></div>`);
@@ -10809,17 +10848,17 @@ function unwrapBackup(raw) {
   let o = raw;
   for (const k of ['backup', 'payload', 'export', 'lifeos', 'result']) if (isObj(o[k]) && !o.data && !o.tables && !o.stores && (o[k].data || o[k].tables || o[k].stores)) { o = o[k]; break; }
   const cont = [o.data, o.tables, o.stores, o.db].find(isObj);
-  const src = cont || o, stores = {}, unknown = [], warnings = [];
+  const src = cont || o, stores = {}, unknown = [], unknownData = {}, warnings = [];
   let recognised = 0;
   for (const [k, v] of Object.entries(src)) {
     if (!cont && META_KEYS.has(norm(k))) continue;
     const name = STORE_ALIAS[norm(k)];
-    if (!name) { if (cont && (Array.isArray(v) || isObj(v))) unknown.push(k); continue; }
+    if (!name) { if (cont && (Array.isArray(v) || isObj(v))) { unknown.push(k); unknownData[k] = v; } continue; }
     let arr = Array.isArray(v) ? v : isObj(v) ? Object.entries(v).map(([id, r]) => (isObj(r) ? (r.id === undefined ? { ...r, id } : r) : r)) : null;
     if (!arr) continue;
     recognised++; stores[name] = (stores[name] || []).concat(arr);
   }
-  return { o, stores, unknown, recognised, warnings, hasContainer: !!cont };
+  return { o, stores, unknown, unknownData, recognised, warnings, hasContainer: !!cont };
 }
 function inferSchema(o, st) {
   const sv = o.schemaVersion !== undefined ? o.schemaVersion : o.schema;
@@ -10845,7 +10884,7 @@ function migrateBackup(raw) {
   const data = deepCopy(u.stores); DATA_STORES.forEach(s => { if (data[s] === undefined) delete data[s]; });
   const b = {
     app: APP_ID, appName: u.o.appName || 'Personal Life Management System', appVersion: String(u.o.appVersion || u.o.version || '0.0.0'), schemaVersion: from, scope: u.o.scope, exportedAt: u.o.exportedAt || u.o.exported || '', counts: u.o.counts,
-    checksum: u.o.checksum, data, noTheme: u.o.noTheme || u.o.notheme, unknownStores: u.unknown,
+    checksum: u.o.checksum, data, noTheme: u.o.noTheme || u.o.notheme, unknownStores: u.unknown, unknownData: deepCopy(u.unknownData),
   };
   const st = u.o.settings !== undefined ? u.o.settings : (isObj(u.o.data) ? u.o.data.settings : undefined);
   const sObj = Array.isArray(st) ? st.find(x => isObj(x) && x.id === 'main') : st; if (isObj(sObj)) b.settings = deepCopy(sObj);
@@ -11499,6 +11538,8 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.6', date: '2026-12-23', items: ['wn_picker'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.5', date: '2026-12-23', items: ['wn_iespec'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.4', date: '2026-12-23', items: ['wn_vcaps'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.3', date: '2026-12-22', items: ['wn_bars2'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.2', date: '2026-12-22', items: ['wn_barsflush'] },
@@ -13476,7 +13517,7 @@ function welcome() {
   setTimeout(() => autoSnapshot().catch(() => { }), 4000);
   setTimeout(() => { try { welcome(); } catch (e) { console.error(e); } try { if (S.welcomed) startupPopup(); } catch (e) { console.error(e); } try { tick(); } catch (e) { console.error(e); } }, 400);
   setInterval(tick, 30000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { runRecurring().catch(() => { }); tick(); if (!$('#modal') && !NS.edit) refresh(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { runRecurring().catch(() => { }); tick(); if (!$('#modal') && !NS.edit && !(IMP.pick && Date.now() - IMP.pick < 240000)) refresh(); try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => { }); } catch (e) { } } });
   try { coinSoon(); } catch (e) { }
   window.__ready = true; try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
 })();
