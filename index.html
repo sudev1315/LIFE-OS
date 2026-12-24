@@ -2004,13 +2004,22 @@ html:not(#x):not(#y){--bar:#ffffff}html[data-theme=dark]:not(#x):not(#y){--bar:#
 .impprog .ipc{width:min(86vw,340px);padding:18px 20px;border-radius:18px;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 14px 40px rgba(0,0,0,.35);display:grid;gap:12px}
 .impprog .ipb{height:8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 18%,transparent);overflow:hidden}
 .impprog .ipb i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s ease}
+
+/* ===== v1.29.7 — phones: header stays bright while a sheet / dialog is open; clean home header; no cut-off nav labels ===== */
+@media(max-width:560px){
+  html:not(#x):not(#y) .overlay:not(.top){top:var(--ovtop,0)!important}
+  html:not(#x):not(#y) .overlay:not(.top) .modal{max-height:calc(100dvh - var(--ovtop,0px))!important}
+  html:not(#x):not(#y) .appbar.home .abt{display:none!important}
+  html:not(#x):not(#y) .appbar.home{justify-content:space-between!important}
+  html:not(#x):not(#y) .bottomnav .nl span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:clip}
+}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.29.6', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.29.7', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -2262,6 +2271,7 @@ nav_health|Health|ஆரோக்கியம்|ആരോഗ്യം|स्व
 nav_fitness|Fitness|உடற்பயிற்சி|ഫിറ്റ്നസ്|फिटनेस
 nav_habits|Habits|பழக்கங்கள்|ശീലങ്ങൾ|आदतें
 nav_purchases|Purchases|வாங்குதல்|വാങ്ങലുകൾ|खरीदारी
+nav_creator_s|Creator|கிரியேட்டர்|ക്രിയേറ്റർ|क्रिएटर
 nav_creator|Creator Studio|கிரியேட்டர் ஸ்டுடியோ|ക്രിയേറ്റർ സ്റ്റുഡിയോ|क्रिएटर स्टूडियो
 nav_notes|Notes|குறிப்புகள்|കുറിപ്പുകൾ|नोट्स
 nav_data|Import & Export|இறக்குமதி & ஏற்றுமதி|ഇമ്പോർട്ട് & എക്സ്പോർട്ട്|इम्पोर्ट और एक्सपोर्ट
@@ -4549,6 +4559,7 @@ prog_snapshot|Making a safety backup…|பாதுகாப்பு backup �
 unk_kept|{n} section(s) in this file are not known to this version. They are kept safely, not lost, and go into your next backup.|இந்த file-ல {n} பகுதி இந்த version-க்கு தெரியாதது. அவை இழக்கப்படாம பாதுகாப்பா வச்சிருக்கு, அடுத்த backup-லயும் சேரும்.|||
 wn_iespec|Backup & restore: progress bar while exporting / importing, clearer file names (LifeOS_Backup_date_time.json), and sections from newer backups that this version does not know are now kept safely and included in your next backup.|Backup & restore: export / import நடக்கும்போது progress bar, தெளிவான file பெயர் (LifeOS_Backup_தேதி_நேரம்.json), புது backup-ல இந்த version-க்கு தெரியாத பகுதிகள் இழக்கப்படாம பாதுகாப்பா இருந்து அடுத்த backup-லயும் சேரும்.|||
 wn_picker|Fixed: choosing a JSON file on Android (installed app) now works. The file picker no longer loses the file when the app comes back to the screen.|சரி செய்தது: Android (installed app)-ல JSON file தேர்ந்தெடுத்தா இனி வேலை செய்யும். Picker மூடி app திரும்பி வரும்போது file தொலையாது.|||
+wn_sheethdr|Phone: the top header now stays bright (white in light mode, black in dark mode) when the More sheet or a dialog opens — only the page below dims. The cut-off "H…" title on the home header is gone and the Creator tab label fits.|போன்: More sheet அல்லது dialog திறந்தாலும் மேல் header மங்காது (light-ல வெள்ளை, dark-ல கருப்பு), கீழ இருக்கிற page மட்டும் மங்கும். Home header-ல வெட்டுப்பட்ட "H…" தலைப்பு நீக்கப்பட்டது, Creator tab பெயர் முழுசா தெரியும்.|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -4899,6 +4910,8 @@ function openModal(title, body, { wide } = {}) {
   const ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'modal';
   ov.innerHTML = `<div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h3>${esc(title)}</h3><button class="btn-ic" data-act="closeModal" aria-label="${esc(t('close'))}">${ic('x', 18)}</button></div><div class="mb">${val(body)}</div></div>`;
   ov.addEventListener('mousedown', e => { if (e.target === ov) closeModal(); });
+  /* phones: the header stays bright; only the page under it is dimmed */
+  try { const hb = document.querySelector('.appbar'); if (hb && innerWidth <= 560) { const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; ov.style.setProperty('--ovtop', Math.max(0, hb.getBoundingClientRect().bottom / z) + 'px'); } } catch (e) { }
   document.body.appendChild(ov); document.body.classList.add('noscroll');
 }
 function closeModal(instant) {
@@ -9973,7 +9986,7 @@ function applyTheme(th) {
   const base = th.surface || th.bg;
   if (base) { const light = lum(base) > .45; st.setProperty('--text', light ? '#0f1a24' : '#e8eef4'); st.setProperty('--muted', light ? '#5b6b7b' : '#93a3b3'); if (th.bg && !th.surface) st.setProperty('--surface', `color-mix(in srgb, ${th.bg} 94%, ${light ? '#fff' : '#fff'} )`); }
   applyFont();
-  const meta = $('meta[name=theme-color]'); if (meta) meta.content = document.documentElement.dataset.theme === 'dark' ? '#000000' : '#ffffff'; /* system bars: only 2 variants — white (light) / black (dark) */
+  const meta = $('meta[name=theme-color]'); if (meta) meta.content = document.documentElement.dataset.theme === 'dark' ? '#000000' : '#ffffff'; /* system bars: only 2 variants — white (light) / black (dark) */ try { let nb = document.querySelector('meta[name=msapplication-navbutton-color]'); if (!nb) { nb = document.createElement('meta'); nb.name = 'msapplication-navbutton-color'; document.head.appendChild(nb); } nb.content = document.documentElement.dataset.theme === 'dark' ? '#000000' : '#ffffff'; } catch (e) { }
 }
 const revertTheme = () => { if (themeDraft) { themeDraft = null; applyTheme(); } };
 const draftOf = () => themeDraft || S.theme;
@@ -11538,6 +11551,7 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.7', date: '2026-12-24', items: ['wn_sheethdr'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.6', date: '2026-12-23', items: ['wn_picker'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.5', date: '2026-12-23', items: ['wn_iespec'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.29.4', date: '2026-12-23', items: ['wn_vcaps'] },
@@ -13411,7 +13425,7 @@ function sideNav(link) {
 function shell() {
   try { syncNav(); } catch (e) { }
   const r = curRoute();
-  const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${navIc(k, i, 20)}<span>${t('nav_' + k)}</span></a>`;
+  const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${navIc(k, i, 20)}<span>${k === 'creator' ? t('nav_creator_s') : t('nav_' + k)}</span></a>`;
   const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}">${navIc(k, NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
   $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b>${vaHeadBtn('side')}</div><nav aria-label="Main">${sideNav(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
   <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${r === 'home' ? h`<button class="ab" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 22)}</button><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><span id="coinslot">${coinChip()}</span>` : ''}${vaHeadBtn('bar')}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
