@@ -2317,13 +2317,21 @@ html[data-theme=dark] .rb-panel,html[data-theme=dark] .life-conf{background:#161
 .rb.cl.blink .rb-eye .sh{scale:1 1;height:.024em;border-radius:.02em;transition:none}
 .rb.cl[data-e=sleeping] .rb-eye .sh,.rb.cl[data-e=blink] .rb-eye .sh{height:.024em;border-radius:.02em;background:#f2f6ff}
 .tr-card{padding:6px 4px 2px}.tr-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}.tr-dots i{width:7px;height:7px;border-radius:50%;background:var(--border)}.tr-dots i.on{background:var(--accent);width:18px;border-radius:9px}
+
+/* v1.43.0 habits on phone: 7-day window, tidy rows, show more */
+table.hg.w7 th.hd,table.hg.w7 td.hc{min-width:38px}
+@media(max-width:899px){table.hg.w7 th.hn{min-width:92px;max-width:104px}table.hg.w7 th.hn .linkish{max-width:96px}}
+.hg tr{transition:opacity .22s}.hg tr.hb-leave{opacity:0}
+.hb-more{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 12px 2px}
+.sm-btn{display:flex;justify-content:center;margin:6px 0 14px}
+.sm-more[hidden]{display:none!important}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.42.1', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.44.1', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -2445,6 +2453,7 @@ const DB = {
 
 /* ---------- Settings (stored in IndexedDB too) ---------- */
 const DEFAULT_S = {
+  themeQ: 0, demoAt: 0,
   id: 'main', name: '', lang: 'en', fmt: 'native',
   theme: { mode: 'light', preset: 'begin', accent: '#12d8ea', bg: '', surface: '' }, dash: { order: [], hidden: [] }, iconW: 'regular',
   ui: { density: 'spacious', radius: 'soft', cards: 'shadow', anim: true, width: 'wide', glass: true, blur: 16, glassA: 74, glow: true, liquid: true, lqAmt: 86, perf: 'full', animStyle: 'reveal', animSpeed: 70, animInt: 60, animRepeat: true }, secUI: {}, mot: { img: '', blend: 60, size: 100, mode: 'quote', week: {} }, weekGoal: 3, audGoal: { youtube: 0, instagram: 0 }, hashSets: [], ckl: {}, myThemes: [], startPage: 'home', time24: false, habitAt: '20:00', water: {}, waterGoal: 8, avatar: '',
@@ -4542,6 +4551,14 @@ hb_grid|Month grid|மாத அட்டவணை
 hb_num|Number of habits|பழக்கங்களின் எண்ணிக்கை
 hb_week|Week {n}|வாரம் {n}
 hb_done_col|Done|முடிந்தது
+show_more|Show more|மேலும் காட்டு|||
+show_less|Show less|குறைவாகக் காட்டு|||
+hb_done_today|Done today|இன்று முடிந்தது|||
+hb_part|Time of day|நேரம்|||
+hb_part_any|Anytime|எப்போதும்|||
+hb_part_am|Morning|காலை|||
+hb_part_pm|Afternoon|மதியம்|||
+hb_part_ev|Evening|மாலை|||
 hb_notdone|Not done|முடிக்கவில்லை
 hb_grid_help|Tap a box to tick it. Greyed boxes are days the habit is not scheduled.|பெட்டியைத் தட்டினால் டிக் ஆகும். சாம்பல் பெட்டிகள் அந்தப் பழக்கம் திட்டமிடாத நாட்கள்.
 wn_hbgrid|Habits now has a monthly grid tracker: habits down the side, days in weeks, tick boxes, daily progress. It opens by default on PC.|Habits-ல் மாத அட்டவணை: பழக்கங்கள் பக்கவாட்டில், நாட்கள் வாரங்களாக, டிக் பெட்டிகள், தினசரி முன்னேற்றம். PC-ல் இது முதலில் திறக்கும்.
@@ -4903,6 +4920,9 @@ wn_clmouth|Default (classic) face now shows feelings clearly: the mouth smiles, 
 wn_gaze|Default face: both eyes now look the same way (left when you move left, right when you move right), and closed eyes are a single clean line.|Default முகம்: இரு கண்களும் ஒரே திசையில் பார்க்கும் (இடது போனால் இடது, வலது போனால் வலது); மூடிய கண் ஒரே ஒரு கோடு மட்டும்.|||
 wn_tour|Very quiet ambient background music now plays by default (change or turn it off in Settings > Sound & music). First-time users get a short, skippable quick tour right after the name step.|மிகவும் குறைந்த ஒலியில் ambient background music இப்போது இயல்பாக இயங்கும் (Settings > Sound & music-ல் மாற்றலாம்/நிறுத்தலாம்). முதல் முறை பயன்படுத்துபவர்களுக்கு பெயர் கேட்ட பிறகு சுருக்கமான, தவிர்க்கக்கூடிய tour காட்டப்படும்.|||
 wn_quiet|Background music is now even quieter (5%) and stops when you add your own music. Better Safari support for the glass look, and a notice on very old browsers.|Background music இன்னும் மெல்லிய ஒலி (5%); உங்கள் சொந்த music சேர்த்தால் நின்றுவிடும். Safari-ல் glass look மேம்பாடு; மிகப் பழைய browser-க்கு அறிவிப்பு.|||
+wn_tidy|Habits on phone show the last 7 days (slide for older) with short names, 5 habits first plus Show more, done habits fold away; long pages have Show more; pages start fresh when you return; Home top bar re-ordered; light/dark colours for the Android navigation bar.|Phone-ல் Habits கடைசி 7 நாட்கள் (பழையதைப் பார்க்க ஸ்லைடு), குறுகிய பெயர்கள், முதலில் 5 பழக்கங்கள் + Show more, முடித்தவை மடங்கும்; நீளமான பக்கங்களில் Show more; திரும்பும்போது பக்கம் புதிதாகத் தொடங்கும்; Home மேல் பட்டி ஒழுங்கு; Android navigation bar light/dark நிறம்.|||
+wn_voicefix|Voice assistant: opening a page now says only what is pending there (no long explanations); names in CAPITALS are read as words (Sudev, not S-U-D-E-V); each reply in one language only; many more commands understood (spend today, balance, good morning, music, add-by-voice help, Tanglish). Habits on phone: today first, older days to the right. Show more on every page.|Voice assistant: பக்கம் திறக்கும்போது அங்க மீதம் இருக்கறதை மட்டும் சொல்லும்; பெரிய எழுத்து பெயர்கள் சுதேவ் போல வார்த்தையா படிக்கும்; ஒரு பதில் ஒரே மொழியில்; இன்னும் நிறைய commands புரியும். Phone Habits: இன்று முதல், பழைய நாட்கள் வலப்பக்கம். எல்லா பக்கங்களிலும் Show more.|||
+wn_fixes|Fixed the Settings error ("reading '_all'"); the robot is Transparent by default; the app opens in Light theme; demo data is removed automatically after 24 hours.|Settings பிழை சரி செய்யப்பட்டது; robot இயல்பாக Transparent; ஆப் Light theme-ல் திறக்கும்; Demo data 24 மணி நேரத்துக்கு பிறகு தானாக நீங்கும்.|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -4972,7 +4992,7 @@ missed_popup|Missed-habit popup|தவறிய பழக்க பாப்-அ
 missed_popup_hint|Shows what you missed yesterday when you open the app.|ஆப்பைத் திறக்கும்போது நேற்று தவறியதைக் காட்டும்.|ആപ്പ് തുറക്കുമ്പോൾ ഇന്നലെ നഷ്ടമായത് കാണിക്കും.|ऐप खोलने पर कल छूटा हुआ दिखाएगा।
 notif_limit|Reminders work while the app is open or installed and running. A web app cannot guarantee alerts when fully closed.|ஆப் திறந்திருக்கும்போது நினைவூட்டல்கள் செயல்படும். முழுமையாக மூடியிருந்தால் உறுதி இல்லை.|ആപ്പ് തുറന്നിരിക്കുമ്പോൾ ഓർമ്മപ്പെടുത്തലുകൾ പ്രവർത്തിക്കും. പൂർണ്ണമായി അടച്ചാൽ ഉറപ്പില്ല.|रिमाइंडर ऐप खुले रहने पर काम करते हैं। पूरी तरह बंद होने पर गारंटी नहीं।
 demo_data|Demo data|டெமோ தரவு|ഡെമോ ഡാറ്റ|डेमो डेटा
-demo_help|Optional sample records to explore the app. They are labelled "Demo" and can be removed any time.|ஆப்பை ஆராய மாதிரி பதிவுகள். எப்போது வேண்டுமானாலும் நீக்கலாம்.|ആപ്പ് പരീക്ഷിക്കാൻ സാമ്പിൾ രേഖകൾ. എപ്പോൾ വേണമെങ്കിലും നീക്കാം.|ऐप देखने के लिए वैकल्पिक नमूना रिकॉर्ड। कभी भी हटा सकते हैं।
+demo_help|Optional sample records to explore the app. They are labelled "Demo" and can be removed any time. Demo data is removed automatically after 24 hours.|ஆப்பை ஆராய மாதிரி பதிவுகள். எப்போது வேண்டுமானாலும் நீக்கலாம். Demo data 24 மணி நேரத்துக்கு பிறகு தானாக நீக்கப்படும்.|ആപ്പ് പരീക്ഷിക്കാൻ സാമ്പിൾ രേഖകൾ. എപ്പോൾ വേണമെങ്കിലും നീക്കാം.|ऐप देखने के लिए वैकल्पिक नमूना रिकॉर्ड। कभी भी हटा सकते हैं।
 load_demo|Load demo data|டெமோ தரவை ஏற்று|ഡെമോ ഡാറ്റ ലോഡ് ചെയ്യുക|डेमो डेटा लोड करें
 remove_demo|Remove demo data|டெமோ தரவை நீக்கு|ഡെമോ ഡാറ്റ നീക്കുക|डेमो डेटा हटाएं
 demo_confirm|Sample records will be added and marked Demo.|மாதிரி பதிவுகள் சேர்க்கப்படும்.|സാമ്പിൾ രേഖകൾ ചേർക്കും.|नमूना रिकॉर्ड जोड़े जाएंगे।
@@ -7396,7 +7416,7 @@ ACT.mpClear = async () => {
 
 /* 13-habits.js */
 /* ================= HABITS ================= */
-const HB = { tab: '', day: todayStr(), rep: 'week', ref: todayStr(), sel: null, month: monthStart(todayStr()), mday: todayStr() };
+const HB = { wEnd: '', showAll: false, showDone: false, wFresh: true, tab: '', day: todayStr(), rep: 'week', ref: todayStr(), sel: null, month: monthStart(todayStr()), mday: todayStr() };
 
 function openHabit(rec) {
   const r = rec || {}, all = !r.days || r.days.length === 7;
@@ -7406,6 +7426,7 @@ function openHabit(rec) {
       { name: 'name', label: t('habit_name'), type: 'text', required: true, full: true, ph: t('habit_ph') },
       { name: 'icon', label: t('icon'), type: 'select', options: iconOptions(r.icon || '✅') },
       { name: 'freq', label: t('schedule'), type: 'select', options: [['daily', t('every_day')], ['days', t('selected_days')]] },
+      { name: 'part', label: t('hb_part'), type: 'select', options: [['', t('hb_part_any')], ['am', t('hb_part_am')], ['pm', t('hb_part_pm')], ['ev', t('hb_part_ev')]] },
       { name: 'startDate', label: t('start_date'), type: 'date', required: true },
       { name: 'days', label: t('selected_days'), type: 'days', hint: t('days_hint') },
       { name: 'targetDate', label: t('target_date'), type: 'date', hint: t('habit_target_hint') },
@@ -7465,6 +7486,7 @@ ACT.hbSkip = async d => { await skipLog('habitLogs', d.id, d.d); refresh(); };
 ACT.hbToggle = async d => { await toggleLog('habitLogs', d.id, d.d); refresh(); };
 ACT.hbRep = d => { HB.rep = d.v; refresh(); };
 ACT.hbRefN = d => { HB.ref = d.v === '0' ? todayStr() : shiftRef(HB.rep, HB.ref, +d.v); refresh(); };
+VIEWS.habits.after = () => { try { VIEWS_AFTER_HB(); } catch (e) { } };
 
 /* 13b-habit-grid.js */
 /* ================= HABITS: monthly tracker grid (spreadsheet style; default on PC, optional tab on phone) =================
@@ -7474,44 +7496,65 @@ const hbIsPc = () => typeof matchMedia === 'function' && matchMedia('(min-width:
 const hbNew = () => ((S.hbStyle || {})[hbIsPc() ? 'pc' : 'mobile'] ?? (hbIsPc() ? 'new' : 'old')) === 'new';
 const hbTab = () => { const t0 = HB.tab || (hbNew() ? 'grid' : 'today'); return t0 === 'grid' && !hbNew() ? 'today' : t0; };
 function hbMonthDays(ms) { const n = new Date(pd(ms).getFullYear(), pd(ms).getMonth() + 1, 0).getDate(); return Array.from({ length: n }, (_, i) => addDays(ms, i)); }
+/* short display name: whole words up to ~13 characters, never a half-cut word (full name stays in the tooltip / details) */
+function hbShort(n) { n = String(n || '').trim().replace(/\s+/g, ' '); if (n.length <= 14) return n; let o = ''; for (const w of n.split(' ')) { if ((o + ' ' + w).trim().length > 13) break; o = (o + ' ' + w).trim(); } return (o || n.slice(0, 12)) + '…'; }
+const HB_PART = { am: 0, pm: 1, ev: 2 };
 function habitsGrid() {
-  const ms = HB.month = monthStart(HB.month || todayStr()), days = hbMonthDays(ms), me = days[days.length - 1], td = todayStr();
-  const hs = activeHabits().filter(x => x.startDate <= me && (!x.endDate || x.endDate >= ms)).sort(byAsc(x => x.name));
+  const td = todayStr(), win = !hbIsPc(); /* phone: only the last 28 days up to today (7 show at once, slide left for older) - the future is never shown */
+  let ms, days, me;
+  if (win) { const we = HB.wEnd && HB.wEnd < td ? HB.wEnd : td; HB.wEnd = we === td ? '' : we; days = Array.from({ length: 28 }, (_, i) => addDays(we, -i)); ms = days[days.length - 1]; me = we; }
+  else { ms = HB.month = monthStart(HB.month || td); days = hbMonthDays(ms); me = days[days.length - 1]; }
+  const hs = activeHabits().filter(x => x.startDate <= me && (!x.endDate || x.endDate >= ms)).sort((a, b) => ((HB_PART[a.part] ?? 3) - (HB_PART[b.part] ?? 3)) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   /* weeks (Mon-Sun) inside this month */
-  const weeks = []; days.forEach(d => { if (!weeks.length || dow(d) === 1) weeks.push([]); weeks[weeks.length - 1].push(d); });
+  const weeks = []; days.forEach((d, k) => { if (!weeks.length || (win ? dow(days[k - 1]) === 1 : dow(d) === 1)) weeks.push([]); weeks[weeks.length - 1].push(d); });
   const st = {}; hs.forEach(x => days.forEach(d => { st[x.id + d] = dayStatus(x, 'habitLogs', d); }));
   const dayAgg = d => { let s = 0, dn = 0, sk = 0; hs.forEach(x => { const v = st[x.id + d]; if (v === 'off') return; if (v === 'skip') { sk++; return; } s++; if (v === 'done') dn++; }); return { s, dn, nd: d < td ? s - dn : 0 }; };
   const rowStat = x => { let s = 0, dn = 0; days.forEach(d => { const v = st[x.id + d]; if (v === 'off' || v === 'skip' || d > td) return; s++; if (v === 'done') dn++; }); return { s, dn, pct: s ? Math.round(dn / s * 100) : 0 }; };
   const tot = days.filter(d => d <= td).reduce((a, d) => { const g = dayAgg(d); a.s += g.s; a.dn += g.dn; return a; }, { s: 0, dn: 0 }), monthPct = tot.s ? Math.round(tot.dn / tot.s * 100) : 0;
   /* the week strip: the week of today when viewing this month, else the first week */
-  const wk = weeks.find(w => w.includes(td)) || weeks[0];
+  const wk = (win ? weeks[0].filter(d => d <= td).slice().reverse() : (weeks.find(w => w.includes(td)) || weeks[0]));
   const cell = (x, d) => {
     const v = st[x.id + d], tdc = d === td ? ' td' : '';
     if (v === 'off') return h`<td class="hc off${tdc}"></td>`;
     const fut = d > td, label = `${x.name} · ${fmtDate(d, { day: 'numeric', month: 'short' })}`;
     return h`<td class="hc ${v}${tdc}"><button type="button" class="hcb" data-act="hbGT" data-nosound="1" data-id="${x.id}" data-d="${d}" ${fut ? 'disabled' : ''} aria-label="${label}" aria-pressed="${v === 'done'}">${v === 'done' ? ic('check', 14) : v === 'skip' ? raw('<i>–</i>') : ''}</button></td>`;
   };
-  return h`<div class="pbar"><div class="pnav"><button class="btn-ic" data-act="hbGM" data-v="-1" aria-label="${t('prev')}">${ic('left', 16)}</button><span class="plabel">${fmtDate(ms, { month: 'long', year: 'numeric' })}</span><button class="btn-ic" data-act="hbGM" data-v="1" aria-label="${t('next')}">${ic('right', 16)}</button><button class="btn sm" data-act="hbGM" data-v="0">${t('today')}</button></div></div>
+  const collapse = win && !HB.wEnd, isDone = x => st[x.id + td] === 'done';
+  const doneG = collapse ? hs.filter(isDone) : [], act = collapse ? hs.filter(x => !isDone(x)) : hs, LIM = 5;
+  const shown = win && !HB.showAll ? act.slice(0, LIM) : act, hidN = act.length - shown.length;
+  const nameCell = x => h`<th class="hn"><button class="linkish" data-act="hbOpen" data-id="${x.id}" title="${x.name}">${x.icon || ''} ${win ? hbShort(x.name) : x.name}</button></th>`;
+  const row = (x, g) => { const r = rowStat(x); return h`<tr data-g="${g}">${nameCell(x)}${days.map(d => cell(x, d))}${win ? '' : h`<td class="hs">${r.dn}/${r.s}</td><td class="hs"><b>${r.pct}%</b></td>`}</tr>`; };
+  const rangeLbl = win ? `${fmtDate(ms, { day: 'numeric', month: 'short' })} – ${fmtDate(me, { day: 'numeric', month: 'short' })}` : fmtDate(ms, { month: 'long', year: 'numeric' });
+  return h`<div class="pbar"><div class="pnav"><button class="btn-ic" data-act="hbGM" data-v="-1" aria-label="${t('prev')}">${ic('left', 16)}</button><span class="plabel">${rangeLbl}</span><button class="btn-ic" data-act="hbGM" data-v="1" aria-label="${t('next')}" ${win && !HB.wEnd ? 'disabled' : ''}>${ic('right', 16)}</button><button class="btn sm" data-act="hbGM" data-v="0">${t('today')}</button></div></div>
   ${hs.length ? h`
-  <section class="card hg-top"><div class="hg-sum">${ring(monthPct, 84)}<div><div class="big">${monthPct}%</div><div class="muted small">${fmtDate(ms, { month: 'long' })} · ${tot.dn}/${tot.s}</div><div class="muted small">${t('hb_num')}: <b>${hs.length}</b></div></div></div>
+  <section class="card hg-top"><div class="hg-sum">${ring(monthPct, 84)}<div><div class="big">${monthPct}%</div><div class="muted small">${win ? rangeLbl : fmtDate(ms, { month: 'long' })} · ${tot.dn}/${tot.s}</div><div class="muted small">${t('hb_num')}: <b>${hs.length}</b></div></div></div>
     <div class="hg-week">${wk.map(d => { const g = dayAgg(d), p = g.s ? Math.round(g.dn / g.s * 100) : 0; return h`<div class="hg-wd ${d === td ? 'td' : ''}"><b>${fmtDate(d, { weekday: 'short' })}</b><small>${fmtDate(d, { day: 'numeric', month: 'short' })}</small>${ring(d > td ? 0 : p, 58)}</div>`; })}</div></section>
-  <section class="card hg-card"><div class="hg-wrap" id="hgwrap"><table class="hg"><thead>
-    <tr><th class="hn" rowspan="3">${t('nav_habits')}</th>${weeks.map((w, i) => h`<th class="hw" colspan="${w.length}">${t('hb_week', { n: i + 1 })}</th>`)}<th class="hs" rowspan="3">${t('hb_done_col')}</th><th class="hs" rowspan="3">%</th></tr>
+  <section class="card hg-card"><div class="hg-wrap" id="hgwrap"><table class="hg ${win ? 'w7' : ''}"><thead>
+    <tr><th class="hn" rowspan="3">${t('nav_habits')}</th>${weeks.map((w, i) => h`<th class="hw" colspan="${w.length}">${win ? `${pd(w[w.length - 1]).getDate()}–${pd(w[0]).getDate()} ${fmtDate(w[0], { month: 'short' })}` : t('hb_week', { n: i + 1 })}</th>`)}${win ? '' : h`<th class="hs" rowspan="3">${t('hb_done_col')}</th><th class="hs" rowspan="3">%</th>`}</tr>
     <tr>${days.map(d => h`<th class="hd ${d === td ? 'td' : ''}">${fmtDate(d, { weekday: 'narrow' })}</th>`)}</tr>
     <tr>${days.map(d => h`<th class="hd ${d === td ? 'td' : ''}">${pd(d).getDate()}</th>`)}</tr></thead>
-    <tbody>${hs.map(x => { const r = rowStat(x); return h`<tr><th class="hn"><button class="linkish" data-act="hbOpen" data-id="${x.id}">${x.icon || ''} ${x.name}</button></th>${days.map(d => cell(x, d))}<td class="hs">${r.dn}/${r.s}</td><td class="hs"><b>${r.pct}%</b></td></tr>`; })}</tbody>
-    <tfoot><tr><th class="hn">${t('progress')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${g.s && d <= td ? Math.round(g.dn / g.s * 100) + '%' : ''}</td>`; })}<td class="hs"></td><td class="hs"></td></tr>
-    <tr><th class="hn">${t('done')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${d <= td && g.s ? g.dn : ''}</td>`; })}<td class="hs"></td><td class="hs"></td></tr>
-    <tr><th class="hn">${t('hb_notdone')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${g.s && d < td ? g.nd : ''}</td>`; })}<td class="hs"></td><td class="hs"></td></tr></tfoot></table></div>
+    <tbody>${shown.map(x => row(x, 'a'))}${HB.showDone && collapse ? doneG.map(x => row(x, 'd')) : ''}</tbody>
+    <tfoot><tr><th class="hn">${t('progress')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${g.s && d <= td ? Math.round(g.dn / g.s * 100) + '%' : ''}</td>`; })}${win ? '' : h`<td class="hs"></td><td class="hs"></td>`}</tr>
+    <tr><th class="hn">${t('done')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${d <= td && g.s ? g.dn : ''}</td>`; })}${win ? '' : h`<td class="hs"></td><td class="hs"></td>`}</tr>
+    <tr><th class="hn">${t('hb_notdone')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${g.s && d < td ? g.nd : ''}</td>`; })}${win ? '' : h`<td class="hs"></td><td class="hs"></td>`}</tr></tfoot></table></div>
+    ${win && (hidN > 0 || HB.showAll || doneG.length) ? h`<div class="hb-more">${hidN > 0 || HB.showAll ? h`<button class="btn sm" data-act="hbMore">${HB.showAll ? t('show_less') : t('show_more') + ' (' + hidN + ')'}</button>` : ''}${doneG.length ? h`<button class="btn sm" data-act="hbDoneG">✓ ${t('hb_done_today')} (${doneG.length}) ${HB.showDone ? '▴' : '▾'}</button>` : ''}</div>` : ''}
     <p class="muted small">${t('hb_grid_help')}</p></section>`
   : empty('habits', t('empty_habit_t'), t('empty_habit_s'), btn('hbNew', t('add_habit'), 'primary', {}, 'plus'))}`;
 }
-ACT.hbGM = d => { HB.month = d.v === '0' ? monthStart(todayStr()) : addMonths(HB.month, +d.v); refresh(); };
+ACT.hbGM = d => {
+  if (!hbIsPc()) { const td = todayStr(), we = HB.wEnd || td; HB.wEnd = d.v === '0' ? '' : d.v === '-1' ? addDays(we, -28) : (addDays(we, 28) >= td ? '' : addDays(we, 28)); HB.wFresh = true; }
+  else HB.month = d.v === '0' ? monthStart(todayStr()) : addMonths(HB.month, +d.v);
+  refresh();
+};
+ACT.hbMore = () => { HB.showAll = !HB.showAll; refresh(); };
+ACT.hbDoneG = () => { HB.showDone = !HB.showDone; refresh(); };
+/* phone window: today is the FIRST column (left); slide left to reach yesterday and older days */
+var VIEWS_AFTER_HB = () => { const w = document.getElementById('hgwrap'); if (w && HB.wFresh) { w.scrollLeft = 0; HB.wFresh = false; } };
 /* Tick = instant: the box flips at once, the DB write runs in the queue, and the (heavier) full re-render is merged so fast taps never pile up or freeze the page */
 let hbQ = Promise.resolve(), hbRT = 0;
 ACT.hbGT = d => {
   const b = document.querySelector(`[data-act="hbGT"][data-id="${CSS.escape(d.id)}"][data-d="${d.d}"]`);
-  if (b) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.parentElement.classList.toggle('done', on); b.innerHTML = on ? ic('check', 14) : ''; }
+  if (b) { const on = b.getAttribute('aria-pressed') !== 'true'; const tr = b.closest('tr'); if (tr && !hbIsPc() && !HB.wEnd && ((on && !HB.showDone && d.d === todayStr()) || (!on && tr.dataset.g === 'd' && d.d === todayStr()))) tr.classList.add('hb-leave'); b.setAttribute('aria-pressed', on); b.parentElement.classList.toggle('done', on); b.innerHTML = on ? ic('check', 14) : ''; }
   hbQ = hbQ.then(() => toggleLog('habitLogs', d.id, d.d)).catch(() => { }).then(() => {
     clearTimeout(hbRT); hbRT = setTimeout(() => {
       const w = document.getElementById('hgwrap'), sl = w ? w.scrollLeft : 0, st = window.scrollY;
@@ -10415,6 +10458,7 @@ function setAppearance() {
   ${accSec('menu', 'dash', t('no_title'), navOrderCard)}${accSec('skin', 'grid', t('skin_title'), skinCard)}${accSec('theme', 'palette', t('set_theme'), theme)}${accSec('type', 'edit', t('set_typeicons'), typeIcons)}${accSec('bg', 'grid', t('bg_style'), bg)}${accSec('glass', 'sparkle', t('glass_title'), glassBody)}${accSec('anim', 'play', t('anim_title'), animBody)}${accSec('pointer', 'cursor', t('cur_title'), pointer)}${accSec('layout', 'dash', t('set_layout'), layoutBody)}${accSec('layouts', 'dash', t('ls_title'), coinWrap('dash', layoutStylesCard))}${accSec('mc', 'palette', t('mc_title'), coinWrap('dash', multiColorCard))}${accSec('secs', 'home', t('sec_title'), coinWrap('dash', secStyleCard))}${accSec('mot', 'sparkle', t('motivation'), setMotivation)}${accSec('mythemes', 'star', t('my_themes'), myThemesCard)}`;
 }
 function setAudio() {
+  try { if (!S.music || typeof S.music.map !== 'object' || !S.music.map) S.music = { on: true, vol: 0.05, ...S.music, map: {} }; } catch (e) { }
   const m = S.music; try { musicInit(); } catch (e) { }
   const tr = DB.all('tracks').length;
   return h`<h4 class="subh">${t('sound_effects')}</h4>${switchRow(t('enable_sounds'), S.sound.on, 'sndOn')}
@@ -10455,8 +10499,8 @@ CHG.setGroupApps = async v => { S.groupApps = !!v; await saveS({}); fullRender()
 CHG.setMissedPopup = async v => { S.missedPopup = v; await saveS({}); };
 ACT.notifAsk = async () => { try { const r = await Notification.requestPermission(); if (r === 'granted') notify(t('app_name'), t('notif_ready')); } catch (e) { } refresh(); };
 ACT.notifTest = () => notify(t('app_name'), t('notif_ready'));
-ACT.demoOn = async () => { if (await confirmDialog({ title: t('load_demo'), msg: t('demo_confirm'), ok: t('load_demo'), danger: false })) { await loadDemo(); toast(t('demo_loaded')); refresh(); } };
-ACT.demoOff = async () => { if (await confirmDialog({ title: t('remove_demo'), msg: t('demo_remove_confirm'), ok: t('remove_demo') })) { await removeDemo(); toast(t('deleted')); refresh(); } };
+ACT.demoOn = async () => { if (await confirmDialog({ title: t('load_demo'), msg: t('demo_confirm'), ok: t('load_demo'), danger: false })) { await loadDemo(); S.demoAt = Date.now(); await saveS({}); toast(t('demo_loaded')); refresh(); } };
+ACT.demoOff = async () => { if (await confirmDialog({ title: t('remove_demo'), msg: t('demo_remove_confirm'), ok: t('remove_demo') })) { await removeDemo(); S.demoAt = 0; await saveS({}); toast(t('deleted')); refresh(); } };
 ACT.persistAsk = async () => { try { const ok = await navigator.storage.persist(); toast(ok ? t('persistent_yes') : t('persistent_no'), ok ? 'ok' : 'warn'); } catch (e) { toast(t('err_generic'), 'error'); } refresh(); };
 /* appearance */
 ACT.thMode = d => setDraft({ mode: d.v });
@@ -10979,7 +11023,7 @@ CHG.impStrict = v => { };CHG.impRestore = v => { };
 ACT.impRejected = () => download('lifeos-skipped-records.json', JSON.stringify(IMP.p.rejected, null, 1));
 ACT.doShare = async () => { const b = buildBackup(), file = new File([JSON.stringify(b)], backupName(), { type: 'application/json' }); try { if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Life OS backup' }); await saveS({ lastExport: Date.now() }); refresh(); } else doExport(); } catch (e) { if (e.name !== 'AbortError') doExport(); } };
 /* Settings merge: never wipes local settings. Arrays are unioned; objects get missing keys; changed values from the backup win only if the backup is newer (or local was never changed). */
-const SKIP_KEYS = ['id', 'updatedAt', 'lastExport', 'welcomed', 'beginDone', 'tourAsked', 'bgMusicQ'];
+const SKIP_KEYS = ['id', 'updatedAt', 'lastExport', 'welcomed', 'beginDone', 'tourAsked', 'bgMusicQ', 'themeQ', 'demoAt'];
 function mergeImportedSettings(local, imp) {
   const out = JSON.parse(JSON.stringify(local)), newer = (imp.updatedAt || 0) > (local.updatedAt || 0);
   for (const k of Object.keys(imp)) {
@@ -11897,6 +11941,9 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.44.1', date: '2026-12-29', items: ['wn_fixes'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.44.0', date: '2026-12-29', items: ['wn_voicefix'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.43.0', date: '2026-12-29', items: ['wn_tidy'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.42.1', date: '2026-12-28', items: ['wn_quiet'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.42.0', date: '2026-12-28', items: ['wn_tour'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.41.5', date: '2026-12-28', items: ['wn_gaze'] },
@@ -12148,7 +12195,7 @@ function perfApply() { document.documentElement.dataset.perf = perfTier(); }
 /* 33-voice.js */
 /* ===== Voice Assistant (v1.24.0) — native SpeechSynthesis only, optional, offline-capable ===== */
 const VA = { voices: [], loaded: false, speaking: false, gest: false, greeted: false, timers: [], navT: 0, cur: null, status: '', statusKind: '' };
-const vaCfg = () => ({ on: true, lang: 'en', style: 'f', voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 0, v2: 1, mode: 'b', hf: false, pos: null, capMe: true, capBot: true, pet: true, look: 'robot', eyeCol: 'cyan', bg: 'card', rbOp: 0.85, track: true, drift: true, driftSpd: 1, welcomeAnim: true, float: true, praise: true, floatAmt: 1.3, fullMotion: true, rbMini: false, rbPause: false, petSfx: true, petLife: false, petQuiet: true, petPlay: 'stay', explain: true, mic: true, entry: true, rmc: {}, qh: { on: false, from: 22, to: 7 }, ...(S.voice || {}) });
+const vaCfg = () => ({ on: true, lang: 'en', style: 'f', voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 0, v2: 1, mode: 'b', hf: false, pos: null, capMe: true, capBot: true, pet: true, look: 'robot', eyeCol: 'cyan', bg: 'clear', rbOp: 0.85, track: true, drift: true, driftSpd: 1, welcomeAnim: true, float: true, praise: true, floatAmt: 1.3, fullMotion: true, rbMini: false, rbPause: false, petSfx: true, petLife: false, petQuiet: true, petPlay: 'stay', explain: true, mic: true, entry: true, rmc: {}, qh: { on: false, from: 22, to: 7 }, ...(S.voice || {}) });
 const vaSet = (patch) => { S.voice = { ...vaCfg(), ...patch, v2: 1 }; saveS({}); };
 const vaHas = () => typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
 const vaLS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { } return null; };
@@ -12323,10 +12370,18 @@ const VERR = {
 };
 const vt = (en, ta) => (typeof LANG !== 'undefined' && LANG === 'ta') ? ta : en;
 /* speak(text, {L, force, quiet}) -> {ok, reason}. Never substitutes another language: if L has no voice, nothing is spoken. */
+/* speech engines spell ALL-CAPS words letter by letter ("SUDEV" -> S U D E V). Names and ordinary words are said as words; real acronyms stay spelled. */
+const VA_ACR = new Set(['AI', 'UI', 'OS', 'APK', 'PDF', 'UPI', 'EMI', 'SIP', 'GST', 'PWA', 'USB', 'BMI', 'TV', 'ID', 'SMS', 'OTP', 'CSV', 'JSON', 'PC', 'UK', 'US', 'USA', 'ATM', 'GPS', 'YT', 'FAQ', 'IT', 'HR', 'VR', 'AR', 'KB', 'MB', 'GB', 'ML', 'TA', 'EN', 'HI', 'DB', 'URL', 'PIN', 'NFC', 'LTE', 'CPU', 'GPU', 'RAM', 'ROM', 'SSD', 'HD', 'OK']);
+function vaSayable(t) {
+  const f = s => String(s).replace(/(^|[^A-Za-z\u00C0-\u024F])([A-Z]{2,})(?![A-Za-z])/g, (m, a, w) => VA_ACR.has(w) ? m : a + w.charAt(0) + w.slice(1).toLowerCase());
+  return Array.isArray(t) ? t.map(f) : f(t);
+}
 function vaSpeak(text, opts = {}) {
   if (!vaHas()) { if (!opts.quiet) vaStatus(vt('This browser has no speech support.', 'இந்த உலாவியில் speech ஆதரவு இல்ல.'), 'err'); return { ok: false, reason: 'unsupported' }; }
   const c = vaCfg(); if (!opts.force && !c.on) return { ok: false, reason: 'off' };
   const L = opts.L || c.lang; if (!text) return { ok: false, reason: 'empty' };
+  if (Array.isArray(text)) text = text[VLI[L]] || text[0];   /* [English, Tamil, Malayalam] - say only the chosen language, never all of them */
+  text = vaSayable(text);
   vaLoadVoices(); if (!VA.loaded && L !== 'en' && !opts._retry) { setTimeout(() => vaSpeak(text, { ...opts, _retry: 1 }), 1200); return { ok: false, reason: 'waiting' }; }   /* voices not listed yet: wait once instead of guessing */
   const v = vaVoiceFor(L);
   if (!v && L !== 'en' && VA.loaded) { if (!opts.quiet) vaStatus(vt(`No ${VLE[L]} voice on this device. Install one (see the steps below), then tap Refresh voices.`, `இந்த சாதனத்துல ${VLN[L]} குரல் இல்ல. கீழே உள்ள படிகளில் நிறுவி, "குரல்களைப் புதுப்பி" அழுத்து.`), 'err'); return { ok: false, reason: 'nolang' }; }
@@ -12654,8 +12709,9 @@ const vaTabName = k => String(k || '').replace(/([a-z])([A-Z])/g, '$1 $2').repla
 function vaAutoGreeting() { const c = vaCfg(), i = VLI[c.lang] || 0, b = vaBucket(new Date().getHours()), nm = vaName(); return `${VG[b][i]}${nm ? ', ' + nm : ''}.`; }
 function vaAutoMsg(mod, sub) {
   const nm = VNAMES[mod] || vaTabName(mod);
-  if (sub && sub !== 'overview' && sub !== 'all' && sub !== 'today') return `${nm}, ${vaTabName(sub)} tab.`;
-  return `You are in ${nm}.`;
+  let w = ''; try { w = (vaSafe(() => (sub && typeof vaSubX === 'function' && vaSubX(mod, sub, 0) ? vaSubX(mod, sub, 0).cl : (VCL[mod] || (() => []))(0))) || [])[0] || ''; } catch (e) { }
+  if (sub && sub !== 'overview' && sub !== 'all' && sub !== 'today') return `${nm}, ${vaTabName(sub)} tab.${w ? ' ' + w : ''}`;
+  return `${nm}.${w ? ' ' + w : ''}`;
 }
 /* ---------- Explain button + floating controls ---------- */
 function vaEnsureFab() { const b = document.getElementById('vafab'); if (b) b.remove(); try { vaFloatEnsure(); } catch (e) { } }   /* the floating bottom buttons were replaced by the header icon */
@@ -12671,7 +12727,7 @@ function vaToastStatus() { const el = document.getElementById('va-status'); if (
 const vaRecCtor = () => window.SpeechRecognition || window.webkitSpeechRecognition || null;
 const vaRecSupported = () => !!vaRecCtor();
 const VMOD_WORDS = {
-  home: ['home', 'dashboard', 'முகப்பு', 'ஹோம்', 'ഹോം'], finance: ['finance', 'money', 'expense', 'income', 'நிதி', 'பினான்ஸ்', 'ஃபினான்ஸ்', 'பைனான்ஸ்', 'ஃபைனான்ஸ்', 'செலவு', 'ഫിനാൻസ്', 'പണം', 'ചെലവ്'],
+  home: ['home', 'dashboard', 'முகப்பு', 'ஹோம்', 'ഹോം'], finance: ['finance', 'money', 'expense', 'income', 'spend', 'spent', 'balance', 'salary', 'savings', 'saving', 'செலவு பண்ணின', 'சேமிப்பு', 'நிதி', 'பினான்ஸ்', 'ஃபினான்ஸ்', 'பைனான்ஸ்', 'ஃபைனான்ஸ்', 'செலவு', 'ഫിനാൻസ്', 'പണം', 'ചെലവ്'],
   health: ['health', 'medicine', 'ஆரோக்கியம்', 'ஹெல்த்', 'மருந்து', 'ഹെൽത്ത്', 'ആരോഗ്യം', 'മരുന്ന്'], fitness: ['fitness', 'workout', 'exercise', 'gym', 'உடற்பயிற்சி', 'ஃபிட்னஸ்', 'வொர்க்அவுட்', 'ഫിറ്റ്നസ്', 'വർക്കൗട്ട്', 'വ്യായാമം'],
   habits: ['habit', 'habits', 'பழக்க', 'ஹாபிட்', 'ஹேபிட்', 'ஹேபிட்ஸ்', 'ശീല', 'ഹാബിറ്റ്'], purchases: ['purchase', 'purchases', 'wishlist', 'shopping', 'வாங்க', 'பர்ச்சேஸ்', 'വാങ്ങ', 'പർച്ചേസ്'],
   creator: ['creator', 'studio', 'video', 'content', 'கிரியேட்டர்', 'ஸ்டுடியோ', 'வீடியோ', 'ക്രിയേറ്റർ', 'വീഡിയോ'], freelance: ['freelance', 'freelancing', 'client', 'ஃப்ரீலான்ஸ்', 'ஃப்ரீலான்சிங்', 'ഫ്രീലാൻസ്', 'ക്ലയന്റ്'],
@@ -12895,7 +12951,7 @@ const VASKS = {
 };
 
 /* ---------- commands (typed or spoken). Returns { say, go, stop, ctx } ---------- */
-const VW_DEL = ['delete', 'remove', 'erase', 'restore', 'spend', 'reset', 'clear all', 'நீக்கு', 'அழி', 'ഇല്ലാതാക്ക', 'മായ്ക്ക', 'ഡിലീറ്റ്'];
+const VW_DEL = ['delete', 'remove', 'erase', 'restore', 'reset', 'clear all', 'நீக்கு', 'அழி', 'ഇല്ലാതാക്ക', 'മായ്ക്ക', 'ഡിലീറ്റ്'];
 const VW_FOLLOW = ['what about', 'how about', 'and my', 'and the', 'அப்புறம்', 'அதுல', 'அப்போ', 'പിന്നെ', 'അപ്പോൾ'];
 const VW_BACK = ['go back', 'back to home', 'go home', 'take me home', 'முகப்புக்கு', 'ഹോമിലേക്ക്'];
 const VW_THIS = ['this page', 'this screen', 'this section', 'இந்த பக்கம்', 'இந்த பகுதி', 'ഈ പേജ്', 'ഈ വിഭാഗം'];
@@ -12915,9 +12971,12 @@ function vaCommand(text, L, strict) {
   if (/\bbackup\b|பேக்கப்|ബാക്കപ്പ്/.test(s) && vaHas2(s, ['status', 'when', 'last', 'நிலை', 'എപ്പോൾ'])) { const cl = vaSafe(() => VCL.backup(i)); return { say: cl[0] || VNOD[i] }; }
   if (vaHas2(s, VW_ACTG) && vaHas2(s, VW_PEND.concat(['active', 'what are', 'show']))) { const cl = VCL.goals(i); return { ctx: { mod: 'goals', sub: '' }, say: cl.slice(0, 3).join(' ') || VNOD[i] }; }
   if (vaHas2(s, VW_RECP)) { const x = vaSubX('purchases', 'owned', i); return { ctx: { mod: 'purchases', sub: 'owned' }, say: x ? [...x.cl, ''].filter(Boolean).join(' ') || VNOD[i] : VNOD[i] }; }
+  if (mod === 'finance' && /\b(spend|spent|expense|expenses|spending)\b|செலவு/.test(s) && /\btoday\b|இன்னைக்கு|ഇന്ന്/.test(s)) { const ex = vaSafe(() => DB.all('expenses').filter(x => x.date === td)) || [], tot = ex.reduce((a, x) => a + (+exDebit(x) || 0), 0);
+    return { ctx: { mod: 'finance', sub: '' }, say: ex.length ? [`Today you spent ${vaMoney(tot, 0)} in ${ex.length} ${vaPl(ex.length, 'expense', 'expenses')}.`, `இன்னைக்கு ${ex.length} செலவுல ${vaMoney(tot, 1)} செலவு பண்ணியிருக்க.`, `ഇന്ന് ${ex.length} ചെലവുകളിൽ ${vaMoney(tot, 2)} ചെലവായി.`][i] : ['You have not recorded any expenses today.', 'இன்னைக்கு செலவு எதுவும் பதிவாகல.', 'ഇന്ന് ചെലവുകൾ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.'][i] }; }
+  if (mod === 'notes' && vaHas2(s, ['how many', 'count', 'எத்தனை', 'എത്ര'])) { const n = vaSafe(() => [DB.all('notes').length])[0] || 0; return { ctx: { mod: 'notes', sub: '' }, say: [`You have ${n} ${vaPl(n, 'note', 'notes')}.`, `உன்கிட்ட ${n} குறிப்புகள் இருக்கு.`, `നിനക്ക് ${n} കുറിപ്പുകളുണ്ട്.`][i] }; }
   /* overall today / generic "pending" questions for any module */
-  if (vaHas2(s, ['total', 'overall', 'in all', 'altogether', 'மொத்தம்', 'ஆകെ', 'ആകെ']) && vaHas2(s, VW_PEND.concat(['today', 'இன்னைக்கு', 'ഇന്ന്'])) && !mod) { const cl = vaSafe(() => VCL.home(i)).filter(x => x !== (vaSafe(() => VCL.backup(i))[0])); return { ctx: { mod: 'home', sub: '' }, say: cl.slice(0, 5).join(' ') || VNOD[i] }; }
-  if (mod && mod !== 'habits' && mod !== 'settings' && mod !== 'data' && vaHas2(s, VW_PEND.concat(['status', 'summary', 'எவ்வளவு', 'how much', 'என்ன நிலை', 'pending', 'பெண்டிங்', 'ബാക്കി'])) && !vaHas2(s, VW_OPEN)) { const sub = vaFindSub(mod, s), x = sub ? vaSubX(mod, sub, i) : null, cl = x ? x.cl : vaSafe(() => (VCL[mod] || (() => []))(i)); return { ctx: { mod, sub: sub || '' }, say: cl.slice(0, 4).join(' ') || VNOD[i] }; }
+  if (vaHas2(s, VW_PEND.concat(['today', 'இன்னைக்கு', 'ഇന്ന്'])) && !mod && !vaHas2(s, ['explain', 'summar', 'about', 'விளக்கு'])) { const cl = vaSafe(() => VCL.home(i)).filter(x => x !== (vaSafe(() => VCL.backup(i))[0])); return { ctx: { mod: 'home', sub: '' }, say: cl.slice(0, 5).join(' ') || ['Nothing is pending today.', 'இன்னைக்கு எதுவும் மீதமில்ல.', 'ഇന്ന് ഒന്നും ബാക്കിയില്ല.'][i] }; }
+  if (mod && mod !== 'habits' && mod !== 'settings' && mod !== 'data' && vaHas2(s, VW_PEND.concat(['balance', 'status', 'summary', 'எவ்வளவு', 'how much', 'என்ன நிலை', 'pending', 'பெண்டிங்', 'ബാക്കി'])) && !vaHas2(s, VW_OPEN)) { const sub = vaFindSub(mod, s), x = sub ? vaSubX(mod, sub, i) : null, cl = x ? x.cl : vaSafe(() => (VCL[mod] || (() => []))(i)); return { ctx: { mod, sub: sub || '' }, say: cl.slice(0, 4).join(' ') || VNOD[i] }; }
   /* follow-up: "what about my savings?" keeps the previous module */
   const base = (VA.ctx && VA.ctx.mod) || cur;
   if (vaHas2(s, VW_FOLLOW) || (!strict && !mod && !vaHas2(s, VW_EXPL))) {
@@ -13180,7 +13239,7 @@ function vnResolve(s) {
 /* "open", "take me to", "I want to see" ... */
 const VN_VERB = /\b(open|opens|go to|goto|go into|take me|takes me|bring me|show|see|view|check|visit|navigate|switch to|move to|jump to|launch|bring up|lets see|lets check|lets go|lets look|let us|i want to|i wanna|i would like to|can you|could you|please)\b|திற|ஓப்பன்|காட்டு|காமி|கூட்டிட்டு|கூட்டிக்|பாக்க|பார்க்க|செக் பண்ணு|போ\b|போங்க|போகலாம்|வா\b|തുറക്ക|തുറ|കാണിക്ക|കാണണം|കാണാൻ|പോകൂ|പോക|കൊണ്ടുപോ|നോക്ക|ചെക്ക്/;
 const VN_Q = /\b(recent|latest|bought|how many|how much|what|whats|when|why|pending|remaining|left|status|summary|explain|tell me|about)\b|எத்தனை|எவ்வளவு|என்ன|மீதம்|பெண்டிங்|விளக்கு|விளக்கம்|എത്ര|എന്ത്|ബാക്കി|വിശദീകരി/;
-const VN_DEFER = /\b(stop|wait|quiet|silence|hold on|pause|delete|remove|erase|restore|spend|reset|clear all)\b|நிறுத்து|நில்லு|பொறு|வெயிட்|அழி|நீக்கு|നിർത്ത|നിൽക്ക|വെയ്റ്റ്|ഇല്ലാതാക്ക|മായ്ക്ക|ഡിലീറ്റ്/;
+const VN_DEFER = /\b(stop|wait|quiet|silence|hold on|pause|delete|remove|erase|restore|reset|clear all)\b|நிறுத்து|நில்லு|பொறு|வெயிட்|அழி|நீக்கு|നിർത്ത|നിൽക്ക|വെയ്റ്റ്|ഇല്ലാതാക്ക|മായ്ക്ക|ഡിലീറ്റ്/;
 const VN_BACK = /\b(go back|previous page|previous screen|last page|back)\b|பின்னால்|முந்தைய|திரும்பி போ|പിന്നോട്ട്|മുമ്പത്തെ|തിരികെ/;
 const VN_REPEAT = /\b(repeat|say that again|say it again|once more|come again|say again)\b|மறுபடி சொல்லு|திரும்ப சொல்லு|மறுபடியும் சொல்லு|ആവർത്തിക്ക|ഒന്നുകൂടി പറ|വീണ്ടും പറ/;
 const VN_SCR = /\bscroll\b|ஸ்க்ரோல்|സ്ക്രോൾ/;
@@ -13221,13 +13280,12 @@ function vnConfirm(mod, sub, L, already) {
   const i = VLI[L] || 0, mode = vaMode(), X = vnWhere(mod, sub, i);
   VNAV.vi = (VNAV.vi + 1 + Math.floor(Math.random() * 3)) % 4;
   const head = vnFill(VN_OK[i][VNAV.vi], X); if (mode === 'q') return head;
-  let intro = '', more = [];
-  try {
-    const x = sub && typeof vaSubX === 'function' ? vaSubX(mod, sub, i) : null;
-    if (x) { intro = x.intro; more = x.cl || []; } else { const ex = VEXPL[mod]; intro = ex ? ex[0][i] : ''; more = vaSafe(() => (VCL[mod] || (() => []))(i)) || []; }
-  } catch (e) { }
-  if (mode === 'b') return [head, intro].filter(Boolean).join(' ');
-  return [head, intro, ...(more.length ? more.slice(0, 3) : [VNOD[i]])].filter(Boolean).join(' ');
+  /* only the work waiting in this tab (e.g. "3 habits pending today") - never a description of the tab, never motivation */
+  let more = [];
+  try { const x = sub && typeof vaSubX === 'function' ? vaSubX(mod, sub, i) : null; more = (x ? x.cl : vaSafe(() => (VCL[mod] || (() => []))(i))) || []; } catch (e) { }
+  if (mod === 'habits' && (!sub || sub === 'grid' || sub === 'today')) { try { const td = todayStr(), hs = activeHabits().filter(x => isScheduled(x, td)), n = hs.filter(x => dayStatus(x, 'habitLogs', td) !== 'done').length;
+    more = [n > 0 ? [`${n} ${vaPl(n, 'habit is', 'habits are')} pending today.`, `இன்னைக்கு ${n} பழக்கங்கள் மீதம் இருக்கு.`, `ഇന്ന് ${n} ശീലങ്ങൾ ബാക്കിയുണ്ട്.`][i] : hs.length ? ['All of today\'s habits are done.', 'இன்னைக்கு எல்லா பழக்கங்களும் முடிஞ்சது.', 'ഇന്നത്തെ എല്ലാ ശീലങ്ങളും കഴിഞ്ഞു.'][i] : ''].filter(Boolean); } catch (e) { } }
+  return [head, more[0]].filter(Boolean).join(' ');
 }
 const vnSay = (text, L) => { try { vaSpeak(text, { force: true, L }); } catch (e) { } };
 
@@ -13261,9 +13319,13 @@ function vnGo(mod, sub, L, opts) {
 }
 
 /* returns an action for a sentence, or null to leave it to the older command handler */
+/* "add expense 100", "create a habit": voice never writes data - open the right page and say where to tap */
+const VN_ADDW = /\b(add|create|new|log|record|enter|insert|save)\b/;
+const VN_ADDT = [[/\b(expense|spending|income|salary|transaction)\b/, 'finance', 'expenses'], [/\bhabit\b/, 'habits', null], [/\b(workout|weight|exercise)\b/, 'fitness', null], [/\b(medicine|tablet|pill)\b/, 'health', 'meds'], [/\b(goal|task)\b/, 'goals', null], [/\b(purchase|wish|wishlist)\b/, 'purchases', null], [/\b(idea|video|script)\b/, 'creator', null], [/\b(client|project|invoice)\b/, 'freelance', null]];
 function vnParse(text, strict) {
   const s = vnNorm(text); if (!s) return null;
   if (VN_DEFER.test(s)) return null;
+  if (!strict && VN_ADDW.test(s) && !/\bnote\b/.test(s)) { const hit = VN_ADDT.find(x => x[0].test(s)); if (hit) return { k: 'addinfo', mod: hit[1], sub: hit[2] }; }
   const words = s.split(' ').length, verb = VN_VERB.test(s), q = VN_Q.test(s);
   const res = vnResolve(s), hasMod = !!res.mod;
   if (VN_EXT.test(s) && !hasMod && verb) return { k: 'ext' };
@@ -13299,6 +13361,7 @@ vaHandleHeard = function (text, strict) {
   if (!r) return _vnHeard(text, strict);
   vaStatus(vt('Heard: ', 'கேட்டது: ') + text, '');
   if (r.k === 'nav' && !strict && conf > 0 && conf < 0.4) r.k = 'ask';          /* very unsure -> ask instead of opening a random page */
+  if (r.k === 'addinfo') { vnGo(r.mod, r.sub, L, { after: () => vnSay([`${vnWhere(r.mod, r.sub, i)} is open. Tap the plus button to add it. I can't add entries by voice.`, `${vnWhere(r.mod, r.sub, i)} திறந்திருக்கு. சேர்க்க plus button-ஐ தொடு. Voice-ல entry சேர்க்க முடியாது.`, `${vnWhere(r.mod, r.sub, i)} തുറന്നു. ചേർക്കാൻ പ്ലസ് ബട്ടൺ അമർത്തൂ.`][i], L) }); return { go: r.mod, sub: r.sub }; }
   if (r.k === 'ext') { vnSay(VN_EXTSAY[i], L); return { ext: true }; }
   if (r.k === 'ask') { vnSay(VN_ASK[i], L); return { ask: true }; }
   if (r.k === 'nav') { vnGo(r.mod, r.sub, L); return { go: r.mod, sub: r.sub }; }
@@ -14577,16 +14640,16 @@ const brWords = sec => { const h = Math.floor(sec / 3600), m = Math.round((sec %
 
 /* speak + show an expression */
 function brSay(txt, exp, o) {
-  o = o || {}; const L = vaCfg().lang, say = () => { BR.lastSay = brNorm(txt); const r = vaSpeak(txt, { force: true, L }); if (!r || r.ok === false) { try { vaCapBot(txt); } catch (e) { } } };
+  o = o || {}; txt = brT(txt); const L = vaCfg().lang, say = () => { BR.lastSay = brNorm(txt); const r = vaSpeak(txt, { force: true, L }); if (!r || r.ok === false) { try { vaCapBot(txt); } catch (e) { } } };
   if (exp) petMood(exp, o.ms || 1800, o.fx || null, o.sfx || null);
   if (o.think) { rbThink(o.think); setTimeout(say, o.think - 150); } else say();
 }
 
 /* ---------- the intents ---------- */
 const BRH = [
-  ['time', { ph: ['what time is it', 'tell me the time', 'current time', 'time now', 'what is the time', 'whats the time', 'time please', 'நேரம் என்ன', 'மணி என்ன', 'இப்போ மணி'], kw: [['time', 'நேரம்'], ['what', 'tell', 'current', 'now', 'whats', 'என்ன']] },
+  ['time', { ph: ['what time is it', 'tell me the time', 'current time', 'time now', 'what is the time', 'whats the time', 'time please', 'time enna', 'neram enna', 'enna time', 'mani enna', 'time ethana', 'நேரம் என்ன', 'மணி என்ன', 'இப்போ மணி'], kw: [['time', 'நேரம்'], ['what', 'tell', 'current', 'now', 'whats', 'என்ன']] },
     () => { const d = new Date(), tm = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); brSay([`It's ${tm}.`, `இப்போ நேரம் ${tm}.`], 'normal', { think: 800 }); petMood('thinking', 800); }],
-  ['date', { ph: ['what is the date', 'whats the date', 'todays date', 'tell me the date', 'what day is it', 'what is today', 'which day is it', 'இன்னைக்கு என்ன தேதி', 'என்ன தேதி'] },
+  ['date', { ph: ['what is the date', 'whats the date', 'todays date', 'tell me the date', 'what day is it', 'what day is today', 'which day is today', 'what is todays date', 'which day is it', 'today date', 'இன்னைக்கு என்ன கிழமை', 'இன்னைக்கு என்ன தேதி', 'என்ன தேதி'] },
     () => { const d = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }); brSay([`Today is ${d}.`, `இன்னைக்கு ${d}.`], 'normal', { think: 700 }); }],
   ['welcome', { ph: ['welcome me', 'greet me', 'say hello', 'say hi'], re: [/^ (hi|hello|hey|hai|vanakkam|வணக்கம்)( there| robot)? $/] },
     () => { const n = vaName(); brSay([`Welcome back${n ? ', ' + n : ''}! Great to see you!`, `வணக்கம்${n ? ' ' + n : ''}! உன்னை பார்த்ததில் சந்தோஷம்!`], 'happy', { fx: ['heart', 2], sfx: 'hello' }); }],
@@ -14606,7 +14669,7 @@ const BRH = [
     () => { if (LIFE.fallen) lifeRecover(); else { lifeWake(); } brSay(['Good to be awake! Hello!', 'எழுந்துட்டேன்! ஹலோ!'], null); }],
   ['sleep', { ph: ['go to sleep', 'sleep now', 'sleep mode', 'good night', 'take a nap', 'time to sleep', 'you can sleep', 'தூங்கு'] },
     () => { brSay(['Okay. Good night! Tap me to wake me up.', 'சரி. குட் நைட்! எழுப்ப என்னை தொடு.'], 'sleepy', { ms: 2400 }); setTimeout(lifeSleep, 2600); }],
-  ['thanks', { ph: ['thank you', 'thanks', 'thank u', 'நன்றி'] }, () => brSay(['You are welcome!', 'பரவாயில்ல!'], 'happy', { fx: ['heart', 1] })],
+  ['thanks', { ph: ['thank you', 'thanks', 'thank u', 'நன்றி', 'nandri', 'nanri', 'romba nandri', 'thanks a lot'] }, () => brSay(['You are welcome!', 'பரவாயில்ல!'], 'happy', { fx: ['heart', 1] })],
   ['can', { ph: ['what can you do', 'what do you do', 'how can you help', 'what are your features', 'help me', 'நீ என்ன பண்ணுவ'], re: [/^ help $/] },
     () => { brSay(['I can tell the time, set timers, open sections, add a note or task, and play a game with you. Here is a short guide.', 'நேரம் சொல்லுவேன், timer வைப்பேன், பக்கங்களை திறப்பேன், note/task சேர்ப்பேன், உன்கூட விளையாடுவேன்.'], 'happy'); setTimeout(() => { try { lifeHelp(); } catch (e) { } }, 600); }],
   ['summary', { ph: ['todays summary', 'show todays summary', 'show me todays summary', 'summary of today', 'daily summary', 'how is my day', 'what is my day like', 'show summary', 'today summary'] },
@@ -14616,6 +14679,20 @@ const BRH = [
   ['tstop', { ph: ['stop the timer', 'stop timer', 'cancel the timer', 'cancel timer', 'cancel my timer', 'stop my timer', 'remove the timer', 'clear the timer'] }, () => brStopTimer()],
   ['tleft', { ph: ['how much time is left', 'how much time left', 'time left', 'time remaining', 'how long is left', 'how long left', 'timer status', 'check the timer', 'how long until', 'எவ்வளவு நேரம் மீதம்'] }, () => brLeft()],
 ];
+BRH.push(
+  ['greet', { re: [/^ (good )?(morning|afternoon|evening) ?(robot|assistant|buddy)? $/, /^ (gm|ga|ge) $/, /^ (காலை|மதிய|மாலை) வணக்கம் $/] },
+    () => { const h = new Date().getHours(), n = vaName(), g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; brSay([`${g}${n ? ', ' + n : ''}!`, `${h < 12 ? 'காலை' : h < 17 ? 'மதிய' : 'மாலை'} வணக்கம்${n ? ' ' + n : ''}!`], 'happy', { fx: ['heart', 1] }); }],
+  ['who', { ph: ['who are you', 'what are you', 'what is your name', 'whats your name', 'your name', 'நீ யாரு', 'உன் பேர் என்ன'] },
+    () => brSay(['I am your Life OS assistant. I can open pages, tell what is pending, set timers and chat with you.', 'நான் உன்னோட Life OS assistant. பக்கங்களை திறப்பேன், என்ன மீதம்னு சொல்லுவேன், timer வைப்பேன்.'], 'happy', { fx: ['star', 1] })],
+  ['myname', { ph: ['what is my name', 'whats my name', 'do you know my name', 'who am i', 'my name', 'call me', 'என் பேர் என்ன', 'என் பெயர் என்ன'] },
+    () => { const n = vaName(); brSay(n ? [`Your name is ${n}.`, `உன் பேர் ${n}.`] : ['I do not know your name yet. You can set it in Settings.', 'உன் பேர் இன்னும் தெரியல. Settings-ல வை.'], 'happy'); }],
+  ['music', { ph: ['play music', 'start music', 'music on', 'turn on music', 'pause music', 'stop music', 'music off', 'turn off music', 'next song', 'next track', 'change song', 'play song', 'பாட்டு போடு', 'மியூசிக் போடு', 'பாட்டு நிறுத்து'] },
+    sx => { const s = sx || ''; const off = /pause|stop|off|நிறுத்து/.test(s), nx = /next|change/.test(s), on = !!(typeof hasOwnMusic === 'function' && hasOwnMusic() ? MP.playing : Music.playing);
+      try { if (nx) { ACT.bgNext && ACT.bgNext(); brSay(['Next song.', 'அடுத்த பாட்டு.'], 'happy'); } else if (off) { if (on) ACT.miniMusic(); brSay(['Music paused.', 'Music நிறுத்தினேன்.'], 'normal'); } else { if (!on) ACT.miniMusic(); brSay(['Playing music.', 'Music போடுறேன்.'], 'happy'); } } catch (e) { brSay(['I could not control the music.', 'Music-ஐ கட்ட முடியல.'], 'normal'); } }],
+  ['mute', { ph: ['mute', 'be quiet', 'shut up', 'dont talk', 'stop talking', 'quiet please', 'பேசாத', 'அமைதியா இரு'] }, () => { try { vaStop(); } catch (e) { } }],
+  ['dayword', { ph: ['what is today workout', 'what is my workout today', 'இன்னைக்கு workout என்ன'] },
+    () => { const i = brLi(); const dd = vaSafe(() => [planDay(dow(todayStr()))])[0]; brSay(!dd || (!dd.rest && !dd.exercises.length) ? ['No workout is planned for today.', 'இன்னைக்கு workout பிளான் இல்ல.'] : dd.rest ? ['Today is a rest day.', 'இன்னைக்கு ஓய்வு நாள்.'] : [`Today's workout has ${dd.exercises.length} ${dd.exercises.length === 1 ? 'exercise' : 'exercises'}.`, `இன்னைக்கு workout-ல ${dd.exercises.length} exercise இருக்கு.`], 'normal'); }],
+);
 BRH.forEach(([id, o, fn]) => brAdd({ id, ...o, fn }));
 
 /* ---------- timers + reminders (session only, visible chip, robot reacts when done) ---------- */
@@ -15186,6 +15263,47 @@ setTimeout(() => {
   } catch (e) { }
 }, 3000);
 
+/* ---------- start-up fixes (run once per launch, right after settings load) ---------- */
+function bootFixes() {
+  /* music settings always have a map (an old/imported backup without it crashed Settings: "reading '_all'") */
+  if (!S.music || typeof S.music !== 'object') S.music = { on: true, vol: 0.05, map: {} };
+  if (!S.music.map || typeof S.music.map !== 'object') S.music = { ...S.music, map: {} };
+  /* the app opens in the Light theme; anyone who had "System" (the dark phone case) is moved to Light once - Dark stays available in Settings */
+  if ((S.themeQ | 0) < 1) { S.themeQ = 1; if (S.theme && S.theme.mode === 'system') S.theme = { ...S.theme, mode: 'light' }; try { saveS({}); } catch (e) { } }
+  demoExpire(); setInterval(demoExpire, 30 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) demoExpire(); });
+}
+/* Demo data lasts 24 hours: after that it is removed automatically (only records flagged demo; your own data is never touched) */
+let _demoBusy = false;
+async function demoExpire() {
+  if (_demoBusy) return; _demoBusy = true;
+  try {
+    if (!hasDemo()) { if (S.demoAt) { S.demoAt = 0; await saveS({}); } return; }
+    if (!S.demoAt) { S.demoAt = Date.now(); await saveS({}); return; }   /* demo data from an older version: the 24 hours start now */
+    if (Date.now() - S.demoAt >= 24 * 3600 * 1000) { await removeDemo(); S.demoAt = 0; await saveS({}); try { toast(vt('Demo data was removed after 24 hours.', 'Demo data 24 மணி நேரத்துக்கு பிறகு நீக்கப்பட்டது.'), 'info', 4500); refresh(); } catch (e) { } }
+  } catch (e) { console.error(e); } finally { _demoBusy = false; }
+}
+
+/* 51-showmore.js */
+/* ================= SHOW MORE / SHOW LESS (phone) =================
+   Long pages keep the first few main blocks visible; the rest sit behind one "Show more" button. Nothing is deleted - it is only folded.
+   State is per page+tab and resets when you leave the page (see resetPageState). */
+const SM = { open: {}, skip: ['home', 'settings', 'layout', 'founder', 'hub', 'whatsnew', 'data', 'plan', 'coins'], keep: 3 };
+function smApply(r) {
+  if (SM.skip.includes(r) || (typeof matchMedia === 'function' && matchMedia('(min-width: 900px)').matches)) return;
+  if (r === 'habits' && hbTab() === 'grid') return;
+  const v = document.getElementById('view'); if (!v) return;
+  const kids = Array.from(v.children), ti = kids.findIndex(e => e.classList && e.classList.contains('tabs'));
+  const body = kids.slice(ti + 1).filter(e => e.matches('section,.card,.grid,.list,.hero,.stats'));
+  if (body.length < SM.keep + 2) return; /* only fold when there is clearly more than a screenful */
+  const tab = (() => { try { return { finance: FS.tab, fitness: FIT.tab, health: HS.tab, creator: CR.tab, freelance: FL.tab, purchases: PS.tab, studies: ST.tab, goals: GL.tab, habits: HB.tab }[r] || ''; } catch (e) { return ''; } })(), key = r + '|' + tab;
+  const rest = body.slice(SM.keep), wrap = document.createElement('div'); wrap.className = 'sm-more'; wrap.id = 'sm-more'; if (!SM.open[key]) wrap.hidden = true;
+  rest[0].before(wrap); rest.forEach(e => wrap.appendChild(e));
+  const b = document.createElement('div'); b.className = 'sm-btn';
+  b.innerHTML = `<button class="btn sm" data-act="smToggle" data-k="${esc(key)}">${esc(SM.open[key] ? t('show_less') : t('show_more') + ' (' + rest.length + ')')}</button>`;
+  wrap.before(b);
+}
+ACT.smToggle = d => { SM.open[d.k] = !SM.open[d.k]; refresh(); };
+
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
 const NAV = [['home', 'home'], ['plan', 'check'], ['finance', 'wallet'], ['health', 'health'], ['fitness', 'fitness'], ['habits', 'habits'], ['purchases', 'cart'], ['creator', 'video'], ['freelance', 'briefcase'], ['notes', 'notes'], ['studies', 'book'], ['goals', 'target'], ['data', 'data'], ['settings', 'settings']];
@@ -15209,7 +15327,7 @@ function shell() {
   const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${navIc(k, i, 20)}<span>${k === 'creator' ? t('nav_creator_s') : t('nav_' + k)}</span></a>`;
   const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}">${navIc(k, NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
   $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b>${vaHeadBtn('side')}</div><nav aria-label="Main">${sideNav(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
-  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${r === 'home' ? h`<button class="ab" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 22)}</button><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><span id="coinslot">${coinChip()}</span>` : ''}${vaHeadBtn('bar')}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
+  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' ? h`<button class="ab" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><span id="coinslot">${coinChip()}</span>` : ''}${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${vaHeadBtn('bar')}${r === 'home' ? h`<button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
   <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s; updateBk(); try { bgMusicUi(); } catch (e) { }
 }
 ACT.navBack = () => history.back(); ACT.navFwd = () => history.forward(); ACT.goHome = () => go('home'); ACT.goSettings = () => go('settings');
@@ -15256,6 +15374,7 @@ function renderView() {
   if (fq) { const el = $('#fq'); if (el) { el.focus(); try { el.setSelectionRange(fq[0], fq[1]); } catch (e) { } } }
   if (_lastRoute === r) window.scrollTo(0, top);
   VIEWS[r].after && VIEWS[r].after();
+  try { smApply(r); } catch (e) { }
   try { updateBk(); } catch (e) { }
   try { const tb = v.querySelector('.tabs'), on = tb && tb.querySelector('.tab.on'); if (on && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = on.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2; } catch (e) { }
 }
@@ -15265,6 +15384,7 @@ window.addEventListener('hashchange', () => {
   const r = curRoute();
   if (_lastRoute === 'settings' && r !== 'settings') revertTheme();
   if (r !== 'notes') { NS.edit = null; NS.dirty = false; }
+  if (_lastRoute && _lastRoute !== r) { try { resetPageState(_lastRoute); } catch (e) { } }
   closeModal(true); document.querySelectorAll('.overlay.closing').forEach(o => o.remove()); fullRender(); window.scrollTo(0, 0); _lastRoute = r; Music.onSection(r); $('#view')?.focus({ preventScroll: true });
 });
 
@@ -15303,7 +15423,7 @@ function welcome() {
 
 /* ---------- boot ---------- */
 (async function boot() {
-  await DB.init(); loadSettings(); try { await coinBoot(); } catch (e) { console.error(e); } try { setNumFmt(S.numFmt); } catch (e) { } await seedDefaults(); setLang(S.lang, S.fmt); applyTheme(); try { await runRecurring(); } catch (e) { console.error(e); }
+  await DB.init(); loadSettings(); try { bootFixes(); } catch (e) { console.error(e); } try { await coinBoot(); } catch (e) { console.error(e); } try { setNumFmt(S.numFmt); } catch (e) { } await seedDefaults(); setLang(S.lang, S.fmt); applyTheme(); try { await runRecurring(); } catch (e) { console.error(e); }
   if (!location.hash && S.startPage && VIEWS[S.startPage]) location.hash = '#/' + S.startPage;
   _lastRoute = curRoute(); fullRender(); Music.section = _lastRoute; try { checkSharedBackup(); } catch (e) { }
   if (!DB.ok) toast(t('storage_unavailable'), 'error', 9000);
@@ -15342,5 +15462,24 @@ ACT.openNotifs = () => { openModal(t('notifications'), notifBody()); };
 const ndRedraw = () => { const mb = document.querySelector('#modal .mb'); if (mb) mb.innerHTML = notifBody().toString(); updateBell(); };
 ACT.ndSkip = d => { const x = notifItems()[+d.i]; if (x) ndSave([ndKey(x)]); ndRedraw(); };
 ACT.ndAll = () => { ndSave(notifItems().map(ndKey)); ndRedraw(); };
+
+/* Leaving a page = next visit starts fresh (search text, filters, opened sub-tab/accordion). Saved data is never touched; running timers keep running. */
+function resetPageState(r) {
+  const td = todayStr();
+  const R = {
+    finance: () => Object.assign(FS, { type: '', tab: 'overview', q: '', cat: '', pay: '', sort: 'new' }),
+    fitness: () => Object.assign(FIT, { tab: 'dash', q: '', st: '' }),
+    habits: () => Object.assign(HB, { tab: '', sel: null, month: monthStart(td), mday: td, day: td, wEnd: '', showAll: false, showDone: false, wFresh: true }),
+    purchases: () => Object.assign(PS, { tab: '', q: '', st: '', cat: '' }),
+    creator: () => Object.assign(CR, { tab: 'dashboard', q: '', st: '', pf: '' }),
+    freelance: () => Object.assign(FL, { tab: 'dash', q: '', st: '', cat: '', cl: '', pay: '', kind: '', open: '' }),
+    notes: () => Object.assign(NS, { q: '', cat: '', lim: 120 }),
+    goals: () => Object.assign(GL, { tab: 'overview', goal: '', q: '' }),
+    health: () => Object.assign(HS, { tab: 'overview', med: null, care: null }),
+    settings: () => Object.assign(SET, { tab: 'general', acc: '' }),
+  };
+  if (R[r]) R[r]();
+  if (typeof SM !== 'undefined') SM.open = {};
+}
 
 </script></body></html>
