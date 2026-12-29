@@ -2325,13 +2325,22 @@ table.hg.w7 th.hd,table.hg.w7 td.hc{min-width:38px}
 .hb-more{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 12px 2px}
 .sm-btn{display:flex;justify-content:center;margin:6px 0 14px}
 .sm-more[hidden]{display:none!important}
+/* v1.45: centred dialogs are fully rounded on every screen; demo + features lists */
+.overlay.top{align-items:center!important;justify-content:center;padding:16px!important}
+.overlay.top .modal,.overlay.top .modal.sm{border-radius:26px!important;width:100%;max-width:400px!important;margin:auto;max-height:88dvh;overflow:auto;animation:none}
+.overlay.top .modal .mf{gap:10px;flex-wrap:wrap}
+.overlay.top .modal .mf .btn{border-radius:14px;flex:1 1 120px}
+.demo-list,.feat-list{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,rgba(127,127,127,.2));border-radius:18px;padding:4px 12px;margin:10px 0}
+.demo-btns{gap:10px;flex-wrap:wrap}.demo-btns .btn{border-radius:14px;flex:1 1 140px}
+.feat-pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.feat-pick .chip{border-radius:999px;opacity:.55}.feat-pick .chip.on{opacity:1}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.44.1', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.45.0', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -2460,8 +2469,8 @@ const DEFAULT_S = {
   sound: { on: true, vol: 0.5 },
   music: { on: true, vol: 0.05, map: {} },
   font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', linkFetch: 'ask', ocrMode: 'ask', groupApps: false, fetchProxy: '', medGrace: 60,
-  hbStyle: { pc: 'new', mobile: 'old' }, voice: { on: true, lang: 'en', style: 'f', v2: 1, v3: 1, voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 0 }, coins: { cfg: {}, codes: [], deco: '', gf: false, pin: '', updatedAt: 0 }, mc: { on: false, colors: {} }, flAgency: null, navOrder: [], navHidden: [], navNames: {}, moneyPlan: null, consults: [], notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
-  welcomed: false, tourAsked: false, bgMusicQ: 0, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
+  hbStyle: { pc: 'new', mobile: 'old' }, voice: { on: true, lang: 'en', style: 'f', v2: 1, v3: 1, voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 10 }, coins: { cfg: {}, codes: [], deco: '', gf: false, pin: '', updatedAt: 0 }, mc: { on: false, colors: {} }, flAgency: null, navOrder: [], navHidden: [], navNames: {}, moneyPlan: null, consults: [], notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
+  welcomed: false, tourAsked: false, featAsked: false, use: {}, useSnz: 0, bgMusicQ: 0, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
 };
 let S = JSON.parse(JSON.stringify(DEFAULT_S));
 function mergeSettings(base, stored) {
@@ -4923,6 +4932,7 @@ wn_quiet|Background music is now even quieter (5%) and stops when you add your o
 wn_tidy|Habits on phone show the last 7 days (slide for older) with short names, 5 habits first plus Show more, done habits fold away; long pages have Show more; pages start fresh when you return; Home top bar re-ordered; light/dark colours for the Android navigation bar.|Phone-ல் Habits கடைசி 7 நாட்கள் (பழையதைப் பார்க்க ஸ்லைடு), குறுகிய பெயர்கள், முதலில் 5 பழக்கங்கள் + Show more, முடித்தவை மடங்கும்; நீளமான பக்கங்களில் Show more; திரும்பும்போது பக்கம் புதிதாகத் தொடங்கும்; Home மேல் பட்டி ஒழுங்கு; Android navigation bar light/dark நிறம்.|||
 wn_voicefix|Voice assistant: opening a page now says only what is pending there (no long explanations); names in CAPITALS are read as words (Sudev, not S-U-D-E-V); each reply in one language only; many more commands understood (spend today, balance, good morning, music, add-by-voice help, Tanglish). Habits on phone: today first, older days to the right. Show more on every page.|Voice assistant: பக்கம் திறக்கும்போது அங்க மீதம் இருக்கறதை மட்டும் சொல்லும்; பெரிய எழுத்து பெயர்கள் சுதேவ் போல வார்த்தையா படிக்கும்; ஒரு பதில் ஒரே மொழியில்; இன்னும் நிறைய commands புரியும். Phone Habits: இன்று முதல், பழைய நாட்கள் வலப்பக்கம். எல்லா பக்கங்களிலும் Show more.|||
 wn_fixes|Fixed the Settings error ("reading '_all'"); the robot is Transparent by default; the app opens in Light theme; demo data is removed automatically after 24 hours.|Settings பிழை சரி செய்யப்பட்டது; robot இயல்பாக Transparent; ஆப் Light theme-ல் திறக்கும்; Demo data 24 மணி நேரத்துக்கு பிறகு தானாக நீங்கும்.|||
+wn_v145|Demo data per section + rounded dialogs; Features page to turn apps off (data kept); first-open app chooser; 7-day unused hint; pet reacts to habit done / undone; backup reminder ON by default (10 min).|Demo data ஒவ்வொரு section-க்கும் தனி, வட்டமான dialogs; Features page-ல app OFF (data safe); முதல் open-ல app தேர்வு; 7 நாள் use பண்ணலன்னா hint; habit செஞ்சா/விட்டா pet reaction; Backup reminder default ON (10 நிமிடம்).|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -10150,7 +10160,7 @@ VIEWS.home = {
       purchases: () => dashCard('purchases', t('nav_purchases'), 'cart', (ready.length || soon.length) ? h`${ready.length ? h`<div class="notice warn tight">${ic('bell', 16)} <span>${t('n_ready', { n: ready.length })}</span></div>` : ''}<div class="list compact">${[...ready, ...soon].slice(0, 3).map(w => h`<div class="row-item static"><span class="rmain"><b>${w.name}</b><small>${money(w.price)}</small></span>${wlReady(w) ? badge('warn', t('wl_ready')) : badge('info', t('days_remaining', { n: wlDaysLeft(w) }))}</div>`)}</div>` : h`<p class="muted small">${open.length ? t('n_waiting_all', { n: open.length }) : t('no_wishes_yet')}</p>`),
       missed: () => h`<section class="card span"><div class="ch"><h3>${ic('alert', 18)} ${t('missed_activities')}</h3>${missed.length ? badge('bad', missed.length) : ''}</div>${missed.length ? missedListHtml(missed, 4) : h`<p class="muted"><span class="ok">✓</span> ${t('nothing_missed')}</p>`}</section>`,
     };
-    const hid = dashHidden(), full = homeFull(), order = dashOrder().filter(k => !hid.has(k) && (full || HOME_SIMPLE.includes(k)));
+    const hid = dashHidden(), full = homeFull(), order = dashOrder().filter(k => !hid.has(k) && !(typeof featHidDash === 'function' && featHidDash(k)) && (full || HOME_SIMPLE.includes(k)));
     return h`
     <div class="hero"><div class="hero-l"><button class="ab menu-btn" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>${S.avatar ? h`<img class="avatar" src="${S.avatar}" alt="">` : ''}<div><h1>${t(greetKey())}${S.name ? ', ' + S.name : ''}</h1><p class="muted">${fmtDateLong(td)}</p></div></div><div class="row">${seg([['day', t('daily')], ['week', t('weekly')], ['month', t('monthly')]], p, 'dsP')}<button class="btn" data-act="dashEdit">${ic('settings', 15)} ${t('customize')}</button><div class="hero-act"><button class="ab" data-act="searchOpen" aria-label="${t('search_all')}" title="${t('search_all')} (Ctrl K)">${ic('search', 20)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 20)}</button>${coinChip()}<span id="bellslot2">${raw(bellHtml())}</span><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}" title="${t('founder_profile')}">${S.avatar ? h`<img class="avatar sm" src="${S.avatar}" alt="">` : ic('user', 20)}</button></div></div></div>
     ${!DB.ok ? h`<div class="notice bad">${ic('alert', 18)} <span>${t('storage_unavailable')}</span></div>` : ''}
@@ -10250,7 +10260,9 @@ function priorityCard() { return h`<section class="card"><div class="ch"><h3>${i
 const BAR_DEFAULT = ['home', 'finance', 'habits', 'health', 'fitness'];
 function bottomKeys() {
   const valid = NAV.map(n => n[0]).filter(k => !['settings'].includes(k) || true);
-  let b = (S.navBar || []).filter(k => valid.includes(k)); if (!b.length) b = BAR_DEFAULT.slice();
+  let b = (S.navBar || []).filter(k => valid.includes(k)); const custom = b.length > 0; if (!custom) b = BAR_DEFAULT.slice();
+  b = b.filter(k => k === 'home' || !navHid(k));
+  if (!custom) for (const [k] of NAV) { if (b.length >= 5) break; if (!b.includes(k) && !navHid(k) && !['data', 'settings', 'plan'].includes(k)) b.push(k); }
   return NAV.map(n => n[0]).filter(k => b.includes(k)).slice(0, 5);
 }
 function syncNav() { const b = bottomKeys(); MOBILE_L = b.slice(0, 3); MOBILE_R = b.slice(3, 5); MOBILE_NAV = [...MOBILE_L, ...MOBILE_R]; }
@@ -10384,9 +10396,22 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => ap
 const sv = debounce(() => saveS({}), 250);
 
 /* ---------- demo data (only when the user asks) ---------- */
-async function loadDemo() {
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)], td = todayStr();
-  const mk = (store, rec) => DB.put(store, { ...rec, demo: true });
+const DEMO_SECS = [
+  ['finance', 'Finance', 'பணம்', ['incomes', 'expenses', 'jars', 'jarTx', 'loans']],
+  ['habits', 'Habits', 'பழக்கங்கள்', ['habits', 'habitLogs']],
+  ['fitness', 'Fitness', 'உடற்பயிற்சி', ['weights', 'workouts']],
+  ['health', 'Health', 'ஆரோக்கியம்', ['medicines', 'medLogs', 'careRoutines']],
+  ['purchases', 'Purchases', 'வாங்குதல்', ['wishlist']],
+  ['creator', 'Creator Studio', 'Creator Studio', ['ideas', 'audience', 'videos', 'deals', 'snippets']],
+  ['freelance', 'Freelancing', 'Freelancing', ['flClients', 'flProjects']],
+  ['studies', 'Studies', 'படிப்பு', ['subjects', 'studySessions', 'studyNotes']],
+  ['goals', 'Goals', 'இலக்குகள்', ['goals', 'goalMilestones', 'goalTasks']],
+  ['notes', 'Notes', 'குறிப்புகள்', ['notes']]];
+const demoStores = secs => new Set(DEMO_SECS.filter(x => !secs || secs.includes(x[0])).flatMap(x => x[3]));
+const hasDemoSec = k => { const st = demoStores([k]); return [...st].some(s => DB.all(s).some(x => x.demo)); };
+async function loadDemo(secs) {
+  const allow = demoStores(secs); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)], td = todayStr();
+  const mk = (store, rec) => allow.has(store) ? DB.put(store, { ...rec, demo: true }) : Promise.resolve({ ...rec, id: 'x' + Math.random().toString(36).slice(2, 9), demo: true });
   await mk('incomes', { amount: 32000, date: addDays(td, -20), source: 'Demo salary', description: 'Demo data' });
   await mk('incomes', { amount: 4500, date: addDays(td, -8), source: 'Demo freelance', description: 'Demo data' });
   const cats = ['food', 'travel', 'shopping', 'entertainment', 'bills', 'personal'];
@@ -10411,7 +10436,7 @@ async function loadDemo() {
   await mk('careRoutines', { name: 'Demo skincare', category: 'skin', startDate: addDays(td, -6), targetDays: 30, endDate: addDays(td, 23), days: ALLDAYS, entries: [] });
   await loadDemoMore(mk, td, rnd);
 }
-async function removeDemo() { for (const s of DATA_STORES) if (s !== 'tombstones') for (const r of DB.all(s).filter(x => x.demo)) { await DB._w(s, 'delete', r.id); DB.m[s].delete(r.id); delete DB._arr[s]; } }
+async function removeDemo(secs) { const allow = demoStores(secs); for (const s of DATA_STORES) if (s !== 'tombstones' && allow.has(s)) for (const r of DB.all(s).filter(x => x.demo)) { await DB._w(s, 'delete', r.id); DB.m[s].delete(r.id); delete DB._arr[s]; } }
 const hasDemo = () => DATA_STORES.some(s => DB.all(s).some(x => x.demo));
 
 /* ---------- views ---------- */
@@ -10439,8 +10464,8 @@ function setGeneral() {
     <a class="row-item setlink" href="#/whatsnew"><span class="dci">${ic('sparkle', 18)}</span><span class="rmain"><b>${t('wn_title')}</b><small>v${APP_VERSION}</small></span>${ic('right', 18)}</a>
     <a class="row-item setlink" href="#/coins"><span class="dci">${ic('star', 18)}</span><span class="rmain"><b>${ct('set_link')}</b><small>${ct('set_link_s')}</small></span>${ic('right', 18)}</a>
     <a class="row-item setlink" href="#/founder"><span class="dci">${ic('user', 18)}</span><span class="rmain"><b>${t('founder_profile')}</b></span>${ic('right', 18)}</a></div>`;
-  const demo = () => h`<p class="muted">${t('demo_help')}</p><div class="row">${hasDemo() ? h`<button class="btn danger" data-act="demoOff">${t('remove_demo')}</button>` : h`<button class="btn" data-act="demoOn">${t('load_demo')}</button>`}</div>`;
-  return h`${accSec('profile', 'user', t('profile'), profile)}${accSec('priority', 'star', t('pri_title'), priorityBody)}${accSec('language', 'globe', t('language'), language)}${accSec('prefs', 'settings', t('preferences'), prefs)}${accSec('sound', 'music', t('audio'), setAudio)}${accSec('voice', 'mic', vt('Voice Assistant (Demo)', 'Voice Assistant (டெமோ)'), voiceBody)}${accSec('pet', 'sparkle', vt('Robot Life Assistant (Demo)', 'Robot Life Assistant (டெமோ)'), petBody)}${accSec('notif', 'bell', t('reminders'), notif)}${accSec('safety', 'shield', t('set_safety'), setStorageBody)}${accSec('about', 'info', t('set_about'), about)}${accSec('demo', 'data', t('demo_data'), demo)}`;
+  const demo = () => h`<p class="muted">${t('demo_help')}</p><div class="demo-list">${DEMO_SECS.map(x => switchRow(vt(x[1], x[2]), hasDemoSec(x[0]), 'demoSec', 'data-k="' + x[0] + '"'))}</div><div class="row demo-btns"><button class="btn" data-act="demoOn">${vt('All demo ON', 'எல்லாம் ON')}</button><button class="btn danger" data-act="demoOff" ${hasDemo() ? '' : 'disabled'}>${t('remove_demo')}</button></div>`;
+  return h`${accSec('profile', 'user', t('profile'), profile)}${accSec('features', 'grid', vt('Features (turn apps on/off)', 'Features (தேவையானது மட்டும்)'), featBody)}${accSec('priority', 'star', t('pri_title'), priorityBody)}${accSec('language', 'globe', t('language'), language)}${accSec('prefs', 'settings', t('preferences'), prefs)}${accSec('sound', 'music', t('audio'), setAudio)}${accSec('voice', 'mic', vt('Voice Assistant (Demo)', 'Voice Assistant (டெமோ)'), voiceBody)}${accSec('pet', 'sparkle', vt('Robot Life Assistant (Demo)', 'Robot Life Assistant (டெமோ)'), petBody)}${accSec('notif', 'bell', t('reminders'), notif)}${accSec('safety', 'shield', t('set_safety'), setStorageBody)}${accSec('about', 'info', t('set_about'), about)}${accSec('demo', 'data', t('demo_data'), demo)}`;
 }
 function setAppearance() {
   const th = draftOf(), dirty = !!themeDraft;
@@ -10499,7 +10524,8 @@ CHG.setGroupApps = async v => { S.groupApps = !!v; await saveS({}); fullRender()
 CHG.setMissedPopup = async v => { S.missedPopup = v; await saveS({}); };
 ACT.notifAsk = async () => { try { const r = await Notification.requestPermission(); if (r === 'granted') notify(t('app_name'), t('notif_ready')); } catch (e) { } refresh(); };
 ACT.notifTest = () => notify(t('app_name'), t('notif_ready'));
-ACT.demoOn = async () => { if (await confirmDialog({ title: t('load_demo'), msg: t('demo_confirm'), ok: t('load_demo'), danger: false })) { await loadDemo(); S.demoAt = Date.now(); await saveS({}); toast(t('demo_loaded')); refresh(); } };
+ACT.demoOn = async () => { if (await confirmDialog({ title: t('load_demo'), msg: t('demo_confirm'), ok: t('load_demo'), danger: false })) { await loadDemo(); S.demoAt = S.demoAt || Date.now(); await saveS({}); toast(t('demo_loaded')); refresh(); } };
+CHG.demoSec = async (v, el) => { const k = el.dataset.k; if (v) { await loadDemo([k]); S.demoAt = S.demoAt || Date.now(); } else await removeDemo([k]); if (!hasDemo()) S.demoAt = 0; await saveS({}); refresh(); };
 ACT.demoOff = async () => { if (await confirmDialog({ title: t('remove_demo'), msg: t('demo_remove_confirm'), ok: t('remove_demo') })) { await removeDemo(); S.demoAt = 0; await saveS({}); toast(t('deleted')); refresh(); } };
 ACT.persistAsk = async () => { try { const ok = await navigator.storage.persist(); toast(ok ? t('persistent_yes') : t('persistent_no'), ok ? 'ok' : 'warn'); } catch (e) { toast(t('err_generic'), 'error'); } refresh(); };
 /* appearance */
@@ -11023,7 +11049,7 @@ CHG.impStrict = v => { };CHG.impRestore = v => { };
 ACT.impRejected = () => download('lifeos-skipped-records.json', JSON.stringify(IMP.p.rejected, null, 1));
 ACT.doShare = async () => { const b = buildBackup(), file = new File([JSON.stringify(b)], backupName(), { type: 'application/json' }); try { if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Life OS backup' }); await saveS({ lastExport: Date.now() }); refresh(); } else doExport(); } catch (e) { if (e.name !== 'AbortError') doExport(); } };
 /* Settings merge: never wipes local settings. Arrays are unioned; objects get missing keys; changed values from the backup win only if the backup is newer (or local was never changed). */
-const SKIP_KEYS = ['id', 'updatedAt', 'lastExport', 'welcomed', 'beginDone', 'tourAsked', 'bgMusicQ', 'themeQ', 'demoAt'];
+const SKIP_KEYS = ['id', 'updatedAt', 'lastExport', 'welcomed', 'beginDone', 'tourAsked', 'bgMusicQ', 'themeQ', 'demoAt', 'featAsked', 'use', 'useSnz'];
 function mergeImportedSettings(local, imp) {
   const out = JSON.parse(JSON.stringify(local)), newer = (imp.updatedAt || 0) > (local.updatedAt || 0);
   for (const k of Object.keys(imp)) {
@@ -11941,6 +11967,7 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.45.0', date: '2026-12-29', items: ['wn_v145'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.44.1', date: '2026-12-29', items: ['wn_fixes'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.44.0', date: '2026-12-29', items: ['wn_voicefix'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.43.0', date: '2026-12-29', items: ['wn_tidy'] },
@@ -12195,7 +12222,7 @@ function perfApply() { document.documentElement.dataset.perf = perfTier(); }
 /* 33-voice.js */
 /* ===== Voice Assistant (v1.24.0) — native SpeechSynthesis only, optional, offline-capable ===== */
 const VA = { voices: [], loaded: false, speaking: false, gest: false, greeted: false, timers: [], navT: 0, cur: null, status: '', statusKind: '' };
-const vaCfg = () => ({ on: true, lang: 'en', style: 'f', voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 0, v2: 1, mode: 'b', hf: false, pos: null, capMe: true, capBot: true, pet: true, look: 'robot', eyeCol: 'cyan', bg: 'clear', rbOp: 0.85, track: true, drift: true, driftSpd: 1, welcomeAnim: true, float: true, praise: true, floatAmt: 1.3, fullMotion: true, rbMini: false, rbPause: false, petSfx: true, petLife: false, petQuiet: true, petPlay: 'stay', explain: true, mic: true, entry: true, rmc: {}, qh: { on: false, from: 22, to: 7 }, ...(S.voice || {}) });
+const vaCfg = () => ({ on: true, lang: 'en', style: 'f', voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 10, v2: 1, mode: 'b', hf: false, pos: null, capMe: true, capBot: true, pet: true, look: 'robot', eyeCol: 'cyan', bg: 'clear', rbOp: 0.85, track: true, drift: true, driftSpd: 1, welcomeAnim: true, float: true, praise: true, floatAmt: 1.3, fullMotion: true, rbMini: false, rbPause: false, petSfx: true, petLife: false, petQuiet: true, petPlay: 'stay', explain: true, mic: true, entry: true, rmc: {}, qh: { on: false, from: 22, to: 7 }, ...(S.voice || {}) });
 const vaSet = (patch) => { S.voice = { ...vaCfg(), ...patch, v2: 1 }; saveS({}); };
 const vaHas = () => typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
 const vaLS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { } return null; };
@@ -12436,7 +12463,7 @@ function vaArm() {
     if ((S.lastExport || 0) > t0) return;
     if (!(DB.all('habits').length + DB.all('expenses').length + DB.all('notes').length)) return;
     if (Date.now() - (+vaSS('va.bk') || t0) < every) return; vaSS('va.bk', String(Date.now()));
-    vaSpeak([['Hey, a quick backup would keep your data safe.', 'ஹே, ஒரு சின்ன Backup உன் data-வ பத்திரமா வெச்சிருக்கும்.', 'ഹേയ്, ഒരു ചെറിയ ബാക്കപ്പ് ഡാറ്റ സുരക്ഷിതമാക്കും.'][VLI[cc.lang] || 0]], { quiet: true });
+    { const msg = [['Hey, a quick backup would keep your data safe.', 'ஹே, ஒரு சின்ன Backup உன் data-வ பத்திரமா வெச்சிருக்கும்.', 'ഹേയ്, ഒരു ചെറിയ ബാക്കപ്പ് ഡാറ്റ സുരക്ഷിതമാക്കും.'][VLI[cc.lang] || 0]]; window.__petAllow = true; let r = null; try { r = vaSpeak(msg, { quiet: true }); } catch (e) { } window.__petAllow = false; if (!r || r.ok === false) { try { vaCapBot(msg); } catch (e) { } } }
   }, 30000));
 }
 function vaInit() {
@@ -12488,7 +12515,7 @@ function voiceBody() {
   ${c.qh && c.qh.on ? h`<div class="row" style="gap:8px"><label class="field" style="flex:1"><span class="lbl">${vt('From', 'முதல்')}</span><select class="inp" data-change="vaQhFrom">${Array.from({ length: 24 }, (_, k) => h`<option value="${k}" ${+c.qh.from === k ? 'selected' : ''}>${String(k).padStart(2, '0')}:00</option>`)}</select></label><label class="field" style="flex:1"><span class="lbl">${vt('To', 'வரை')}</span><select class="inp" data-change="vaQhTo">${Array.from({ length: 24 }, (_, k) => h`<option value="${k}" ${+c.qh.to === k ? 'selected' : ''}>${String(k).padStart(2, '0')}:00</option>`)}</select></label></div>` : ''}
   <div class="lbl" style="margin-top:10px">${vt('Backup reminder', 'Backup நினைவூட்டல்')}</div>
   ${c.on ? '' : h`<p class="muted small">${vt('Voice assistant is off, so no reminder will speak.', 'Voice assistant நிறுத்தியிருக்கு, அதனால reminder பேசாது.')}</p>`}
-  ${seg([['0', vt('Off', 'இல்லை')], ['5', '5 min'], ['15', '15 min'], ['30', '30 min'], ['60', '60 min']], String(c.bk), 'vaBk')}
+  ${seg([['0', vt('Off', 'இல்லை')], ['5', '5 min'], ['10', '10 min'], ['15', '15 min'], ['30', '30 min'], ['60', '60 min']], String(c.bk), 'vaBk')}
   <div class="lbl" style="margin-top:10px">${vt('Speak when entering', 'இந்த பக்கங்களுக்குள் நுழையும்போது பேசு')}</div>
   ${VMODS.map(([k, en, ta]) => switchRow(vt(en, ta), (c.mods || {})[k] !== false, 'vaMod', `data-mod="${k}"`))}`;
   return h`  <p class="muted small"><b>${vt('Demo', 'டெமோ')}</b> · ${vt('This feature is still a demo and may change.', 'இந்த வசதி இன்னும் டெமோ நிலையில் உள்ளது; மாறக்கூடும்.')}</p><p class="muted small">${vt('Uses your device\'s built-in voices; nothing is sent anywhere. Browsers allow automatic speech only after you tap or press a key once on the page, so the welcome plays after your first tap.', 'உன் சாதனத்தின் குரல்களை மட்டும் பயன்படுத்தும்; எதுவும் வெளியே போகாது. Browser, பக்கத்துல ஒரு தடவ தொட்ட பிறகுதான் தானியங்கி speech அனுமதிக்கும்; அதனால வரவேற்பு முதல் தொடுதலுக்கு அப்புறம் ஒலிக்கும்.')}</p>
@@ -14562,7 +14589,13 @@ function lifeHabitMark(store, itemId, d) {
   if (y > 0 && n > y) { en += ' You are doing better than yesterday!'; ta += ' நேத்தை விட இன்னைக்கு நல்லா பண்ற!'; }
   setTimeout(() => { window.__petAllow = true; try { const r = vaSpeak(vt(en, ta), { force: false, quiet: true }); if (!r || r.ok === false) vaCapBot(vt(en, ta)); } catch (e) { } window.__petAllow = false; }, 900);
 }
-(function () { try { const t0 = toggleLog; toggleLog = async function (store, itemId, d) { const r = await t0.apply(this, arguments); try { lifeHabitMark(store, itemId, d); } catch (e) { } return r; }; } catch (e) { } })();
+(function () { try { const t0 = toggleLog; toggleLog = async function (store, itemId, d) { const was = store === 'habitLogs' ? (DB.get(store, logKey(itemId, d)) || {}).status : ''; const r = await t0.apply(this, arguments); try { lifeHabitMark(store, itemId, d); lifeHabitSad(store, itemId, d, was); } catch (e) { } return r; }; } catch (e) { } })();
+function lifeHabitSad(store, itemId, d, was) {
+  if (store !== 'habitLogs' || !rbOn() || d !== todayStr()) return; const now = (DB.get(store, logKey(itemId, d)) || {}).status;
+  if (was === 'done' && now !== 'done') lifeSad(vt('Oops, unticked. Try again!', 'சரி, இன்னொரு முறை try பண்ணு!'));
+}
+function lifeSad(msg) { petMood('sad', 2600, null, null); try { vaCapBot(msg); } catch (e) { } }
+(function () { try { const s0 = skipLog; skipLog = async function (store, itemId, d) { const r = await s0.apply(this, arguments); try { if (store === 'habitLogs' && rbOn() && (DB.get(store, logKey(itemId, d)) || {}).status === 'skip') lifeSad(vt('Skipped today. No worries, try tomorrow!', 'இன்னைக்கு skip. பரவாயில்ல, நாளைக்கு பண்ணலாம்!')); } catch (e) { } return r; }; } catch (e) { } })();
 
 /* ---------- Robot panel: hold the robot ---------- */
 const LCOLS = [['cyan', '#2bd8ff'], ['blue', '#4f8dff'], ['green', '#52e08a'], ['pink', '#ff7eb6'], ['yellow', '#ffd23f'], ['purple', '#a98bff']];
@@ -15250,7 +15283,7 @@ ACT.tourGo = () => { TS.i = 0; tourStep(); };
 ACT.tourNext = () => { TS.i = Math.min(TOUR.length - 1, TS.i + 1); tourStep(); };
 ACT.tourGuide = () => { closeModal(); try { FND.sec = 'guide'; } catch (e) { } go('founder'); };
 ACT.tourStart = () => { TS.i = 0; tourStep(); };
-function tourOffer() { if (S.tourAsked) return; saveS({ tourAsked: true }); setTimeout(tourAsk, 350); }
+function tourOffer() { if (S.tourAsked) return; saveS({ tourAsked: true }); setTimeout(() => { if (!S.featAsked && typeof featAsk === 'function') featAsk(); else tourAsk(); }, 350); }
 
 /* 3. Old browser / WebView notice: the look relies on modern CSS. Tell the person once instead of showing a half-broken screen. */
 setTimeout(() => {
@@ -15270,6 +15303,8 @@ function bootFixes() {
   if (!S.music.map || typeof S.music.map !== 'object') S.music = { ...S.music, map: {} };
   /* the app opens in the Light theme; anyone who had "System" (the dark phone case) is moved to Light once - Dark stays available in Settings */
   if ((S.themeQ | 0) < 1) { S.themeQ = 1; if (S.theme && S.theme.mode === 'system') S.theme = { ...S.theme, mode: 'light' }; try { saveS({}); } catch (e) { } }
+  /* backup reminder is ON by default (every 10 min); one-time switch for people who never chose a value */
+  if (S.voice && !S.voice.v4) { S.voice = { ...S.voice, v4: 1 }; if (!S.voice.bk) S.voice.bk = 10; try { saveS({}); } catch (e) { } }
   demoExpire(); setInterval(demoExpire, 30 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) demoExpire(); });
 }
 /* Demo data lasts 24 hours: after that it is removed automatically (only records flagged demo; your own data is never touched) */
@@ -15303,6 +15338,53 @@ function smApply(r) {
   wrap.before(b);
 }
 ACT.smToggle = d => { SM.open[d.k] = !SM.open[d.k]; refresh(); };
+
+/* 52-features.js */
+/* v1.45: Features page (hide apps you do not need - data is kept), first-open chooser, gentle "not used for 7 days" hint */
+const FEAT_MODS = ['plan', 'finance', 'health', 'fitness', 'habits', 'purchases', 'creator', 'freelance', 'notes', 'studies', 'goals'];
+const FEAT_DASH = { plan: 'plan', habits: 'habits', meds: 'health', money: 'finance', weight: 'fitness', creator: 'creator', purchases: 'purchases', studies: 'studies', goals: 'goals' };
+function featHidDash(k) { return !!FEAT_DASH[k] && navHid(FEAT_DASH[k]); }
+const featIc = k => (NAV.find(n => n[0] === k) || [0, 'grid'])[1];
+function featBody() {
+  return h`<p class="muted small">${vt('Turn OFF the apps you do not need. They are only hidden - your data is never deleted. Turn ON again and everything is back.', 'தேவையில்லாத app-ஐ OFF பண்ணு. Hide மட்டும் தான் ஆகும் - data அழியாது. மறுபடி ON பண்ணா எல்லாம் திரும்ப வரும்.')}</p>
+  <div class="feat-list">${FEAT_MODS.map(k => switchRow(t('nav_' + k), !navHid(k), 'featSw', 'data-k="' + k + '"'))}</div>
+  <p class="muted small">${vt('Home, Import & Export and Settings are always on.', 'Home, Import & Export, Settings எப்போதும் ON.')}</p>`;
+}
+CHG.featSw = async (v, el) => {
+  const k = el.dataset.k, hd = new Set(S.navHidden || []); v ? hd.delete(k) : hd.add(k);
+  S.use = { ...(S.use || {}), [k]: Date.now() };
+  await saveS({ navHidden: [...hd], use: S.use }); fullRender();
+  if (!v && curRoute() === k) go('home');
+};
+/* ---- first open: which apps do you want? ---- */
+const FA = { off: new Set() };
+function featAsk() {
+  FA.off = new Set();
+  openModal(vt('What will you use?', 'எதை use பண்ணப் போற?'), h`<p class="muted">${vt('Pick the apps you want. You can change this any time in Settings → Features. Nothing is deleted.', 'தேவையான app-ஐ தேர்ந்தெடு. Settings → Features-ல எப்போவும் மாத்தலாம். Data அழியாது.')}</p>
+    <div class="feat-pick">${FEAT_MODS.map(k => h`<button type="button" class="chip on" data-act="featPick" data-k="${k}" aria-pressed="true">${ic(featIc(k), 15)} ${t('nav_' + k)}</button>`)}</div>
+    <div class="mf center"><button class="btn primary" data-act="featDone">${vt('Continue', 'தொடர்')}</button></div>`);
+}
+ACT.featPick = d => { const el = document.querySelector('.feat-pick [data-k="' + d.k + '"]'); if (FA.off.has(d.k)) FA.off.delete(d.k); else FA.off.add(d.k); if (el) { el.classList.toggle('on', !FA.off.has(d.k)); el.setAttribute('aria-pressed', String(!FA.off.has(d.k))); } };
+ACT.featDone = async () => { await saveS({ navHidden: [...new Set([...(S.navHidden || []), ...FA.off])], featAsked: true }); closeModal(); fullRender(); setTimeout(() => { try { tourAsk(); } catch (e) { } }, 350); };
+/* ---- gentle hint: not opened for 7 days ---- */
+function featTrack(r) { if (!FEAT_MODS.includes(r)) return; const u = S.use || (S.use = {}); const last = u[r] || 0; if (Date.now() - last > 3600e3) { u[r] = Date.now(); try { saveS({ use: u }); } catch (e) { } } }
+async function featNudge() {
+  try {
+    if (!S.welcomed || document.getElementById('modal') || document.getElementById('dlg')) return;
+    const now = Date.now(), u = S.use || (S.use = {}); let dirty = false;
+    for (const k of FEAT_MODS) if (!u[k]) { u[k] = now; dirty = true; }
+    if (dirty) await saveS({ use: u });
+    if (now < (S.useSnz || 0)) return;
+    const k = FEAT_MODS.find(x => !navHid(x) && now - u[x] > 7 * 864e5); if (!k) return;
+    const nm = t('nav_' + k);
+    const off = await confirmDialog({ title: vt('Not used for 7 days', '7 நாளா use பண்ணல'), msg: vt(`You have not opened ${nm} for 7 days. Want to turn it off? It is only hidden, data stays safe.`, `${nm} 7 நாளா open பண்ணல. OFF பண்ணலாமா? Hide மட்டும் தான், data safe.`), ok: vt('Turn off', 'OFF பண்ணு'), danger: false });
+    if (off) { await CHG.featSw(false, { dataset: { k } }); toast(vt(nm + ' is off. Settings → Features to turn on.', nm + ' OFF. Settings → Features-ல ON பண்ணலாம்.')); }
+    else { u[k] = now; await saveS({ use: u, useSnz: now + 2 * 864e5 }); }
+  } catch (e) { }
+}
+setTimeout(() => { try { featNudge(); } catch (e) { } }, 9000);
+window.addEventListener('hashchange', () => { try { featTrack(curRoute()); } catch (e) { } });
+setTimeout(() => { try { featTrack(curRoute()); } catch (e) { } }, 1500);
 
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
